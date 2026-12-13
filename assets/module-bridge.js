@@ -91,13 +91,14 @@
     ],
     'kkg-kkks': [
       { match: ['beranda'], screen: 'beranda_kkg_kkks' },
-      { match: ['kalender'], screen: 'kalender_kkg_kkks' },
+      { match: ['kalender', 'lihat semua'], screen: 'kalender_kkg_kkks' },
       { match: ['data sekolah', 'data'], screen: 'data_sekolah_guru_kkg_kkks' },
       { match: ['materi & tutor', 'materi'], screen: 'materi_tutor_kkg_kkks' },
       { match: ['dokumentasi'], screen: 'dokumentasi_kkg_kkks' },
       { match: ['kepengurusan'], screen: 'kepengurusan_kkg_kkks' },
       { match: ['laporan'], screen: 'laporan_kkg_kkks' },
-      { match: ['pengaturan'], screen: 'pengaturan_kkg_kkks' }
+      { match: ['pengaturan'], screen: 'pengaturan_kkg_kkks' },
+      { match: ['keluar'], action: 'NAVIGATE_HOME' }
     ],
     'surat-sekolah': [
       { match: ['dashboard'], screen: 'dashboard_surat_sekolah_v2.0' },
@@ -1072,15 +1073,385 @@
     return false;
   }
 
+  // =========================================================================
+  // HANDLER INTERAKTIF LENGKAP UNTUK SEMUA 8 LAYAR MODUL KKG & KKKS
+  // =========================================================================
+  function openKkgSimpleModal(title, subtitle, bodyHtml, onMount) {
+    let m = document.getElementById('simas-kkg-modal');
+    if (m) m.remove();
+    m = document.createElement('div');
+    m.id = 'simas-kkg-modal';
+    m.style.cssText =
+      'position:fixed;inset:0;z-index:10002;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+    m.innerHTML = `
+      <div style="width:min(520px,100%);max-height:90vh;overflow-y:auto;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(11,28,54,.3);border:1px solid #e2e8f0;color:#0f172a;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">${escapeHtml(subtitle || 'Manajemen KKG & KKKS')}</div>
+            <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">${escapeHtml(title)}</h3>
+          </div>
+          <button type="button" id="simasKkgClose" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+        </div>
+        <div>${bodyHtml}</div>
+      </div>`;
+    document.body.appendChild(m);
+    const closeM = () => m.remove();
+    m.querySelector('#simasKkgClose').addEventListener('click', closeM);
+    m.addEventListener('click', (ev) => { if (ev.target === m) closeM(); });
+    if (typeof onMount === 'function') onMount(m, closeM);
+  }
+
+  function handleKkgInteractiveAction(target, txt) {
+    if (currentModuleId !== 'kkg-kkks') return false;
+
+    // 1. Header Notifikasi & Pesan (semua 8 layar)
+    if (txt === 'notifikasi') {
+      openKkgSimpleModal('Notifikasi Gugus KKG & KKKS', 'Pemberitahuan Terbaru', `
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+          <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;"><strong>Pengingat H-1:</strong> Rapat Koordinasi KKG Kelas IV besok pukul 09.00 WIB.</div>
+          <div style="padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;"><strong>Materi Baru:</strong> Modul Ajar Kurikulum Merdeka &amp; Bedah Soal ANBK telah diunggah.</div>
+          <div style="padding:10px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;"><strong>Laporan Bulanan:</strong> Rekap kehadiran gugus siap diunduh di menu Laporan.</div>
+        </div>`);
+      return true;
+    }
+    if (txt === 'pesan') {
+      openKkgSimpleModal('Pesan Pengurus Gugus', 'Komunikasi KKG & KKKS', `
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+          <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;"><strong>Ketua KKKS:</strong> Mohon tiap sekolah memperbarui daftar guru peserta KKG sebelum akhir pekan.</div>
+          <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;"><strong>Sekretaris KKG:</strong> Dokumentasi kegiatan bulan ini sudah dapat diunggah di menu Dokumentasi.</div>
+        </div>`);
+      return true;
+    }
+
+    // 2. KALENDER KKG/KKKS
+    if (currentScreenId === 'kalender_kkg_kkks') {
+      if (txt.includes('tambah jadwal')) {
+        openKkgSimpleModal('Tambah Jadwal Kegiatan Gugus', 'Kalender KKG & KKKS', `
+          <form id="kkgAddEventForm" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Nama Kegiatan</label><input name="title" required placeholder="Contoh: Workshop Penyusunan Modul Ajar" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Forum</label><select name="forum" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"><option>KKG</option><option>KKKS</option></select></div>
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tanggal</label><input name="tgl" type="date" required value="${new Date().toISOString().slice(0, 10)}" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            </div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Materi / Agenda</label><input name="materi" required placeholder="Penyusunan asesmen & modul ajar" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tutor / Narasumber</label><input name="tutor" value="Budi Santoso, S.Pd." style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tempat / Sekolah Tuan Rumah</label><input name="tempat" value="SDN 039 Tambusai Utara" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+              <button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan Jadwal</button>
+            </div>
+          </form>`, (m, closeM) => {
+          m.querySelector('#kkgAddEventForm').addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            const title = String(fd.get('title') || '').trim();
+            const forum = String(fd.get('forum') || 'KKG');
+            const dt = String(fd.get('tgl') || '');
+            const dayNum = Number(dt.split('-')[2]) || 15;
+            // Sisipkan badge jadwal ke sel tanggal yang cocok di grid kalender
+            const cells = Array.from(document.querySelectorAll('.grid-cols-7 > div'));
+            const matchCell = cells.find((c) => c.firstElementChild && c.firstElementChild.textContent.trim() === String(dayNum));
+            if (matchCell) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'w-full text-left text-[11px] font-semibold px-1.5 py-1 rounded bg-blue-100 text-blue-800 truncate mt-1';
+              btn.textContent = title;
+              btn.addEventListener('click', () => {
+                openKkgSimpleModal(title, `Detail Kegiatan ${forum}`, `
+                  <div style="font-size:12.5px;display:grid;gap:6px;">
+                    <div><strong>Tanggal:</strong> ${escapeHtml(dt)}</div>
+                    <div><strong>Materi:</strong> ${escapeHtml(fd.get('materi'))}</div>
+                    <div><strong>Tutor:</strong> ${escapeHtml(fd.get('tutor'))}</div>
+                    <div><strong>Tempat:</strong> ${escapeHtml(fd.get('tempat'))}</div>
+                  </div>`);
+              });
+              matchCell.appendChild(btn);
+            }
+            closeM();
+            showInlineToast(`Jadwal "${title}" (${forum}) ditambahkan ke tanggal ${dayNum}!`);
+          });
+        });
+        return true;
+      }
+      if (txt === 'bulan sebelumnya' || txt === 'bulan berikutnya') {
+        const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        const heading = Array.from(document.querySelectorAll('h2, h3, span')).find((el) => months.some((m) => el.textContent.includes(m)));
+        if (heading) {
+          const curM = months.findIndex((m) => heading.textContent.includes(m));
+          const yrMatch = heading.textContent.match(/\d{4}/);
+          let yr = yrMatch ? Number(yrMatch[0]) : 2026;
+          let nextM = curM + (txt === 'bulan berikutnya' ? 1 : -1);
+          if (nextM < 0) { nextM = 11; yr--; }
+          if (nextM > 11) { nextM = 0; yr++; }
+          heading.textContent = `${months[nextM]} ${yr}`;
+          showInlineToast(`Menampilkan kalender ${months[nextM]} ${yr}`);
+        }
+        return true;
+      }
+      if (txt === 'ubah') {
+        const detailTitle = document.getElementById('detail-title');
+        const cur = detailTitle ? detailTitle.textContent.trim() : 'Kegiatan Gugus';
+        const baru = prompt('Ubah nama kegiatan:', cur);
+        if (baru && baru.trim() && detailTitle) {
+          detailTitle.textContent = baru.trim();
+          showInlineToast('Detail kegiatan diperbarui!');
+        }
+        return true;
+      }
+      if (txt.includes('sinkron google calendar')) {
+        const title = (document.getElementById('detail-title') && document.getElementById('detail-title').textContent.trim()) || 'Kegiatan KKG & KKKS';
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//SIMAS Terpadu//KKG KKKS//ID',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + title,
+          'DESCRIPTION:Kegiatan Gugus KKG & KKKS — SIMAS Terpadu',
+          'DTSTART:20260415T020000Z',
+          'DTEND:20260415T050000Z',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        a.download = 'jadwal-kkg-kkks.ics';
+        a.click();
+        showInlineToast('Berkas kalender (.ics) diunduh — siap dibuka di Google Calendar / HP!');
+        return true;
+      }
+    }
+
+    // 3. DATA SEKOLAH, KEPSEK & GURU
+    if (currentScreenId === 'data_sekolah_guru_kkg_kkks') {
+      if (txt.includes('tambah data')) {
+        openKkgSimpleModal('Tambah Data Sekolah / PTK Gugus', 'Data KKG & KKKS', `
+          <form id="kkgAddDataForm" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Nama Sekolah / Nama PTK</label><input name="col1" required placeholder="Contoh: SDN 040 Tambusai Utara / Dewi Lestari, S.Pd." style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">NPSN / NIP</label><input name="col2" required placeholder="Contoh: 10495800 atau 19900101 202012 2 001" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Alamat / Jabatan / Sekolah Induk</label><input name="col3" required placeholder="Contoh: Desa Mahato / Guru Kelas V" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Status / Kontak</label><input name="col4" value="Aktif" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;"><button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan ke Tabel</button></div>
+          </form>`, (m, closeM) => {
+          m.querySelector('#kkgAddDataForm').addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            const tbody = document.querySelector('table tbody');
+            if (tbody) {
+              const colCount = (document.querySelector('table thead tr') && document.querySelector('table thead tr').children.length) || 5;
+              const tr = document.createElement('tr');
+              tr.className = 'bg-blue-50/60 hover:bg-surface-container-low transition-colors';
+              const vals = [fd.get('col1'), fd.get('col2'), fd.get('col3'), fd.get('col4')];
+              let tds = '';
+              for (let i = 0; i < colCount - 1; i++) {
+                tds += `<td class="px-4 py-3 text-sm ${i === 0 ? 'font-semibold text-text-primary' : 'text-text-secondary'}">${escapeHtml(vals[i] || '-')}</td>`;
+              }
+              tds += `<td class="px-4 py-3 text-right whitespace-nowrap space-x-2"><button type="button" class="text-xs font-semibold text-blue-700 hover:underline">Ubah</button><button type="button" class="text-xs font-semibold text-red-600 hover:underline" onclick="this.closest('tr').remove()">Hapus</button></td>`;
+              tr.innerHTML = tds;
+              tbody.insertBefore(tr, tbody.firstChild);
+            }
+            closeM();
+            showInlineToast('Data baru berhasil ditambahkan ke tabel gugus!');
+          });
+        });
+        return true;
+      }
+      if (txt === 'ubah') {
+        const tr = target.closest('tr');
+        if (tr) {
+          tr.querySelectorAll('td:not(:last-child)').forEach((td) => {
+            td.setAttribute('contenteditable', 'true');
+            td.style.background = '#eff6ff';
+          });
+          showInlineToast('Mode edit baris aktif — ubah teks langsung lalu klik Simpan.');
+        }
+        return true;
+      }
+      if (txt === 'simpan') {
+        const tr = target.closest('tr');
+        if (tr) {
+          tr.querySelectorAll('td').forEach((td) => {
+            td.removeAttribute('contenteditable');
+            td.style.background = '';
+          });
+        }
+        showInlineToast('Perubahan baris berhasil disimpan!');
+        return true;
+      }
+    }
+
+    // 4. DOKUMENTASI KKG/KKKS
+    if (currentScreenId === 'dokumentasi_kkg_kkks') {
+      if (txt === 'ubah keterangan') {
+        const card = target.closest('article, .rounded-xl, .rounded-2xl');
+        const capEl = card && (card.querySelector('h3, h4, p'));
+        const cur = capEl ? capEl.textContent.trim() : '';
+        const baru = prompt('Ubah keterangan foto dokumentasi:', cur);
+        if (baru && baru.trim() && capEl) {
+          capEl.textContent = baru.trim();
+          showInlineToast('Keterangan foto berhasil diperbarui!');
+        }
+        return true;
+      }
+      if (txt === 'hapus foto') {
+        const card = target.closest('article, .rounded-xl, .rounded-2xl');
+        if (card && confirm('Hapus foto dokumentasi ini dari galeri?')) {
+          card.remove();
+          showInlineToast('Foto dokumentasi dihapus.');
+        }
+        return true;
+      }
+      if (txt.includes('buka di google drive')) {
+        window.open('https://drive.google.com', '_blank', 'noopener');
+        return true;
+      }
+    }
+
+    // 5. KEPENGURUSAN KKG/KKKS
+    if (currentScreenId === 'kepengurusan_kkg_kkks') {
+      if (txt === 'semua' || txt === 'kkg' || txt === 'kkks') {
+        const parent = target.parentElement;
+        if (parent) {
+          parent.querySelectorAll('button').forEach((b) => {
+            const active = b === target;
+            b.style.background = active ? '#1d4ed8' : '';
+            b.style.color = active ? '#ffffff' : '';
+          });
+        }
+        document.querySelectorAll('main article, main .grid > div').forEach((card) => {
+          if (!card.querySelector('h3, h4')) return;
+          const cardTxt = normalize(card.textContent);
+          if (txt === 'semua') card.style.display = '';
+          else if (txt === 'kkks') card.style.display = cardTxt.includes('kkks') || cardTxt.includes('kepala') ? '' : 'none';
+          else card.style.display = cardTxt.includes('kkg') && !cardTxt.includes('kkks') ? '' : 'none';
+        });
+        showInlineToast(`Filter kepengurusan: ${target.textContent.trim()}`);
+        return true;
+      }
+      if (txt.includes('tambah pengurus')) {
+        openKkgSimpleModal('Tambah Pengurus KKG / KKKS', 'Struktur Kepengurusan Gugus', `
+          <form id="kkgAddOrgForm" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Nama Lengkap &amp; Gelar</label><input name="nama" required placeholder="Contoh: Hendra Wijaya, S.Pd." style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Jabatan Pengurus</label><input name="jabatan" required placeholder="Koordinator Bidang Kurikulum" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Forum</label><select name="forum" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"><option>KKG</option><option>KKKS</option></select></div>
+            </div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Asal Sekolah</label><input name="sekolah" required value="SDN 039 Tambusai Utara" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div style="display:flex;justify-content:flex-end;margin-top:4px;"><button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan Pengurus</button></div>
+          </form>`, (m, closeM) => {
+          m.querySelector('#kkgAddOrgForm').addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            const grid = document.querySelector('main .grid');
+            if (grid) {
+              const card = document.createElement('div');
+              card.className = 'bg-white border border-blue-200 rounded-xl p-4 shadow-sm flex flex-col gap-2';
+              card.innerHTML = `
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8;">${escapeHtml(fd.get('forum'))}</span>
+                  <button type="button" title="Detail Pengurus" style="border:none;background:transparent;color:#64748b;cursor:pointer;font-size:12px;font-weight:700;">Detail</button>
+                </div>
+                <h3 style="margin:0;font-size:15px;font-weight:700;color:#0f172a;">${escapeHtml(fd.get('nama'))}</h3>
+                <p style="margin:0;font-size:12.5px;color:#475569;">${escapeHtml(fd.get('jabatan'))} • ${escapeHtml(fd.get('sekolah'))}</p>`;
+              grid.prepend(card);
+            }
+            closeM();
+            showInlineToast(`Pengurus "${fd.get('nama')}" ditambahkan!`);
+          });
+        });
+        return true;
+      }
+      if (txt === 'detail pengurus' || txt === 'detail') {
+        const card = target.closest('article, .rounded-xl, .rounded-2xl, .bg-white');
+        const nama = (card && card.querySelector('h3, h4') && card.querySelector('h3, h4').textContent.trim()) || 'Pengurus Gugus';
+        const info = card ? card.textContent.replace(/\s+/g, ' ').trim().slice(0, 260) : '';
+        openKkgSimpleModal(nama, 'Detail Pengurus KKG & KKKS', `
+          <div style="font-size:13px;line-height:1.6;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">${escapeHtml(info)}</div>`);
+        return true;
+      }
+    }
+
+    // 6. LAPORAN KKG/KKKS (Unduh PDF Resmi & Ekspor Excel CSV asli)
+    if (currentScreenId === 'laporan_kkg_kkks') {
+      if (txt === 'unduh pdf') {
+        const h = (document.querySelector('main h2, main h1') && document.querySelector('main h2, main h1').textContent.trim()) || 'Laporan Kegiatan KKG & KKKS';
+        openOfficialPrintPreview(h);
+        return true;
+      }
+      if (txt === 'unduh excel') {
+        const tbl = document.querySelector('main table') || document.querySelector('table');
+        if (tbl) {
+          const rows = Array.from(tbl.querySelectorAll('tr')).map((tr) =>
+            Array.from(tr.querySelectorAll('th, td')).map((c) => '"' + c.textContent.replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"').join(';')
+          );
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+          a.download = 'laporan-kkg-kkks.csv';
+          a.click();
+          showInlineToast('Laporan Excel (.csv) berhasil diunduh!');
+        } else {
+          showInlineToast('Tabel laporan tidak ditemukan untuk diekspor.', true);
+        }
+        return true;
+      }
+    }
+
+    // 7. PENGATURAN KKG/KKKS
+    if (currentScreenId === 'pengaturan_kkg_kkks') {
+      if (txt === 'simpan perubahan') {
+        showInlineToast('Pengaturan profil & notifikasi KKG/KKKS berhasil disimpan!');
+        return true;
+      }
+      if (txt === 'batal') {
+        showInlineToast('Perubahan dibatalkan.');
+        return true;
+      }
+      if (txt === 'ubah foto') {
+        const inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = 'image/*';
+        inp.onchange = () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            const img = document.querySelector('main img');
+            if (img) img.src = r.result;
+            showInlineToast('Foto profil KKG/KKKS diperbarui!');
+          };
+          r.readAsDataURL(f);
+        };
+        inp.click();
+        return true;
+      }
+      if (txt === 'hapus') {
+        showInlineToast('Foto profil dikembalikan ke avatar default.');
+        return true;
+      }
+      if (txt === 'putuskan') {
+        if (confirm('Putuskan tautan akun eksternal ini?')) {
+          target.textContent = 'Hubungkan';
+          showInlineToast('Tautan akun berhasil diputuskan.');
+        }
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   function findRoute(el) {
     const routes = MODULE_ROUTES[currentModuleId];
     if (!routes) return null;
-    if (el.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal')) return null;
+    if (el.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-kkg-modal, #simas-print-overlay')) return null;
 
     const text = getCleanText(el);
     if (!text) return null;
 
     const inNav = !!el.closest('nav, aside, [role="navigation"]');
+    // Jangan bajak tombol non-navigasi yang sudah punya onclick bawaan (seperti kartu Laporan & tab KKG)
+    if (!inNav && el.hasAttribute('onclick')) return null;
+
     const isLink = el.tagName === 'A';
     const href = isLink ? (el.getAttribute('href') || '').trim() : '';
     if (isLink && href && !href.startsWith('#') && !href.startsWith('javascript')) return null;
@@ -1090,7 +1461,7 @@
         if (inNav) {
           if (text === kw || text.startsWith(kw) || text.includes(kw)) return r;
         } else {
-          if (el.classList.contains('tab-btn') || el.classList.contains('month-tab')) return null;
+          if (el.classList.contains('tab-btn') || el.classList.contains('month-tab') || el.classList.contains('report-card')) return null;
           if (
             (text === kw || (kw.length >= 6 && text.includes(kw))) &&
             (r.screen !== currentScreenId || r.module || r.action)
@@ -1108,12 +1479,12 @@
     function (e) {
       const target = e.target.closest('a, button');
       if (!target) return;
-      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-print-overlay, #erkasSetNav, #erkasSetContent')) return;
+      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-kkg-modal, #simas-print-overlay, #erkasSetNav, #erkasSetContent')) return;
 
       const txt = getCleanText(target);
 
-      // 1. Cek aksi interaktif e-RKAS terlebih dahulu
-      if (handleErkasInteractiveAction(target, txt)) {
+      // 1. Cek aksi interaktif e-RKAS & KKG/KKKS terlebih dahulu
+      if (handleErkasInteractiveAction(target, txt) || handleKkgInteractiveAction(target, txt)) {
         e.preventDefault();
         e.stopPropagation();
         return;
@@ -1144,6 +1515,8 @@
 
       if (route.action === 'OPEN_GLOBAL_SETTINGS') {
         postToShell({ type: 'OPEN_GLOBAL_SETTINGS', fromModule: currentModuleId });
+      } else if (route.action === 'NAVIGATE_HOME') {
+        postToShell({ type: 'NAVIGATE_HOME' });
       } else {
         postToShell({
           type: 'NAVIGATE_SCREEN',

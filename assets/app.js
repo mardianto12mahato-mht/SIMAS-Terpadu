@@ -1303,7 +1303,7 @@
     renderSubbar();
 
     el.iframeLoader.classList.add('visible');
-    const cacheBust = '20261213-8';
+    const cacheBust = '20261213-9';
     el.moduleFrame.src = scr.path + (scr.path.includes('?') ? '&' : '?') + 'v=' + cacheBust;
     if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
   }
@@ -1613,6 +1613,7 @@
     const data = event && event.data;
     if (!data || data.source !== 'SIMAS_MODULE_BRIDGE') return;
     if (data.type === 'NAVIGATE_SCREEN' && data.moduleId) openModule(data.moduleId, data.screenId);
+    else if (data.type === 'NAVIGATE_HOME') openHome();
     else if (data.type === 'OPEN_GLOBAL_SETTINGS' || data.type === 'OPEN_SETTINGS_PROPOSAL') openSettings(data.tab || 'school');
     else if (data.type === 'SAVE_GLOBAL_SECTION' && data.section && data.patch) {
       try {
