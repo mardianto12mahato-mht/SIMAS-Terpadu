@@ -279,7 +279,13 @@
       nipKepsek: '19680514 199303 1 004',
       bendahara: 'Siti Rahmawati, S.Pd.',
       nipBendahara: '19841122 201001 2 015',
+      pengurusBarang: 'Budi Santoso, S.Pd.',
+      nipPengurusBarang: '19860410 201407 1 002',
+      operatorTu: 'Aqmar Pratama, S.Kom.',
       ketuaKomite: 'H. Syamsul Bahri',
+      cloudUsers: [],
+      employees: [],
+      activeUser: null,
       // Kode Aktivasi
       kodeAktivasi: 'ARKAS-2026-10495762-TU039',
       statusAktivasi: 'Teraktivasi (Sinkron Markas)',
@@ -599,26 +605,94 @@
       }
 
       if (activeTab === 'pengguna') {
+        const roleLabels = {
+          'admin-kepsek': 'Admin / Kepala Sekolah',
+          'bendahara': 'Bendahara BOSP',
+          'operator-tu': 'Operator / TU',
+          'pengurus-barang': 'Pengurus Barang',
+          'anggota-gugus': 'Anggota Gugus (KKG)'
+        };
+        const cloudRows = Array.isArray(state.cloudUsers) && state.cloudUsers.length
+          ? state.cloudUsers.map((u) => `
+              <tr>
+                <td class="p-3 font-mono font-semibold text-primary-container">${esc(u.username)}</td>
+                <td class="p-3 font-semibold text-text">${esc(u.nama || u.username)}</td>
+                <td class="p-3">${esc(roleLabels[u.role] || u.role || '-')}</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full font-semibold ${String(u.aktif) === 'false' ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success'}">${String(u.aktif) === 'false' ? 'Nonaktif' : 'Aktif'}</span></td>
+              </tr>`).join('')
+          : '';
+
+        const empList = Array.isArray(state.employees) ? state.employees : [];
+        const empRows = empList.map((e) => `
+          <tr>
+            <td class="p-3 font-semibold text-text">${esc(e.nama)}</td>
+            <td class="p-3 font-mono text-on-surface-variant">${esc(e.nip || '-')}</td>
+            <td class="p-3">${esc(e.jabatan || '-')}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-info-bg text-info font-semibold">${esc(e.status || '-')} ${e.golongan && e.golongan !== '-' ? '(' + esc(e.golongan) + ')' : ''}</span></td>
+          </tr>`).join('');
+
         box.innerHTML = `
-          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
-            <h2 class="text-base font-bold text-text">Pengguna e-RKAS</h2>
-            <button type="button" id="btnGoCloudUsers" class="px-3.5 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">Kelola Akun Cloud (Tab 7 SIMAS)</button>
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <div>
+              <h2 class="text-base font-bold text-text">Pengguna e-RKAS &amp; Pejabat Penanggung Jawab</h2>
+              <p class="text-[11px] text-on-surface-variant mt-0.5">Tersinkronisasi langsung dengan Pengaturan Terpusat SIMAS (Tab 2 Master SDM &amp; Tab 7 Akun Cloud).</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btnReloadUsersErkas" class="px-3 py-2 rounded-lg border border-border bg-white hover:bg-neutral-bg text-text text-xs font-semibold">Muat Ulang</button>
+              <button type="button" id="btnGoCloudUsers" class="px-3.5 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">Kelola di Pengaturan Pusat</button>
+            </div>
           </div>
-          <p class="text-xs text-on-surface-variant mb-4">Seluruh akun login e-RKAS terintegrasi dengan sistem SSO aman (Hash+Salt + Token HMAC) di Pengaturan Terpusat SIMAS.</p>
-          <div class="overflow-x-auto border border-border rounded-xl">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-3">Peran e-RKAS</th><th class="p-3">Pejabat / Penanggung Jawab</th><th class="p-3">Hak Akses</th></tr></thead>
-              <tbody class="divide-y divide-border">
-                <tr><td class="p-3 font-semibold">Kepala Sekolah</td><td class="p-3">${esc(state.kepalaSekolah)}</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-info-bg text-info font-semibold">Penyetuju &amp; Pengesahan</span></td></tr>
-                <tr><td class="p-3 font-semibold">Bendahara BOSP</td><td class="p-3">${esc(state.bendahara)}</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-success-bg text-success font-semibold">Penganggaran &amp; BKU</span></td></tr>
-                <tr><td class="p-3 font-semibold">Operator / Admin</td><td class="p-3">Operator Sekolah</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-info-bg text-info font-semibold">Akses Penuh</span></td></tr>
-                <tr><td class="p-3 font-semibold">Verifikator Dinas</td><td class="p-3">Tim BOSP Disdikpora</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-warning-bg text-warning font-semibold">Verifikasi &amp; Pengesahan</span></td></tr>
-              </tbody>
-            </table>
+
+          <div class="space-y-5">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wide text-on-surface-variant mb-2">1. Akun Login Cloud SIMAS (${cloudRows ? state.cloudUsers.length + ' Akun' : 'Memuat / Mode Lokal'})</h3>
+              <div class="overflow-x-auto border border-border rounded-xl">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-3">Username</th><th class="p-3">Nama Lengkap</th><th class="p-3">Peran / Hak Akses</th><th class="p-3">Status</th></tr></thead>
+                  <tbody class="divide-y divide-border">
+                    ${cloudRows || `<tr><td colspan="4" class="p-4 text-center text-on-surface-variant">${state.activeUser ? 'Login aktif sebagai <strong>' + esc(state.activeUser.nama || state.activeUser.username) + '</strong> (' + esc(roleLabels[state.activeUser.role] || state.activeUser.role || '-') + '). Hanya Admin/Kepsek yang dapat melihat daftar seluruh akun.' : 'Menunggu sinkronisasi Akun Cloud dari Pengaturan Terpusat...'}</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wide text-on-surface-variant mb-2">2. Struktur Pejabat e-RKAS (Dari Pengaturan Pejabat &amp; Tanda Tangan)</h3>
+              <div class="overflow-x-auto border border-border rounded-xl">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-3">Jabatan e-RKAS</th><th class="p-3">Nama Pejabat</th><th class="p-3">NIP</th><th class="p-3">Hak Akses e-RKAS</th></tr></thead>
+                  <tbody class="divide-y divide-border">
+                    <tr><td class="p-3 font-semibold">Kepala Sekolah</td><td class="p-3 font-semibold text-text">${esc(state.kepalaSekolah)}</td><td class="p-3 font-mono text-on-surface-variant">${esc(state.nipKepsek || '-')}</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-info-bg text-info font-semibold">Penyetuju &amp; Pengesahan</span></td></tr>
+                    <tr><td class="p-3 font-semibold">Bendahara BOSP</td><td class="p-3 font-semibold text-text">${esc(state.bendahara)}</td><td class="p-3 font-mono text-on-surface-variant">${esc(state.nipBendahara || '-')}</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-success-bg text-success font-semibold">Penganggaran &amp; BKU</span></td></tr>
+                    <tr><td class="p-3 font-semibold">Pengurus Barang</td><td class="p-3 font-semibold text-text">${esc(state.pengurusBarang || '-')}</td><td class="p-3 font-mono text-on-surface-variant">${esc(state.nipPengurusBarang || '-')}</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-warning-bg text-warning font-semibold">Inventaris &amp; Belanja Modal</span></td></tr>
+                    <tr><td class="p-3 font-semibold">Operator / Admin TU</td><td class="p-3 font-semibold text-text">${esc(state.operatorTu || '-')}</td><td class="p-3 font-mono text-on-surface-variant">-</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-info-bg text-info font-semibold">Operator RKAS &amp; Referensi</span></td></tr>
+                    <tr><td class="p-3 font-semibold">Ketua Komite Sekolah</td><td class="p-3 font-semibold text-text">${esc(state.ketuaKomite || '-')}</td><td class="p-3 font-mono text-on-surface-variant">-</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-neutral-bg text-on-surface-variant font-semibold">Mengetahui RKAS</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            ${empRows ? `
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wide text-on-surface-variant mb-2">3. Daftar Master SDM Sekolah (${empList.length} Pegawai)</h3>
+              <div class="overflow-x-auto border border-border rounded-xl">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-3">Nama Pegawai</th><th class="p-3">NIP</th><th class="p-3">Jabatan</th><th class="p-3">Status / Gol</th></tr></thead>
+                  <tbody class="divide-y divide-border">${empRows}</tbody>
+                </table>
+              </div>
+            </div>` : ''}
           </div>`;
         document.getElementById('btnGoCloudUsers').addEventListener('click', () => {
           window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'OPEN_GLOBAL_SETTINGS', tab: 'security' }, '*');
         });
+        document.getElementById('btnReloadUsersErkas').addEventListener('click', () => {
+          window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'REQUEST_CLOUD_USERS', fresh: true }, '*');
+          showToast('Memuat ulang daftar pengguna dari Pengaturan Terpusat & Google Sheets...');
+        });
+        if (!state.cloudUsers || !state.cloudUsers.length) {
+          window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'REQUEST_CLOUD_USERS', fresh: false }, '*');
+        }
         return;
       }
 
@@ -1032,8 +1106,14 @@
         state.nipKepsek = st.officials.nipKepsek || state.nipKepsek;
         state.bendahara = st.officials.bendahara || state.bendahara;
         state.nipBendahara = st.officials.nipBendahara || state.nipBendahara;
+        state.pengurusBarang = st.officials.pengurusBarang || state.pengurusBarang;
+        state.nipPengurusBarang = st.officials.nipPengurusBarang || state.nipPengurusBarang;
+        state.operatorTu = st.officials.operatorTu || state.operatorTu;
         state.ketuaKomite = st.officials.ketuaKomite || state.ketuaKomite;
       }
+      if (Array.isArray(st.employees)) state.employees = st.employees;
+      if (Array.isArray(st.cloudUsers)) state.cloudUsers = st.cloudUsers;
+      if (st.activeUser) state.activeUser = st.activeUser;
       if (st.budget) {
         if (st.budget.tahunAnggaran) state.tahunAnggaran = String(st.budget.tahunAnggaran);
         if (Number(st.budget.jumlahSiswa) > 0) state.jumlahSiswa = Number(st.budget.jumlahSiswa);
@@ -1057,6 +1137,6 @@
 
     renderTab();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-18"></script>
+  <script src="../../../assets/module-bridge.js?v=20261213-20"></script>
 </body>
 </html>

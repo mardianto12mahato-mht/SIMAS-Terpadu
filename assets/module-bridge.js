@@ -2612,9 +2612,9 @@
       [/DINAS PENDIDIKAN DAN KEBUDAYAAN/gi, s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA'],
       [/Dinas Pendidikan Kota Bandung/gi, s.dinas || 'Dinas Pendidikan Pemuda dan Olahraga Kab. Rokan Hulu'],
       [/20104512|20100123|20104567|20245678/g, s.npsn || '10495762'],
-      [/Drs\.\s*Budi Santoso,\s*M\.Pd\.|Drs\.\s*H\.\s*Ahmad Fauzi,\s*M\.Pd\.|H\.\s*Sudirman,\s*S\.Pd\.?/g, o.kepalaSekolah || 'Drs. H. Ahmad Fauzi, M.Pd.'],
+      [/Drs\.\s*Budi Santoso,\s*M\.Pd\.|Drs\.\s*H\.\s*Ahmad Fauzi,\s*M\.Pd\.|Drs\.\s*Hendra Wijaya|H\.\s*Sudirman,\s*S\.Pd\.?/g, o.kepalaSekolah || 'Drs. H. Ahmad Fauzi, M.Pd.'],
       [/19680514\s*199303\s*1\s*004|19680512\s*199412\s*1\s*003|19720514\s*199803\s*1\s*004|19750412\s*200003\s*1\s*004|19680512\s*199403\s*1\s*007|19720415\s*199802\s*1\s*003/g, o.nipKepsek || '19680514 199303 1 004'],
-      [/Siti Rahmawati,\s*S\.Pd\.|Siti Aminah,\s*S\.Pd\.?/g, o.bendahara || 'Siti Rahmawati, S.Pd.'],
+      [/Siti Rahmawati,\s*S\.Pd\.?|Siti Rahmawati|Siti Aminah,\s*S\.Pd\.?/g, o.bendahara || 'Siti Rahmawati, S.Pd.'],
       [/19841122\s*201001\s*2\s*015|19840817\s*201001\s*2\s*012|19840512\s*201001\s*2\s*014|19840812\s*201001\s*2\s*015/g, o.nipBendahara || '19841122 201001 2 015']
     ];
 

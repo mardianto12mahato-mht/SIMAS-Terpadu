@@ -105,8 +105,14 @@
 
   function pushStateToIframe() {
     if (ui.view !== 'module' || !el.moduleFrame.contentWindow) return;
+    const base = STORE.getState();
+    const enriched = Object.assign({}, base, {
+      cloudUsers: ui.cloudUsers || [],
+      activeUser: STORE.getServerUser ? STORE.getServerUser() : null,
+      activeRole: STORE.getActiveRole ? STORE.getActiveRole() : null
+    });
     el.moduleFrame.contentWindow.postMessage(
-      { source: 'SIMAS_SHELL', type: 'SYNC_STATE', state: STORE.getState() },
+      { source: 'SIMAS_SHELL', type: 'SYNC_STATE', state: enriched },
       '*'
     );
   }
@@ -1304,7 +1310,7 @@
     renderSubbar();
 
     el.iframeLoader.classList.add('visible');
-    const cacheBust = '20261213-19';
+    const cacheBust = '20261213-20';
     el.moduleFrame.src = scr.path + (scr.path.includes('?') ? '&' : '?') + 'v=' + cacheBust;
     if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
   }
@@ -1670,6 +1676,17 @@
       } catch (err) {
         showToast('Tersimpan lokal e-RKAS (' + ((err && err.message) || 'akses baca saja') + ')');
       }
+    } else if (data.type === 'REQUEST_CLOUD_USERS') {
+      if (API.isCloudMode() && STORE.getActiveRole().canManageUsers) {
+        try {
+          const res = await API.call('users.list', data.fresh ? { _fresh: true } : {});
+          if (res && res.ok && Array.isArray(res.data)) {
+            ui.cloudUsers = res.data;
+            ui.securityLoadedOnce = true;
+          }
+        } catch { /* ignore */ }
+      }
+      pushStateToIframe();
     } else if (data.type === 'SCREEN_READY') {
       el.iframeLoader.classList.remove('visible');
       pushStateToIframe();
