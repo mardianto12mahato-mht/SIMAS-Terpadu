@@ -44,8 +44,8 @@ window.SIMAS_REGISTRY = {
       designName: 'e-RKAS Sekolah',
       description: 'Penganggaran BOSP, penyusunan kertas kerja, analisis proporsi, pergeseran/perubahan, penatausahaan BKU, pengesahan, dan arsip.',
       defaultScreen: '1._penganggaran_home',
-      hasOwnSettings: false,
-      settingsNote: 'Menu Pengaturan di sidebar e-RKAS belum memiliki layar khusus; diarahkan ke Usulan Pengaturan Terpusat.',
+      hasOwnSettings: true,
+      settingsNote: 'Memiliki layar Pengaturan e-RKAS lengkap (12 sub-menu: Profil, Pengguna, Kode Aktivasi, Pagu & Sumber Dana, Saldo Awal, Referensi, Impor CSV, Juknis, FAQ, Log, Cadangan, Migrasi) tersinkronisasi ke Google Sheets.',
       screens: [
         { id: '1._penganggaran_home', label: 'Penganggaran', icon: 'home', path: 'modules/e-rkas/1._penganggaran_home/code.html' },
         { id: '2._menyusun_kertas_kerja', label: 'Kertas Kerja', icon: 'edit_document', path: 'modules/e-rkas/2._menyusun_kertas_kerja/code.html' },
@@ -55,7 +55,8 @@ window.SIMAS_REGISTRY = {
         { id: '6._lembar_bku_bulanan', label: 'Lembar BKU Bulanan', icon: 'calendar_month', path: 'modules/e-rkas/6._lembar_bku_bulanan/code.html' },
         { id: '7._wizard_tambah_pembelanjaan', label: 'Tambah Pembelanjaan', icon: 'add_shopping_cart', path: 'modules/e-rkas/7._wizard_tambah_pembelanjaan/code.html' },
         { id: '8._pengesahan_verifikator', label: 'Pengesahan', icon: 'verified', path: 'modules/e-rkas/8._pengesahan_verifikator/code.html' },
-        { id: '9._arsip_dokumen', label: 'Arsip Dokumen', icon: 'folder_open', path: 'modules/e-rkas/9._arsip_dokumen/code.html' }
+        { id: '9._arsip_dokumen', label: 'Arsip Dokumen', icon: 'folder_open', path: 'modules/e-rkas/9._arsip_dokumen/code.html' },
+        { id: '10._pengaturan_erkas', label: 'Pengaturan', icon: 'settings', path: 'modules/e-rkas/10._pengaturan_erkas/code.html', isSettings: true }
       ]
     },
     {

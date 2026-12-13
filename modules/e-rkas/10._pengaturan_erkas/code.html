@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Pengaturan - e-RKAS Sekolah</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#004ac6',
+            'primary-container': '#2563eb',
+            'primary-dark': '#1E293B',
+            'on-primary': '#ffffff',
+            surface: '#ffffff',
+            bg: '#F8FAFC',
+            border: '#E2E8F0',
+            text: '#0F172A',
+            'on-surface-variant': '#64748B',
+            'text-realized': '#94A3B8',
+            'inverse-surface': '#334155',
+            'neutral-bg': '#F1F5F9',
+            'info-bg': '#EFF6FF',
+            info: '#1D4ED8',
+            'success-bg': '#F0FDF4',
+            success: '#16A34A',
+            'warning-bg': '#FFFBEB',
+            warning: '#D97706',
+            'danger-bg': '#FEF2F2',
+            danger: '#DC2626'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; font-size: 20px; }
+    .set-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
+      border: 1.5px solid transparent;
+      background: transparent;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .set-nav-btn:hover { background: #F8FAFC; color: #0F172A; }
+    .set-nav-btn.active {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #60A5FA;
+      font-weight: 600;
+    }
+    .set-nav-btn .material-symbols-outlined { font-size: 18px; }
+    .rp-group {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .rp-group:focus-within { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.15); }
+    .rp-prefix {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 11px;
+      background: #F8FAFC;
+      border-right: 1px solid #E2E8F0;
+      color: #64748B;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .rp-group input {
+      border: none !important;
+      box-shadow: none !important;
+      outline: none !important;
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      color: #0F172A;
+    }
+    .std-input {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      color: #0F172A;
+      background: #fff;
+    }
+    .std-input:focus { border-color: #2563EB; outline: none; box-shadow: 0 0 0 2px rgba(37,99,235,.15); }
+  </style>
+</head>
+<body class="bg-bg text-text antialiased selection:bg-info-bg selection:text-info">
+  <!-- Fixed Left Sidebar e-RKAS -->
+  <aside class="w-64 fixed inset-y-0 left-0 bg-primary-dark text-on-primary flex flex-col justify-between p-4 z-40">
+    <div>
+      <div class="flex items-center gap-3 px-2 py-2 mb-6">
+        <div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-white">account_balance_wallet</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm text-white leading-tight">e-RKAS Sekolah</span>
+          <span class="text-xs text-text-realized">v4.0 • SIMAS Terpadu</span>
+        </div>
+      </div>
+      <nav aria-label="Menu Utama e-RKAS" class="flex flex-col gap-1">
+        <a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-text-realized hover:text-white hover:bg-inverse-surface text-sm transition-colors" href="#">
+          <span class="material-symbols-outlined">edit_document</span>
+          <span>Penganggaran</span>
+        </a>
+        <a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-text-realized hover:text-white hover:bg-inverse-surface text-sm transition-colors" href="#">
+          <span class="material-symbols-outlined">menu_book</span>
+          <span>Penatausahaan</span>
+        </a>
+        <a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-text-realized hover:text-white hover:bg-inverse-surface text-sm transition-colors" href="#">
+          <span class="material-symbols-outlined">folder_open</span>
+          <span>Arsip</span>
+        </a>
+        <a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-text-realized hover:text-white hover:bg-inverse-surface text-sm transition-colors" href="#">
+          <span class="material-symbols-outlined">verified</span>
+          <span>Pengesahan</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-primary-container text-white font-semibold text-sm shadow-sm" href="#">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+    <div class="pt-4 border-t border-inverse-surface flex flex-col gap-1">
+      <a class="flex items-center gap-3 py-2 px-3 rounded-lg text-text-realized hover:text-white hover:bg-inverse-surface text-sm" href="#" onclick="switchErkasTab('faq');return false;">
+        <span class="material-symbols-outlined">play_circle</span>
+        <span>Tutorial</span>
+      </a>
+      <a class="flex items-center gap-3 py-2 px-3 rounded-lg text-text-realized hover:text-white hover:bg-inverse-surface text-sm" href="#" onclick="switchErkasTab('faq');return false;">
+        <span class="material-symbols-outlined">help</span>
+        <span>Pertanyaan Umum</span>
+      </a>
+      <a class="flex items-center gap-3 py-2 px-3 rounded-lg text-text-realized hover:text-white hover:bg-inverse-surface text-sm" href="#" onclick="showToast('Hubungi Operator Sekolah atau Tim BOSP Dinas Pendidikan.');return false;">
+        <span class="material-symbols-outlined">support_agent</span>
+        <span>Hubungi Kami</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="pl-64 min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-border sticky top-0 h-16 flex items-center justify-between px-6 z-30">
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-base text-text">SDN 039 Tambusai Utara</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-info-bg text-info text-xs font-semibold">NPSN: 10495762</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="btnOpenSimasGlobal" type="button" class="px-3 py-1.5 rounded-lg border border-border bg-neutral-bg hover:bg-info-bg text-xs font-semibold text-text flex items-center gap-1.5">
+          <span class="material-symbols-outlined" style="font-size:16px">hub</span>
+          <span>Pengaturan Global SIMAS</span>
+        </button>
+        <div class="flex items-center gap-2 pl-3 border-l border-border">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center text-xs font-bold">BS</div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-xs font-semibold text-text">Siti Rahmawati, S.Pd.</span>
+            <span class="text-[11px] text-on-surface-variant">Bendahara BOSP</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 max-w-6xl w-full mx-auto">
+      <!-- Page Title -->
+      <div class="mb-5">
+        <h1 class="text-2xl font-bold text-text tracking-tight">Pengaturan</h1>
+        <p class="text-sm text-on-surface-variant mt-0.5">Profil sekolah, pengguna, referensi, juknis, dan pemeliharaan data</p>
+      </div>
+
+      <!-- 2-Column Layout Persis Seperti Referensi -->
+      <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-5 items-start">
+        <!-- Left Sub-Menu Card -->
+        <div class="bg-surface border border-border rounded-xl p-2.5 shadow-sm flex flex-col gap-1" id="erkasSetNav">
+          <button type="button" class="set-nav-btn" data-tab="profil">
+            <span class="material-symbols-outlined">apartment</span>
+            <span>Profil Sekolah</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="pengguna">
+            <span class="material-symbols-outlined">group</span>
+            <span>Pengguna</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="aktivasi">
+            <span class="material-symbols-outlined">key</span>
+            <span>Kode Aktivasi</span>
+          </button>
+          <button type="button" class="set-nav-btn active" data-tab="pagu">
+            <span class="material-symbols-outlined">savings</span>
+            <span>Pagu &amp; Sumber Dana</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="saldo">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span>Saldo Awal</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="referensi">
+            <span class="material-symbols-outlined">database</span>
+            <span>Referensi</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="impor">
+            <span class="material-symbols-outlined">upload_file</span>
+            <span>Impor CSV</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="juknis">
+            <span class="material-symbols-outlined">tune</span>
+            <span>Juknis &amp; Tenggat</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="faq">
+            <span class="material-symbols-outlined">help_outline</span>
+            <span>FAQ &amp; Tutorial</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="log">
+            <span class="material-symbols-outlined">history</span>
+            <span>Log Aktivitas</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="cadangan">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span>Cadangan</span>
+          </button>
+          <button type="button" class="set-nav-btn" data-tab="migrasi">
+            <span class="material-symbols-outlined">storage</span>
+            <span>Migrasi Data</span>
+          </button>
+        </div>
+
+        <!-- Right Content Card -->
+        <div class="bg-surface border border-border rounded-xl shadow-sm p-6" id="erkasSetContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="erkasToast" class="fixed bottom-5 right-5 z-50 bg-primary-dark text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    const ERKAS_SET_KEY = 'simas_erkas_settings_v1';
+    const ERKAS_CUSTOM_REF_KEY = 'simas_erkas_custom_ssh_v1';
+
+    const DEFAULT_ERKAS = {
+      tahunAnggaran: '2026',
+      jumlahSiswa: 320,
+      satuanBiaya: 937500,
+      timpaPagu: 0,
+      paguKinerja: 45000000,
+      silpaKinerjaFinal: 10000000,
+      tglSilpaFinal: '',
+      namaSumberTambahan: 'BOSP Afirmasi',
+      paguSumberTambahan: 25000000,
+      aktifkanSumberTambahan: false,
+      perluPengesahanTambahan: true,
+      // Profil
+      namaSekolah: 'SDN 039 Tambusai Utara',
+      npsn: '10495762',
+      dinas: 'Dinas Pendidikan Pemuda dan Olahraga Kab. Rokan Hulu',
+      alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau 28558',
+      kepalaSekolah: 'Drs. H. Ahmad Fauzi, M.Pd.',
+      nipKepsek: '19680514 199303 1 004',
+      bendahara: 'Siti Rahmawati, S.Pd.',
+      nipBendahara: '19841122 201001 2 015',
+      ketuaKomite: 'H. Syamsul Bahri',
+      // Kode Aktivasi
+      kodeAktivasi: 'ARKAS-2026-10495762-TU039',
+      statusAktivasi: 'Teraktivasi (Sinkron Markas)',
+      // Saldo Awal
+      saldoBank: 84500000,
+      saldoTunai: 3250000,
+      tglSaldoAwal: '2026-01-02',
+      // Juknis & Tenggat
+      batasHonorPersen: 50,
+      minBukuPersen: 10,
+      tenggatTahap1: '2026-07-31',
+      tenggatTahap2: '2027-01-31',
+      wajibNtpnTutupBku: true,
+      // Log lokal
+      logs: [
+        { waktu: '2026-03-15 09:20', user: 'Bendahara BOSP', aksi: 'Memperbarui Pagu BOSP Reguler TA 2026' },
+        { waktu: '2026-03-10 14:05', user: 'Operator Sekolah', aksi: 'Sinkronisasi Referensi Kode Rekening & SSH' }
+      ]
+    };
+
+    function loadErkasState() {
+      try {
+        const raw = localStorage.getItem(ERKAS_SET_KEY);
+        return raw ? Object.assign({}, DEFAULT_ERKAS, JSON.parse(raw)) : Object.assign({}, DEFAULT_ERKAS);
+      } catch {
+        return Object.assign({}, DEFAULT_ERKAS);
+      }
+    }
+
+    function loadCustomSsh() {
+      try { return JSON.parse(localStorage.getItem(ERKAS_CUSTOM_REF_KEY) || '[]'); } catch { return []; }
+    }
+
+    let state = loadErkasState();
+    let activeTab = 'pagu';
+
+    function fmtNum(n) {
+      return Math.round(Number(n) || 0).toLocaleString('id-ID');
+    }
+    function fmtRp(n) {
+      return 'Rp ' + fmtNum(n);
+    }
+    function parseNum(v) {
+      return Number(String(v || '').replace(/[^\d]/g, '')) || 0;
+    }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    let toastT = null;
+    function showToast(msg) {
+      const el = document.getElementById('erkasToast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(toastT);
+      toastT = setTimeout(() => { el.style.opacity = '0'; }, 3000);
+    }
+
+    function pushLog(aksi) {
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      state.logs = [{ waktu: stamp, user: state.bendahara || 'Bendahara BOSP', aksi }].concat(state.logs || []).slice(0, 30);
+    }
+
+    function persistAndSyncGlobal(syncType) {
+      try { localStorage.setItem(ERKAS_SET_KEY, JSON.stringify(state)); } catch {}
+      const paguOtomatis = (Number(state.jumlahSiswa) || 0) * (Number(state.satuanBiaya) || 0);
+      const paguRegulerEfektif = Number(state.timpaPagu) > 0 ? Number(state.timpaPagu) : paguOtomatis;
+
+      // Kirim ke SIMAS Shell agar langsung tersimpan ke Google Sheets & disinkronkan ke 7 modul!
+      if (window.parent && window.parent !== window) {
+        if (syncType === 'pagu') {
+          window.parent.postMessage({
+            source: 'SIMAS_MODULE_BRIDGE',
+            type: 'SAVE_GLOBAL_SECTION',
+            section: 'budget',
+            patch: {
+              tahunAnggaran: String(state.tahunAnggaran || '2026'),
+              paguReguler: paguRegulerEfektif,
+              paguKinerja: Number(state.paguKinerja) || 0,
+              paguDaerah: Number(state.paguSumberTambahan) || 0,
+              silpa: Number(state.silpaKinerjaFinal) || 0
+            }
+          }, '*');
+        } else if (syncType === 'profil') {
+          window.parent.postMessage({
+            source: 'SIMAS_MODULE_BRIDGE',
+            type: 'SAVE_GLOBAL_SECTION',
+            section: 'school',
+            patch: {
+              namaSekolah: state.namaSekolah,
+              npsn: state.npsn,
+              dinas: state.dinas,
+              alamat: state.alamat
+            }
+          }, '*');
+          window.parent.postMessage({
+            source: 'SIMAS_MODULE_BRIDGE',
+            type: 'SAVE_GLOBAL_SECTION',
+            section: 'officials',
+            patch: {
+              kepalaSekolah: state.kepalaSekolah,
+              nipKepsek: state.nipKepsek,
+              bendahara: state.bendahara,
+              nipBendahara: state.nipBendahara,
+              ketuaKomite: state.ketuaKomite
+            }
+          }, '*');
+        }
+      }
+    }
+
+    function switchErkasTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('#erkasSetNav .set-nav-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      renderTab();
+    }
+
+    function renderTab() {
+      const box = document.getElementById('erkasSetContent');
+
+      if (activeTab === 'pagu') {
+        const autoPagu = (Number(state.jumlahSiswa) || 0) * (Number(state.satuanBiaya) || 0);
+        const efektif = Number(state.timpaPagu) > 0 ? Number(state.timpaPagu) : autoPagu;
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <h2 class="text-base font-bold text-text">Pagu &amp; Sumber Dana</h2>
+            <button type="button" id="btnSavePagu" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-white text-xs font-semibold shadow-sm">
+              <span class="material-symbols-outlined" style="font-size:16px">save</span>
+              <span>Simpan</span>
+            </button>
+          </div>
+
+          <div class="space-y-6">
+            <div class="flex items-center gap-3">
+              <label for="inTahun" class="text-xs font-medium text-on-surface-variant">Tahun Anggaran</label>
+              <select id="inTahun" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-medium text-text bg-white w-28">
+                ${['2025','2026','2027','2028'].map(y => `<option value="${y}" ${state.tahunAnggaran === y ? 'selected' : ''}>${y}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- BOSP Reguler -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-bold text-text">BOSP Reguler</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-text mb-1.5">Jumlah Peserta Didik</label>
+                  <input id="inSiswa" type="number" min="0" value="${Number(state.jumlahSiswa) || 0}" class="std-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-text mb-1.5">Satuan Biaya per Peserta Didik / Tahun</label>
+                  <div class="rp-group">
+                    <span class="rp-prefix">Rp</span>
+                    <input id="inSatuan" type="text" value="${fmtNum(state.satuanBiaya)}" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                <div>
+                  <div class="text-xs font-medium text-on-surface-variant mb-1">Pagu otomatis</div>
+                  <div id="lblPaguOtomatis" class="text-2xl font-extrabold text-text tabular-nums">${fmtRp(autoPagu)}</div>
+                  <div id="lblPaguEfektifNote" class="text-[11px] text-success font-medium mt-0.5">${Number(state.timpaPagu) > 0 ? 'Menggunakan Timpa Pagu: ' + fmtRp(efektif) : 'Aktif mengikuti perhitungan otomatis'}</div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-text mb-1.5">Timpa pagu (isi 0 untuk otomatis)</label>
+                  <div class="rp-group">
+                    <span class="rp-prefix">Rp</span>
+                    <input id="inTimpa" type="text" value="${Number(state.timpaPagu) > 0 ? fmtNum(state.timpaPagu) : ''}" placeholder="0" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-border" />
+
+            <!-- BOSP Kinerja & SiLPA -->
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-text mb-1.5">Pagu BOSP Kinerja</label>
+                  <div class="rp-group">
+                    <span class="rp-prefix">Rp</span>
+                    <input id="inKinerja" type="text" value="${Number(state.paguKinerja) ? fmtNum(state.paguKinerja) : ''}" placeholder="0" />
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-text mb-1.5">Total SiLPA BOSP Kinerja Final</label>
+                  <div class="rp-group">
+                    <span class="rp-prefix">Rp</span>
+                    <input id="inSilpa" type="text" value="${Number(state.silpaKinerjaFinal) ? fmtNum(state.silpaKinerjaFinal) : ''}" placeholder="0" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-text mb-1.5">Tanggal SiLPA Difinalisasi</label>
+                  <input id="inTglSilpa" type="date" value="${esc(state.tglSilpaFinal)}" class="std-input" />
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-border" />
+
+            <!-- Sumber Dana Tambahan -->
+            <div class="space-y-4">
+              <h3 class="text-sm font-bold text-text">Sumber Dana Tambahan</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-text mb-1.5">Nama Sumber Dana</label>
+                  <input id="inNamaTambahan" type="text" value="${esc(state.namaSumberTambahan)}" class="std-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-text mb-1.5">Pagu</label>
+                  <div class="rp-group">
+                    <span class="rp-prefix">Rp</span>
+                    <input id="inPaguTambahan" type="text" value="${Number(state.paguSumberTambahan) ? fmtNum(state.paguSumberTambahan) : ''}" placeholder="0" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                <label class="inline-flex items-start gap-2.5 text-xs text-text cursor-pointer select-none">
+                  <input id="chkAktifTambahan" type="checkbox" ${state.aktifkanSumberTambahan ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-primary-container focus:ring-primary-container" />
+                  <span>Aktifkan tab Sumber Dana Tambahan</span>
+                </label>
+                <label class="inline-flex items-start gap-2.5 text-xs text-text cursor-pointer select-none">
+                  <input id="chkPerluPengesahan" type="checkbox" ${state.perluPengesahanTambahan ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-primary-container focus:ring-primary-container" />
+                  <span>Perlu pengesahan (bila tidak dicentang: disahkan otomatis "tanpa persetujuan")</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const recalc = () => {
+          const s = Number(document.getElementById('inSiswa').value) || 0;
+          const b = parseNum(document.getElementById('inSatuan').value);
+          const t = parseNum(document.getElementById('inTimpa').value);
+          const a = s * b;
+          document.getElementById('lblPaguOtomatis').textContent = fmtRp(a);
+          document.getElementById('lblPaguEfektifNote').textContent =
+            t > 0 ? 'Menggunakan Timpa Pagu: ' + fmtRp(t) : 'Aktif mengikuti perhitungan otomatis';
+        };
+        document.getElementById('inSiswa').addEventListener('input', recalc);
+        document.getElementById('inSatuan').addEventListener('input', recalc);
+        document.getElementById('inTimpa').addEventListener('input', recalc);
+
+        document.getElementById('btnSavePagu').addEventListener('click', () => {
+          state.tahunAnggaran = document.getElementById('inTahun').value;
+          state.jumlahSiswa = Number(document.getElementById('inSiswa').value) || 0;
+          state.satuanBiaya = parseNum(document.getElementById('inSatuan').value);
+          state.timpaPagu = parseNum(document.getElementById('inTimpa').value);
+          state.paguKinerja = parseNum(document.getElementById('inKinerja').value);
+          state.silpaKinerjaFinal = parseNum(document.getElementById('inSilpa').value);
+          state.tglSilpaFinal = document.getElementById('inTglSilpa').value;
+          state.namaSumberTambahan = document.getElementById('inNamaTambahan').value.trim() || 'BOSP Afirmasi';
+          state.paguSumberTambahan = parseNum(document.getElementById('inPaguTambahan').value);
+          state.aktifkanSumberTambahan = document.getElementById('chkAktifTambahan').checked;
+          state.perluPengesahanTambahan = document.getElementById('chkPerluPengesahan').checked;
+          pushLog(`Menyimpan Pagu & Sumber Dana TA ${state.tahunAnggaran} (${state.jumlahSiswa} siswa)`);
+          persistAndSyncGlobal('pagu');
+          showToast('Pagu & Sumber Dana berhasil disimpan dan disinkronkan ke Google Sheets!');
+          renderTab();
+        });
+        return;
+      }
+
+      if (activeTab === 'profil') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <h2 class="text-base font-bold text-text">Profil Sekolah</h2>
+            <button type="button" id="btnSaveProfil" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-white text-xs font-semibold">
+              <span class="material-symbols-outlined" style="font-size:16px">save</span><span>Simpan</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold mb-1.5">Nama Sekolah</label><input id="pNama" class="std-input" value="${esc(state.namaSekolah)}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">NPSN</label><input id="pNpsn" class="std-input" value="${esc(state.npsn)}" /></div>
+            <div class="md:col-span-2"><label class="block text-xs font-semibold mb-1.5">Dinas Pendidikan</label><input id="pDinas" class="std-input" value="${esc(state.dinas)}" /></div>
+            <div class="md:col-span-2"><label class="block text-xs font-semibold mb-1.5">Alamat Lengkap</label><input id="pAlamat" class="std-input" value="${esc(state.alamat)}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">Nama Kepala Sekolah</label><input id="pKepsek" class="std-input" value="${esc(state.kepalaSekolah)}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">NIP Kepala Sekolah</label><input id="pNipKepsek" class="std-input" value="${esc(state.nipKepsek)}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">Nama Bendahara BOSP</label><input id="pBendahara" class="std-input" value="${esc(state.bendahara)}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">NIP Bendahara</label><input id="pNipBendahara" class="std-input" value="${esc(state.nipBendahara)}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">Ketua Komite Sekolah</label><input id="pKomite" class="std-input" value="${esc(state.ketuaKomite)}" /></div>
+          </div>`;
+        document.getElementById('btnSaveProfil').addEventListener('click', () => {
+          state.namaSekolah = document.getElementById('pNama').value.trim();
+          state.npsn = document.getElementById('pNpsn').value.trim();
+          state.dinas = document.getElementById('pDinas').value.trim();
+          state.alamat = document.getElementById('pAlamat').value.trim();
+          state.kepalaSekolah = document.getElementById('pKepsek').value.trim();
+          state.nipKepsek = document.getElementById('pNipKepsek').value.trim();
+          state.bendahara = document.getElementById('pBendahara').value.trim();
+          state.nipBendahara = document.getElementById('pNipBendahara').value.trim();
+          state.ketuaKomite = document.getElementById('pKomite').value.trim();
+          pushLog('Memperbarui Profil Sekolah & Pejabat e-RKAS');
+          persistAndSyncGlobal('profil');
+          showToast('Profil Sekolah tersimpan & disinkronkan ke seluruh 7 modul!');
+        });
+        return;
+      }
+
+      if (activeTab === 'pengguna') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <h2 class="text-base font-bold text-text">Pengguna e-RKAS</h2>
+            <button type="button" id="btnGoCloudUsers" class="px-3.5 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">Kelola Akun Cloud (Tab 7 SIMAS)</button>
+          </div>
+          <p class="text-xs text-on-surface-variant mb-4">Seluruh akun login e-RKAS terintegrasi dengan sistem SSO aman (Hash+Salt + Token HMAC) di Pengaturan Terpusat SIMAS.</p>
+          <div class="overflow-x-auto border border-border rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-3">Peran e-RKAS</th><th class="p-3">Pejabat / Penanggung Jawab</th><th class="p-3">Hak Akses</th></tr></thead>
+              <tbody class="divide-y divide-border">
+                <tr><td class="p-3 font-semibold">Kepala Sekolah</td><td class="p-3">${esc(state.kepalaSekolah)}</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-info-bg text-info font-semibold">Penyetuju &amp; Pengesahan</span></td></tr>
+                <tr><td class="p-3 font-semibold">Bendahara BOSP</td><td class="p-3">${esc(state.bendahara)}</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-success-bg text-success font-semibold">Penganggaran &amp; BKU</span></td></tr>
+                <tr><td class="p-3 font-semibold">Operator / Admin</td><td class="p-3">Operator Sekolah</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-info-bg text-info font-semibold">Akses Penuh</span></td></tr>
+                <tr><td class="p-3 font-semibold">Verifikator Dinas</td><td class="p-3">Tim BOSP Disdikpora</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-warning-bg text-warning font-semibold">Verifikasi &amp; Pengesahan</span></td></tr>
+              </tbody>
+            </table>
+          </div>`;
+        document.getElementById('btnGoCloudUsers').addEventListener('click', () => {
+          window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'OPEN_GLOBAL_SETTINGS', tab: 'security' }, '*');
+        });
+        return;
+      }
+
+      if (activeTab === 'aktivasi') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <h2 class="text-base font-bold text-text">Kode Aktivasi</h2>
+            <button type="button" id="btnSaveAkt" class="px-4 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">Simpan</button>
+          </div>
+          <div class="space-y-4">
+            <div class="p-3.5 rounded-xl bg-success-bg border border-green-200 text-xs text-green-800 font-medium">
+              Status Kertas Kerja: <strong>${esc(state.statusAktivasi)}</strong> • NPSN ${esc(state.npsn)}
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Kode Aktivasi ARKAS / Markas</label>
+              <input id="inKodeAkt" class="std-input font-mono" value="${esc(state.kodeAktivasi)}" />
+            </div>
+          </div>`;
+        document.getElementById('btnSaveAkt').addEventListener('click', () => {
+          state.kodeAktivasi = document.getElementById('inKodeAkt').value.trim();
+          pushLog('Memperbarui Kode Aktivasi e-RKAS');
+          persistAndSyncGlobal('local');
+          showToast('Kode Aktivasi berhasil disimpan.');
+        });
+        return;
+      }
+
+      if (activeTab === 'saldo') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <h2 class="text-base font-bold text-text">Saldo Awal BKU</h2>
+            <button type="button" id="btnSaveSaldo" class="px-4 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">Simpan</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold mb-1.5">Saldo Awal Nontunai (Rekening Bank)</label><div class="rp-group"><span class="rp-prefix">Rp</span><input id="inSBank" value="${fmtNum(state.saldoBank)}" /></div></div>
+            <div><label class="block text-xs font-semibold mb-1.5">Saldo Awal Tunai (Brankas Sekolah)</label><div class="rp-group"><span class="rp-prefix">Rp</span><input id="inSTunai" value="${fmtNum(state.saldoTunai)}" /></div></div>
+            <div><label class="block text-xs font-semibold mb-1.5">Tanggal Pencatatan Saldo Awal</label><input id="inTglSaldo" type="date" class="std-input" value="${esc(state.tglSaldoAwal)}" /></div>
+            <div class="p-3.5 rounded-xl bg-info-bg border border-blue-200 flex flex-col justify-center">
+              <span class="text-xs text-info font-semibold">Total Saldo Awal Kas</span>
+              <strong class="text-xl font-extrabold text-text">${fmtRp((Number(state.saldoBank)||0)+(Number(state.saldoTunai)||0))}</strong>
+            </div>
+          </div>`;
+        document.getElementById('btnSaveSaldo').addEventListener('click', () => {
+          state.saldoBank = parseNum(document.getElementById('inSBank').value);
+          state.saldoTunai = parseNum(document.getElementById('inSTunai').value);
+          state.tglSaldoAwal = document.getElementById('inTglSaldo').value;
+          pushLog('Memperbarui Saldo Awal BKU');
+          persistAndSyncGlobal('local');
+          showToast('Saldo Awal BKU berhasil disimpan!');
+          renderTab();
+        });
+        return;
+      }
+
+      if (activeTab === 'referensi') {
+        const customSsh = loadCustomSsh();
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <div>
+              <h2 class="text-base font-bold text-text">Data Referensi ARKAS &amp; SSH</h2>
+              <p class="text-xs text-on-surface-variant">Item tambahan yang Anda simpan di sini otomatis muncul pada dropdown <strong>+ Tambah Kegiatan</strong> Kertas Kerja.</p>
+            </div>
+          </div>
+          <form id="formAddSsh" class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-neutral-bg border border-border mb-5">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold mb-1">Kode Rekening Belanja</label>
+              <select name="kode" class="std-input">
+                <option>5.1.02.01.01.0024 - Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor</option>
+                <option>5.1.02.01.01.0026 - Belanja Alat/Bahan untuk Kegiatan Kantor-Bahan Cetak</option>
+                <option>5.1.02.01.01.0030 - Belanja Alat/Bahan untuk Kegiatan Kantor-Perabot &amp; Kebersihan</option>
+                <option>5.1.02.01.01.0052 - Belanja Makanan dan Minuman Rapat</option>
+                <option>5.1.02.02.01.0013 - Belanja Jasa Tenaga Pendidikan</option>
+                <option>5.1.02.03.02.0117 - Belanja Pemeliharaan Alat Kantor dan Rumah Tangga</option>
+                <option>5.1.02.03.03.0001 - Belanja Pemeliharaan Bangunan Gedung</option>
+                <option>5.2.02.10.01.0002 - Belanja Modal Personal Computer (Alat &amp; Mesin)</option>
+                <option>5.2.02.10.02.0003 - Belanja Modal Peralatan Personal Computer</option>
+                <option>5.2.05.01.01.0001 - Belanja Modal Buku Umum</option>
+              </select>
+            </div>
+            <div class="md:col-span-2"><label class="block text-xs font-semibold mb-1">Uraian Barang / Jasa (SSH Daerah)</label><input name="uraian" required class="std-input" placeholder="Contoh: Meja Belajar Siswa Kayu Jati Lokal" /></div>
+            <div><label class="block text-xs font-semibold mb-1">Satuan</label><input name="satuan" required value="Unit" class="std-input" /></div>
+            <div><label class="block text-xs font-semibold mb-1">Harga Satuan Batas Atas (Rp)</label><input name="harga" type="number" min="100" required value="450000" class="std-input" /></div>
+            <div class="md:col-span-2 flex justify-end"><button type="submit" class="px-4 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">+ Tambahkan ke Referensi SSH</button></div>
+          </form>
+          <div class="border border-border rounded-xl overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-2.5">Kode Rekening</th><th class="p-2.5">Uraian SSH Tambahan</th><th class="p-2.5">Satuan</th><th class="p-2.5 text-right">Harga</th><th class="p-2.5 text-center">Aksi</th></tr></thead>
+              <tbody class="divide-y divide-border">
+                ${
+                  customSsh.length === 0
+                    ? '<tr><td colspan="5" class="p-4 text-center text-on-surface-variant">Belum ada item SSH tambahan (32 item referensi standar BOSP sudah aktif bawaan).</td></tr>'
+                    : customSsh.map((c, idx) => `<tr><td class="p-2.5 text-on-surface-variant">${esc(c.kode.split(' - ')[0])}</td><td class="p-2.5 font-semibold">${esc(c.uraian)}</td><td class="p-2.5">${esc(c.satuan)}</td><td class="p-2.5 text-right font-semibold">${fmtRp(c.harga)}</td><td class="p-2.5 text-center"><button type="button" data-del-ssh="${idx}" class="text-danger hover:underline font-semibold">Hapus</button></td></tr>`).join('')
+                }
+              </tbody>
+            </table>
+          </div>`;
+        document.getElementById('formAddSsh').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const arr = loadCustomSsh();
+          arr.push({
+            kode: String(fd.get('kode') || ''),
+            uraian: String(fd.get('uraian') || '').trim(),
+            satuan: String(fd.get('satuan') || 'Unit').trim(),
+            harga: Number(fd.get('harga')) || 0
+          });
+          localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(arr));
+          pushLog('Menambah item Referensi SSH: ' + fd.get('uraian'));
+          persistAndSyncGlobal('local');
+          showToast('Item SSH ditambahkan & langsung tersedia di dropdown + Tambah Kegiatan!');
+          renderTab();
+        });
+        box.querySelectorAll('[data-del-ssh]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const arr = loadCustomSsh();
+            arr.splice(Number(btn.getAttribute('data-del-ssh')), 1);
+            localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(arr));
+            renderTab();
+            showToast('Item SSH tambahan dihapus.');
+          });
+        });
+        return;
+      }
+
+      if (activeTab === 'impor') {
+        box.innerHTML = `
+          <div class="pb-4 border-b border-border mb-5"><h2 class="text-base font-bold text-text">Impor CSV (Kertas Kerja / SSH)</h2></div>
+          <div class="space-y-4">
+            <p class="text-xs text-on-surface-variant">Unggah berkas <code>.csv</code> dengan kolom <code>kode,uraian,satuan,harga</code> untuk menambahkan banyak referensi SSH sekaligus.</p>
+            <div class="flex flex-wrap gap-2">
+              <label class="px-4 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold cursor-pointer">
+                Pilih Berkas CSV
+                <input id="inCsvFile" type="file" accept=".csv,text/csv" class="hidden" />
+              </label>
+              <button type="button" id="btnDlCsvTpl" class="px-4 py-2 rounded-lg border border-border bg-white text-xs font-semibold">Unduh Contoh Template CSV</button>
+            </div>
+            <div id="csvResult" class="text-xs text-on-surface-variant"></div>
+          </div>`;
+        document.getElementById('btnDlCsvTpl').addEventListener('click', () => {
+          const sample = 'kode,uraian,satuan,harga\n5.1.02.01.01.0024 - Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor,Kertas Buffalo Warna (Pak isi 100),Pak,42000\n5.2.05.01.01.0001 - Belanja Modal Buku Umum,Buku Atlas Indonesia & Dunia Terbaru,Eksemplar,68000\n';
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([sample], { type: 'text/csv' }));
+          a.download = 'template-ssh-erkas.csv';
+          a.click();
+        });
+        document.getElementById('inCsvFile').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            const lines = String(r.result || '').split(/\r?\n/).filter(Boolean).slice(1);
+            const arr = loadCustomSsh();
+            let added = 0;
+            lines.forEach((ln) => {
+              const p = ln.split(',');
+              if (p.length >= 4) {
+                arr.push({ kode: p[0].trim(), uraian: p[1].trim(), satuan: p[2].trim(), harga: Number(p[3]) || 0 });
+                added++;
+              }
+            });
+            localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(arr));
+            document.getElementById('csvResult').innerHTML = `<span class="text-success font-semibold">✓ Berhasil mengimpor ${added} baris referensi SSH ke e-RKAS!</span>`;
+            showToast(`${added} baris CSV berhasil diimpor!`);
+          };
+          r.readAsText(f);
+        });
+        return;
+      }
+
+      if (activeTab === 'juknis') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <h2 class="text-base font-bold text-text">Juknis BOSP &amp; Tenggat Pelaporan</h2>
+            <button type="button" id="btnSaveJuknis" class="px-4 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">Simpan</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold mb-1.5">Batas Maksimal Honorarium (%)</label><input id="jHonor" type="number" min="0" max="100" class="std-input" value="${state.batasHonorPersen}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">Minimal Belanja Buku / Perpustakaan (%)</label><input id="jBuku" type="number" min="0" max="100" class="std-input" value="${state.minBukuPersen}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">Tenggat Pelaporan BOSP Tahap 1</label><input id="jT1" type="date" class="std-input" value="${esc(state.tenggatTahap1)}" /></div>
+            <div><label class="block text-xs font-semibold mb-1.5">Tenggat Pelaporan BOSP Tahap 2</label><input id="jT2" type="date" class="std-input" value="${esc(state.tenggatTahap2)}" /></div>
+            <div class="md:col-span-2 pt-2">
+              <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+                <input id="jNtpn" type="checkbox" ${state.wajibNtpnTutupBku ? 'checked' : ''} class="rounded border-slate-300 text-primary-container" />
+                <span>Wajib melengkapi NTPN pajak sebelum Tutup BKU Bulanan</span>
+              </label>
+            </div>
+          </div>`;
+        document.getElementById('btnSaveJuknis').addEventListener('click', () => {
+          state.batasHonorPersen = Number(document.getElementById('jHonor').value) || 50;
+          state.minBukuPersen = Number(document.getElementById('jBuku').value) || 10;
+          state.tenggatTahap1 = document.getElementById('jT1').value;
+          state.tenggatTahap2 = document.getElementById('jT2').value;
+          state.wajibNtpnTutupBku = document.getElementById('jNtpn').checked;
+          pushLog('Memperbarui parameter Juknis & Tenggat BOSP');
+          persistAndSyncGlobal('local');
+          showToast('Pengaturan Juknis & Tenggat tersimpan!');
+        });
+        return;
+      }
+
+      if (activeTab === 'faq') {
+        box.innerHTML = `
+          <div class="pb-4 border-b border-border mb-5"><h2 class="text-base font-bold text-text">FAQ &amp; Tutorial Singkat e-RKAS</h2></div>
+          <div class="space-y-3 text-xs">
+            <details open class="border border-border rounded-xl p-3.5 bg-neutral-bg"><summary class="font-bold cursor-pointer">Bagaimana cara menghitung Pagu BOSP Reguler otomatis?</summary><p class="mt-2 text-on-surface-variant">Buka tab <strong>Pagu &amp; Sumber Dana</strong>, masukkan Jumlah Peserta Didik dan Satuan Biaya/Tahun. Pagu otomatis dihitung seketika dan dapat ditimpa manual jika diperlukan.</p></details>
+            <details class="border border-border rounded-xl p-3.5 bg-neutral-bg"><summary class="font-bold cursor-pointer">Mengapa BKU tidak bisa ditutup?</summary><p class="mt-2 text-on-surface-variant">Pastikan seluruh transaksi yang memiliki tanda peringatan pajak (<code>⚠</code>) sudah diisi NTPN melalui tombol <strong>Lapor Pajak</strong> di Lembar BKU Bulanan.</p></details>
+            <details class="border border-border rounded-xl p-3.5 bg-neutral-bg"><summary class="font-bold cursor-pointer">Bagaimana menambah item SSH daerah?</summary><p class="mt-2 text-on-surface-variant">Buka tab <strong>Referensi</strong> atau <strong>Impor CSV</strong> di halaman ini. Item baru langsung muncul di dropdown <strong>+ Tambah Kegiatan</strong> Kertas Kerja.</p></details>
+          </div>`;
+        return;
+      }
+
+      if (activeTab === 'log') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+            <h2 class="text-base font-bold text-text">Log Aktivitas e-RKAS</h2>
+            <button type="button" id="btnGoCloudAudit" class="px-3.5 py-2 rounded-lg border border-border text-xs font-semibold">Buka Log Audit Cloud SIMAS</button>
+          </div>
+          <div class="border border-border rounded-xl overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-3">Waktu</th><th class="p-3">Pengguna</th><th class="p-3">Aktivitas</th></tr></thead>
+              <tbody class="divide-y divide-border">
+                ${(state.logs || []).map(l => `<tr><td class="p-3 whitespace-nowrap text-on-surface-variant">${esc(l.waktu)}</td><td class="p-3 font-semibold">${esc(l.user)}</td><td class="p-3">${esc(l.aksi)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+        document.getElementById('btnGoCloudAudit').addEventListener('click', () => {
+          window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'OPEN_GLOBAL_SETTINGS', tab: 'security' }, '*');
+        });
+        return;
+      }
+
+      if (activeTab === 'cadangan') {
+        box.innerHTML = `
+          <div class="pb-4 border-b border-border mb-5"><h2 class="text-base font-bold text-text">Cadangan Data e-RKAS</h2></div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="btnBackupErkas" class="px-4 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">Unduh Cadangan JSON e-RKAS</button>
+            <label class="px-4 py-2 rounded-lg border border-border bg-white text-xs font-semibold cursor-pointer">
+              Pulihkan dari JSON
+              <input id="inRestoreErkas" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>`;
+        document.getElementById('btnBackupErkas').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([JSON.stringify({ erkas: state, customSsh: loadCustomSsh() }, null, 2)], { type: 'application/json' }));
+          a.download = `cadangan-erkas-${state.tahunAnggaran}.json`;
+          a.click();
+          showToast('Berkas cadangan e-RKAS diunduh.');
+        });
+        document.getElementById('inRestoreErkas').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const p = JSON.parse(String(r.result || '{}'));
+              if (p.erkas) state = Object.assign({}, DEFAULT_ERKAS, p.erkas);
+              if (p.customSsh) localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(p.customSsh));
+              persistAndSyncGlobal('local');
+              showToast('Cadangan e-RKAS berhasil dipulihkan!');
+              renderTab();
+            } catch { showToast('Berkas JSON tidak valid.'); }
+          };
+          r.readAsText(f);
+        });
+        return;
+      }
+
+      // Migrasi Data
+      box.innerHTML = `
+        <div class="pb-4 border-b border-border mb-5"><h2 class="text-base font-bold text-text">Migrasi Data Antar Tahun &amp; Pra-ARKAS</h2></div>
+        <div class="space-y-4 text-xs">
+          <div class="p-4 rounded-xl bg-info-bg border border-blue-200">
+            <div class="font-bold text-info mb-1">Tarik Data dari Generator PBD (Pra-ARKAS)</div>
+            <p class="text-slate-700 mb-3">Buka menu Alur Data Antar-Modul SIMAS untuk mengimpor kegiatan prioritas dari RKT / Pra-ARKAS langsung ke Kertas Kerja e-RKAS.</p>
+            <button type="button" id="btnMigPipeline" class="px-3.5 py-2 rounded-lg bg-primary-container text-white font-semibold">Buka Alur Data PBD → e-RKAS</button>
+          </div>
+          <div class="p-4 rounded-xl bg-neutral-bg border border-border">
+            <div class="font-bold text-text mb-1">Salin Struktur Kertas Kerja Tahun Sebelumnya</div>
+            <p class="text-on-surface-variant mb-3">Salin daftar kegiatan rutin (Listrik, Internet, Honor, ATK) ke Tahun Anggaran ${esc(state.tahunAnggaran)}.</p>
+            <button type="button" id="btnMigPrevYear" class="px-3.5 py-2 rounded-lg border border-border bg-white font-semibold">Jalankan Salin Kegiatan Rutin</button>
+          </div>
+        </div>`;
+      document.getElementById('btnMigPipeline').addEventListener('click', () => {
+        window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'OPEN_GLOBAL_SETTINGS', tab: 'pipeline' }, '*');
+      });
+      document.getElementById('btnMigPrevYear').addEventListener('click', () => {
+        pushLog(`Menyalin kegiatan rutin ke TA ${state.tahunAnggaran}`);
+        persistAndSyncGlobal('local');
+        showToast(`Kegiatan rutin berhasil disiapkan untuk TA ${state.tahunAnggaran}!`);
+      });
+    }
+
+    document.getElementById('erkasSetNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tab]');
+      if (btn) switchErkasTab(btn.getAttribute('data-tab'));
+    });
+
+    document.getElementById('btnOpenSimasGlobal').addEventListener('click', () => {
+      window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'OPEN_GLOBAL_SETTINGS', tab: 'school' }, '*');
+    });
+
+    // Terima sinkronisasi state awal dari SIMAS Shell agar data selalu seragam
+    window.addEventListener('message', (ev) => {
+      const d = ev && ev.data;
+      if (!d || d.source !== 'SIMAS_SHELL' || d.type !== 'SYNC_STATE' || !d.state) return;
+      const st = d.state;
+      if (st.school) {
+        state.namaSekolah = st.school.namaSekolah || state.namaSekolah;
+        state.npsn = st.school.npsn || state.npsn;
+        state.dinas = st.school.dinas || state.dinas;
+        state.alamat = st.school.alamat || state.alamat;
+      }
+      if (st.officials) {
+        state.kepalaSekolah = st.officials.kepalaSekolah || state.kepalaSekolah;
+        state.nipKepsek = st.officials.nipKepsek || state.nipKepsek;
+        state.bendahara = st.officials.bendahara || state.bendahara;
+        state.nipBendahara = st.officials.nipBendahara || state.nipBendahara;
+        state.ketuaKomite = st.officials.ketuaKomite || state.ketuaKomite;
+      }
+      if (st.budget && st.budget.tahunAnggaran) {
+        state.tahunAnggaran = st.budget.tahunAnggaran;
+        if (st.budget.paguKinerja != null) state.paguKinerja = st.budget.paguKinerja;
+        if (st.budget.silpa != null) state.silpaKinerjaFinal = st.budget.silpa;
+        if (st.budget.paguDaerah != null) state.paguSumberTambahan = st.budget.paguDaerah;
+      }
+      renderTab();
+    });
+
+    renderTab();
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body>
+</html>

@@ -79,7 +79,7 @@
       { match: ['+ tambah pembelanjaan', 'tambah pembelanjaan', 'catat pengeluaran', 'input belanja'], screen: '7._wizard_tambah_pembelanjaan' },
       { match: ['ajukan pengesahan', 'pengesahan'], screen: '8._pengesahan_verifikator' },
       { match: ['arsip'], screen: '9._arsip_dokumen' },
-      { match: ['pengaturan'], action: 'OPEN_GLOBAL_SETTINGS' }
+      { match: ['pengaturan'], screen: '10._pengaturan_erkas' }
     ],
     'generator-pbd': [
       { match: ['1. upload', 'upload'], screen: '1._upload_rapor_pendidikan' },
@@ -433,10 +433,21 @@
         selKeg.innerHTML = list.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
       }
 
+      function getMergedSshForRekening(rek) {
+        let extra = [];
+        try {
+          const allCustom = JSON.parse(localStorage.getItem('simas_erkas_custom_ssh_v1') || '[]');
+          const prefix = rek.kode.split(' - ')[0].trim();
+          extra = allCustom.filter((c) => String(c.kode || '').startsWith(prefix));
+        } catch { /* ignore */ }
+        return rek.ssh.concat(extra);
+      }
+
       function populateUraian() {
         const rek = ERKAS_REF_REKENING[Number(selRek.value) || 0] || ERKAS_REF_REKENING[0];
+        const merged = getMergedSshForRekening(rek);
         selUraian.innerHTML =
-          rek.ssh
+          merged
             .map(
               (u, idx) =>
                 `<option value="${idx}">${escapeHtml(u.uraian)} — ${formatRupiah(u.harga)} / ${escapeHtml(u.satuan)}</option>`
@@ -455,7 +466,8 @@
           inpCustom.style.display = 'none';
           inpCustom.required = false;
           const rek = ERKAS_REF_REKENING[Number(selRek.value) || 0] || ERKAS_REF_REKENING[0];
-          const ssh = rek.ssh[Number(selUraian.value) || 0] || rek.ssh[0];
+          const merged = getMergedSshForRekening(rek);
+          const ssh = merged[Number(selUraian.value) || 0] || merged[0];
           if (ssh) {
             inpSatuan.value = ssh.satuan;
             inpHarga.value = ssh.harga;
@@ -486,7 +498,8 @@
         if (selUraian.value === '__custom__') {
           uraianText = String(inpCustom.value || '').trim();
         } else {
-          const ssh = rek.ssh[Number(selUraian.value) || 0];
+          const merged = getMergedSshForRekening(rek);
+          const ssh = merged[Number(selUraian.value) || 0];
           uraianText = ssh ? ssh.uraian : '';
         }
         const item = {
@@ -1071,7 +1084,7 @@
     function (e) {
       const target = e.target.closest('a, button');
       if (!target) return;
-      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-print-overlay')) return;
+      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-print-overlay, #erkasSetNav, #erkasSetContent')) return;
 
       const txt = getCleanText(target);
 

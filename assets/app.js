@@ -1608,12 +1608,19 @@
     pushStateToIframe();
   });
 
-  window.addEventListener('message', (event) => {
+  window.addEventListener('message', async (event) => {
     const data = event && event.data;
     if (!data || data.source !== 'SIMAS_MODULE_BRIDGE') return;
     if (data.type === 'NAVIGATE_SCREEN' && data.moduleId) openModule(data.moduleId, data.screenId);
-    else if (data.type === 'OPEN_GLOBAL_SETTINGS' || data.type === 'OPEN_SETTINGS_PROPOSAL') openSettings('school');
-    else if (data.type === 'SCREEN_READY') {
+    else if (data.type === 'OPEN_GLOBAL_SETTINGS' || data.type === 'OPEN_SETTINGS_PROPOSAL') openSettings(data.tab || 'school');
+    else if (data.type === 'SAVE_GLOBAL_SECTION' && data.section && data.patch) {
+      try {
+        await STORE.updateSection(data.section, data.patch);
+        showToast('Pengaturan e-RKAS tersinkronisasi ke Pengaturan Terpusat & Google Sheets!');
+      } catch (err) {
+        showToast('Tersimpan lokal e-RKAS (' + ((err && err.message) || 'akses baca saja') + ')');
+      }
+    } else if (data.type === 'SCREEN_READY') {
       el.iframeLoader.classList.remove('visible');
       pushStateToIframe();
     }
