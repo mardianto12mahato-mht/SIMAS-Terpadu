@@ -560,7 +560,8 @@
       nipKepsek: o.nipKepsek || '19680514 199303 1 004',
       bendahara: o.bendahara || 'Siti Rahmawati, S.Pd.',
       nipBendahara: o.nipBendahara || '19841122 201001 2 015',
-      tahun: b.tahunAnggaran || '2026'
+      tahun: b.tahunAnggaran || '2026',
+      logoDataUrl: s.logoDataUrl || (function () { try { return localStorage.getItem('simas_school_logo_fallback_v1') || ''; } catch { return ''; } })()
     };
   }
 
@@ -645,11 +646,15 @@
         </div>
       </div>
       <div id="simas-print-sheet" style="max-width:960px;margin:0 auto;background:#fff;color:#0f172a;padding:28px 32px;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.3);">
-        <div style="text-align:center;border-bottom:3px double #0f172a;padding-bottom:10px;font-family:'Times New Roman',Georgia,serif;">
-          <div style="font-size:13px;font-weight:700;">${escapeHtml(info.kop1)}</div>
-          <div style="font-size:14px;font-weight:700;">${escapeHtml(info.kop2)}</div>
-          <div style="font-size:17px;font-weight:800;letter-spacing:.02em;">${escapeHtml(info.namaSekolah)}</div>
-          <div style="font-size:11px;color:#334155;">${escapeHtml(info.alamat)} • NPSN: ${escapeHtml(info.npsn)}</div>
+        <div style="display:flex;align-items:center;gap:16px;border-bottom:3px double #0f172a;padding-bottom:10px;font-family:'Times New Roman',Georgia,serif;">
+          ${info.logoDataUrl ? `<img src="${info.logoDataUrl}" alt="Logo" style="width:60px;height:60px;object-fit:contain;flex-shrink:0;" />` : ''}
+          <div style="flex:1;text-align:center;">
+            <div style="font-size:13px;font-weight:700;">${escapeHtml(info.kop1)}</div>
+            <div style="font-size:14px;font-weight:700;">${escapeHtml(info.kop2)}</div>
+            <div style="font-size:17px;font-weight:800;letter-spacing:.02em;">${escapeHtml(info.namaSekolah)}</div>
+            <div style="font-size:11px;color:#334155;">${escapeHtml(info.alamat)} • NPSN: ${escapeHtml(info.npsn)}</div>
+          </div>
+          ${info.logoDataUrl ? '<div style="width:60px;flex-shrink:0;"></div>' : ''}
         </div>
         <div style="text-align:center;margin:14px 0 8px;">
           <div style="font-size:15px;font-weight:800;text-transform:uppercase;">${escapeHtml(docTitle)}</div>
@@ -1181,10 +1186,10 @@
       [/DINAS PENDIDIKAN DAN KEBUDAYAAN/gi, s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA'],
       [/Dinas Pendidikan Kota Bandung/gi, s.dinas || 'Dinas Pendidikan Pemuda dan Olahraga Kab. Rokan Hulu'],
       [/20104512|20100123|20104567|20245678/g, s.npsn || '10495762'],
-      [/Drs\.\s*Budi Santoso,\s*M\.Pd\.|Drs\.\s*H\.\s*Ahmad Fauzi,\s*M\.Pd\./g, o.kepalaSekolah || 'Drs. H. Ahmad Fauzi, M.Pd.'],
+      [/Drs\.\s*Budi Santoso,\s*M\.Pd\.|Drs\.\s*H\.\s*Ahmad Fauzi,\s*M\.Pd\.|H\.\s*Sudirman,\s*S\.Pd\.?/g, o.kepalaSekolah || 'Drs. H. Ahmad Fauzi, M.Pd.'],
       [/19680514\s*199303\s*1\s*004|19680512\s*199412\s*1\s*003|19720514\s*199803\s*1\s*004|19750412\s*200003\s*1\s*004|19680512\s*199403\s*1\s*007|19720415\s*199802\s*1\s*003/g, o.nipKepsek || '19680514 199303 1 004'],
-      [/Siti Rahmawati,\s*S\.Pd\./g, o.bendahara || 'Siti Rahmawati, S.Pd.'],
-      [/19841122\s*201001\s*2\s*015|19840817\s*201001\s*2\s*012|19840512\s*201001\s*2\s*014/g, o.nipBendahara || '19841122 201001 2 015']
+      [/Siti Rahmawati,\s*S\.Pd\.|Siti Aminah,\s*S\.Pd\.?/g, o.bendahara || 'Siti Rahmawati, S.Pd.'],
+      [/19841122\s*201001\s*2\s*015|19840817\s*201001\s*2\s*012|19840512\s*201001\s*2\s*014|19840812\s*201001\s*2\s*015/g, o.nipBendahara || '19841122 201001 2 015']
     ];
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -1349,6 +1354,18 @@
     box.querySelector('#simasCloseImportBox').addEventListener('click', () => box.remove());
   }
 
+  function applyLogoSync(state) {
+    let logoUrl = (state && state.school && state.school.logoDataUrl) || '';
+    if (!logoUrl) {
+      try { logoUrl = localStorage.getItem('simas_school_logo_fallback_v1') || ''; } catch { /* ignore */ }
+    }
+    if (!logoUrl) return;
+    const kwLogo = document.getElementById('kwitansi-kop-logo');
+    if (kwLogo) kwLogo.src = logoUrl;
+    const setLogo = document.getElementById('logoPreview');
+    if (setLogo) setLogo.src = logoUrl;
+  }
+
   window.addEventListener('message', function (event) {
     const data = event && event.data;
     if (!data || data.source !== 'SIMAS_SHELL') return;
@@ -1364,6 +1381,7 @@
       latestSyncedState = data.state;
       applyTextSync(data.state);
       applyFormInputSync(data.state);
+      applyLogoSync(data.state);
       applyThemeMode(data.state);
       renderSyncPill(data.state);
     } else if (data.type === 'INJECT_PIPELINE_ITEMS') {
@@ -1373,6 +1391,7 @@
 
   hydrateAddedErkasRows();
   applySavedBkuTaxes();
+  applyLogoSync(latestSyncedState);
 
   postToShell({
     type: 'SCREEN_READY',

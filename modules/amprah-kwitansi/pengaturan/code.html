@@ -318,13 +318,24 @@
     const logoUpload = document.getElementById('logoUpload');
     const logoPreview = document.getElementById('logoPreview');
     const fileName = document.getElementById('fileName');
+    let pendingLogoDataUrl = '';
     logoUpload.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) {
         fileName.textContent = file.name;
         const reader = new FileReader();
         reader.onload = (ev) => {
-          logoPreview.src = ev.target.result;
+          pendingLogoDataUrl = String(ev.target.result || '');
+          logoPreview.src = pendingLogoDataUrl;
+          try { localStorage.setItem('simas_school_logo_fallback_v1', pendingLogoDataUrl); } catch {}
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              source: 'SIMAS_MODULE_BRIDGE',
+              type: 'SAVE_GLOBAL_SECTION',
+              section: 'school',
+              patch: { logoDataUrl: pendingLogoDataUrl }
+            }, '*');
+          }
         };
         reader.readAsDataURL(file);
       }

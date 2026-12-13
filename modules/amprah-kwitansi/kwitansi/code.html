@@ -121,8 +121,38 @@
       font-variant-numeric: tabular-nums;
     }
     @media print {
-      .no-print {
+      @page {
+        size: 330mm 215mm landscape;
+        margin: 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .no-print, aside, nav, #simas-bridge-sync-pill, #simas-bridge-toast {
         display: none !important;
+      }
+      .lg\:ml-64, .lg\:pl-64 {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+      }
+      main, .grid, #kwitansi-preview-section {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      #kwitansi-paper {
+        border: 1.5px solid #111d21 !important;
+        box-shadow: none !important;
+        padding: 10mm 12mm !important;
+        width: 100% !important;
+        overflow: visible !important;
       }
     }
   </style>
@@ -280,7 +310,7 @@
 </button>
 </section>
 <!-- Right Column: Pratinjau Dokumen Cetak (F4 Landscape) -->
-<section class="lg:col-span-7 bg-surface-warm rounded-xl p-4 md:p-6 ambient-shadow">
+<section class="lg:col-span-7 bg-surface-warm rounded-xl p-4 md:p-6 ambient-shadow" id="kwitansi-preview-section">
 <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-outline-variant/40">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-primary-container" data-icon="description">description</span>
@@ -292,11 +322,14 @@
 </button>
 </div>
 <!-- Formal Black-and-White Official Paper Receipt Preview -->
-<div class="bg-surface-container-lowest text-on-surface border border-on-surface p-5 md:p-8 rounded-sm shadow-inner overflow-x-auto">
+<div class="bg-surface-container-lowest text-on-surface border border-on-surface p-5 md:p-8 rounded-sm shadow-inner overflow-x-auto" id="kwitansi-paper">
 <div class="min-w-[540px]">
-<!-- 3-Line Header + KWITANSI Number Box -->
-<div class="flex items-start justify-between gap-4 pb-3 border-b-4 border-double border-on-surface">
-<div class="text-center flex-1">
+<!-- Logo Kiri + 3-Line Header Tengah + KWITANSI Number Box Kanan -->
+<div class="flex items-center justify-between gap-4 pb-3 border-b-4 border-double border-on-surface">
+<div class="w-16 h-16 shrink-0 flex items-center justify-center" id="kwitansi-kop-logo-wrap">
+<img alt="Logo Sekolah" class="w-16 h-16 object-contain" id="kwitansi-kop-logo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='20' r='5' fill='%23deab54'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E"/>
+</div>
+<div class="text-center flex-1 leading-snug">
 <div class="text-body-md font-bold tracking-wide uppercase">PEMERINTAH KABUPATEN ROKAN HULU</div>
 <div class="text-body-md font-bold tracking-wide uppercase">DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</div>
 <div class="text-title-md font-bold tracking-wider uppercase mt-0.5">SDN 039 TAMBUSAI UTARA</div>
