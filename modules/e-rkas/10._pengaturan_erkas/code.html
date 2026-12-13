@@ -263,11 +263,11 @@
       jumlahSiswa: 320,
       satuanBiaya: 937500,
       timpaPagu: 0,
-      paguKinerja: 45000000,
-      silpaKinerjaFinal: 10000000,
+      paguKinerja: 0,
+      silpaKinerjaFinal: 0,
       tglSilpaFinal: '',
       namaSumberTambahan: 'BOSP Afirmasi',
-      paguSumberTambahan: 25000000,
+      paguSumberTambahan: 0,
       aktifkanSumberTambahan: false,
       perluPengesahanTambahan: true,
       // Profil
@@ -464,10 +464,13 @@
             <div class="space-y-4">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-text mb-1.5">Pagu BOSP Kinerja</label>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-xs font-semibold text-text">Pagu BOSP Kinerja</label>
+                    <button type="button" id="btnClearKinerja" class="text-[11px] font-semibold text-on-surface-variant hover:text-danger">Kosongkan</button>
+                  </div>
                   <div class="rp-group">
                     <span class="rp-prefix">Rp</span>
-                    <input id="inKinerja" type="text" value="${Number(state.paguKinerja) ? fmtNum(state.paguKinerja) : ''}" placeholder="0" />
+                    <input id="inKinerja" type="text" value="${Number(state.paguKinerja) > 0 ? fmtNum(state.paguKinerja) : ''}" placeholder="Kosongkan jika tidak menerima" />
                   </div>
                 </div>
               </div>
@@ -531,6 +534,13 @@
         document.getElementById('inSiswa').addEventListener('input', recalc);
         document.getElementById('inSatuan').addEventListener('input', recalc);
         document.getElementById('inTimpa').addEventListener('input', recalc);
+        const btnClrKin = document.getElementById('btnClearKinerja');
+        if (btnClrKin) {
+          btnClrKin.addEventListener('click', () => {
+            document.getElementById('inKinerja').value = '';
+            document.getElementById('inSilpa').value = '';
+          });
+        }
 
         document.getElementById('btnSavePagu').addEventListener('click', () => {
           state.tahunAnggaran = document.getElementById('inTahun').value;
@@ -1038,11 +1048,15 @@
         if (st.budget.paguDaerah != null) state.paguSumberTambahan = Number(st.budget.paguDaerah) || 0;
         try { localStorage.setItem(ERKAS_SET_KEY, JSON.stringify(state)); } catch {}
       }
-      renderTab();
+      // Jangan timpa kolom yang sedang diketik pengguna
+      const activeEl = document.activeElement;
+      if (!activeEl || !activeEl.closest('#erkasSetContent')) {
+        renderTab();
+      }
     });
 
     renderTab();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-17"></script>
+  <script src="../../../assets/module-bridge.js?v=20261213-18"></script>
 </body>
 </html>

@@ -41,9 +41,9 @@
       tahunAnggaran: '2026',
       semesterAktif: 'Tahap 1 (Jan–Jun)',
       paguReguler: 245000000,
-      paguKinerja: 45000000,
-      paguDaerah: 25000000,
-      silpa: 10000000
+      paguKinerja: 0,
+      paguDaerah: 0,
+      silpa: 0
     },
     numbering: {
       polaSurat: '{NO}/{SINGKATAN}/{KLAS}/{BLN_RM}/{THN}',
