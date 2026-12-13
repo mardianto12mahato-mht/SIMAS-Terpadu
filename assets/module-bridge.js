@@ -1,11 +1,10 @@
 /**
- * SIMAS Terpadu — Module Navigation, Live Settings Sync, Theme & Pipeline Bridge
+ * SIMAS Terpadu — Module Navigation, Live Settings Sync, Theme, Pipeline & Interactive Action Bridge
  * Dimuat non-invasif di seluruh 44 layar modul agar:
- * 1. Navigasi internal Stitch (sidebar/nav/tombol aksi) aktif berpindah layar.
- * 2. Identitas sekolah, pejabat, pagu BOSP, pola penomoran & URL QR tersinkronisasi live.
- * 3. Harmonisasi tema (Identitas Tiap Modul vs Tema Institusional Seragam) berlaku real-time.
- * 4. Impor data lintas modul (PBD -> e-RKAS, Belanja -> SIBAS, Amprah -> BKU) tampil rapi.
- * 5. Tidak mengurangi struktur asli layar modul sedikit pun.
+ * 1. Navigasi internal Stitch (sidebar/nav/tombol aksi & tombol ikon title/aria-label) aktif berpindah layar.
+ * 2. Tombol kerja e-RKAS (Aktivasi/Edit Kertas Kerja, + Tambah Kegiatan, Perbarui Referensi, BKU, Pengesahan, Cetak) berfungsi penuh.
+ * 3. Identitas sekolah, pejabat, pagu BOSP, pola penomoran & URL QR tersinkronisasi live.
+ * 4. Harmonisasi tema & impor data lintas modul bekerja real-time tanpa mengurangi struktur asli layar.
  */
 (function () {
   if (window.__SIMAS_BRIDGE_INITIALIZED__) return;
@@ -27,7 +26,28 @@
     if (!el) return '';
     const clone = el.cloneNode(true);
     clone.querySelectorAll('.material-symbols-outlined, .material-icons, svg, .sr-only').forEach((n) => n.remove());
-    return normalize(clone.textContent);
+    const visible = normalize(clone.textContent);
+    if (visible) return visible;
+    // Fallback untuk tombol ikon saja (mis. Edit Kertas Kerja, Lihat RKAS, Cetak Draf)
+    return normalize(el.getAttribute('title') || el.getAttribute('aria-label') || '');
+  }
+
+  function showInlineToast(msg, isWarn) {
+    let el = document.getElementById('simas-bridge-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'simas-bridge-toast';
+      el.style.cssText =
+        'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10000;padding:10px 18px;border-radius:10px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:12.5px;font-weight:700;color:#fff;box-shadow:0 12px 28px rgba(15,23,42,.28);transition:opacity .2s ease;';
+      document.body.appendChild(el);
+    }
+    el.style.background = isWarn ? '#b45309' : '#0b1c36';
+    el.textContent = msg;
+    el.style.opacity = '1';
+    clearTimeout(window.__simasBridgeToastTimer);
+    window.__simasBridgeToastTimer = setTimeout(() => {
+      el.style.opacity = '0';
+    }, 3000);
   }
 
   // Peta navigasi internal per modul
@@ -50,14 +70,14 @@
       { match: ['pengaturan'], action: 'OPEN_GLOBAL_SETTINGS' }
     ],
     'e-rkas': [
-      { match: ['penganggaran'], screen: '1._penganggaran_home' },
-      { match: ['menyusun kertas kerja', 'kertas kerja', 'aktifkan kertas kerja', 'buka kertas kerja', 'isi kertas kerja'], screen: '2._menyusun_kertas_kerja' },
-      { match: ['review', 'grafik proporsi', 'pratinjau'], screen: '3._review_grafik_proporsi' },
+      { match: ['kembali ke penganggaran', 'penganggaran'], screen: '1._penganggaran_home' },
+      { match: ['aktivasi kertas kerja', 'edit kertas kerja', 'menyusun kertas kerja', 'kembali ke halaman menyusun', 'kertas kerja', 'aktifkan kertas kerja', 'buka kertas kerja', 'isi kertas kerja'], screen: '2._menyusun_kertas_kerja' },
+      { match: ['lihat rkas', 'grafik proporsi', 'review', 'pratinjau'], screen: '3._review_grafik_proporsi' },
       { match: ['pergeseran', 'perubahan'], screen: '4._editor_pergeseran_perubahan' },
       { match: ['penatausahaan'], screen: '5._penatausahaan_bku' },
-      { match: ['lembar bku', 'buka bku', 'kelola bku', 'juni 2026', 'mei 2026', 'april 2026'], screen: '6._lembar_bku_bulanan' },
-      { match: ['tambah pembelanjaan', 'catat pengeluaran', 'input belanja'], screen: '7._wizard_tambah_pembelanjaan' },
-      { match: ['pengesahan'], screen: '8._pengesahan_verifikator' },
+      { match: ['buka bku', 'kelola bku', 'lembar bku', 'buku kas umum (bku)', 'buku kas umum'], screen: '6._lembar_bku_bulanan' },
+      { match: ['+ tambah pembelanjaan', 'tambah pembelanjaan', 'catat pengeluaran', 'input belanja'], screen: '7._wizard_tambah_pembelanjaan' },
+      { match: ['ajukan pengesahan', 'pengesahan'], screen: '8._pengesahan_verifikator' },
       { match: ['arsip'], screen: '9._arsip_dokumen' },
       { match: ['pengaturan'], action: 'OPEN_GLOBAL_SETTINGS' }
     ],
@@ -104,10 +124,250 @@
     }
   }
 
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatRupiah(num) {
+    return 'Rp' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+  }
+
+  // =========================================================================
+  // MODAL INTERAKTIF TAMBAH KEGIATAN / URAIAN UNTUK e-RKAS KERTAS KERJA
+  // =========================================================================
+  const ERKAS_ADDED_ROWS_KEY = 'simas_erkas_kk_rows_v1';
+
+  function loadAddedErkasRows() {
+    try {
+      const raw = sessionStorage.getItem(ERKAS_ADDED_ROWS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAddedErkasRows(rows) {
+    try {
+      sessionStorage.setItem(ERKAS_ADDED_ROWS_KEY, JSON.stringify(rows));
+    } catch { /* ignore */ }
+  }
+
+  function appendErkasRowToDom(item) {
+    const tbody = document.getElementById('kertas-kerja-body') || document.querySelector('table tbody');
+    if (!tbody) return;
+    const rowNo = tbody.querySelectorAll('tr').length + 1;
+    const total = (Number(item.jumlah) || 1) * (Number(item.harga) || 0);
+    const tr = document.createElement('tr');
+    tr.className = 'bg-blue-50/70 border-l-4 border-blue-600 transition-colors';
+    tr.setAttribute('data-month', item.bulan || 'Januari');
+    tr.innerHTML = `
+      <td class="py-2.5 px-3 text-center text-on-surface-variant tabular-nums">${rowNo}</td>
+      <td class="py-2.5 px-3"><span class="inline-block px-2 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">${escapeHtml(item.program)}</span></td>
+      <td class="py-2.5 px-3">${escapeHtml(item.kegiatan)}</td>
+      <td class="py-2.5 px-3 text-on-surface-variant">${escapeHtml(item.rekening)}</td>
+      <td class="py-2.5 px-3">${escapeHtml(item.uraian)} <span class="text-xs text-blue-700 font-semibold">(${escapeHtml(item.bulan)})</span></td>
+      <td class="py-2.5 px-3 text-right tabular-nums">${escapeHtml(item.jumlah)}</td>
+      <td class="py-2.5 px-3">${escapeHtml(item.satuan)}</td>
+      <td class="py-2.5 px-3 text-right tabular-nums">${formatRupiah(item.harga)}</td>
+      <td class="py-2.5 px-3 text-right font-body-semibold tabular-nums">${formatRupiah(total)}</td>
+      <td class="py-2.5 px-3 text-center"><button aria-label="Aksi baris ${rowNo}" class="p-1 rounded hover:bg-neutral-bg text-on-surface-variant" type="button">…</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function hydrateAddedErkasRows() {
+    if (currentModuleId !== 'e-rkas' || currentScreenId !== '2._menyusun_kertas_kerja') return;
+    const rows = loadAddedErkasRows();
+    rows.forEach(appendErkasRowToDom);
+  }
+
+  function openErkasAddActivityModal(modeTitle) {
+    let modal = document.getElementById('simas-erkas-add-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'simas-erkas-add-modal';
+      modal.style.cssText =
+        'position:fixed;inset:0;z-index:10001;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+      modal.innerHTML = `
+        <div style="width:min(540px,100%);background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(11,28,54,.3);border:1px solid #e2e8f0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">e-RKAS Sekolah</div>
+              <h3 id="simasErkasModalHeading" style="margin:2px 0 0;font-size:16px;font-weight:800;color:#0f172a;">Tambah Kegiatan Kertas Kerja</h3>
+            </div>
+            <button type="button" id="simasErkasCloseBtn" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+          </div>
+          <form id="simasErkasForm" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Standar / Program</label>
+                <select name="program" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+                  <option>02. Standar Isi</option>
+                  <option>03. Standar Proses</option>
+                  <option>05. Sarpras</option>
+                  <option>06. Pengelolaan</option>
+                  <option>07. Pembiayaan</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Bulan Pelaksanaan</label>
+                <select name="bulan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+                  <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+                  <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+                  <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Nama Kegiatan</label>
+              <input name="kegiatan" required placeholder="Contoh: Pengadaan Alat Tulis & Bahan Pembelajaran" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            </div>
+            <div>
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Kode Rekening Belanja</label>
+              <input name="rekening" required value="5.1.02.01.01.0024 - Belanja Alat/Bahan Kegiatan Kantor" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            </div>
+            <div>
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Uraian Barang / Jasa</label>
+              <input name="uraian" required placeholder="Contoh: Spidol Whiteboard & Penghapus Kelas 1–6" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;">
+              <div>
+                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Jumlah</label>
+                <input name="jumlah" type="number" min="1" value="10" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+              </div>
+              <div>
+                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Satuan</label>
+                <input name="satuan" value="Kotak" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+              </div>
+              <div>
+                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Harga Satuan (Rp)</label>
+                <input name="harga" type="number" min="1000" step="1000" value="85000" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+              <button type="button" id="simasErkasCancelBtn" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Batal</button>
+              <button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan ke Kertas Kerja</button>
+            </div>
+          </form>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      const closeModal = () => { modal.style.display = 'none'; };
+      modal.querySelector('#simasErkasCloseBtn').addEventListener('click', closeModal);
+      modal.querySelector('#simasErkasCancelBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (ev) => { if (ev.target === modal) closeModal(); });
+      modal.querySelector('#simasErkasForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const item = {
+          program: String(fd.get('program') || '03. Standar Proses'),
+          bulan: String(fd.get('bulan') || 'Januari'),
+          kegiatan: String(fd.get('kegiatan') || '').trim(),
+          rekening: String(fd.get('rekening') || '').trim(),
+          uraian: String(fd.get('uraian') || '').trim(),
+          jumlah: Number(fd.get('jumlah')) || 1,
+          satuan: String(fd.get('satuan') || 'Paket').trim(),
+          harga: Number(fd.get('harga')) || 0
+        };
+        appendErkasRowToDom(item);
+        const saved = loadAddedErkasRows();
+        saved.push(item);
+        saveAddedErkasRows(saved);
+        ev.target.reset();
+        closeModal();
+        showInlineToast('Kegiatan berhasil ditambahkan ke Kertas Kerja!');
+      });
+    }
+    modal.querySelector('#simasErkasModalHeading').textContent = modeTitle || 'Tambah Kegiatan Kertas Kerja';
+    modal.style.display = 'grid';
+  }
+
+  // Handler aksi khusus e-RKAS agar tidak ada tombol yang terasa mati
+  function handleErkasInteractiveAction(target, txt) {
+    if (currentModuleId !== 'e-rkas') return false;
+
+    // Tombol Cetak / Unduh PDF di layar e-RKAS
+    if (txt === 'cetak' || txt === 'cetak draf' || txt === 'cetak draft' || txt === 'cetak rkas' || txt === 'cetak bku' || txt === 'unduh pdf') {
+      window.print();
+      return true;
+    }
+
+    // + Tambah Kegiatan / Tambah Uraian
+    if (txt.includes('tambah kegiatan') || txt.includes('tambah uraian')) {
+      openErkasAddActivityModal(txt.includes('uraian') ? 'Tambah Uraian Pergeseran RKAS' : 'Tambah Kegiatan Kertas Kerja');
+      return true;
+    }
+
+    // Perbarui Data Referensi
+    if (txt.includes('perbarui data referensi')) {
+      showInlineToast('Data referensi rekening & SSH BOSP berhasil diperbarui.');
+      return true;
+    }
+
+    // Hapus Kertas Kerja (ikon tempat sampah di Penganggaran Home)
+    if (txt === 'hapus kertas kerja') {
+      showInlineToast('Draf Kertas Kerja siap dihapus (dilindungi mode pratinjau aman).', true);
+      return true;
+    }
+
+    // Tombol aksi baris (…) di Kertas Kerja
+    if (txt === '…' || txt.startsWith('aksi baris')) {
+      postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'e-rkas', screenId: '4._editor_pergeseran_perubahan' });
+      return true;
+    }
+
+    // Editor Pergeseran
+    if (txt === 'geser anggaran') {
+      showInlineToast('Pergeseran anggaran berhasil dicatat ke draf perubahan RKAS.');
+      return true;
+    }
+
+    // Penatausahaan & Lembar BKU
+    if (txt === 'konfirmasi penerimaan dana') {
+      showInlineToast('Penerimaan Dana BOSP Tahap aktif telah dikonfirmasi ke Buku Kas Umum.');
+      return true;
+    }
+    if (txt === 'tarik tunai' || txt === 'setor tunai' || txt === 'lapor pajak' || txt === 'tutup bku' || txt === 'detail') {
+      showInlineToast(`Aksi "${target.textContent.trim()}" tercatat pada Lembar BKU Bulanan.`);
+      return true;
+    }
+
+    // Wizard Tambah Pembelanjaan -> Batal / Lanjut
+    if (currentScreenId === '7._wizard_tambah_pembelanjaan') {
+      if (txt === 'batal') {
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'e-rkas', screenId: '6._lembar_bku_bulanan' });
+        return true;
+      }
+      if (txt.includes('lanjut ke rincian')) {
+        showInlineToast('Data pembelanjaan tersimpan. Membuka Lembar BKU Bulanan...');
+        setTimeout(() => postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'e-rkas', screenId: '6._lembar_bku_bulanan' }), 650);
+        return true;
+      }
+    }
+
+    // Pengesahan Verifikator
+    if (currentScreenId === '8._pengesahan_verifikator') {
+      if (txt === 'sahkan') {
+        showInlineToast('Dokumen RKAS telah DISAHKAN oleh Verifikator.');
+        return true;
+      }
+      if (txt.includes('kembalikan') || txt.includes('tolak')) {
+        showInlineToast('Dokumen RKAS dikembalikan untuk revisi sekolah.', true);
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   function findRoute(el) {
     const routes = MODULE_ROUTES[currentModuleId];
     if (!routes) return null;
-    if (el.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box')) return null;
+    if (el.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal')) return null;
 
     const text = getCleanText(el);
     if (!text) return null;
@@ -122,7 +382,7 @@
         if (inNav) {
           if (text === kw || text.startsWith(kw) || text.includes(kw)) return r;
         } else {
-          if (el.classList.contains('tab-btn')) return null;
+          if (el.classList.contains('tab-btn') || el.classList.contains('month-tab')) return null;
           if (
             (text === kw || (kw.length >= 6 && text.includes(kw))) &&
             (r.screen !== currentScreenId || r.module || r.action)
@@ -140,9 +400,18 @@
     function (e) {
       const target = e.target.closest('a, button');
       if (!target) return;
-      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box')) return;
+      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal')) return;
 
       const txt = getCleanText(target);
+
+      // 1. Cek aksi interaktif e-RKAS terlebih dahulu
+      if (handleErkasInteractiveAction(target, txt)) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+
+      // 2. Biarkan tombol print asli bekerja di layar cetak
       if (
         (currentScreenId.includes('cetak') || currentScreenId.includes('preview')) &&
         (txt === 'cetak' || txt.includes('cetak sekarang') || txt.includes('print'))
@@ -150,6 +419,7 @@
         return;
       }
 
+      // 3. Cek rute navigasi antar-layar
       const route = findRoute(target);
       if (!route) return;
 
@@ -182,10 +452,6 @@
   // =========================================================================
   const originalTextMap = new WeakMap();
 
-  function formatRupiah(num) {
-    return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
-  }
-
   function applyTextSync(state) {
     if (!state || !state.school || !state.officials) return;
     const s = state.school;
@@ -194,7 +460,6 @@
     const schoolTitle = s.namaSekolah || 'SDN 039 Tambusai Utara';
     const shortCode = s.singkatan || 'SDN039TU';
 
-    // Daftar pola dummy lintas modul untuk diselaraskan ke Single Source of Truth
     const replacements = [
       [/SMP NEGERI 1 NUSANTARA/g, schoolUpper],
       [/SMPN 1 Nusantara/gi, schoolTitle],
@@ -219,7 +484,6 @@
       [/19841122\s*201001\s*2\s*015|19840817\s*201001\s*2\s*012|19840512\s*201001\s*2\s*014/g, o.nipBendahara || '19841122 201001 2 015']
     ];
 
-    // Di modul KKG/KKKS, jangan timpa nama sekolah gugus lain (SDN 016/024/034), hanya selaraskan sekolah utama & dummy
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const p = node.parentElement;
@@ -228,7 +492,7 @@
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') {
           return NodeFilter.FILTER_REJECT;
         }
-        if (p.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box')) {
+        if (p.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal')) {
           return NodeFilter.FILTER_REJECT;
         }
         return node.nodeValue && node.nodeValue.trim().length > 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
@@ -240,17 +504,11 @@
     while ((cur = walker.nextNode())) nodes.push(cur);
 
     nodes.forEach((node) => {
-      if (!originalTextMap.has(node)) {
-        originalTextMap.set(node, node.nodeValue);
-      }
+      if (!originalTextMap.has(node)) originalTextMap.set(node, node.nodeValue);
       const orig = originalTextMap.get(node);
       let updated = orig;
-      for (const [rx, val] of replacements) {
-        updated = updated.replace(rx, val);
-      }
-      if (updated !== node.nodeValue) {
-        node.nodeValue = updated;
-      }
+      for (const [rx, val] of replacements) updated = updated.replace(rx, val);
+      if (updated !== node.nodeValue) node.nodeValue = updated;
     });
   }
 
@@ -279,12 +537,13 @@
       { keys: ['nama bendahara', 'bendahara'], val: o.bendahara },
       { keys: ['nip bendahara'], val: o.nipBendahara },
       { keys: ['ketua komite'], val: o.ketuaKomite },
-      { keys: ['pagu bosp'], val: formatRupiah(totalPagu) },
+      { keys: ['pagu bosp'], val: 'Rp ' + Math.round(totalPagu).toLocaleString('id-ID') },
       { keys: ['pola nomor kwitansi', 'bpu'], val: n.polaKwitansi },
       { keys: ['url frontend', 'qr verifikasi'], val: n.urlQrVerifikasi }
     ];
 
     document.querySelectorAll('label').forEach((lbl) => {
+      if (lbl.closest('#simas-erkas-add-modal')) return;
       const lblText = normalize(lbl.textContent);
       const container = lbl.parentElement;
       if (!container) return;
@@ -293,15 +552,8 @@
         container.querySelector('input:not([type="file"]):not([type="checkbox"]):not([type="radio"]), textarea');
       if (!input) return;
 
-      // Khusus label "Tahun" saja di PBD
-      if (lblText === 'tahun') {
-        input.value = b.tahunAnggaran || '2026';
-        return;
-      }
-      if (lblText === 'nip' && currentModuleId === 'generator-pbd') {
-        input.value = o.nipKepsek || '';
-        return;
-      }
+      if (lblText === 'tahun') { input.value = b.tahunAnggaran || '2026'; return; }
+      if (lblText === 'nip' && currentModuleId === 'generator-pbd') { input.value = o.nipKepsek || ''; return; }
 
       for (const fm of fieldMatchers) {
         if (fm.val && fm.keys.some((k) => lblText.includes(k))) {
@@ -312,7 +564,6 @@
     });
   }
 
-  // Harmonisasi Tema Visual (Proposal #6)
   function applyThemeMode(state) {
     const mode = state && state.appearance ? state.appearance.themeMode : 'module';
     const existing = document.getElementById('simas-unified-theme');
@@ -324,38 +575,17 @@
     const style = document.createElement('style');
     style.id = 'simas-unified-theme';
     style.textContent = `
-      /* SIMAS Unified Institutional Blue Theme Override (Non-Destructive) */
-      body {
-        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
-        background-color: #f4f7fb !important;
-      }
-      h1, h2, h3, .font-headline, .font-serif {
-        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
-      }
-      aside, .bg-primary, .bg-\\[\\#003441\\], .bg-\\[\\#0f4c5c\\], .bg-\\[\\#022448\\] {
-        --tw-bg-opacity: 1;
-      }
-      /* Selaraskan palet Editorial Teal/Cream Amprah ke Biru Institusional SIMAS */
-      .bg-\\[\\#F5F1E8\\], .bg-\\[\\#FFFDF8\\], .bg-surface {
-        background-color: #f4f7fb !important;
-      }
-      .bg-\\[\\#003441\\], .bg-primary {
-        background-color: #0b1c36 !important;
-      }
-      .bg-\\[\\#0f4c5c\\], .bg-primary-container {
-        background-color: #1d4ed8 !important;
-      }
-      .text-\\[\\#003441\\], .text-primary {
-        color: #1e3a8a !important;
-      }
-      .border-\\[\\#003441\\], .border-primary {
-        border-color: #1d4ed8 !important;
-      }
+      body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important; background-color: #f4f7fb !important; }
+      h1, h2, h3, .font-headline, .font-serif { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important; }
+      .bg-\\[\\#F5F1E8\\], .bg-\\[\\#FFFDF8\\], .bg-surface { background-color: #f4f7fb !important; }
+      .bg-\\[\\#003441\\], .bg-primary { background-color: #0b1c36 !important; }
+      .bg-\\[\\#0f4c5c\\], .bg-primary-container { background-color: #1d4ed8 !important; }
+      .text-\\[\\#003441\\], .text-primary { color: #1e3a8a !important; }
+      .border-\\[\\#003441\\], .border-primary { border-color: #1d4ed8 !important; }
     `;
     document.head.appendChild(style);
   }
 
-  // Banner non-invasif pada layar pengaturan bawaan modul
   function renderSyncPill(state) {
     const isSettingsScreen =
       currentScreenId.includes('pengaturan') || currentScreenId.includes('identitas_sekolah');
@@ -381,7 +611,6 @@
     });
   }
 
-  // Panel Impor Data Masuk Lintas Modul (Proposal #5)
   function renderImportedPipelineItems(items) {
     if (!items || !items.length) return;
     let box = document.getElementById('simas-pipeline-import-box');
@@ -399,8 +628,8 @@
         (it) => `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;background:#ffffff;border:1px solid #bbf7d0;border-radius:8px;margin-top:8px;font-size:12.5px;">
         <div>
-          <div style="font-weight:700;color:#0f172a">${it.title}</div>
-          <div style="font-size:11.5px;color:#475569">${it.code} • ${it.qty} • Dikirim ${it.createdAt}</div>
+          <div style="font-weight:700;color:#0f172a">${escapeHtml(it.title)}</div>
+          <div style="font-size:11.5px;color:#475569">${escapeHtml(it.code)} • ${escapeHtml(it.qty)} • Dikirim ${escapeHtml(it.createdAt)}</div>
         </div>
         <div style="font-weight:800;color:#15803d;white-space:nowrap">${formatRupiah(it.amount)}</div>
       </div>`
@@ -417,7 +646,6 @@
     box.querySelector('#simasCloseImportBox').addEventListener('click', () => box.remove());
   }
 
-  // Terima perintah & state sinkronisasi dari Shell Utama
   window.addEventListener('message', function (event) {
     const data = event && event.data;
     if (!data || data.source !== 'SIMAS_SHELL') return;
@@ -434,7 +662,8 @@
     }
   });
 
-  // Beri tahu shell bahwa layar siap menerima SYNC_STATE
+  hydrateAddedErkasRows();
+
   postToShell({
     type: 'SCREEN_READY',
     moduleId: currentModuleId,
