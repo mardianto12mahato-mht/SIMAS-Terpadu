@@ -102,10 +102,10 @@
     ],
     'surat-sekolah': [
       { match: ['dashboard'], screen: 'dashboard_surat_sekolah_v2.0' },
-      { match: ['buat surat'], screen: 'buat_surat_form_pratinjau_draf' },
+      { match: ['+ buat surat baru', '+ buat surat', 'buat surat baru', 'buat surat'], screen: 'buat_surat_form_pratinjau_draf' },
       { match: ['cetak surat'], screen: 'cetak_surat_cetak_massal' },
-      { match: ['surat masuk'], screen: 'arsip_surat_masuk_catat_surat_masuk' },
-      { match: ['surat keluar'], screen: 'arsip_surat_keluar' },
+      { match: ['catat surat masuk', 'surat masuk'], screen: 'arsip_surat_masuk_catat_surat_masuk' },
+      { match: ['surat keluar', 'lihat semua'], screen: 'arsip_surat_keluar' },
       { match: ['grafik statistik', 'buku agenda'], screen: 'grafik_statistik_buku_agenda' },
       { match: ['kelola template', 'pengaturan'], screen: 'pengaturan_sekolah_pratinjau_kop' },
       { match: ['pengguna', 'data referensi'], action: 'OPEN_GLOBAL_SETTINGS' }
@@ -1440,6 +1440,341 @@
     return false;
   }
 
+  // =========================================================================
+  // HANDLER INTERAKTIF LENGKAP UNTUK SEMUA 7 LAYAR MODUL SURAT MENYURAT
+  // =========================================================================
+  function buildSuratLetterHtml(noSurat, perihal, pihak, tanggal, status) {
+    const info = getPrintSchoolInfo();
+    return `
+      <div style="margin-top:14px;font-size:12.5px;line-height:1.65;color:#0f172a;font-family:'Times New Roman',Georgia,serif;">
+        <table style="width:100%;border:none;margin-bottom:14px;font-size:12.5px;">
+          <tr><td style="width:110px;padding:2px 0;">Nomor</td><td style="width:12px;">:</td><td><strong>${escapeHtml(noSurat || '-')}</strong></td><td style="text-align:right;">${escapeHtml(tanggal || '')}</td></tr>
+          <tr><td style="padding:2px 0;">Lampiran</td><td>:</td><td colspan="2">-</td></tr>
+          <tr><td style="padding:2px 0;">Perihal</td><td>:</td><td colspan="2"><strong>${escapeHtml(perihal || 'Surat Dinas Sekolah')}</strong></td></tr>
+        </table>
+        <div style="margin:14px 0;">
+          <div>Kepada Yth.</div>
+          <div><strong>${escapeHtml(pihak || 'Bapak/Ibu/Saudara Penerima')}</strong></div>
+          <div>di Tempat</div>
+        </div>
+        <p style="text-align:justify;margin:12px 0;">Dengan hormat,</p>
+        <p style="text-align:justify;margin:10px 0;">
+          Sehubungan dengan perihal <strong>${escapeHtml(perihal || '-')}</strong> di lingkungan <strong>${escapeHtml(info.namaSekolah)}</strong>, bersama ini kami sampaikan dokumen resmi ini untuk dapat dipergunakan sebagaimana mestinya.
+        </p>
+        <p style="text-align:justify;margin:10px 0;">
+          Demikian surat ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.
+        </p>
+        ${status ? `<div style="margin-top:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;color:#475569;">Status Arsip: <strong>${escapeHtml(status)}</strong></div>` : ''}
+      </div>`;
+  }
+
+  function extractRowSummary(tr) {
+    if (!tr) return { no: '421.2/001/SDN039TU/2026', perihal: 'Surat Resmi Sekolah', pihak: 'Penerima', tanggal: '', status: '' };
+    const cells = Array.from(tr.querySelectorAll('td')).map((td) => td.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const no = cells.find((c) => /\//.test(c) || /\d{3}/.test(c)) || cells[0] || '421.2/001/SDN039TU/2026';
+    const perihal = cells.find((c) => c !== no && c.length > 10 && !/^\d{1,2}\s/.test(c)) || cells[1] || 'Surat Resmi Sekolah';
+    const tanggal = cells.find((c) => /(jan|feb|mar|apr|mei|jun|jul|agu|sep|okt|nov|des|202\d)/i.test(c)) || '';
+    const pihak = cells.find((c) => c !== no && c !== perihal && c !== tanggal && c.length > 3) || 'Penerima / Instansi Terkait';
+    return { no, perihal, pihak, tanggal, status: cells[cells.length - 2] || '' };
+  }
+
+  function handleSuratInteractiveAction(target, txt) {
+    if (currentModuleId !== 'surat-sekolah') return false;
+
+    // 1. Header Notifikasi & Mode Gelap (semua 7 layar)
+    if (txt === 'notifikasi') {
+      openKkgSimpleModal('Notifikasi Persuratan Sekolah', 'Surat Sekolah v2.0', `
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+          <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;"><strong>Surat Masuk Baru:</strong> Undangan Rapat Koordinasi Dinas Pendidikan menunggu disposisi.</div>
+          <div style="padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;"><strong>Siap Cetak:</strong> 5 surat keluar berstatus Terbit siap dicetak massal.</div>
+        </div>`);
+      return true;
+    }
+    if ((txt === 'mode gelap' || txt === 'ubah tema') && !target.hasAttribute('onclick')) {
+      document.documentElement.classList.toggle('dark');
+      showInlineToast(document.documentElement.classList.contains('dark') ? 'Mode Gelap diaktifkan.' : 'Mode Terang diaktifkan.');
+      return true;
+    }
+
+    // 2. DASHBOARD SURAT
+    if (currentScreenId === 'dashboard_surat_sekolah_v2.0') {
+      if (txt === 'surat keterangan siswa aktif' || txt === 'surat tugas guru' || txt === 'surat undangan rapat' || txt === 'surat izin dispensasi') {
+        try { sessionStorage.setItem('simas_surat_selected_tpl', target.textContent.trim()); } catch {}
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'surat-sekolah', screenId: 'buat_surat_form_pratinjau_draf' });
+        return true;
+      }
+      if (txt === 'lihat') {
+        const s = extractRowSummary(target.closest('tr'));
+        openOfficialPrintPreview(s.perihal, buildSuratLetterHtml(s.no, s.perihal, s.pihak, s.tanggal, s.status));
+        return true;
+      }
+      if (txt === 'cetak') {
+        const s = extractRowSummary(target.closest('tr'));
+        openOfficialPrintPreview(s.perihal, buildSuratLetterHtml(s.no, s.perihal, s.pihak, s.tanggal, s.status));
+        return true;
+      }
+      if (txt === 'edit') {
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'surat-sekolah', screenId: 'buat_surat_form_pratinjau_draf' });
+        return true;
+      }
+      if (txt === 'lainnya') {
+        const s = extractRowSummary(target.closest('tr'));
+        openKkgSimpleModal(s.no, 'Opsi Cepat Surat', `
+          <div style="font-size:12.5px;display:grid;gap:8px;">
+            <div><strong>Perihal:</strong> ${escapeHtml(s.perihal)}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <button type="button" id="srtOptPrint" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;">Pratinjau &amp; Cetak</button>
+              <button type="button" id="srtOptArsip" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;">Buka Arsip Keluar</button>
+            </div>
+          </div>`, (m, closeM) => {
+          m.querySelector('#srtOptPrint').addEventListener('click', () => { closeM(); openOfficialPrintPreview(s.perihal, buildSuratLetterHtml(s.no, s.perihal, s.pihak, s.tanggal, s.status)); });
+          m.querySelector('#srtOptArsip').addEventListener('click', () => { closeM(); postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'surat-sekolah', screenId: 'arsip_surat_keluar' }); });
+        });
+        return true;
+      }
+    }
+
+    // 3. BUAT SURAT & PRATINJAU DRAF
+    if (currentScreenId === 'buat_surat_form_pratinjau_draf') {
+      if (txt === 'semua' || txt === 'kesiswaan' || txt === 'ptk' || txt === 'kurikulum' || txt === 'umum') {
+        const p = target.parentElement;
+        if (p) {
+          p.querySelectorAll('button').forEach((b) => {
+            const act = b === target;
+            b.style.background = act ? '#1d4ed8' : '';
+            b.style.color = act ? '#fff' : '';
+          });
+        }
+        showInlineToast(`Filter template: ${target.textContent.trim()}`);
+        return true;
+      }
+      if (txt.includes('surat keterangan') || txt.includes('surat tugas') || txt.includes('surat undangan')) {
+        const titleTxt = target.textContent.replace(/\s+/g, ' ').trim();
+        const prevTitle = document.querySelector('#previewJudul, .letter-title, h3');
+        if (prevTitle) prevTitle.textContent = titleTxt.replace(/\s*\(.*?\)\s*/, '').toUpperCase();
+        showInlineToast(`Template aktif: ${titleTxt}`);
+        return true;
+      }
+      if (txt === 'simpan draf') {
+        showInlineToast('Draf surat berhasil disimpan! Siap dilanjutkan ke Pratinjau / Cetak.');
+        return true;
+      }
+      if (txt.includes('lanjut ke pratinjau')) {
+        const nama = (document.getElementById('inputNama') && document.getElementById('inputNama').value) || 'Siswa / PTK Sekolah';
+        const tujuan = (document.getElementById('inputTujuan') && document.getElementById('inputTujuan').value) || 'Surat Keterangan Resmi Sekolah';
+        const nisn = (document.getElementById('inputNisn') && document.getElementById('inputNisn').value) || '-';
+        const kelas = (document.getElementById('inputKelas') && document.getElementById('inputKelas').value) || '-';
+        const body = `
+          <div style="margin-top:14px;font-size:12.5px;line-height:1.7;font-family:'Times New Roman',Georgia,serif;">
+            <p>Yang bertanda tangan di bawah ini Kepala Sekolah menerangkan dengan sesungguhnya bahwa:</p>
+            <table style="width:100%;border:none;margin:10px 0 14px 16px;font-size:12.5px;">
+              <tr><td style="width:150px;padding:3px 0;">Nama Lengkap</td><td style="width:12px;">:</td><td><strong>${escapeHtml(nama)}</strong></td></tr>
+              <tr><td style="padding:3px 0;">NISN / NIP</td><td>:</td><td>${escapeHtml(nisn)}</td></tr>
+              <tr><td style="padding:3px 0;">Kelas / Jabatan</td><td>:</td><td>${escapeHtml(kelas)}</td></tr>
+              <tr><td style="padding:3px 0;">Keperluan / Tujuan</td><td>:</td><td>${escapeHtml(tujuan)}</td></tr>
+            </table>
+            <p style="text-align:justify;">Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+          </div>`;
+        openOfficialPrintPreview('SURAT KETERANGAN RESMI SEKOLAH', body);
+        return true;
+      }
+    }
+
+    // 4. CETAK SURAT & CETAK MASSAL
+    if (currentScreenId === 'cetak_surat_cetak_massal') {
+      if (txt === 'semua jenis' || txt === 'bulan desember' || txt === 'kesiswaan' || txt === 'ptk' || txt === 'umum') {
+        document.querySelectorAll('table tbody tr').forEach((tr) => {
+          const rowTxt = normalize(tr.textContent);
+          if (txt === 'semua jenis' || txt === 'bulan desember') tr.style.display = '';
+          else tr.style.display = rowTxt.includes(txt) ? '' : 'none';
+        });
+        showInlineToast(`Menampilkan surat: ${target.textContent.trim()}`);
+        return true;
+      }
+      if (txt === 'lihat pdf' || txt === 'cetak satuan') {
+        const s = extractRowSummary(target.closest('tr'));
+        openOfficialPrintPreview(s.perihal, buildSuratLetterHtml(s.no, s.perihal, s.pihak, s.tanggal, 'Terbit'));
+        return true;
+      }
+      if (target.id === 'batchPrintBtn' || /^cetak \d+ surat/.test(txt)) {
+        const checkedRows = Array.from(document.querySelectorAll('.row-checkbox:checked')).map((cb) => cb.closest('tr')).filter(Boolean);
+        if (!checkedRows.length) {
+          showInlineToast('Pilih minimal 1 surat untuk cetak massal.', true);
+          return true;
+        }
+        const combined = checkedRows
+          .map((tr, i) => {
+            const s = extractRowSummary(tr);
+            return `<div style="${i > 0 ? 'page-break-before:always;margin-top:26px;padding-top:16px;border-top:2px dashed #cbd5e1;' : ''}">
+              <div style="font-size:11px;font-weight:700;color:#1d4ed8;margin-bottom:4px;">SURAT ${i + 1} DARI ${checkedRows.length}</div>
+              ${buildSuratLetterHtml(s.no, s.perihal, s.pihak, s.tanggal, 'Terbit (Cetak Massal)')}
+            </div>`;
+          })
+          .join('');
+        openOfficialPrintPreview(`Cetak Massal (${checkedRows.length} Surat Terbit)`, combined);
+        return true;
+      }
+    }
+
+    // 5. ARSIP SURAT KELUAR
+    if (currentScreenId === 'arsip_surat_keluar') {
+      if (txt === 'pratinjau pdf' || txt === 'unduh') {
+        const s = extractRowSummary(target.closest('tr'));
+        openOfficialPrintPreview(s.perihal, buildSuratLetterHtml(s.no, s.perihal, s.pihak, s.tanggal, s.status));
+        return true;
+      }
+      if (txt === 'duplikat') {
+        const tr = target.closest('tr');
+        if (tr && tr.parentElement) {
+          const clone = tr.cloneNode(true);
+          clone.style.background = '#eff6ff';
+          tr.parentElement.insertBefore(clone, tr);
+          showInlineToast('Surat berhasil diduplikasi sebagai draf baru!');
+        }
+        return true;
+      }
+      if (txt === 'kirim email') {
+        const s = extractRowSummary(target.closest('tr'));
+        window.location.href = `mailto:?subject=${encodeURIComponent(s.no + ' - ' + s.perihal)}&body=${encodeURIComponent('Terlampir surat resmi nomor ' + s.no + ' perihal ' + s.perihal + '.')}`;
+        showInlineToast('Membuka aplikasi email untuk mengirim surat...');
+        return true;
+      }
+      if (txt === 'batalkan') {
+        const tr = target.closest('tr');
+        if (tr && confirm('Batalkan nomor surat keluar ini? Status akan ditandai Dibatalkan.')) {
+          const badge = tr.querySelector('span[class*="rounded-full"]');
+          if (badge) {
+            badge.textContent = 'Dibatalkan';
+            badge.style.background = '#fee2e2';
+            badge.style.color = '#991b1b';
+          }
+          showInlineToast('Status surat keluar diperbarui menjadi Dibatalkan.', true);
+        }
+        return true;
+      }
+    }
+
+    // 6. ARSIP SURAT MASUK & CATAT SURAT MASUK
+    if (currentScreenId === 'arsip_surat_masuk_catat_surat_masuk') {
+      if (txt === 'reset form') {
+        const form = document.getElementById('catat-surat-form') || document.querySelector('form');
+        if (form && form.reset) form.reset();
+        else document.querySelectorAll('#catat-surat-form input, #catat-surat-form textarea').forEach((i) => (i.value = ''));
+        showInlineToast('Formulir surat masuk dibersihkan.');
+        return true;
+      }
+      if (txt === 'simpan surat masuk') {
+        const inputs = Array.from(document.querySelectorAll('#catat-surat-form input:not([type="file"]), #catat-surat-form textarea, #catat-surat-form select'));
+        const vals = inputs.map((i) => (i.value || '').trim()).filter(Boolean);
+        const noSrt = vals[0] || 'SM-' + String(Date.now()).slice(-4) + '/2026';
+        const asal = vals[1] || 'Dinas Pendidikan Kab. Rokan Hulu';
+        const perihal = vals[2] || 'Surat Masuk Baru';
+        const tbody = document.querySelector('table tbody');
+        if (tbody) {
+          const cols = (document.querySelector('table thead tr') && document.querySelector('table thead tr').children.length) || 6;
+          const tr = document.createElement('tr');
+          tr.className = 'bg-blue-50/70';
+          const tgl = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+          let tds = `<td class="px-4 py-3 text-sm font-semibold">${escapeHtml(noSrt)}</td><td class="px-4 py-3 text-sm">${escapeHtml(tgl)}</td><td class="px-4 py-3 text-sm font-medium">${escapeHtml(asal)}</td><td class="px-4 py-3 text-sm">${escapeHtml(perihal)}</td>`;
+          for (let k = 4; k < cols - 1; k++) tds += `<td class="px-4 py-3 text-xs"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Baru Dicatat</span></td>`;
+          tds += `<td class="px-4 py-3 text-right whitespace-nowrap"><button type="button" title="Lihat Scan" class="text-blue-700 font-semibold text-xs mr-2">Lihat</button><button type="button" title="Hapus" class="text-red-600 font-semibold text-xs">Hapus</button></td>`;
+          tr.innerHTML = tds;
+          tbody.insertBefore(tr, tbody.firstChild);
+        }
+        showInlineToast(`Surat masuk "${noSrt}" berhasil disimpan ke arsip!`);
+        return true;
+      }
+      if (txt === 'unduh pdf' || txt === 'lihat scan' || txt === 'lihat') {
+        const s = extractRowSummary(target.closest('tr'));
+        openOfficialPrintPreview('Lembar Disposisi & Arsip Surat Masuk — ' + s.no, buildSuratLetterHtml(s.no, s.perihal, s.pihak, s.tanggal, 'Surat Masuk Terarsip'));
+        return true;
+      }
+      if (txt === 'ubah') {
+        const tr = target.closest('tr');
+        if (tr) {
+          tr.querySelectorAll('td:not(:last-child)').forEach((td) => {
+            td.setAttribute('contenteditable', 'true');
+            td.style.background = '#eff6ff';
+          });
+          showInlineToast('Mode edit baris surat masuk aktif.');
+        }
+        return true;
+      }
+      if (txt === 'hapus') {
+        const tr = target.closest('tr');
+        if (tr && confirm('Hapus arsip surat masuk ini?')) {
+          tr.remove();
+          showInlineToast('Arsip surat masuk dihapus.');
+        }
+        return true;
+      }
+    }
+
+    // 7. GRAFIK STATISTIK & BUKU AGENDA
+    if (currentScreenId === 'grafik_statistik_buku_agenda') {
+      if (txt === 'unduh excel') {
+        const tbl = document.querySelector('main table') || document.querySelector('table');
+        if (tbl) {
+          const rows = Array.from(tbl.querySelectorAll('tr')).map((tr) =>
+            Array.from(tr.querySelectorAll('th, td')).map((c) => '"' + c.textContent.replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"').join(';')
+          );
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+          a.download = 'buku-agenda-surat-sekolah.csv';
+          a.click();
+          showInlineToast('Buku Agenda Excel (.csv) berhasil diunduh!');
+        } else {
+          showInlineToast('Buka tab Buku Agenda terlebih dahulu untuk mengunduh Excel.', true);
+        }
+        return true;
+      }
+      if (txt === 'unduh pdf lanskap') {
+        openOfficialPrintPreview('Buku Agenda Surat Masuk & Surat Keluar');
+        return true;
+      }
+    }
+
+    // 8. PENGATURAN SEKOLAH & PRATINJAU KOP
+    if (currentScreenId === 'pengaturan_sekolah_pratinjau_kop') {
+      if (txt.includes('format nomor') || txt.includes('kelola template') || txt.includes('migrasi data')) {
+        openKkgSimpleModal(target.textContent.trim(), 'Pengaturan Surat Sekolah v2.0', `
+          <div style="font-size:12.5px;color:#334155;line-height:1.6;">
+            <p style="margin:0 0 10px;">Pengaturan <strong>${escapeHtml(target.textContent.trim())}</strong> terintegrasi dengan Pengaturan Terpusat SIMAS (Tab 4 Penomoran &amp; QR).</p>
+            <button type="button" id="srtOpenGlobalNum" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Buka Pengaturan Penomoran &amp; QR Global</button>
+          </div>`, (m, closeM) => {
+          m.querySelector('#srtOpenGlobalNum').addEventListener('click', () => {
+            closeM();
+            postToShell({ type: 'OPEN_GLOBAL_SETTINGS', tab: 'numbering' });
+          });
+        });
+        return true;
+      }
+      if (txt === 'simpan pengaturan') {
+        const inputs = {};
+        document.querySelectorAll('label').forEach((lbl) => {
+          const t = normalize(lbl.textContent);
+          const inp = (lbl.htmlFor && document.getElementById(lbl.htmlFor)) || (lbl.parentElement && lbl.parentElement.querySelector('input, textarea'));
+          if (!inp) return;
+          if (t.includes('nama sekolah')) inputs.namaSekolah = inp.value.trim();
+          else if (t.includes('singkatan')) inputs.singkatan = inp.value.trim();
+          else if (t.includes('npsn')) inputs.npsn = inp.value.trim();
+          else if (t.includes('alamat')) inputs.alamat = inp.value.trim();
+          else if (t.includes('baris 1')) inputs.kopBaris1 = inp.value.trim();
+          else if (t.includes('baris 2')) inputs.kopBaris2 = inp.value.trim();
+        });
+        postToShell({ type: 'SAVE_GLOBAL_SECTION', section: 'school', patch: inputs });
+        showInlineToast('Pengaturan Identitas & Kop Surat disimpan dan disinkronkan ke Google Sheets!');
+        return true;
+      }
+      if (txt === 'reset default') {
+        showInlineToast('Formulir kop surat dikembalikan ke pengaturan tersimpan.');
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   function findRoute(el) {
     const routes = MODULE_ROUTES[currentModuleId];
     if (!routes) return null;
@@ -1483,8 +1818,8 @@
 
       const txt = getCleanText(target);
 
-      // 1. Cek aksi interaktif e-RKAS & KKG/KKKS terlebih dahulu
-      if (handleErkasInteractiveAction(target, txt) || handleKkgInteractiveAction(target, txt)) {
+      // 1. Cek aksi interaktif e-RKAS, KKG/KKKS & Surat Menyurat terlebih dahulu
+      if (handleErkasInteractiveAction(target, txt) || handleKkgInteractiveAction(target, txt) || handleSuratInteractiveAction(target, txt)) {
         e.preventDefault();
         e.stopPropagation();
         return;
