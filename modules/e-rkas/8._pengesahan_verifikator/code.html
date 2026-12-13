@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengesahan — e-RKAS Sekolah v4.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "highlight": "#FEF9C3",
+            "surface-variant": "#dce2f3",
+            "on-tertiary-fixed-variant": "#0040a0",
+            "inverse-primary": "#b4c5ff",
+            "danger-bg": "#FEE2E2",
+            "on-surface": "#151c27",
+            "text-realized": "#9CA3AF",
+            "primary": "#004ac6",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "secondary": "#4e5c91",
+            "highlight-border": "#FACC15",
+            "secondary-container": "#b6c4ff",
+            "surface-container": "#e7eefe",
+            "bg": "#F5F7FB",
+            "warning-bg": "#FEF3C7",
+            "info-bg": "#DBEAFE",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#dce1ff",
+            "primary-dark": "#111827",
+            "tertiary-container": "#2166e4",
+            "inverse-on-surface": "#ebf1ff",
+            "on-tertiary-fixed": "#001847",
+            "danger": "#DC2626",
+            "on-tertiary-container": "#eef0ff",
+            "success": "#16A34A",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "surface-dim": "#d3daea",
+            "inverse-surface": "#2a313d",
+            "neutral-bg": "#F3F4F6",
+            "accent-banner": "#F5A623",
+            "cash-row": "#EFF6FF",
+            "on-secondary-container": "#425084",
+            "surface": "#FFFFFF",
+            "on-primary-fixed": "#00174b",
+            "success-bg": "#DCFCE7",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-tint": "#0053db",
+            "warning": "#D97706",
+            "surface-container-lowest": "#ffffff",
+            "border": "#E5E7EB",
+            "tertiary": "#004ebe",
+            "on-secondary-fixed": "#051749",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e2e8f8",
+            "text": "#111827",
+            "tertiary-fixed-dim": "#b1c5ff",
+            "secondary-fixed-dim": "#b6c4ff",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c3c6d7",
+            "on-background": "#151c27",
+            "on-surface-variant": "#434655",
+            "tertiary-fixed": "#dae2ff",
+            "on-primary-container": "#eeefff",
+            "surface-container-highest": "#dce2f3",
+            "primary-container": "#2563eb",
+            "outline": "#737686",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "info": "#2563EB",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-secondary-fixed-variant": "#364477"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "badge": ["Inter"],
+            "label-md": ["Inter"],
+            "summary-nominal": ["Inter"],
+            "body-semibold": ["Inter"],
+            "card-title": ["Inter"],
+            "table-header": ["Inter"],
+            "caption": ["Inter"],
+            "summary-nominal-sm": ["Inter"],
+            "table-cell": ["Inter"],
+            "page-title": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "badge": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "summary-nominal": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+            "body-semibold": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "card-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "table-header": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "summary-nominal-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "table-cell": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-bg text-text antialiased">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between py-space-md px-space-sm z-40 bg-primary-dark dark:bg-inverse-surface border-r border-border dark:border-outline-variant">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-2 mb-6">
+<div aria-label="e-RKAS Sekolah logo" class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[20px]">account_balance</span>
+</div>
+<div>
+<div class="font-page-title text-page-title text-on-primary dark:text-inverse-on-surface leading-tight">e-RKAS Sekolah</div>
+<div class="font-caption text-caption text-text-realized">v4.0</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Menu Utama" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span>Penganggaran</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Penatausahaan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span>Arsip</span>
+</a>
+<a aria-current="page" class="flex items-center justify-between py-2.5 pr-3 rounded-lg bg-inverse-surface text-on-primary dark:text-inverse-on-surface font-body-semibold text-body-semibold border-l-4 border-primary-container pl-3 transition-colors duration-150" href="#">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Pengesahan</span>
+</span>
+<span class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-primary-container text-on-primary font-badge text-badge tabular-nums" id="sidebar-badge">3</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-4 border-t border-inverse-surface space-y-1">
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Tutorial</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span>Pertanyaan Umum</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span>Hubungi Kami</span>
+</a>
+</div>
+</aside>
+<!-- Main Shell -->
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 flex items-center justify-between px-margin z-30 bg-surface dark:bg-inverse-surface border-b border-border dark:border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="font-card-title text-card-title text-text dark:text-inverse-on-surface">SDN 01 Jakarta Pusat</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">Verifikator / Kepala Sekolah</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-neutral-bg hover:text-text transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-3 border-l border-border">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-border" data-alt="A professional studio portrait of an Indonesian school principal wearing formal batik attire in a bright, modern school office. Soft natural daylight illuminates the subject against a clean neutral background, evoking institutional trust, calmness, and administrative precision in a light-mode corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOkYfvO2KHJKoxbbAUwQOVQ8tObeSg70CUg2P__557taJQpr9t4Yj31bbV0QC9nkxcD1irb5knJAe9pZfi_KCNU2EGPPw7oeDCQlrTNG-VZ_BiSZW6HORLoi42TNMBJKHqZojPcquP7ETSfTsaRTs930uBSN0Eq2jZ1OX4C_iM3mGSHSdMlCRsp3CYjWoEjA4Wc2DTybJI_AbBaGsU4TIHcTcWF0wYrHAHYLxZYg"/>
+<div class="hidden sm:block text-left">
+<div class="font-body-semibold text-body-semibold text-text leading-tight">Drs. Hendra Wijaya</div>
+<div class="font-caption text-caption text-on-surface-variant">Kepala Sekolah</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin space-y-6">
+<!-- Page Title & Context -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h1 class="font-page-title text-page-title text-text">Pengesahan Anggaran &amp; Penatausahaan</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Periksa antrean pengajuan, tinjau perbandingan rincian Sebelum–Sesudah, dan lakukan pengesahan sesuai juknis ARKAS 4.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface border border-border rounded-xl px-3.5 py-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-primary-container">calendar_today</span>
+<span class="font-body-semibold text-body-semibold text-text">Tahun Anggaran 2025</span>
+</div>
+</div>
+<!-- Bagian Atas: Tabel Antrean Pengajuan -->
+<section class="bg-surface border border-border rounded-xl shadow-sm overflow-hidden">
+<div class="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<h2 class="font-card-title text-card-title text-text">Antrean Pengajuan Pengesahan</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge tabular-nums" id="queue-count-chip">3 Menunggu</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant">Klik baris pengajuan untuk melihat detail perbandingan di bawah</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-neutral-bg border-b border-border">
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant">Jenis</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant">Sumber Dana</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant">Tahun</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant">Diajukan Oleh</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant">Tanggal Pengajuan</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant">Pemeriksaan Otomatis</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant text-right">Status Pilihan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border" id="queue-tbody">
+<!-- Row 1 (Selected by default) -->
+<tr class="queue-row cursor-pointer bg-surface-container-low transition-colors duration-150" data-id="0">
+<td class="py-3.5 px-4 font-body-semibold text-body-semibold text-text">Pergeseran</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text">BOSP Reguler</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text tabular-nums">2025</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text">Siti Aminah, S.Pd. (Bendahara)</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-on-surface-variant tabular-nums">14 Okt 2025, 09:42 WIB</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-bg text-success font-badge text-badge">
+<span>✓</span>
+<span>Lolos Juknis</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="row-indicator inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-container text-on-primary font-badge text-badge">Dipilih</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="queue-row cursor-pointer hover:bg-neutral-bg transition-colors duration-150" data-id="1">
+<td class="py-3.5 px-4 font-body-semibold text-body-semibold text-text">KK Murni</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text">BOSP Kinerja</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text tabular-nums">2025</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text">Siti Aminah, S.Pd. (Bendahara)</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-on-surface-variant tabular-nums">13 Okt 2025, 14:15 WIB</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-bg text-warning font-badge text-badge">
+<span>⚠</span>
+<span>1 Peringatan</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="row-indicator inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border text-on-surface-variant font-badge text-badge">Lihat Detail</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="queue-row cursor-pointer hover:bg-neutral-bg transition-colors duration-150" data-id="2">
+<td class="py-3.5 px-4 font-body-semibold text-body-semibold text-text">Hapus BKU</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text">BOSP Reguler</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text tabular-nums">2025</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-text">Budi Santoso (Operator)</td>
+<td class="py-3.5 px-4 font-table-cell text-table-cell text-on-surface-variant tabular-nums">12 Okt 2025, 11:08 WIB</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-bg text-success font-badge text-badge">
+<span>✓</span>
+<span>Lolos Juknis</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="row-indicator inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border text-on-surface-variant font-badge text-badge">Lihat Detail</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bagian Bawah: Panel Detail Pengajuan Terpilih -->
+<section class="bg-surface border border-border rounded-xl shadow-sm overflow-hidden">
+<!-- Detail Header -->
+<div class="px-5 py-4 border-b border-border flex flex-wrap items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<h2 class="font-card-title text-card-title text-text">Detail Pengajuan Terpilih</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge" id="detail-jenis-badge">Pergeseran</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-bg text-success font-badge text-badge" id="detail-check-chip">✓ Lolos Juknis</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1" id="detail-meta">
+              Sumber Dana: <strong class="text-text">BOSP Reguler</strong> • Tahun: <strong class="text-text">2025</strong> • Diajukan oleh: <strong class="text-text">Siti Aminah, S.Pd. (Bendahara)</strong>
+</p>
+</div>
+<div class="text-right">
+<div class="font-caption text-caption text-on-surface-variant">Total Perubahan Neto</div>
+<div class="font-summary-nominal-sm text-summary-nominal-sm text-text tabular-nums" id="detail-net-total">Rp 0</div>
+</div>
+</div>
+<!-- Kotak Panduan / Catatan Pemeriksaan -->
+<div class="mx-5 mt-4 p-3.5 rounded-xl bg-info-bg flex items-start gap-3" id="detail-note-box">
+<span class="material-symbols-outlined text-info text-[20px] shrink-0 mt-0.5">info</span>
+<div class="font-body-md text-body-md text-on-surface">
+<span class="font-body-semibold">Catatan Pengaju:</span> Penyesuaian alokasi belanja alat tulis kantor ke belanja pemeliharaan jaringan internet sekolah pada Triwulan IV. Seluruh komponen telah memenuhi batas proporsi juknis.
+          </div>
+</div>
+<!-- Tabel Perbandingan Sebelum–Sesudah -->
+<div class="p-5">
+<div class="border border-border rounded-xl overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-neutral-bg border-b border-border">
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant">Akun Belanja</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant">Uraian Rincian</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant text-right">Sebelum</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant text-right">Sesudah</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant text-right">Selisih</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border" id="comparison-tbody">
+<tr class="bg-highlight border-l-4 border-highlight-border">
+<td class="py-3 px-4 font-table-cell text-table-cell text-text">
+<div class="font-body-semibold">5.1.02.01.01.0024</div>
+<div class="font-caption text-caption text-on-surface-variant">Belanja Alat/Bahan untuk Kegiatan Kantor - ATK</div>
+</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text">Kertas HVS A4 80gr &amp; Tinta Printer (TW IV)</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text text-right tabular-nums">Rp 4.500.000</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text text-right tabular-nums">Rp 3.000.000</td>
+<td class="py-3 px-4 font-body-semibold text-body-semibold text-danger text-right tabular-nums">- Rp 1.500.000</td>
+</tr>
+<tr class="bg-highlight border-l-4 border-highlight-border">
+<td class="py-3 px-4 font-table-cell text-table-cell text-text">
+<div class="font-body-semibold">5.1.02.02.01.0063</div>
+<div class="font-caption text-caption text-on-surface-variant">Belanja Kawat/Faksimili/Internet/TV Berlangganan</div>
+</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text">Peningkatan Bandwidth Internet Sekolah (3 Bulan)</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text text-right tabular-nums">Rp 2.400.000</td>
+<td class="py-3 px-4 font-body-semibold text-body-semibold text-text text-right tabular-nums">Rp 3.900.000</td>
+<td class="py-3 px-4 font-body-semibold text-body-semibold text-success text-right tabular-nums">+ Rp 1.500.000</td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text-realized">
+<div class="font-body-semibold">5.1.02.02.01.0013</div>
+<div class="font-caption text-caption text-text-realized">Belanja Jasa Tenaga Pendidikan (Honor)</div>
+</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text-realized">Honor Guru Tidak Tetap (Tidak Berubah)</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text-realized text-right tabular-nums">Rp 12.000.000</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text-realized text-right tabular-nums">Rp 12.000.000</td>
+<td class="py-3 px-4 font-table-cell text-table-cell text-text-realized text-right tabular-nums">Rp 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Tombol Aksi di Kanan Bawah -->
+<div class="mt-5 flex flex-wrap items-center justify-end gap-3">
+<button class="h-9 px-4 rounded-lg bg-surface border border-border text-text font-body-semibold text-body-semibold hover:bg-neutral-bg transition-colors duration-150" onclick="handleAction('Kembalikan (Perlu Diajukan Ulang)')" type="button">
+              Kembalikan (Perlu Diajukan Ulang)
+            </button>
+<button class="h-9 px-4 rounded-lg bg-surface border border-danger text-danger font-body-semibold text-body-semibold hover:bg-danger-bg transition-colors duration-150" onclick="handleAction('Tolak (Perlu Revisi)')" type="button">
+              Tolak (Perlu Revisi)
+            </button>
+<button class="h-9 px-5 rounded-lg bg-primary-container text-on-primary font-body-semibold text-body-semibold hover:bg-primary transition-colors duration-150 inline-flex items-center gap-1.5" onclick="handleAction('Sahkan')" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Sahkan</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Floating Toast Notification -->
+<div aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-primary-dark text-on-primary px-4 py-3 rounded-xl shadow-lg flex items-center gap-3" id="toast">
+<span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+<span class="font-body-md text-body-md" id="toast-message"></span>
+</div>
+<script>
+    const submissions = [
+      {
+        jenis: "Pergeseran",
+        sumberDana: "BOSP Reguler",
+        tahun: "2025",
+        pengaju: "Siti Aminah, S.Pd. (Bendahara)",
+        checkLabel: "✓ Lolos Juknis",
+        checkClass: "bg-success-bg text-success",
+        netTotal: "Rp 0",
+        noteClass: "bg-info-bg",
+        noteIcon: "info",
+        noteIconClass: "text-info",
+        noteText: "<span class='font-body-semibold'>Catatan Pengaju:</span> Penyesuaian alokasi belanja alat tulis kantor ke belanja pemeliharaan jaringan internet sekolah pada Triwulan IV. Seluruh komponen telah memenuhi batas proporsi juknis.",
+        rows: [
+          {
+            kode: "5.1.02.01.01.0024",
+            akun: "Belanja Alat/Bahan untuk Kegiatan Kantor - ATK",
+            uraian: "Kertas HVS A4 80gr & Tinta Printer (TW IV)",
+            sebelum: "Rp 4.500.000",
+            sesudah: "Rp 3.000.000",
+            selisih: "- Rp 1.500.000",
+            selisihClass: "text-danger",
+            changed: true
+          },
+          {
+            kode: "5.1.02.02.01.0063",
+            akun: "Belanja Kawat/Faksimili/Internet/TV Berlangganan",
+            uraian: "Peningkatan Bandwidth Internet Sekolah (3 Bulan)",
+            sebelum: "Rp 2.400.000",
+            sesudah: "Rp 3.900.000",
+            selisih: "+ Rp 1.500.000",
+            selisihClass: "text-success",
+            changed: true
+          },
+          {
+            kode: "5.1.02.02.01.0013",
+            akun: "Belanja Jasa Tenaga Pendidikan (Honor)",
+            uraian: "Honor Guru Tidak Tetap (Tidak Berubah)",
+            sebelum: "Rp 12.000.000",
+            sesudah: "Rp 12.000.000",
+            selisih: "Rp 0",
+            selisihClass: "text-text-realized",
+            changed: false
+          }
+        ]
+      },
+      {
+        jenis: "KK Murni",
+        sumberDana: "BOSP Kinerja",
+        tahun: "2025",
+        pengaju: "Siti Aminah, S.Pd. (Bendahara)",
+        checkLabel: "⚠ 1 Peringatan",
+        checkClass: "bg-warning-bg text-warning",
+        netTotal: "Rp 22.500.000",
+        noteClass: "bg-warning-bg",
+        noteIcon: "warning",
+        noteIconClass: "text-warning",
+        noteText: "<span class='font-body-semibold'>Peringatan Pemeriksaan Otomatis:</span> Harga satuan pengadaan Chromebook melebihi standar referensi wilayah sebesar 4,2%. Mohon verifikasi kewajaran harga sebelum pengesahan.",
+        rows: [
+          {
+            kode: "5.2.02.10.01.0002",
+            akun: "Belanja Modal Peralatan Komputer",
+            uraian: "Pengadaan Chromebook Pembelajaran (3 Unit)",
+            sebelum: "Rp 0",
+            sesudah: "Rp 18.000.000",
+            selisih: "+ Rp 18.000.000",
+            selisihClass: "text-success",
+            changed: true
+          },
+          {
+            kode: "5.1.02.01.01.0052",
+            akun: "Belanja Makanan dan Minuman Rapat",
+            uraian: "Konsumsi Pelatihan Komunitas Belajar Guru",
+            sebelum: "Rp 0",
+            sesudah: "Rp 4.500.000",
+            selisih: "+ Rp 4.500.000",
+            selisihClass: "text-success",
+            changed: true
+          }
+        ]
+      },
+      {
+        jenis: "Hapus BKU",
+        sumberDana: "BOSP Reguler",
+        tahun: "2025",
+        pengaju: "Budi Santoso (Operator)",
+        checkLabel: "✓ Lolos Juknis",
+        checkClass: "bg-success-bg text-success",
+        netTotal: "- Rp 850.000",
+        noteClass: "bg-info-bg",
+        noteIcon: "info",
+        noteIconClass: "text-info",
+        noteText: "<span class='font-body-semibold'>Alasan Hapus BKU:</span> Kesalahan input tanggal transaksi pencairan tunai pada BKU Oktober 2025. Transaksi akan dicatat ulang sesuai tanggal rekening koran.",
+        rows: [
+          {
+            kode: "5.1.02.01.01.0030",
+            akun: "Belanja Bahan Kebersihan",
+            uraian: "Pembelian Cairan Disinfektan & Alat Pel (BKU #042)",
+            sebelum: "Rp 850.000",
+            sesudah: "Rp 0",
+            selisih: "- Rp 850.000",
+            selisihClass: "text-danger",
+            changed: true
+          }
+        ]
+      }
+    ];
+
+    const queueRows = document.querySelectorAll('.queue-row');
+    queueRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const idx = parseInt(row.dataset.id, 10);
+        selectSubmission(idx);
+      });
+    });
+
+    function selectSubmission(idx) {
+      const data = submissions[idx];
+      queueRows.forEach((r, i) => {
+        const indicator = r.querySelector('.row-indicator');
+        if (i === idx) {
+          r.classList.add('bg-surface-container-low');
+          r.classList.remove('hover:bg-neutral-bg');
+          indicator.className = 'row-indicator inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-container text-on-primary font-badge text-badge';
+          indicator.textContent = 'Dipilih';
+        } else {
+          r.classList.remove('bg-surface-container-low');
+          r.classList.add('hover:bg-neutral-bg');
+          indicator.className = 'row-indicator inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border text-on-surface-variant font-badge text-badge';
+          indicator.textContent = 'Lihat Detail';
+        }
+      });
+
+      document.getElementById('detail-jenis-badge').textContent = data.jenis;
+      const checkChip = document.getElementById('detail-check-chip');
+      checkChip.textContent = data.checkLabel;
+      checkChip.className = `inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-badge text-badge ${data.checkClass}`;
+
+      document.getElementById('detail-meta').innerHTML = `Sumber Dana: <strong class="text-text">${data.sumberDana}</strong> • Tahun: <strong class="text-text">${data.tahun}</strong> • Diajukan oleh: <strong class="text-text">${data.pengaju}</strong>`;
+      document.getElementById('detail-net-total').textContent = data.netTotal;
+
+      const noteBox = document.getElementById('detail-note-box');
+      noteBox.className = `mx-5 mt-4 p-3.5 rounded-xl flex items-start gap-3 ${data.noteClass}`;
+      noteBox.innerHTML = `<span class="material-symbols-outlined ${data.noteIconClass} text-[20px] shrink-0 mt-0.5">${data.noteIcon}</span><div class="font-body-md text-body-md text-on-surface">${data.noteText}</div>`;
+
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = data.rows.map(item => `
+        <tr class="${item.changed ? 'bg-highlight border-l-4 border-highlight-border' : ''}">
+          <td class="py-3 px-4 font-table-cell text-table-cell ${item.changed ? 'text-text' : 'text-text-realized'}">
+            <div class="font-body-semibold">${item.kode}</div>
+            <div class="font-caption text-caption ${item.changed ? 'text-on-surface-variant' : 'text-text-realized'}">${item.akun}</div>
+          </td>
+          <td class="py-3 px-4 font-table-cell text-table-cell ${item.changed ? 'text-text' : 'text-text-realized'}">${item.uraian}</td>
+          <td class="py-3 px-4 font-table-cell text-table-cell ${item.changed ? 'text-text' : 'text-text-realized'} text-right tabular-nums">${item.sebelum}</td>
+          <td class="py-3 px-4 font-table-cell text-table-cell ${item.changed ? 'text-text font-body-semibold' : 'text-text-realized'} text-right tabular-nums">${item.sesudah}</td>
+          <td class="py-3 px-4 font-body-semibold text-body-semibold ${item.selisihClass} text-right tabular-nums">${item.selisih}</td>
+        </tr>
+      `).join('');
+    }
+
+    let toastTimer;
+    function handleAction(actionName) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-message');
+      const jenis = document.getElementById('detail-jenis-badge').textContent;
+      msg.textContent = `Aksi "${actionName}" berhasil dicatat untuk pengajuan ${jenis}.`;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

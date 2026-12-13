@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Generator PBD Sekolah - 6. Unduh Dokumen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c4c5d7",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#b7c4ff",
+            "outline": "#747686",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#832700",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#cad3ff",
+            "on-primary-fixed": "#001551",
+            "secondary-fixed": "#dbe1ff",
+            "secondary": "#0051d5",
+            "surface-container": "#e5eeff",
+            "surface-tint": "#2151da",
+            "background": "#f8f9ff",
+            "tertiary": "#7f2500",
+            "on-background": "#0b1c30",
+            "on-primary-fixed-variant": "#0039b5",
+            "surface-container-highest": "#d3e4fe",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-secondary-container": "#fefcff",
+            "tertiary-container": "#a73400",
+            "on-tertiary-fixed": "#390c00",
+            "inverse-surface": "#213145",
+            "on-surface-variant": "#434655",
+            "primary-fixed": "#dce1ff",
+            "surface-variant": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#316bf3",
+            "tertiary-fixed": "#ffdbcf",
+            "primary": "#0037b0",
+            "on-tertiary-container": "#ffc9b7",
+            "primary-container": "#1d4ed8",
+            "inverse-primary": "#b7c4ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-30 border-b border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="max-w-7xl mx-auto px-6 w-full flex flex-col gap-4 pt-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-tight">Generator PBD Sekolah</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-primary-container">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SDN 01 Merdeka • Tahun Anggaran 2025</span>
+</div>
+</div>
+<nav aria-label="Wizard Steps" class="flex items-center gap-6 overflow-x-auto no-scrollbar">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+          1. Upload
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+          2. Identitas Sekolah
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+          3. Matriks RKJM (4 Tahun)
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+          4. RKT
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+          5. Kertas Kerja Pra-ARKAS
+        </a>
+<a aria-current="page" class="border-b-2 border-primary-container text-primary-container dark:border-inverse-primary dark:text-inverse-primary font-label-lg text-label-lg pb-3 transition-colors duration-200 whitespace-nowrap" href="#">
+          6. Unduh Dokumen
+        </a>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-6 py-10">
+<!-- Page Header -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Unduh Hasil Dokumen Perencanaan</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5">Pilih format dokumen yang siap dicetak atau diunggah ke ARKAS.</p>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-primary-container">info</span>
+<span class="font-body-sm text-body-sm">Semua data telah tersinkronisasi otomatis</span>
+</div>
+</div>
+<!-- 3-Column Grid of Export Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Dokumen RKJM (4 Tahun) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 flex flex-col justify-between transition-shadow duration-200 hover:shadow-md">
+<div>
+<!-- Letterhead Preview Thumbnail -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 mb-5 select-none">
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-3 shadow-sm">
+<div class="border-b-2 border-on-surface pb-2 mb-2.5 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant tracking-wide">PEMERINTAH KOTA BANDUNG</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">DINAS PENDIDIKAN</p>
+<p class="font-label-md text-label-md text-on-surface font-semibold">SDN 01 MERDEKA</p>
+</div>
+<div class="space-y-1.5">
+<div class="h-2 bg-surface-container-high rounded w-3/4 mx-auto"></div>
+<div class="h-1.5 bg-surface-container rounded w-full"></div>
+<div class="h-1.5 bg-surface-container rounded w-5/6"></div>
+<div class="grid grid-cols-4 gap-1 pt-1.5">
+<div class="h-3 bg-primary-fixed rounded"></div>
+<div class="h-3 bg-surface-container rounded"></div>
+<div class="h-3 bg-surface-container rounded"></div>
+<div class="h-3 bg-surface-container rounded"></div>
+</div>
+</div>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Dokumen RKJM (4 Tahun)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Rencana Kerja Jangka Menengah periode 2025–2028 lengkap dengan matriks program prioritas.</p>
+</div>
+<div class="mt-6 pt-5 border-t border-outline-variant flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Format File</span>
+<div class="flex items-center gap-2" data-chip-group="rkjm">
+<button class="format-chip px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-primary-container border border-primary-container transition-colors" data-format=".docx" type="button">
+                .docx
+              </button>
+<button class="format-chip px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors" data-format=".pdf" type="button">
+                .pdf
+              </button>
+</div>
+</div>
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors duration-200" onclick="triggerDownload('Dokumen RKJM (4 Tahun)', 'rkjm')" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Unduh RKJM</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Dokumen RKT (Tahunan) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 flex flex-col justify-between transition-shadow duration-200 hover:shadow-md">
+<div>
+<!-- Letterhead Preview Thumbnail -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 mb-5 select-none">
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-3 shadow-sm">
+<div class="border-b-2 border-on-surface pb-2 mb-2.5 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant tracking-wide">PEMERINTAH KOTA BANDUNG</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">DINAS PENDIDIKAN</p>
+<p class="font-label-md text-label-md text-on-surface font-semibold">SDN 01 MERDEKA</p>
+</div>
+<div class="space-y-1.5">
+<div class="h-2 bg-surface-container-high rounded w-2/3 mx-auto"></div>
+<div class="h-1.5 bg-surface-container rounded w-full"></div>
+<div class="h-1.5 bg-surface-container rounded w-4/5"></div>
+<div class="grid grid-cols-3 gap-1 pt-1.5">
+<div class="h-3 bg-primary-fixed rounded"></div>
+<div class="h-3 bg-surface-container rounded"></div>
+<div class="h-3 bg-surface-container rounded"></div>
+</div>
+</div>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Dokumen RKT (Tahunan)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Rencana Kerja Tahunan 2025 beserta rincian kegiatan, indikator capaian, dan penanggung jawab.</p>
+</div>
+<div class="mt-6 pt-5 border-t border-outline-variant flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Format File</span>
+<div class="flex items-center gap-2" data-chip-group="rkt">
+<button class="format-chip px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-primary-container border border-primary-container transition-colors" data-format=".docx" type="button">
+                .docx
+              </button>
+<button class="format-chip px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors" data-format=".pdf" type="button">
+                .pdf
+              </button>
+</div>
+</div>
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors duration-200" onclick="triggerDownload('Dokumen RKT (Tahunan)', 'rkt')" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Unduh RKT</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Kertas Kerja Pra-ARKAS -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 flex flex-col justify-between transition-shadow duration-200 hover:shadow-md">
+<div>
+<!-- Spreadsheet/Letterhead Preview Thumbnail -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 mb-5 select-none">
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-3 shadow-sm">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2 mb-2.5">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">PRA-ARKAS 2025</span>
+<span class="font-label-sm text-label-sm text-primary-container">BOS Reguler</span>
+</div>
+<div class="space-y-1">
+<div class="grid grid-cols-4 gap-1">
+<div class="h-2.5 bg-surface-container-high rounded"></div>
+<div class="h-2.5 bg-surface-container-high rounded col-span-2"></div>
+<div class="h-2.5 bg-primary-fixed rounded"></div>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="h-2 bg-surface-container rounded"></div>
+<div class="h-2 bg-surface-container rounded col-span-2"></div>
+<div class="h-2 bg-surface-container rounded"></div>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="h-2 bg-surface-container rounded"></div>
+<div class="h-2 bg-surface-container rounded col-span-2"></div>
+<div class="h-2 bg-surface-container rounded"></div>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="h-2 bg-surface-container rounded"></div>
+<div class="h-2 bg-surface-container rounded col-span-2"></div>
+<div class="h-2 bg-surface-container rounded"></div>
+</div>
+</div>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Kertas Kerja Pra-ARKAS</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Rekapitulasi kode rekening, rincian belanja, dan pagu anggaran siap salin ke aplikasi ARKAS.</p>
+</div>
+<div class="mt-6 pt-5 border-t border-outline-variant flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Format File</span>
+<div class="flex items-center gap-2" data-chip-group="arkas">
+<button class="format-chip px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-primary-container border border-primary-container transition-colors" data-format=".xlsx" type="button">
+                .xlsx
+              </button>
+<button class="format-chip px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors" data-format=".pdf" type="button">
+                .pdf
+              </button>
+</div>
+</div>
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors duration-200" onclick="triggerDownload('Kertas Kerja Pra-ARKAS', 'arkas')" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Unduh Pra-ARKAS</span>
+</button>
+</div>
+</article>
+</div>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 shadow-md" id="download-toast">
+<span class="material-symbols-outlined text-[20px] text-primary-container">check_circle</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface" id="toast-title">Mengunduh dokumen...</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="toast-subtitle">File siap disimpan ke perangkat Anda.</p>
+</div>
+</div>
+<script>
+    // Format chip selection logic
+    document.querySelectorAll('[data-chip-group]').forEach(group => {
+      const chips = group.querySelectorAll('.format-chip');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => {
+            c.classList.remove('bg-primary-fixed', 'text-primary-container', 'border-primary-container');
+            c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border-outline-variant');
+          });
+          chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border-outline-variant');
+          chip.classList.add('bg-primary-fixed', 'text-primary-container', 'border-primary-container');
+        });
+      });
+    });
+
+    // Toast notification on download click
+    let toastTimeout;
+    function triggerDownload(docName, groupKey) {
+      const group = document.querySelector(`[data-chip-group="${groupKey}"]`);
+      const activeChip = group.querySelector('.border-primary-container');
+      const format = activeChip ? activeChip.getAttribute('data-format') : '';
+
+      const toast = document.getElementById('download-toast');
+      const title = document.getElementById('toast-title');
+      const subtitle = document.getElementById('toast-subtitle');
+
+      title.textContent = `Mengunduh ${docName}`;
+      subtitle.textContent = `Format ${format} sedang diproses.`;
+
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

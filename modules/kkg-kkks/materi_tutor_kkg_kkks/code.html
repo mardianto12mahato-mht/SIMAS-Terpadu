@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Materi &amp; Tutor - Aplikasi Manajemen KKG dan KKKS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#444650",
+            "primary-container": "#0b2f6b",
+            "status-completed": "#16A34A",
+            "on-background": "#171c21",
+            "on-tertiary-fixed-variant": "#743411",
+            "tertiary-fixed": "#ffdbcc",
+            "primary": "#001a47",
+            "status-active": "#1E6FD9",
+            "surface-tint": "#415d9b",
+            "secondary-fixed-dim": "#acc7ff",
+            "outline": "#747781",
+            "text-secondary": "#6B7A90",
+            "secondary": "#005cbd",
+            "surface-container-high": "#e4e9ef",
+            "on-primary-fixed-variant": "#274581",
+            "secondary-fixed": "#d7e2ff",
+            "surface-variant": "#dee3e9",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#ecf1f7",
+            "surface-container": "#e9eef4",
+            "inverse-surface": "#2b3136",
+            "on-secondary-container": "#002b5f",
+            "on-tertiary-container": "#da845b",
+            "status-upcoming": "#D97706",
+            "inverse-primary": "#b0c6ff",
+            "background": "#f6faff",
+            "on-secondary-fixed-variant": "#004591",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#351000",
+            "on-primary-container": "#7d99db",
+            "on-surface": "#171c21",
+            "tertiary-container": "#592000",
+            "on-secondary-fixed": "#001a40",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d5dae0",
+            "tertiary-fixed-dim": "#ffb694",
+            "surface-container-highest": "#dee3e9",
+            "text-primary": "#1A2638",
+            "on-primary-fixed": "#001945",
+            "on-error": "#ffffff",
+            "tertiary": "#371100",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#4e92fe",
+            "primary-fixed-dim": "#b0c6ff",
+            "primary-fixed": "#d9e2ff",
+            "surface": "#f6faff",
+            "surface-container-low": "#eff4fa",
+            "surface-card": "#FFFFFF",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d1",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f6faff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 10px rgba(11, 47, 107, 0.08);
+    }
+    .card-shadow-hover:hover {
+      box-shadow: 0 8px 24px rgba(11, 47, 107, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-text-primary font-body-md antialiased min-h-screen">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[240px] flex flex-col justify-between p-space-md z-40 bg-gradient-to-b from-primary-container to-status-active shadow-md -translate-x-full lg:translate-x-0 transition-transform duration-300" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-on-primary/15 flex items-center justify-center shrink-0">
+<img alt="Logo Aplikasi Manajemen KKG dan KKKS" class="w-7 h-7 rounded-lg object-cover" data-alt="Minimalist institutional emblem logo for an Indonesian elementary education management platform, featuring an open book and geometric shield in crisp white and soft sky blue tones, flat vector corporate modern style on a deep navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8bOdsq0oGCzSQtR0OwZUB7ymzjmAKBMjJeguxG1Wdejq_k3u1bDmrK5HSgsLl8qxFI6wlUmZLZ1hXQEa5CkL5oXKFBiqbFDUfAjXZBrx0NaM0PV-OR3xCnZ-ZILlV1awTxbqce5tAvMWBAQYM2WJcEpCg_P88nM4YHCxfo5nX7QWr0OoGgjWbN2wdVR0xNJ71KQxZLhm54Ioj7ZscJUlVvmPIKw30Sz1nFgIjw09d"/>
+</div>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-primary truncate">KKG &amp; KKKS</h2>
+<p class="font-label-sm text-label-sm text-on-primary/75 truncate">Manajemen Gugus</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span>Kalender</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Data</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary font-bold bg-on-primary/15 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Materi &amp; Tutor</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Dokumentasi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Kepengurusan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Action -->
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="lg:ml-[240px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex items-center justify-between w-full px-space-md lg:px-margin py-space-md bg-surface-card shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-text-primary font-bold tracking-tight truncate">Aplikasi Manajemen KKG dan KKKS</h1>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-status-active"></span>
+</button>
+<button aria-label="Pesan" class="p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[22px]">mail</span>
+</button>
+<div class="h-6 w-px bg-surface-variant mx-1 hidden sm:block"></div>
+<button class="flex items-center gap-2.5 p-1 pr-2 rounded-full hover:bg-surface-container transition-colors" type="button">
+<img alt="Foto Profil Pengguna" class="w-9 h-9 rounded-full object-cover" data-alt="Professional headshot portrait of an Indonesian elementary school principal in smart formal batik attire, warm confident smile, soft studio lighting, clean neutral light-gray background, corporate modern photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo8ppMTVezQVa4imhPYtHvv4-0JzIwqLpQgZx-82xFvvFPgNEaoDyWUEsA9Fj8BTv6eeIThQZ5DOTlTnJjtB4F2ZtC1U2QAEMUC5lvspgcDm5zJss_tzlrUY9nLOA6rQnnnYKvl-793hrciB548VIdiQMqtCgRqqRopuR7QxdKruL0_22UuK2gSfZoDCKh9hien5i3shkmb7j_ZVy4BZdIRFAVAJtG699kCC_SbJXC"/>
+<div class="hidden md:block text-left">
+<p class="font-title-md text-title-md text-text-primary leading-tight">Budi Santoso, M.Pd</p>
+<p class="font-label-sm text-label-sm text-text-secondary">Ketua Gugus II</p>
+</div>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-space-md lg:p-margin max-w-7xl w-full mx-auto space-y-space-lg">
+<!-- Page Header & Tab Switcher -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md mb-2">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+            Pusat Pembelajaran Gugus
+          </span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary">Materi &amp; Tutor</h2>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Akses modul pelatihan resmi KKG/KKKS dan profil narasumber ahli di lingkungan gugus.</p>
+</div>
+<!-- Tab Navigation -->
+<div aria-label="Kategori Materi dan Tutor" class="inline-flex p-1 rounded-xl bg-surface-card card-shadow self-start md:self-auto" role="tablist">
+<button aria-selected="true" class="flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md bg-status-active text-on-primary transition-all duration-200" id="tab-materi" onclick="switchTab('materi')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Daftar Materi</span>
+</button>
+<button aria-selected="false" class="flex items-center gap-2 px-4 py-2 rounded-lg font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all duration-200" id="tab-tutor" onclick="switchTab('tutor')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">co_present</span>
+<span>Profil Tutor</span>
+</button>
+</div>
+</div>
+<!-- SECTION 1: Daftar Materi -->
+<section aria-labelledby="tab-materi" class="space-y-space-md" id="section-materi">
+<!-- Filter & Search Bar -->
+<div class="bg-surface-card rounded-[14px] p-space-md card-shadow flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-[10px] border border-outline-variant bg-surface-card font-body-md text-body-md text-text-primary placeholder:text-text-secondary focus:border-status-active focus:ring-1 focus:ring-status-active outline-none" id="search-materi" oninput="filterMateri()" placeholder="Cari judul materi atau topik..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="forum-filter-btn px-3.5 py-2 rounded-[10px] font-label-md text-label-md bg-status-active/10 text-status-active transition-colors" onclick="filterForum('ALL', this)" type="button">Semua</button>
+<button class="forum-filter-btn px-3.5 py-2 rounded-[10px] font-label-md text-label-md bg-surface-container text-text-secondary hover:text-text-primary transition-colors" onclick="filterForum('KKG', this)" type="button">KKG</button>
+<button class="forum-filter-btn px-3.5 py-2 rounded-[10px] font-label-md text-label-md bg-surface-container text-text-secondary hover:text-text-primary transition-colors" onclick="filterForum('KKKS', this)" type="button">KKKS</button>
+</div>
+</div>
+<!-- Materi Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter" id="materi-grid">
+<!-- Card 1 -->
+<article class="materi-card bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between" data-forum="KKG">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">KKG</span>
+<span class="font-body-sm text-body-sm text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                  12 Okt 2024
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-text-primary mb-2">Implementasi Kurikulum Merdeka Fase A &amp; B</h3>
+<p class="font-body-md text-body-md text-text-secondary line-clamp-3">Panduan praktis penyusunan Modul Ajar berdiferensiasi serta asesmen formatif untuk guru kelas rendah sekolah dasar.</p>
+</div>
+<div class="mt-5 pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+<span class="font-label-sm text-label-sm text-text-secondary">PDF &amp; Slide • 14 MB</span>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-status-active text-on-primary font-label-md text-label-md hover:bg-secondary transition-colors active:scale-98" href="https://drive.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Buka di Google Drive</span>
+</a>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="materi-card bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between" data-forum="KKKS">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-status-upcoming/10 text-status-upcoming font-label-md text-label-md">KKKS</span>
+<span class="font-body-sm text-body-sm text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                  08 Okt 2024
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-text-primary mb-2">Manajemen RKAS &amp; Pelaporan Dana BOS 2024</h3>
+<p class="font-body-md text-body-md text-text-secondary line-clamp-3">Strategi perencanaan anggaran berbasis rapor pendidikan serta tata kelola pelaporan ARKAS yang akuntabel bagi kepala sekolah.</p>
+</div>
+<div class="mt-5 pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+<span class="font-label-sm text-label-sm text-text-secondary">Template &amp; PDF • 8.5 MB</span>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-status-active text-on-primary font-label-md text-label-md hover:bg-secondary transition-colors active:scale-98" href="https://drive.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Buka di Google Drive</span>
+</a>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="materi-card bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between" data-forum="KKG">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">KKG</span>
+<span class="font-body-sm text-body-sm text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                  02 Okt 2024
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-text-primary mb-2">Pemanfaatan AI &amp; Media Interaktif di Kelas</h3>
+<p class="font-body-md text-body-md text-text-secondary line-clamp-3">Workshop pembuatan kuis interaktif dan media visual pembelajaran menggunakan perangkat digital gratis untuk meningkatkan partisipasi siswa.</p>
+</div>
+<div class="mt-5 pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+<span class="font-label-sm text-label-sm text-text-secondary">Video &amp; Modul • 42 MB</span>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-status-active text-on-primary font-label-md text-label-md hover:bg-secondary transition-colors active:scale-98" href="https://drive.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Buka di Google Drive</span>
+</a>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="materi-card bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between" data-forum="KKKS">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-status-upcoming/10 text-status-upcoming font-label-md text-label-md">KKKS</span>
+<span class="font-body-sm text-body-sm text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                  25 Sep 2024
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-text-primary mb-2">Supervisi Akademik &amp; Coaching Guru</h3>
+<p class="font-body-md text-body-md text-text-secondary line-clamp-3">Pendekatan coaching alur TIRTA dalam pelaksanaan supervisi kelas untuk mendorong refleksi dan peningkatan kompetensi pendidik.</p>
+</div>
+<div class="mt-5 pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+<span class="font-label-sm text-label-sm text-text-secondary">Instrumen &amp; PDF • 6.2 MB</span>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-status-active text-on-primary font-label-md text-label-md hover:bg-secondary transition-colors active:scale-98" href="https://drive.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Buka di Google Drive</span>
+</a>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="materi-card bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between" data-forum="KKG">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">KKG</span>
+<span class="font-body-sm text-body-sm text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                  18 Sep 2024
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-text-primary mb-2">Penguatan Literasi &amp; Numerasi Kelas Tinggi</h3>
+<p class="font-body-md text-body-md text-text-secondary line-clamp-3">Kumpulan soal HOTS kontekstual dan strategi pembiasaan membaca 15 menit sebelum pelajaran untuk persiapan ANBK.</p>
+</div>
+<div class="mt-5 pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+<span class="font-label-sm text-label-sm text-text-secondary">Bank Soal • 11 MB</span>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-status-active text-on-primary font-label-md text-label-md hover:bg-secondary transition-colors active:scale-98" href="https://drive.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Buka di Google Drive</span>
+</a>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="materi-card bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between" data-forum="KKKS">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-status-upcoming/10 text-status-upcoming font-label-md text-label-md">KKKS</span>
+<span class="font-body-sm text-body-sm text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                  10 Sep 2024
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-text-primary mb-2">Pencegahan Perundungan &amp; Sekolah Ramah Anak</h3>
+<p class="font-body-md text-body-md text-text-secondary line-clamp-3">Panduan pembentukan Tim Pencegahan dan Penanganan Kekerasan (TPPK) di satuan pendidikan dasar sesuai Permendikbudristek.</p>
+</div>
+<div class="mt-5 pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+<span class="font-label-sm text-label-sm text-text-secondary">Regulasi &amp; SOP • 5.4 MB</span>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-status-active text-on-primary font-label-md text-label-md hover:bg-secondary transition-colors active:scale-98" href="https://drive.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Buka di Google Drive</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- SECTION 2: Profil Tutor -->
+<section aria-labelledby="tab-tutor" class="hidden space-y-space-md" id="section-tutor">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Tutor Card 1 -->
+<article class="bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col gap-5">
+<div class="flex items-start gap-4">
+<img alt="Foto Profil Dr. Siti Aminah, M.Pd" class="w-16 h-16 rounded-2xl object-cover shrink-0" data-alt="Professional portrait of an Indonesian female education expert wearing glasses and a navy blazer over a white blouse, warm approachable expression, soft natural office lighting, clean light-gray background, corporate modern photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7IZPZhwEjN3USH6_TbAkzoOcoUSNJOzTXghK-W2fvIpylJ9HWVQC04vZnMw6XKiePyCim6NGQAz-7AYlF3GUMt27oweCtmOWT0EniTa7XnHd_AVfT4t3COa48GyW8rFKzfDU38P-y68dyJgEGc6-BNeWBuA3UVZyIQiUjV1C4Thh2Y2M-cv2aRmkuyGka2C8AhRIlJr_iZWbphreYzgo0NXyf-r5Z-rBauDlKplMO"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-text-primary truncate">Dr. Siti Aminah, M.Pd</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-completed/10 text-status-completed font-label-sm text-label-sm shrink-0">Narasumber</span>
+</div>
+<p class="font-body-md text-body-md text-status-active font-medium mt-0.5">Kurikulum Merdeka &amp; Asesmen</p>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-text-secondary font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+                    BBGP Provinsi Jawa Barat
+                  </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+                    siti.aminah@bbgp.id
+                  </span>
+</div>
+</div>
+</div>
+<!-- Compact History List -->
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<h4 class="font-label-md text-label-md text-text-primary mb-2.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-active">history</span>
+                Riwayat Sesi Mengajar
+              </h4>
+<ul class="space-y-2">
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-text-primary truncate">Implementasi Kurikulum Merdeka Fase A &amp; B</span>
+<span class="text-text-secondary shrink-0">12 Okt 2024</span>
+</li>
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-text-primary truncate">Penyusunan Modul Projek P5 SD</span>
+<span class="text-text-secondary shrink-0">24 Agu 2024</span>
+</li>
+</ul>
+</div>
+</article>
+<!-- Tutor Card 2 -->
+<article class="bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col gap-5">
+<div class="flex items-start gap-4">
+<img alt="Foto Profil Drs. Hendra Wijaya, M.M" class="w-16 h-16 rounded-2xl object-cover shrink-0" data-alt="Professional headshot of an Indonesian male school supervisor in his 40s wearing a crisp light blue batik shirt, friendly confident expression, soft studio lighting, clean neutral light-gray background, corporate modern photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfX8yVJko9tVpFBsWAXu-uMCZoPCkNVjpTw_DtlFdrHuhcninvfqnXzeAP5VTWztKkqzZSLO8HwI5HQBD29Fy6uoa6qHfBljALxeY1Owio7Cyxj_EyIPEkpwgaXsfFhZzCeXASg4Zlwhk9dImqNdXLiBGTgVLYih5_0lJas90s5k280qZb-gjiraXFctV7cP7hdKcAwucQiuiPLbda5OGBzXfKT35SdKeqk6ju796W"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-text-primary truncate">Drs. Hendra Wijaya, M.M</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-sm text-label-sm shrink-0">Pengawas</span>
+</div>
+<p class="font-body-md text-body-md text-status-active font-medium mt-0.5">Manajemen Sekolah &amp; RKAS</p>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-text-secondary font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+                    Dinas Pendidikan Kab.
+                  </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span>
+                    0812-3456-7890
+                  </span>
+</div>
+</div>
+</div>
+<!-- Compact History List -->
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<h4 class="font-label-md text-label-md text-text-primary mb-2.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-active">history</span>
+                Riwayat Sesi Mengajar
+              </h4>
+<ul class="space-y-2">
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-text-primary truncate">Manajemen RKAS &amp; Pelaporan Dana BOS 2024</span>
+<span class="text-text-secondary shrink-0">08 Okt 2024</span>
+</li>
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-text-primary truncate">Supervisi Akademik &amp; Coaching Guru</span>
+<span class="text-text-secondary shrink-0">25 Sep 2024</span>
+</li>
+</ul>
+</div>
+</article>
+<!-- Tutor Card 3 -->
+<article class="bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col gap-5">
+<div class="flex items-start gap-4">
+<img alt="Foto Profil Rizky Pratama, S.Pd., Gr." class="w-16 h-16 rounded-2xl object-cover shrink-0" data-alt="Professional portrait of a young Indonesian male educator and edtech trainer wearing a modern dark navy polo shirt, enthusiastic smile, bright modern office background, soft natural lighting, corporate modern photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwfWv72x0d8WZIPvgSvtGUtOBJtvW-ZMlz6aLXkeyrZDwBE5VMcQnqF7B7xkE-OdN2V2iV1nppJiK0vQxqy6vKJDgkc3IdjhJRiNSjF7XuKaTYSDXROVbrD56_az_cnWWyHRX-H0D5kYejK-LVx90KC4zQtAfMvKXGRoLYW-usaRbfm3p75GqwbhMTx4pjw0N11S4U2EiRlgSOan10lMZhO2lIiuw6mGN2pqNGQHOt"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-text-primary truncate">Rizky Pratama, S.Pd., Gr.</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-completed/10 text-status-completed font-label-sm text-label-sm shrink-0">Guru Penggerak</span>
+</div>
+<p class="font-body-md text-body-md text-status-active font-medium mt-0.5">Teknologi Pendidikan &amp; Media AI</p>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-text-secondary font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+                    SDN Harapan Bangsa 01
+                  </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+                    rizky.pratama@guru.sd.id
+                  </span>
+</div>
+</div>
+</div>
+<!-- Compact History List -->
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<h4 class="font-label-md text-label-md text-text-primary mb-2.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-active">history</span>
+                Riwayat Sesi Mengajar
+              </h4>
+<ul class="space-y-2">
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-text-primary truncate">Pemanfaatan AI &amp; Media Interaktif di Kelas</span>
+<span class="text-text-secondary shrink-0">02 Okt 2024</span>
+</li>
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-text-primary truncate">Optimalisasi Platform Merdeka Mengajar</span>
+<span class="text-text-secondary shrink-0">14 Agu 2024</span>
+</li>
+</ul>
+</div>
+</article>
+<!-- Tutor Card 4 -->
+<article class="bg-surface-card rounded-[14px] p-space-lg card-shadow card-shadow-hover transition-all duration-200 flex flex-col gap-5">
+<div class="flex items-start gap-4">
+<img alt="Foto Profil Ratna Dewi, M.Pd" class="w-16 h-16 rounded-2xl object-cover shrink-0" data-alt="Professional portrait of an Indonesian female elementary school principal in her 30s wearing a soft blue hijab and formal blazer, kind composed smile, bright clean studio lighting, light-gray background, corporate modern photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM9Lh7jVwM41vcVBH4JTy1GoSGZRb2hDuG7_6ExPeUcdxtWMl4XcpTUX97QsNQ1d2E6_xsC_7VJ6iee2LI8FWlKtg6tE11bFKQGzjRC4RbZ7OIFtnUS0px-9nkK9M3IJqNkgMvy81PeGwzXOShOYsHBz8Gkdhb0FjIOB11883g-u2dcEBhXlyirJ-zniLPUSs1FczrUsurvGa0cALsL8c0XyswKCU6aWxMGLtdtuib"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-title-lg text-title-lg text-text-primary truncate">Ratna Dewi, M.Pd</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-upcoming/10 text-status-upcoming font-label-sm text-label-sm shrink-0">Kepala Sekolah</span>
+</div>
+<p class="font-body-md text-body-md text-status-active font-medium mt-0.5">Literasi, Numerasi &amp; Sekolah Ramah Anak</p>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-text-secondary font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+                    SDN Merdeka Selatan 03
+                  </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span>
+                    0813-9876-5432
+                  </span>
+</div>
+</div>
+</div>
+<!-- Compact History List -->
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<h4 class="font-label-md text-label-md text-text-primary mb-2.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-active">history</span>
+                Riwayat Sesi Mengajar
+              </h4>
+<ul class="space-y-2">
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-text-primary truncate">Penguatan Literasi &amp; Numerasi Kelas Tinggi</span>
+<span class="text-text-secondary shrink-0">18 Sep 2024</span>
+</li>
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-text-primary truncate">Pencegahan Perundungan &amp; Sekolah Ramah Anak</span>
+<span class="text-text-secondary shrink-0">10 Sep 2024</span>
+</li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function switchTab(tab) {
+      const btnMateri = document.getElementById('tab-materi');
+      const btnTutor = document.getElementById('tab-tutor');
+      const secMateri = document.getElementById('section-materi');
+      const secTutor = document.getElementById('section-tutor');
+
+      if (tab === 'materi') {
+        btnMateri.classList.add('bg-status-active', 'text-on-primary');
+        btnMateri.classList.remove('text-text-secondary', 'hover:text-text-primary');
+        btnMateri.setAttribute('aria-selected', 'true');
+
+        btnTutor.classList.remove('bg-status-active', 'text-on-primary');
+        btnTutor.classList.add('text-text-secondary', 'hover:text-text-primary');
+        btnTutor.setAttribute('aria-selected', 'false');
+
+        secMateri.classList.remove('hidden');
+        secTutor.classList.add('hidden');
+      } else {
+        btnTutor.classList.add('bg-status-active', 'text-on-primary');
+        btnTutor.classList.remove('text-text-secondary', 'hover:text-text-primary');
+        btnTutor.setAttribute('aria-selected', 'true');
+
+        btnMateri.classList.remove('bg-status-active', 'text-on-primary');
+        btnMateri.classList.add('text-text-secondary', 'hover:text-text-primary');
+        btnMateri.setAttribute('aria-selected', 'false');
+
+        secTutor.classList.remove('hidden');
+        secMateri.classList.add('hidden');
+      }
+    }
+
+    let currentForum = 'ALL';
+
+    function filterForum(forum, btn) {
+      currentForum = forum;
+      document.querySelectorAll('.forum-filter-btn').forEach(el => {
+        el.classList.remove('bg-status-active/10', 'text-status-active');
+        el.classList.add('bg-surface-container', 'text-text-secondary');
+      });
+      btn.classList.add('bg-status-active/10', 'text-status-active');
+      btn.classList.remove('bg-surface-container', 'text-text-secondary');
+      filterMateri();
+    }
+
+    function filterMateri() {
+      const query = document.getElementById('search-materi').value.toLowerCase();
+      document.querySelectorAll('.materi-card').forEach(card => {
+        const forum = card.getAttribute('data-forum');
+        const text = card.innerText.toLowerCase();
+        const matchesForum = currentForum === 'ALL' || forum === currentForum;
+        const matchesQuery = text.includes(query);
+        card.classList.toggle('hidden', !(matchesForum && matchesQuery));
+      });
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

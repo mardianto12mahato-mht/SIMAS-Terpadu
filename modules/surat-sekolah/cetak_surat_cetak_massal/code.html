@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cetak Surat Terbit - Template Surat Sekolah v2.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#59658d",
+            "on-error-container": "#93000a",
+            "on-background": "#151c27",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "dark-border": "#334155",
+            "on-tertiary-fixed-variant": "#3a456c",
+            "surface-container": "#e7eefe",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#424654",
+            "surface-tint": "#0d56ce",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004a76",
+            "on-tertiary-container": "#dfe4ff",
+            "tertiary": "#414d74",
+            "inverse-surface": "#2a313d",
+            "secondary-fixed-dim": "#96ccff",
+            "surface-variant": "#dce2f3",
+            "on-surface": "#151c27",
+            "on-tertiary-fixed": "#0c193e",
+            "dark-card": "#1E293B",
+            "on-secondary-fixed": "#001d32",
+            "surat-masuk": "#F7A21B",
+            "on-secondary-container": "#004167",
+            "outline-variant": "#c3c6d6",
+            "secondary-fixed": "#cee5ff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-canvas": "#F4F6FB",
+            "dark-canvas": "#0F172A",
+            "tertiary-fixed-dim": "#b9c5f3",
+            "primary": "#0047b0",
+            "template-info": "#1CC4EE",
+            "penting-dibatalkan": "#F05A3C",
+            "surface-container-high": "#e2e8f8",
+            "sidebar-text": "#A7B1CC",
+            "tertiary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#001847",
+            "primary-fixed-dim": "#b2c5ff",
+            "outline": "#737785",
+            "on-primary-container": "#dee4ff",
+            "inverse-on-surface": "#ebf1ff",
+            "terbit-success": "#22B07D",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1f5fd6",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "surface-border": "#E6EAF2",
+            "on-primary-fixed-variant": "#0040a0",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d3daea",
+            "on-error": "#ffffff",
+            "secondary": "#00639a",
+            "surface-container-highest": "#dce2f3",
+            "secondary-container": "#46afff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Poppins"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Poppins"],
+            "headline-lg-mobile": ["Poppins"],
+            "headline-md": ["Poppins"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen">
+<!-- SideNavBar (Desktop & Tablet) -->
+<aside class="hidden lg:flex flex-col w-64 h-screen sticky top-0 bg-on-tertiary-fixed dark:bg-dark-canvas border-r border-surface-border dark:border-dark-border shadow-sm dark:shadow-none px-4 py-6 shrink-0 z-30">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+<img alt="Logo Sekolah" class="w-full h-full object-cover" data-alt="A clean, modern Indonesian school emblem logo featuring an open book, a bright torch, and subtle geometric shield lines in crisp white and royal blue, set against a deep navy background in a minimalist corporate vector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOsb5E1PuZwVkcdx_gf_yYrTMbkQUjrBx82oelC9LDYNv6DIHmf37MM7NkMvJlhahqE7BYM6mhpcQs4ig46wFQrUQgSIgLCouqdyFk6i_zjHW5kYOYOMfXKIzljurGS4nriLOeH9xDH-DqYJRr6ybG4Pv9Lfiu9Abbh-WQDbpd4y8k5nqmF4YrK_cEzBY4FzbkFV7NFVQVTW0x-b7NuHHmXmqZcroeZtZszxnmJCXX"/>
+</div>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-primary dark:text-inverse-on-surface truncate font-bold tracking-tight">Surat Sekolah</div>
+<div class="text-label-sm font-label-sm text-sidebar-text">v2.0 Admin</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto no-scrollbar space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_document</span>
+<span>Buat Surat</span>
+</a>
+<!-- Active Item: Cetak Surat -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-primary-container text-on-primary dark:text-inverse-primary font-bold shadow-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">print</span>
+<span>Cetak Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Grafik Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span>Data Referensi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Kelola Template</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 bg-surface-container-lowest dark:bg-dark-card shadow-sm dark:shadow-none flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-4 min-w-0">
+<!-- Mobile Menu Button -->
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="hidden sm:inline-block text-title-md font-title-md text-on-surface dark:text-inverse-on-surface font-bold tracking-tight truncate">
+            Template Surat Sekolah v2.0
+          </span>
+<!-- Search Bar on Left -->
+<div class="hidden md:flex items-center relative w-72 ml-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 rounded-lg border border-surface-border bg-surface-canvas text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" placeholder="Cari cepat menu atau surat..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<button class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150 shadow-sm" type="button">
+<span>+ Buat Surat</span>
+</button>
+<button aria-label="Notifikasi" class="p-2 rounded-lg text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-card hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-penting-dibatalkan"></span>
+</button>
+<button aria-label="Mode Gelap" class="p-2 rounded-lg text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-card hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">dark_mode</span>
+</button>
+<div class="w-9 h-9 rounded-full overflow-hidden border border-surface-border shrink-0">
+<img alt="Admin TU" class="w-full h-full object-cover" data-alt="A friendly, professional portrait of an Indonesian school administration staff member wearing neat formal batik attire in a bright, modern office setting with soft natural lighting, matching a clean corporate blue and white UI palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwSBlwWgkJzWs4NZnt7Fn6h-eiFxnUtlY1xAMQZz23TlBtWPfg895HP2F9D0rh42KqZo_Y_zxA4qgVFGB883nMl6PYML3VM91kT-Uo_xFhuRAl9SRmZ0qwPdoCC4g5MZYNmt0xxueZ479RcKpoQmiQ0VIxu_vM_PfYX4qI5P-kAHOkW7y-Laxq9rr1keMJ5x880x341cw3jtvVVoamiOVaQ5efkuwvkGKfLRh4UsR1"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 pb-28 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="text-headline-md font-headline-md text-on-surface">Cetak Surat Terbit</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-primary text-label-md font-label-md border border-primary-fixed">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span>Ukuran Kertas: F4 (215 × 330 mm)</span>
+</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Pilih hingga 20 surat berstatus Terbit untuk dicetak sekaligus dalam satu dokumen PDF.</p>
+</div>
+</div>
+<!-- Search & Filter Bar -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-border p-4 shadow-sm space-y-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" id="tableSearch" placeholder="Cari nomor surat, perihal, atau tujuan..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+<button class="filter-chip px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary whitespace-nowrap transition-colors duration-150" type="button">
+                Semua Jenis
+              </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-canvas text-on-surface-variant border border-surface-border hover:bg-surface-container-low hover:text-primary whitespace-nowrap transition-colors duration-150" type="button">
+                Bulan Desember
+              </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-canvas text-on-surface-variant border border-surface-border hover:bg-surface-container-low hover:text-primary whitespace-nowrap transition-colors duration-150" type="button">
+                Kesiswaan
+              </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-canvas text-on-surface-variant border border-surface-border hover:bg-surface-container-low hover:text-primary whitespace-nowrap transition-colors duration-150" type="button">
+                PTK
+              </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-canvas text-on-surface-variant border border-surface-border hover:bg-surface-container-low hover:text-primary whitespace-nowrap transition-colors duration-150" type="button">
+                Umum
+              </button>
+</div>
+</div>
+</div>
+<!-- White Card Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-border shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-border bg-surface-canvas/60">
+<th class="py-3.5 px-4 w-12">
+<input aria-label="Pilih semua surat" class="w-4 h-4 rounded border-surface-border text-primary-container focus:ring-primary-container cursor-pointer" id="selectAllCheckbox" type="checkbox"/>
+</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Nomor Surat</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant">Perihal</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant">Tujuan</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Jenis</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Tanggal Terbit</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant text-right whitespace-nowrap">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-border">
+<!-- Row 1 (Checked) -->
+<tr class="letter-row bg-surface-container-low/80 hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4">
+<input checked="" class="row-checkbox w-4 h-4 rounded border-surface-border text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 text-label-lg font-label-lg text-on-surface whitespace-nowrap">400.3.5/SMPN1/XII/039/2026</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface font-medium">Undangan Rapat Wali Murid Kelas IX</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant">Orang Tua / Wali Siswa Kelas IX</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-primary-fixed text-primary">Kesiswaan</span>
+</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">18 Des 2026</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Lihat PDF</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak Satuan</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Checked) -->
+<tr class="letter-row bg-surface-container-low/80 hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4">
+<input checked="" class="row-checkbox w-4 h-4 rounded border-surface-border text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 text-label-lg font-label-lg text-on-surface whitespace-nowrap">400.3.5/SMPN1/XII/038/2026</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface font-medium">Surat Tugas Pendampingan Olimpiade Sains</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant">Drs. Hendra Wijaya, M.Pd.</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-secondary-fixed text-secondary">PTK</span>
+</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">17 Des 2026</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Lihat PDF</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak Satuan</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 (Checked) -->
+<tr class="letter-row bg-surface-container-low/80 hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4">
+<input checked="" class="row-checkbox w-4 h-4 rounded border-surface-border text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 text-label-lg font-label-lg text-on-surface whitespace-nowrap">400.3.5/SMPN1/XII/037/2026</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface font-medium">Pemberitahuan Libur Semester Ganjil 2026</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant">Seluruh Guru, Staf &amp; Wali Murid</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-tertiary-fixed text-tertiary">Umum</span>
+</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">16 Des 2026</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Lihat PDF</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak Satuan</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 (Checked) -->
+<tr class="letter-row bg-surface-container-low/80 hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4">
+<input checked="" class="row-checkbox w-4 h-4 rounded border-surface-border text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 text-label-lg font-label-lg text-on-surface whitespace-nowrap">400.3.5/SMPN1/XII/036/2026</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface font-medium">Surat Keterangan Siswa Aktif (An. Nadia Putri)</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant">Dinas Pendidikan Kota</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-primary-fixed text-primary">Kesiswaan</span>
+</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">15 Des 2026</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Lihat PDF</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak Satuan</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 (Checked) -->
+<tr class="letter-row bg-surface-container-low/80 hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4">
+<input checked="" class="row-checkbox w-4 h-4 rounded border-surface-border text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 text-label-lg font-label-lg text-on-surface whitespace-nowrap">400.3.5/SMPN1/XII/035/2026</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface font-medium">Permohonan Izin Kegiatan Persami Pramuka</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant">Kwarran Kecamatan Setempat</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-primary-fixed text-primary">Kesiswaan</span>
+</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">14 Des 2026</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Lihat PDF</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak Satuan</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 (Unchecked) -->
+<tr class="letter-row hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="py-3.5 px-4">
+<input class="row-checkbox w-4 h-4 rounded border-surface-border text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 text-label-lg font-label-lg text-on-surface whitespace-nowrap">400.3.5/SMPN1/XII/034/2026</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface font-medium">SK Pembagian Tugas Mengajar Semester Genap</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant">Dewan Guru SMPN 1</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-secondary-fixed text-secondary">PTK</span>
+</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">12 Des 2026</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Lihat PDF</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak Satuan</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7 (Unchecked) -->
+<tr class="letter-row hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="py-3.5 px-4">
+<input class="row-checkbox w-4 h-4 rounded border-surface-border text-primary-container focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4 text-label-lg font-label-lg text-on-surface whitespace-nowrap">400.3.5/SMPN1/XII/033/2026</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface font-medium">Berita Acara Serah Terima Inventaris Lab IPA</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant">Wakil Kepala Bidang Sarpras</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-tertiary-fixed text-tertiary">Umum</span>
+</td>
+<td class="py-3.5 px-4 text-body-md font-body-md text-on-surface-variant whitespace-nowrap">10 Des 2026</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Lihat PDF</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak Satuan</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="sticky bottom-4 z-30 mx-6 mb-4 bg-surface-container-lowest border border-surface-border rounded-xl shadow-lg px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all duration-150" id="batchActionBar">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-lg font-label-lg text-on-surface" id="selectedCountText">5 surat dipilih (maks. 20)</span>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="px-4 py-2 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" id="cancelSelectBtn" type="button">
+            Batal Pilih
+          </button>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150 shadow-sm" id="batchPrintBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span id="batchPrintText">Cetak 5 Surat</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+      const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+      const selectedCountText = document.getElementById('selectedCountText');
+      const batchPrintText = document.getElementById('batchPrintText');
+      const batchPrintBtn = document.getElementById('batchPrintBtn');
+      const cancelSelectBtn = document.getElementById('cancelSelectBtn');
+
+      function updateBatchBar() {
+        const checkedBoxes = Array.from(rowCheckboxes).filter(cb => cb.checked);
+        const count = checkedBoxes.length;
+        selectedCountText.textContent = `${count} surat dipilih (maks. 20)`;
+        batchPrintText.textContent = `Cetak ${count} Surat`;
+        batchPrintBtn.disabled = count === 0;
+        if (count === 0) {
+          batchPrintBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          batchPrintBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+        selectAllCheckbox.checked = count === rowCheckboxes.length && rowCheckboxes.length > 0;
+        selectAllCheckbox.indeterminate = count > 0 && count < rowCheckboxes.length;
+      }
+
+      rowCheckboxes.forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const row = e.target.closest('.letter-row');
+          if (e.target.checked) {
+            row.classList.add('bg-surface-container-low/80');
+          } else {
+            row.classList.remove('bg-surface-container-low/80');
+          }
+          updateBatchBar();
+        });
+      });
+
+      selectAllCheckbox.addEventListener('change', (e) => {
+        rowCheckboxes.forEach(cb => {
+          cb.checked = e.target.checked;
+          const row = cb.closest('.letter-row');
+          if (e.target.checked) {
+            row.classList.add('bg-surface-container-low/80');
+          } else {
+            row.classList.remove('bg-surface-container-low/80');
+          }
+        });
+        updateBatchBar();
+      });
+
+      cancelSelectBtn.addEventListener('click', () => {
+        rowCheckboxes.forEach(cb => {
+          cb.checked = false;
+          cb.closest('.letter-row').classList.remove('bg-surface-container-low/80');
+        });
+        updateBatchBar();
+      });
+    });
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

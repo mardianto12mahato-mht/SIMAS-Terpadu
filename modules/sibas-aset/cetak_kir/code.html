@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cetak KIR - SIBAS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#74777f",
+            "on-secondary-fixed": "#291800",
+            "tertiary": "#341f00",
+            "surface-dim": "#cbdbf5",
+            "status-rusak-ringan-bg": "#FEF9C3",
+            "tertiary-container": "#503300",
+            "surface-container-highest": "#d3e4fe",
+            "tertiary-fixed-dim": "#edbf7f",
+            "surface-variant": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "tertiary-fixed": "#ffddb2",
+            "surface-container-high": "#dce9ff",
+            "inverse-surface": "#213145",
+            "surface": "#f8f9ff",
+            "border-subtle": "#E2E8F0",
+            "on-surface": "#0b1c30",
+            "on-surface-variant": "#43474e",
+            "primary": "#022448",
+            "secondary-container": "#feae2c",
+            "primary-fixed": "#d5e3ff",
+            "secondary": "#835500",
+            "secondary-fixed-dim": "#ffb955",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#c69b5f",
+            "on-tertiary": "#ffffff",
+            "status-rusak-berat-text": "#991B1B",
+            "status-rusak-ringan-text": "#854D0E",
+            "primary-container": "#1e3a5f",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "status-baik-bg": "#DCFCE7",
+            "surface-tint": "#455f87",
+            "status-rusak-berat-bg": "#FEE2E2",
+            "primary-fixed-dim": "#adc8f5",
+            "background": "#f8f9ff",
+            "surface-card": "#FFFFFF",
+            "secondary-fixed": "#ffddb4",
+            "on-background": "#0b1c30",
+            "on-tertiary-fixed": "#291800",
+            "on-tertiary-fixed-variant": "#60410c",
+            "on-primary-container": "#8aa4cf",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#6b4500",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed-variant": "#2d486d",
+            "text-primary": "#1A1A2E",
+            "surface-canvas": "#F5F7FA",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c4c6cf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#633f00",
+            "status-baik-text": "#166534",
+            "inverse-primary": "#adc8f5",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#001c3b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+    .a4-paper {
+      width: 210mm;
+      min-height: 297mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-wrapper {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .a4-paper {
+        width: 100% !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface antialiased font-body-md text-body-md">
+<!-- SideNavBar -->
+<aside class="no-print bg-primary-container dark:bg-primary fixed left-0 top-0 h-screen w-64 border-r border-border-subtle dark:border-outline-variant shadow-sm dark:shadow-none z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div class="flex flex-col justify-between h-full py-6 px-3">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 mb-8">
+<div class="w-10 h-10 rounded-lg bg-on-primary/10 flex items-center justify-center shrink-0">
+<img alt="Logo Sekolah SIBAS" class="w-7 h-7 object-contain rounded" data-alt="Official school emblem logo for SIBAS Sistem Inventaris Barang Sekolah featuring a clean geometric shield and open book motif in crisp white and gold accents on a deep navy background, minimalist flat institutional vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMcocYXiIxF2V21RGxjqqZTxGUPFbsuGnGFt7dD6sYVXMUDM6RkyIcn_w3FPet07r9s7hoIwdzzFoMguvEcyRmTbSNLXr6LpXmDHYRNNohzsj-KDkqZmSVm_obCjdsJNxRtln2EJhWVfiDrfdUAbMsR5D-HiVyhMkxL78hu6SOXpYxu6hJLIhVgu-ie8TxJs8V3DZUxH6ArOntT-sqKw6GgYiw4wtuohInjo-yOb0"/>
+</div>
+<div class="min-w-0">
+<div class="text-title-lg font-title-lg text-on-primary dark:text-on-primary tracking-tight">SIBAS</div>
+<div class="text-label-sm font-label-sm text-on-primary/70 truncate">Sistem Inventaris Barang Sekolah</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-label-md font-label-md">Data Inventaris (Buku Induk)</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="text-label-md font-label-md">KIR per Ruangan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Rekap Kondisi</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 rounded-r-lg bg-on-primary/10 text-on-primary dark:text-on-primary font-semibold border-l-4 border-secondary-container dark:border-secondary-fixed-dim pl-3 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">print</span>
+<span class="text-label-md font-label-md">Cetak KIR</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Info -->
+<div class="px-3 pt-4 border-t border-on-primary/10">
+<div class="text-label-sm font-label-sm text-on-primary/60">Tahun Anggaran 2024</div>
+<div class="text-body-sm font-body-sm text-on-primary/80 mt-0.5">Versi 1.0 • Standar BOS</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="lg:pl-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="no-print bg-surface-card dark:bg-inverse-surface sticky top-0 z-30 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full h-16 px-6">
+<div class="flex items-center gap-3">
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-150" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-title-md font-title-md font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">SIBAS - Sistem Inventaris Barang Sekolah</span>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Notifikasi" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-on-surface dark:hover:text-on-primary transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Wakasek Sarpras" class="w-8 h-8 rounded-full object-cover border border-border-subtle" data-alt="Portrait headshot of an Indonesian school vice principal for facilities and infrastructure in formal batik attire, warm natural office lighting, clean neutral background, professional academic administration aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeLbtrcokCPvsycyqUHo90t0I3TjbGdW4epStcjO7W2ADrj9gom441jqlSRCxojanIVOhXM3Q_VIhpLVDGU8mA09c4vlNcdCJ6sjLOxsQokdtozi5de8wBXsxPd7I_0MeAGobsicvtYbmydygqZtCbhrWzdaDn5FexUzKo0JNWnvpTddjTALiO8zHCVAsXr2fgZP402jng-M12UpKA1Ufo_0bIgafaGWZW-12JaiY"/>
+<div class="hidden sm:block text-left">
+<div class="text-label-md font-label-md text-on-surface">Wakasek Sarpras</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Administrator</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Top Action Bar -->
+<section class="no-print bg-surface-card border-b border-border-subtle px-6 py-4">
+<div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-headline-sm font-headline-sm text-text-primary">Cetak Kartu Inventaris Ruangan (KIR)</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Pratinjau dokumen formal hitam-putih siap cetak untuk ditempel pada ruangan.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Room Selector Dropdown -->
+<div class="flex flex-col">
+<label class="sr-only" for="room-selector">Pilih Ruangan</label>
+<select class="h-10 rounded-lg border border-border-subtle bg-surface-card text-body-md font-body-md text-text-primary pl-3 pr-9 focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="room-selector">
+<option value="kelas-7a">Ruang Kelas VII-A</option>
+<option value="guru-tu">Ruang Guru &amp; Tata Usaha (TU)</option>
+<option value="perpustakaan">Perpustakaan</option>
+<option value="lab-ipa">Laboratorium IPA</option>
+</select>
+</div>
+<!-- Paper Size Indicator -->
+<div class="h-10 px-3 rounded-lg border border-border-subtle bg-surface-canvas flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 18px;">description</span>
+<span>A4 Portrait</span>
+</div>
+<!-- Primary Print Button -->
+<button class="h-10 px-4 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md flex items-center gap-2 hover:bg-primary transition-colors duration-150 shadow-sm" id="print-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">print</span>
+<span>Cetak Dokumen</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Main Canvas Area -->
+<main class="print-wrapper flex-1 bg-surface-canvas p-6 sm:p-8 overflow-x-auto">
+<div class="flex justify-center">
+<!-- Centered White A4 Paper Card (Strictly Formal Black & White) -->
+<article class="a4-paper bg-surface-card text-black p-10 sm:p-12 flex flex-col justify-between" style="font-family: 'Inter', Arial, sans-serif;">
+<div>
+<!-- Official School Letterhead (KOP Sekolah) -->
+<header class="border-b-4 border-double border-black pb-3 mb-6 text-center relative">
+<div class="text-xs font-semibold tracking-wider uppercase">Pemerintah Kabupaten Sidoarjo</div>
+<div class="text-sm font-bold tracking-wide uppercase mt-0.5">Dinas Pendidikan dan Kebudayaan</div>
+<div class="text-lg font-bold tracking-wide uppercase mt-0.5">SMP Negeri 1 Sidoarjo</div>
+<div class="text-[11px] mt-1">Jl. Raya Ponti No. 12, Sidoarjo 61211 • Telp. (031) 8921234 • Email: tu@smpn1sidoarjo.sch.id</div>
+</header>
+<!-- Document Title -->
+<div class="text-center mb-6">
+<h2 class="text-base font-bold uppercase tracking-wide underline underline-offset-4">Kartu Inventaris Ruangan (KIR)</h2>
+</div>
+<!-- Metadata Block -->
+<div class="grid grid-cols-2 gap-x-8 gap-y-1.5 text-xs mb-5">
+<div class="flex">
+<span class="w-32 font-semibold">Nama Ruangan</span>
+<span class="mr-2">:</span>
+<span class="font-medium" id="meta-room-name">Ruang Kelas VII-A</span>
+</div>
+<div class="flex">
+<span class="w-32 font-semibold">Tahun Anggaran</span>
+<span class="mr-2">:</span>
+<span class="font-medium">2024</span>
+</div>
+<div class="flex">
+<span class="w-32 font-semibold">Kode Ruangan</span>
+<span class="mr-2">:</span>
+<span class="font-medium" id="meta-room-code">KLS-VII-A</span>
+</div>
+<div class="flex">
+<span class="w-32 font-semibold">Sumber Dana</span>
+<span class="mr-2">:</span>
+<span class="font-medium">Dana BOS / APBD</span>
+</div>
+</div>
+<!-- Crisp Black-Bordered Inventory Table -->
+<table class="w-full border-collapse border border-black text-[11px]">
+<thead>
+<tr class="bg-white">
+<th class="border border-black px-2 py-2 text-center font-bold w-8" rowspan="2">No</th>
+<th class="border border-black px-2 py-2 text-center font-bold w-24" rowspan="2">Kode Barang</th>
+<th class="border border-black px-2.5 py-2 text-left font-bold" rowspan="2">Nama Barang</th>
+<th class="border border-black px-2 py-2 text-center font-bold w-20" rowspan="2">Tahun Perolehan</th>
+<th class="border border-black px-2 py-2 text-center font-bold w-16" rowspan="2">Jumlah Unit</th>
+<th class="border border-black px-2 py-1 text-center font-bold" colspan="3">Kondisi</th>
+<th class="border border-black px-2.5 py-2 text-left font-bold w-32" rowspan="2">Keterangan</th>
+</tr>
+<tr class="bg-white">
+<th class="border border-black px-1.5 py-1 text-center font-bold w-9">B</th>
+<th class="border border-black px-1.5 py-1 text-center font-bold w-9">RR</th>
+<th class="border border-black px-1.5 py-1 text-center font-bold w-9">RB</th>
+</tr>
+</thead>
+<tbody id="kir-table-body">
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">1</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-01</td>
+<td class="border border-black px-2.5 py-1.5">Meja Siswa (Tunggal / Ganda)</td>
+<td class="border border-black px-2 py-1.5 text-center">2022</td>
+<td class="border border-black px-2 py-1.5 text-center">32</td>
+<td class="border border-black px-1.5 py-1.5 text-center">30</td>
+<td class="border border-black px-1.5 py-1.5 text-center">2</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Kayu / Rangka Besi</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">2</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-02</td>
+<td class="border border-black px-2.5 py-1.5">Kursi Siswa</td>
+<td class="border border-black px-2 py-1.5 text-center">2022</td>
+<td class="border border-black px-2 py-1.5 text-center">32</td>
+<td class="border border-black px-1.5 py-1.5 text-center">31</td>
+<td class="border border-black px-1.5 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Kayu / Rangka Besi</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">3</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-03</td>
+<td class="border border-black px-2.5 py-1.5">Meja Guru Kelas</td>
+<td class="border border-black px-2 py-1.5 text-center">2021</td>
+<td class="border border-black px-2 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Lengkap dengan laci kunci</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">4</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-04</td>
+<td class="border border-black px-2.5 py-1.5">Kursi Guru Kelas</td>
+<td class="border border-black px-2 py-1.5 text-center">2021</td>
+<td class="border border-black px-2 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Sandaran standar</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">5</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-05</td>
+<td class="border border-black px-2.5 py-1.5">Papan Tulis (Whiteboard)</td>
+<td class="border border-black px-2 py-1.5 text-center">2023</td>
+<td class="border border-black px-2 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Ukuran 120 x 240 cm</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">6</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-06</td>
+<td class="border border-black px-2.5 py-1.5">Lemari Kelas / Loker Siswa</td>
+<td class="border border-black px-2 py-1.5 text-center">2021</td>
+<td class="border border-black px-2 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Kayu / Besi</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">7</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-07</td>
+<td class="border border-black px-2.5 py-1.5">Kipas Angin Dinding / Plafon</td>
+<td class="border border-black px-2 py-1.5 text-center">2022</td>
+<td class="border border-black px-2 py-1.5 text-center">2</td>
+<td class="border border-black px-1.5 py-1.5 text-center">2</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Elektronik kelas</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">8</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-08</td>
+<td class="border border-black px-2.5 py-1.5">Proyektor LCD Permanen / Bracket</td>
+<td class="border border-black px-2 py-1.5 text-center">2023</td>
+<td class="border border-black px-2 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Kelas multimedia</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">9</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-09</td>
+<td class="border border-black px-2.5 py-1.5">Bingkai Foto Presiden, Wakil Presiden &amp; Garuda</td>
+<td class="border border-black px-2 py-1.5 text-center">2024</td>
+<td class="border border-black px-2 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Kelengkapan wajib kelas</td>
+</tr>
+<tr>
+<td class="border border-black px-2 py-1.5 text-center">10</td>
+<td class="border border-black px-2 py-1.5 text-center">KLS-10</td>
+<td class="border border-black px-2.5 py-1.5">Jam Dinding &amp; Papan Absensi</td>
+<td class="border border-black px-2 py-1.5 text-center">2023</td>
+<td class="border border-black px-2 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">1</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-1.5 py-1.5 text-center">-</td>
+<td class="border border-black px-2.5 py-1.5">Perlengkapan administrasi</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="font-bold">
+<td class="border border-black px-2.5 py-2 text-right uppercase" colspan="4">Total Keseluruhan</td>
+<td class="border border-black px-2 py-2 text-center" id="total-units">73</td>
+<td class="border border-black px-1.5 py-2 text-center" id="total-b">70</td>
+<td class="border border-black px-1.5 py-2 text-center" id="total-rr">3</td>
+<td class="border border-black px-1.5 py-2 text-center" id="total-rb">0</td>
+<td class="border border-black px-2.5 py-2"></td>
+</tr>
+</tfoot>
+</table>
+<!-- Condition Legend -->
+<div class="mt-3 text-[10px]">
+<span class="font-semibold">Keterangan Kondisi:</span> B = Baik, RR = Rusak Ringan, RB = Rusak Berat
+            </div>
+</div>
+<!-- Bottom Signature Block -->
+<footer class="mt-10 pt-4 grid grid-cols-2 gap-12 text-xs">
+<div class="text-center">
+<div class="mb-1">Mengetahui,</div>
+<div class="font-semibold mb-16">Kepala Sekolah</div>
+<div class="font-bold underline underline-offset-2">Drs. H. Ahmad Fauzi, M.Pd.</div>
+<div class="mt-0.5">NIP. 19680512 199403 1 007</div>
+</div>
+<div class="text-center">
+<div class="mb-1">Sidoarjo, 15 Juli 2024</div>
+<div class="font-semibold mb-16">Wakasek Sarpras / Pengelola Ruangan</div>
+<div class="font-bold underline underline-offset-2">Budi Santoso, S.Pd.</div>
+<div class="mt-0.5">NIP. 19820920 201001 1 012</div>
+</div>
+</footer>
+</article>
+</div>
+</main>
+</div>
+<script>
+    const roomData = {
+      "kelas-7a": {
+        name: "Ruang Kelas VII-A",
+        code: "KLS-VII-A",
+        items: [
+          ["KLS-01", "Meja Siswa (Tunggal / Ganda)", "2022", 32, 30, 2, 0, "Kayu / Rangka Besi"],
+          ["KLS-02", "Kursi Siswa", "2022", 32, 31, 1, 0, "Kayu / Rangka Besi"],
+          ["KLS-03", "Meja Guru Kelas", "2021", 1, 1, 0, 0, "Lengkap dengan laci kunci"],
+          ["KLS-04", "Kursi Guru Kelas", "2021", 1, 1, 0, 0, "Sandaran standar"],
+          ["KLS-05", "Papan Tulis (Whiteboard)", "2023", 1, 1, 0, 0, "Ukuran 120 x 240 cm"],
+          ["KLS-06", "Lemari Kelas / Loker Siswa", "2021", 1, 1, 0, 0, "Kayu / Besi"],
+          ["KLS-07", "Kipas Angin Dinding / Plafon", "2022", 2, 2, 0, 0, "Elektronik kelas"],
+          ["KLS-08", "Proyektor LCD Permanen / Bracket", "2023", 1, 1, 0, 0, "Kelas multimedia"],
+          ["KLS-09", "Bingkai Foto Presiden, Wakil Presiden & Garuda", "2024", 1, 1, 0, 0, "Kelengkapan wajib kelas"],
+          ["KLS-10", "Jam Dinding & Papan Absensi", "2023", 1, 1, 0, 0, "Perlengkapan administrasi"]
+        ]
+      },
+      "guru-tu": {
+        name: "Ruang Guru & Tata Usaha (TU)",
+        code: "KTR-01",
+        items: [
+          ["KTR-01", "Meja Kerja Staf / Guru", "2021", 18, 18, 0, 0, "1/2 Biro atau 1 Biro"],
+          ["KTR-02", "Kursi Kerja Putar / Kantor", "2021", 18, 16, 2, 0, "Hidrolik / Roda"],
+          ["KTR-03", "Komputer Desktop (PC) / Laptop Operasional", "2023", 6, 6, 0, 0, "Administrasi & Dapodik"],
+          ["KTR-04", "Printer & Scanner Multifungsi", "2023", 3, 3, 0, 0, "Cetak dokumen & rapor"],
+          ["KTR-06", "Lemari Arsip Besi (Filling Cabinet)", "2020", 4, 4, 0, 0, "4 Laci / Pintu geser"],
+          ["KTR-07", "Brankas Besi Tahan Api", "2019", 1, 1, 0, 0, "Penyimpanan dokumen penting"],
+          ["KTR-08", "Unit AC (Air Conditioner)", "2022", 2, 2, 0, 0, "Pendingin ruang kantor"]
+        ]
+      },
+      "perpustakaan": {
+        name: "Perpustakaan",
+        code: "PRP-01",
+        items: [
+          ["PRP-01", "Rak Buku Dua Muka (Double Face)", "2021", 8, 8, 0, 0, "Besi / Kayu"],
+          ["PRP-02", "Rak Majalah & Surat Kabar", "2022", 2, 2, 0, 0, "Display berkala"],
+          ["PRP-03", "Meja Baca Panjang", "2021", 6, 5, 1, 0, "Kapasitas 4–6 siswa"],
+          ["PRP-04", "Kursi Baca", "2021", 24, 24, 0, 0, "Standar perpustakaan"],
+          ["PRP-05", "Meja Sirkulasi & Layanan Pustakawan", "2022", 1, 1, 0, 0, "Area peminjaman"],
+          ["PRP-08", "Komputer Katalog (OPAC)", "2023", 2, 2, 0, 0, "Pencarian buku digital"]
+        ]
+      },
+      "lab-ipa": {
+        name: "Laboratorium IPA",
+        code: "LAB-IPA-01",
+        items: [
+          ["LAB-01", "Meja Praktikum Tahan Bahan Kimia", "2020", 6, 6, 0, 0, "Lab IPA"],
+          ["LAB-02", "Kursi Bangku Lab (Stool)", "2020", 24, 22, 2, 0, "Tanpa sandaran"],
+          ["LAB-03", "Mikroskop Binokuler / Monokuler", "2022", 10, 9, 1, 0, "Praktikum Biologi"],
+          ["LAB-04", "Kit Peraga Fisika, Kimia & Torso Anatomi", "2021", 4, 4, 0, 0, "Alat peraga sains"],
+          ["LAB-05", "Lemari Asam / Lemari Penyimpanan Zat", "2020", 2, 2, 0, 0, "Keamanan bahan kimia"]
+        ]
+      }
+    };
+
+    const roomSelector = document.getElementById("room-selector");
+    const metaRoomName = document.getElementById("meta-room-name");
+    const metaRoomCode = document.getElementById("meta-room-code");
+    const tableBody = document.getElementById("kir-table-body");
+    const totalUnitsEl = document.getElementById("total-units");
+    const totalBEl = document.getElementById("total-b");
+    const totalRREl = document.getElementById("total-rr");
+    const totalRBEl = document.getElementById("total-rb");
+
+    roomSelector.addEventListener("change", (e) => {
+      const data = roomData[e.target.value];
+      if (!data) return;
+
+      metaRoomName.textContent = data.name;
+      metaRoomCode.textContent = data.code;
+
+      let totalUnits = 0, totalB = 0, totalRR = 0, totalRB = 0;
+      tableBody.innerHTML = data.items.map((item, idx) => {
+        const [kode, nama, tahun, unit, b, rr, rb, ket] = item;
+        totalUnits += unit;
+        totalB += b;
+        totalRR += rr;
+        totalRB += rb;
+        return `
+          <tr>
+            <td class="border border-black px-2 py-1.5 text-center">${idx + 1}</td>
+            <td class="border border-black px-2 py-1.5 text-center">${kode}</td>
+            <td class="border border-black px-2.5 py-1.5">${nama}</td>
+            <td class="border border-black px-2 py-1.5 text-center">${tahun}</td>
+            <td class="border border-black px-2 py-1.5 text-center">${unit}</td>
+            <td class="border border-black px-1.5 py-1.5 text-center">${b || "-"}</td>
+            <td class="border border-black px-1.5 py-1.5 text-center">${rr || "-"}</td>
+            <td class="border border-black px-1.5 py-1.5 text-center">${rb || "-"}</td>
+            <td class="border border-black px-2.5 py-1.5">${ket}</td>
+          </tr>
+        `;
+      }).join("");
+
+      totalUnitsEl.textContent = totalUnits;
+      totalBEl.textContent = totalB;
+      totalRREl.textContent = totalRR;
+      totalRBEl.textContent = totalRB;
+    });
+
+    document.getElementById("print-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    const sidebar = document.getElementById("sidebar");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    mobileMenuBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+    });
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

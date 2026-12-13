@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Buat Surat - Template Surat Sekolah v2.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#59658d",
+            "on-error-container": "#93000a",
+            "on-background": "#151c27",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "dark-border": "#334155",
+            "on-tertiary-fixed-variant": "#3a456c",
+            "surface-container": "#e7eefe",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#424654",
+            "surface-tint": "#0d56ce",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004a76",
+            "on-tertiary-container": "#dfe4ff",
+            "tertiary": "#414d74",
+            "inverse-surface": "#2a313d",
+            "secondary-fixed-dim": "#96ccff",
+            "surface-variant": "#dce2f3",
+            "on-surface": "#151c27",
+            "on-tertiary-fixed": "#0c193e",
+            "dark-card": "#1E293B",
+            "on-secondary-fixed": "#001d32",
+            "surat-masuk": "#F7A21B",
+            "on-secondary-container": "#004167",
+            "outline-variant": "#c3c6d6",
+            "secondary-fixed": "#cee5ff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-canvas": "#F4F6FB",
+            "dark-canvas": "#0F172A",
+            "tertiary-fixed-dim": "#b9c5f3",
+            "primary": "#0047b0",
+            "template-info": "#1CC4EE",
+            "penting-dibatalkan": "#F05A3C",
+            "surface-container-high": "#e2e8f8",
+            "sidebar-text": "#A7B1CC",
+            "tertiary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#001847",
+            "primary-fixed-dim": "#b2c5ff",
+            "outline": "#737785",
+            "on-primary-container": "#dee4ff",
+            "inverse-on-surface": "#ebf1ff",
+            "terbit-success": "#22B07D",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1f5fd6",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "surface-border": "#E6EAF2",
+            "on-primary-fixed-variant": "#0040a0",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d3daea",
+            "on-error": "#ffffff",
+            "secondary": "#00639a",
+            "surface-container-highest": "#dce2f3",
+            "secondary-container": "#46afff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Poppins"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Poppins"],
+            "headline-lg-mobile": ["Poppins"],
+            "headline-md": ["Poppins"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body-md text-body-md antialiased">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col w-64 h-screen sticky top-0 px-4 py-6 bg-on-tertiary-fixed dark:bg-dark-canvas border-r border-surface-border dark:border-dark-border shadow-sm dark:shadow-none shrink-0 z-30">
+<!-- Header Brand -->
+<div class="flex items-center gap-3 px-2 mb-6">
+<img alt="Logo Sekolah" class="w-10 h-10 rounded-xl object-cover bg-surface-container-lowest p-0.5 shrink-0" data-alt="A clean, modern Indonesian high school emblem logo featuring a blue shield, open book, and golden torch on a crisp white circular badge. The style is flat vector corporate modern, matching a bright administrative web interface with navy blue and royal blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMtPCwKMCgN76w6RQCUe_2ZhpV8FinQ4kW09p31dY-1ME90HEx7Hzzt6lOKnyXY-yDJFFtzTEUO9FPvIdzetpqGrPXeHvwJw-JrPH7M81zZ0yT40rknIhqb4GRZ3tktfdJGXAJUCMvpQxy8L6d-gcBbGSlQRjJB2tZsJvNO5YvcAeBw-t-gv8H3MUvuWalW2ryIko16opB9dT3Le2kuvGqWjt6CJwbvaeHJMOqyeUi"/>
+<div>
+<div class="text-title-md font-title-md text-on-primary dark:text-inverse-on-surface leading-tight">Surat Sekolah</div>
+<div class="text-label-sm font-label-sm text-sidebar-text">v2.0 Admin</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto space-y-1 pr-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-primary-container text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">edit_document</span>
+<span>Buat Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Cetak Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Grafik Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span>Data Referensi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Kelola Template</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest dark:bg-dark-card border-b border-surface-border dark:border-dark-border shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<button aria-label="Menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="hidden sm:inline-block text-title-md font-title-md text-on-surface dark:text-inverse-on-surface whitespace-nowrap">Template Surat Sekolah v2.0</span>
+<div class="relative flex-1 max-w-xs hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-canvas border border-surface-border rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="Cari surat, NISN, atau template..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<button class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 bg-primary-container text-on-primary rounded-lg text-label-md font-label-md hover:bg-primary transition-colors duration-150" type="button">
+<span>+ Buat Surat</span>
+</button>
+<button aria-label="Notifikasi" class="p-2 rounded-lg text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-card hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button aria-label="Mode Gelap" class="p-2 rounded-lg text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-card hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<div class="flex items-center gap-2 pl-2 border-l border-surface-border">
+<img alt="Admin TU" class="w-8 h-8 rounded-full object-cover border border-surface-border" data-alt="A professional portrait of an Indonesian school administrative staff member in neat batik attire, smiling warmly in a bright modern office. Soft natural lighting, clean light-mode corporate aesthetic with subtle cool blue background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5qUPp7AowETVzocXZNxHf4bOv06oms-OFO1U8ZAvudZjTkzqaDo-6ojFV9OoH_K1raAWhuaUwzNzCa5ZzFfbbyXE2t056_HUV5pl2Ww9F5UCBqKBs3A5B2pdQlgbuOzpkoPW6BDzIVcO2QTJL8RvRs7VnnkspodKLB-RJ1bjKdSD23Nk9HsOw0N5t3Gupvqeo45yPDcYq3jzIubMYhYCijik8BdmfwX4QTiTLrqg_"/>
+<span class="hidden md:inline text-label-md font-label-md text-on-surface">Admin TU</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 sm:p-6 space-y-5 max-w-[1440px] w-full mx-auto">
+<!-- Top Stepper Bar -->
+<div class="bg-surface-container-lowest border border-surface-border rounded-xl px-5 py-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-2 sm:gap-4 overflow-x-auto">
+<!-- Step 1: Active -->
+<div class="flex items-center gap-2.5 shrink-0">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-label-md font-label-md font-bold">1</div>
+<span class="text-label-lg font-label-lg text-primary font-semibold">Isi Data</span>
+</div>
+<div class="w-8 h-px bg-surface-border shrink-0"></div>
+<!-- Step 2 -->
+<div class="flex items-center gap-2.5 shrink-0">
+<div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center text-label-md font-label-md">2</div>
+<span class="text-label-lg font-label-lg text-on-surface-variant">Pratinjau</span>
+</div>
+<div class="w-8 h-px bg-surface-border shrink-0"></div>
+<!-- Step 3 -->
+<div class="flex items-center gap-2.5 shrink-0">
+<div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center text-label-md font-label-md">3</div>
+<span class="text-label-lg font-label-lg text-on-surface-variant">Terbitkan</span>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-surface-container-lowest border border-surface-border text-on-surface rounded-lg text-label-lg font-label-lg hover:bg-surface-container-low transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Simpan Draf</span>
+</button>
+</div>
+<!-- Top Compact Section: Pilih Template -->
+<section class="bg-surface-container-lowest border border-surface-border rounded-xl p-5 shadow-sm space-y-3.5">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">description</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Pilih Template</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-primary text-label-md font-label-md border border-primary-fixed">
+                Terpilih: Surat Keterangan Siswa Aktif (400.3.5)
+              </span>
+</div>
+<div class="relative w-full md:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-canvas border border-surface-border rounded-lg text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="Cari template surat..." type="text"/>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<!-- Filter Chips -->
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-label-md font-label-md transition-colors" type="button">Semua</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" type="button">Kesiswaan</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" type="button">PTK</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" type="button">Kurikulum</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" type="button">Umum</button>
+<span class="mx-1 text-outline-variant hidden sm:inline">|</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Sering Dipakai:</span>
+<button class="px-3 py-1 rounded-full bg-surface-container-low text-primary border border-primary-fixed text-label-md font-label-md" type="button">
+              Surat Keterangan Siswa Aktif (400.3.5)
+            </button>
+<button class="px-3 py-1 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" type="button">
+              Surat Tugas Guru
+            </button>
+<button class="px-3 py-1 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" type="button">
+              Surat Undangan Rapat
+            </button>
+</div>
+</section>
+<!-- Main Split-View (2 Columns) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Form -->
+<section class="xl:col-span-6 bg-surface-container-lowest border border-surface-border rounded-xl p-6 shadow-sm space-y-5">
+<div class="flex items-center justify-between border-b border-surface-border pb-3.5">
+<div>
+<h1 class="text-headline-sm font-headline-sm text-on-surface">Data Surat &amp; Isian Otomatis</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Lengkapi data di bawah ini untuk mengisi pratinjau surat secara otomatis.</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm">400.3.5</span>
+</div>
+<!-- Searchable Combobox: Cari Siswa -->
+<div class="relative">
+<label class="block text-label-lg font-label-lg text-on-surface mb-1.5">Cari Siswa (NISN / Nama)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary text-[18px]">person_search</span>
+<input class="w-full pl-9 pr-9 py-2.5 bg-surface-container-lowest border border-primary-container rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-fixed" id="studentSearch" type="text" value="0084512390 - Ahmad Fauzi (XII IPA 1)"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">expand_more</span>
+</div>
+<!-- Dropdown Preview -->
+<div class="mt-1.5 bg-surface-container-lowest border border-surface-border rounded-lg shadow-sm p-1.5">
+<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-primary cursor-pointer">
+<div>
+<div class="text-label-lg font-label-lg font-semibold">0084512390 - Ahmad Fauzi (XII IPA 1)</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Otomatis mengisi NISN, Nama, Kelas, TTL &amp; Orang Tua</div>
+</div>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Form Fields Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-lg font-label-lg text-on-surface mb-1">Nomor Induk / NISN</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-lowest border border-surface-border rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container" id="inputNisn" type="text" value="0084512390"/>
+<p class="text-body-sm font-body-sm text-outline mt-1">contoh: 0084512390</p>
+</div>
+<div>
+<label class="block text-label-lg font-label-lg text-on-surface mb-1">Kelas</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-lowest border border-surface-border rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container" id="inputKelas" type="text" value="XII IPA 1"/>
+<p class="text-body-sm font-body-sm text-outline mt-1">contoh: XII IPA 1</p>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-label-lg font-label-lg text-on-surface mb-1">Nama Lengkap Siswa</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-lowest border border-surface-border rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container" id="inputNama" type="text" value="Ahmad Fauzi"/>
+<p class="text-body-sm font-body-sm text-outline mt-1">contoh: Ahmad Fauzi</p>
+</div>
+<div>
+<label class="block text-label-lg font-label-lg text-on-surface mb-1">Tempat &amp; Tanggal Lahir</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-lowest border border-surface-border rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container" id="inputTtl" type="text" value="Bandung, 14 Mei 2007"/>
+<p class="text-body-sm font-body-sm text-outline mt-1">contoh: Bandung, 14 Mei 2007</p>
+</div>
+<div>
+<label class="block text-label-lg font-label-lg text-on-surface mb-1">Nama Orang Tua</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-lowest border border-surface-border rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container" id="inputOrtu" type="text" value="Budi Santoso"/>
+<p class="text-body-sm font-body-sm text-outline mt-1">contoh: Budi Santoso</p>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-label-lg font-label-lg text-on-surface mb-1">Perihal</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-lowest border border-surface-border rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container" id="inputPerihal" type="text" value="Surat Keterangan Siswa Aktif"/>
+<p class="text-body-sm font-body-sm text-outline mt-1">Terisi otomatis dari template default</p>
+</div>
+<div>
+<label class="block text-label-lg font-label-lg text-on-surface mb-1">Tujuan</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-lowest border border-surface-border rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container" id="inputTujuan" type="text" value="Persyaratan Pendaftaran Beasiswa"/>
+<p class="text-body-sm font-body-sm text-outline mt-1">contoh: Persyaratan Pendaftaran Beasiswa</p>
+</div>
+<div>
+<label class="block text-label-lg font-label-lg text-on-surface mb-1">Tanggal Surat (Hari &amp; Tanggal)</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-lowest border border-surface-border rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container" id="inputTanggal" type="text" value="Senin, 12 Mei 2025"/>
+<p class="text-body-sm font-body-sm text-outline mt-1">contoh: Senin, 12 Mei 2025</p>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-surface-border">
+<button class="w-full sm:w-auto px-5 py-2.5 bg-surface-container-lowest border border-surface-border text-on-surface rounded-lg text-label-lg font-label-lg hover:bg-surface-container-low transition-colors" type="button">
+                Simpan Draf
+              </button>
+<button class="w-full sm:w-auto px-6 py-2.5 bg-primary-container text-on-primary rounded-lg text-label-lg font-label-lg hover:bg-primary transition-colors" type="button">
+                Lanjut ke Pratinjau →
+              </button>
+</div>
+</section>
+<!-- Right Column: Live Preview (A4/F4 Paper) -->
+<section class="xl:col-span-6 bg-surface-container-lowest border border-surface-border rounded-xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+<!-- Diagonal DRAF Watermark -->
+<div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-10">
+<span class="text-[72px] sm:text-[96px] font-headline-lg font-bold text-outline opacity-15 -rotate-45 tracking-widest">DRAF</span>
+</div>
+<!-- Paper Content -->
+<div class="relative z-0 space-y-6 text-on-surface">
+<!-- Official 2-Line School Letterhead (Kop Surat) -->
+<div class="flex items-center gap-4 border-b-2 border-on-surface pb-3">
+<img alt="Logo Kop Surat" class="w-16 h-16 object-contain shrink-0" data-alt="An official Indonesian provincial government and education department emblem logo in crisp vector style on a white background, suitable for a formal school letterhead." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkkd5IZiu2UyL-R1suQod9kr-hV4eTRMBxPCHq8Tf6a_4nnnGxdwRPnnWNuyzYfn5iTFm1GVfQH0zcsaMqYqcUN12ROQCEXcQwYs_6i9TI3Sfz5_0iP-g-w2kXliQf6kWx2LWQKL6a0LVTbXDUalea8lYrf5PgYWZG7TE0-a5mklyvVF8PKewOF_pTrdeDRw8EKrbO6c7BUKgRtwXoqrDApJCv4N1hKhCJTYl7Kk_u"/>
+<div class="text-center flex-1">
+<div class="text-label-lg font-label-lg font-semibold uppercase tracking-wide">PEMERINTAH PROVINSI JAWA BARAT • DINAS PENDIDIKAN</div>
+<div class="text-headline-sm font-headline-sm font-bold">SMA NEGERI 1 NUSANTARA</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Jl. Pendidikan No. 45, Kota Bandung • Telp. (022) 4201234 • Email: tu@sman1nusantara.sch.id</div>
+</div>
+</div>
+<!-- Title & Letter Number -->
+<div class="text-center space-y-1">
+<div class="text-title-md font-title-md font-bold underline underline-offset-4">SURAT KETERANGAN SISWA AKTIF</div>
+<div class="text-body-md font-body-md">Nomor: <span class="font-semibold text-primary">{{nomor_surat}}</span></div>
+</div>
+<!-- Body Text -->
+<div class="space-y-4 text-body-md font-body-md leading-relaxed">
+<p>Yang bertanda tangan di bawah ini, Kepala SMA Negeri 1 Nusantara, menerangkan dengan sesungguhnya bahwa:</p>
+<table class="w-full text-body-md font-body-md">
+<tbody>
+<tr>
+<td class="py-1 w-44 text-on-surface-variant">Nama Lengkap</td>
+<td class="py-1 w-4">:</td>
+<td class="py-1 font-semibold" id="previewNama">Ahmad Fauzi</td>
+</tr>
+<tr>
+<td class="py-1 text-on-surface-variant">NISN</td>
+<td class="py-1">:</td>
+<td class="py-1" id="previewNisn">0084512390</td>
+</tr>
+<tr>
+<td class="py-1 text-on-surface-variant">Kelas</td>
+<td class="py-1">:</td>
+<td class="py-1" id="previewKelas">XII IPA 1</td>
+</tr>
+<tr>
+<td class="py-1 text-on-surface-variant">Tempat, Tanggal Lahir</td>
+<td class="py-1">:</td>
+<td class="py-1" id="previewTtl">Bandung, 14 Mei 2007</td>
+</tr>
+<tr>
+<td class="py-1 text-on-surface-variant">Nama Orang Tua</td>
+<td class="py-1">:</td>
+<td class="py-1" id="previewOrtu">Budi Santoso</td>
+</tr>
+</tbody>
+</table>
+<p>
+                  Adalah benar peserta didik aktif pada SMA Negeri 1 Nusantara Tahun Ajaran 2024/2025. Surat keterangan ini dibuat untuk keperluan <span class="font-medium" id="previewTujuan">Persyaratan Pendaftaran Beasiswa</span>.
+                </p>
+<p>Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+</div>
+<!-- Principal Signature Block -->
+<div class="flex justify-end pt-4">
+<div class="w-64 text-left space-y-14">
+<div>
+<div class="text-body-md font-body-md" id="previewTanggal">Bandung, Senin, 12 Mei 2025</div>
+<div class="text-body-md font-body-md">Kepala Sekolah,</div>
+</div>
+<div>
+<div class="text-body-md font-body-md font-bold underline underline-offset-2">Dr. H. Rahmat Hidayat, M.Pd.</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">NIP. 19720415 199802 1 003</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const bindings = [
+      ['inputNama', 'previewNama'],
+      ['inputNisn', 'previewNisn'],
+      ['inputKelas', 'previewKelas'],
+      ['inputTtl', 'previewTtl'],
+      ['inputOrtu', 'previewOrtu'],
+      ['inputTujuan', 'previewTujuan']
+    ];
+    bindings.forEach(([inputId, previewId]) => {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      if (input && preview) {
+        input.addEventListener('input', () => {
+          preview.textContent = input.value || '-';
+        });
+      }
+    });
+    const tglInput = document.getElementById('inputTanggal');
+    const tglPreview = document.getElementById('previewTanggal');
+    if (tglInput && tglPreview) {
+      tglInput.addEventListener('input', () => {
+        tglPreview.textContent = 'Bandung, ' + (tglInput.value || '-');
+      });
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

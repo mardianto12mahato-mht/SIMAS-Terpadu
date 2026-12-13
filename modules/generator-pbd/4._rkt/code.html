@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Generator PBD Sekolah — Rencana Kerja Tahunan (RKT)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c4c5d7",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#b7c4ff",
+            "outline": "#747686",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#832700",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#cad3ff",
+            "on-primary-fixed": "#001551",
+            "secondary-fixed": "#dbe1ff",
+            "secondary": "#0051d5",
+            "surface-container": "#e5eeff",
+            "surface-tint": "#2151da",
+            "background": "#f8f9ff",
+            "tertiary": "#7f2500",
+            "on-background": "#0b1c30",
+            "on-primary-fixed-variant": "#0039b5",
+            "surface-container-highest": "#d3e4fe",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-secondary-container": "#fefcff",
+            "tertiary-container": "#a73400",
+            "on-tertiary-fixed": "#390c00",
+            "inverse-surface": "#213145",
+            "on-surface-variant": "#434655",
+            "primary-fixed": "#dce1ff",
+            "surface-variant": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#316bf3",
+            "tertiary-fixed": "#ffdbcf",
+            "primary": "#0037b0",
+            "on-tertiary-container": "#ffc9b7",
+            "primary-container": "#1d4ed8",
+            "inverse-primary": "#b7c4ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased">
+<!-- TopNavBar -->
+<header class="w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none sticky top-0 z-30">
+<div class="max-w-7xl mx-auto px-6 w-full flex flex-col gap-4 pt-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-tight">Generator PBD Sekolah</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container" data-icon="lock">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mode Baca (Tersinkron RKJM)</span>
+</div>
+</div>
+<nav aria-label="Tahapan PBD" class="flex items-center gap-6 overflow-x-auto no-scrollbar">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>1. Upload</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>2. Identitas Sekolah</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>3. Matriks RKJM (4 Tahun)</span>
+</a>
+<a aria-current="page" class="border-b-2 border-primary-container text-primary-container dark:border-inverse-primary dark:text-inverse-primary font-label-lg text-label-lg pb-3 transition-colors duration-200 whitespace-nowrap" href="#">
+          4. RKT
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap" href="#">
+          5. Kertas Kerja Pra-ARKAS
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap" href="#">
+          6. Unduh Dokumen
+        </a>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-6xl mx-auto px-6 py-8">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div class="flex flex-col gap-1.5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+          Rencana Kerja Tahunan (RKT) — Tahun 1 (2025)
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Otomatis tersaring dari program RKJM yang dicentang pada Tahun 1.
+        </p>
+</div>
+<div class="inline-flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2 shadow-sm w-fit">
+<span class="material-symbols-outlined text-primary-container" data-icon="filter_list">filter_list</span>
+<span class="font-label-md text-label-md text-on-surface">4 Program Prioritas</span>
+</div>
+</div>
+<!-- 2-Column Read-Only Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 flex flex-col gap-5">
+<div class="flex flex-col gap-3">
+<span class="inline-flex items-center gap-1.5 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-3 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined" data-icon="menu_book" style="font-size: 15px;">menu_book</span>
+            A.1 Kemampuan Literasi
+          </span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+            Penguatan Pojok Baca &amp; Pelatihan Literasi Guru
+          </h2>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col gap-3 border border-outline-variant/60">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kegiatan</span>
+<p class="font-body-md text-body-md text-on-surface">
+              Pengadaan buku pengayaan non-teks dan workshop strategi membaca pemahaman untuk guru kelas.
+            </p>
+</div>
+<div class="border-t border-outline-variant/60 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sasaran</span>
+<p class="font-body-sm text-body-sm text-on-surface">Siswa kelas I–VI &amp; 12 guru kelas</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Penanggung Jawab</span>
+<p class="font-body-sm text-body-sm text-on-surface">Koordinator Kurikulum &amp; Pustakawan</p>
+</div>
+</div>
+<div class="border-t border-outline-variant/60 pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sumber Pembiayaan</span>
+<span class="font-label-md text-label-md text-primary-container bg-surface-container-lowest px-2.5 py-0.5 rounded-md border border-outline-variant">
+              BOSP Reguler
+            </span>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 flex flex-col gap-5">
+<div class="flex flex-col gap-3">
+<span class="inline-flex items-center gap-1.5 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-3 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined" data-icon="calculate" style="font-size: 15px;">calculate</span>
+            A.2 Kemampuan Numerasi
+          </span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+            Workshop Pembelajaran Numerasi Kontekstual
+          </h2>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col gap-3 border border-outline-variant/60">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kegiatan</span>
+<p class="font-body-md text-body-md text-on-surface">
+              Pelatihan penyusunan modul ajar numerasi berbasis masalah sehari-hari dan alat peraga matematika.
+            </p>
+</div>
+<div class="border-t border-outline-variant/60 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sasaran</span>
+<p class="font-body-sm text-body-sm text-on-surface">Guru matematika &amp; guru kelas IV–VI</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Penanggung Jawab</span>
+<p class="font-body-sm text-body-sm text-on-surface">Wakil Kepala Bidang Kurikulum</p>
+</div>
+</div>
+<div class="border-t border-outline-variant/60 pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sumber Pembiayaan</span>
+<span class="font-label-md text-label-md text-primary-container bg-surface-container-lowest px-2.5 py-0.5 rounded-md border border-outline-variant">
+              BOSP Reguler
+            </span>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 flex flex-col gap-5">
+<div class="flex flex-col gap-3">
+<span class="inline-flex items-center gap-1.5 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-3 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined" data-icon="co_present" style="font-size: 15px;">co_present</span>
+            D.1 Kualitas Pembelajaran
+          </span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+            Supervisi Akademik &amp; Komunitas Belajar Guru
+          </h2>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col gap-3 border border-outline-variant/60">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kegiatan</span>
+<p class="font-body-md text-body-md text-on-surface">
+              Pelaksanaan supervisi kelas berkala dan diskusi reflektif bulanan melalui Komunitas Belajar (Kombel).
+            </p>
+</div>
+<div class="border-t border-outline-variant/60 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sasaran</span>
+<p class="font-body-sm text-body-sm text-on-surface">Seluruh tenaga pendidik (18 guru)</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Penanggung Jawab</span>
+<p class="font-body-sm text-body-sm text-on-surface">Kepala Sekolah &amp; Tim Pengembang</p>
+</div>
+</div>
+<div class="border-t border-outline-variant/60 pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sumber Pembiayaan</span>
+<span class="font-label-md text-label-md text-primary-container bg-surface-container-lowest px-2.5 py-0.5 rounded-md border border-outline-variant">
+              BOSP Reguler
+            </span>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 flex flex-col gap-5">
+<div class="flex flex-col gap-3">
+<span class="inline-flex items-center gap-1.5 bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-3 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined" data-icon="groups" style="font-size: 15px;">groups</span>
+            E.1 Partisipasi Warga Sekolah
+          </span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+            Digitalisasi Komunikasi Komite &amp; Orang Tua
+          </h2>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col gap-3 border border-outline-variant/60">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kegiatan</span>
+<p class="font-body-md text-body-md text-on-surface">
+              Pembuatan portal informasi sekolah dan forum komunikasi daring rutin bersama komite serta wali murid.
+            </p>
+</div>
+<div class="border-t border-outline-variant/60 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sasaran</span>
+<p class="font-body-sm text-body-sm text-on-surface">Pengurus Komite &amp; seluruh wali murid</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Penanggung Jawab</span>
+<p class="font-body-sm text-body-sm text-on-surface">Wakil Kepala Bidang Humas</p>
+</div>
+</div>
+<div class="border-t border-outline-variant/60 pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sumber Pembiayaan</span>
+<span class="font-label-md text-label-md text-primary-container bg-surface-container-lowest px-2.5 py-0.5 rounded-md border border-outline-variant">
+              BOSP Reguler
+            </span>
+</div>
+</div>
+</article>
+</div>
+</main>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

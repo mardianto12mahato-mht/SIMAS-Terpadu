@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laporan - Aplikasi Manajemen KKG dan KKKS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#444650",
+            "primary-container": "#0b2f6b",
+            "status-completed": "#16A34A",
+            "on-background": "#171c21",
+            "on-tertiary-fixed-variant": "#743411",
+            "tertiary-fixed": "#ffdbcc",
+            "primary": "#001a47",
+            "status-active": "#1E6FD9",
+            "surface-tint": "#415d9b",
+            "secondary-fixed-dim": "#acc7ff",
+            "outline": "#747781",
+            "text-secondary": "#6B7A90",
+            "secondary": "#005cbd",
+            "surface-container-high": "#e4e9ef",
+            "on-primary-fixed-variant": "#274581",
+            "secondary-fixed": "#d7e2ff",
+            "surface-variant": "#dee3e9",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#ecf1f7",
+            "surface-container": "#e9eef4",
+            "inverse-surface": "#2b3136",
+            "on-secondary-container": "#002b5f",
+            "on-tertiary-container": "#da845b",
+            "status-upcoming": "#D97706",
+            "inverse-primary": "#b0c6ff",
+            "background": "#f6faff",
+            "on-secondary-fixed-variant": "#004591",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#351000",
+            "on-primary-container": "#7d99db",
+            "on-surface": "#171c21",
+            "tertiary-container": "#592000",
+            "on-secondary-fixed": "#001a40",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d5dae0",
+            "tertiary-fixed-dim": "#ffb694",
+            "surface-container-highest": "#dee3e9",
+            "text-primary": "#1A2638",
+            "on-primary-fixed": "#001945",
+            "on-error": "#ffffff",
+            "tertiary": "#371100",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#4e92fe",
+            "primary-fixed-dim": "#b0c6ff",
+            "primary-fixed": "#d9e2ff",
+            "surface": "#f6faff",
+            "surface-container-low": "#eff4fa",
+            "surface-card": "#FFFFFF",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d1",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f6faff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 10px rgba(11, 47, 107, 0.08);
+    }
+    .card-shadow-hover:hover {
+      box-shadow: 0 8px 24px rgba(11, 47, 107, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-text-primary font-body-md antialiased">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[240px] flex flex-col justify-between p-space-md z-40 bg-gradient-to-b from-primary-container to-status-active shadow-md -translate-x-full lg:translate-x-0 transition-transform duration-300" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-on-primary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary">school</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-primary leading-tight">KKG &amp; KKKS</div>
+<div class="font-label-sm text-label-sm text-on-primary/75">Manajemen Gugus</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span>Kalender</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Materi &amp; Tutor</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Dokumentasi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Kepengurusan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary font-bold bg-on-primary/15 active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Action -->
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="lg:pl-[240px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex items-center justify-between w-full px-margin py-space-md bg-surface-card shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md text-text-primary">Laporan</h1>
+<p class="font-body-sm text-body-sm text-text-secondary hidden sm:block">Aplikasi Manajemen KKG dan KKKS</p>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-status-active"></span>
+</button>
+<button aria-label="Pesan" class="p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container" data-alt="Professional headshot portrait of an Indonesian elementary school principal in formal batik attire, smiling warmly in a bright, clean office setting with soft natural lighting, corporate modern light-mode aesthetic with subtle navy and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu2KchIqzydJ-iSwDQ-9suYycnP_P60Su0IjhPlBogjgVv1C-9RzqE7BskOeQm9vIY_5Bj0owXKsJ_6USxkuAPg299f_exHSLTSGQJ7A9rZ7fk_PL8kSRrHsgzsoZM8KLs4MewpMezfHAzWC_bhVd-N657imOmDqvKlpZzNPGbQOzCCOmntWRicK5Rpd54UzS76nQE0FuDC_kYNYyCE104UtiGIFERNoH0Yf9xiw7u"/>
+<div class="hidden md:block text-left">
+<div class="font-title-md text-title-md text-text-primary leading-tight">Drs. Hendra Wijaya</div>
+<div class="font-label-sm text-label-sm text-text-secondary">Ketua KKKS Gugus II</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 p-space-md lg:p-margin space-y-space-lg max-w-[1440px] w-full mx-auto">
+<!-- Top Row: 6 Compact Report Selector Cards -->
+<section aria-label="Pilihan Jenis Laporan">
+<div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-space-md">
+<!-- Card 1: Jadwal -->
+<button class="report-card text-left bg-surface-card rounded-[14px] p-space-md card-shadow card-shadow-hover transition-all duration-200 border-2 border-transparent" onclick="selectReport(this, 'Jadwal')">
+<div class="flex items-center justify-between mb-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">24 Kegiatan</span>
+</div>
+<div class="font-title-md text-title-md text-text-primary">Jadwal</div>
+<div class="font-body-sm text-body-sm text-text-secondary mt-0.5">Agenda &amp; Pertemuan</div>
+</button>
+<!-- Card 2: Kehadiran (ACTIVE) -->
+<button class="report-card text-left bg-surface-card rounded-[14px] p-space-md card-shadow card-shadow-hover transition-all duration-200 border-2 border-status-active ring-2 ring-status-active/10" onclick="selectReport(this, 'Kehadiran')">
+<div class="flex items-center justify-between mb-3">
+<div class="w-9 h-9 rounded-xl bg-status-active/10 flex items-center justify-center text-status-active">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-sm text-label-sm">92,4%</span>
+</div>
+<div class="font-title-md text-title-md text-status-active">Kehadiran</div>
+<div class="font-body-sm text-body-sm text-text-secondary mt-0.5">Rekap Presensi Anggota</div>
+</button>
+<!-- Card 3: Materi & Tutor -->
+<button class="report-card text-left bg-surface-card rounded-[14px] p-space-md card-shadow card-shadow-hover transition-all duration-200 border-2 border-transparent" onclick="selectReport(this, 'Materi &amp; Tutor')">
+<div class="flex items-center justify-between mb-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">18 Modul</span>
+</div>
+<div class="font-title-md text-title-md text-text-primary">Materi &amp; Tutor</div>
+<div class="font-body-sm text-body-sm text-text-secondary mt-0.5">Bahan Ajar &amp; Narasumber</div>
+</button>
+<!-- Card 4: Dokumentasi -->
+<button class="report-card text-left bg-surface-card rounded-[14px] p-space-md card-shadow card-shadow-hover transition-all duration-200 border-2 border-transparent" onclick="selectReport(this, 'Dokumentasi')">
+<div class="flex items-center justify-between mb-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">142 Berkas</span>
+</div>
+<div class="font-title-md text-title-md text-text-primary">Dokumentasi</div>
+<div class="font-body-sm text-body-sm text-text-secondary mt-0.5">Foto &amp; Notulensi</div>
+</button>
+<!-- Card 5: Kepengurusan -->
+<button class="report-card text-left bg-surface-card rounded-[14px] p-space-md card-shadow card-shadow-hover transition-all duration-200 border-2 border-transparent" onclick="selectReport(this, 'Kepengurusan')">
+<div class="flex items-center justify-between mb-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">16 Pengurus</span>
+</div>
+<div class="font-title-md text-title-md text-text-primary">Kepengurusan</div>
+<div class="font-body-sm text-body-sm text-text-secondary mt-0.5">Struktur &amp; Kinerja</div>
+</button>
+<!-- Card 6: Per Sekolah -->
+<button class="report-card text-left bg-surface-card rounded-[14px] p-space-md card-shadow card-shadow-hover transition-all duration-200 border-2 border-transparent" onclick="selectReport(this, 'Per Sekolah')">
+<div class="flex items-center justify-between mb-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">12 Sekolah</span>
+</div>
+<div class="font-title-md text-title-md text-text-primary">Per Sekolah</div>
+<div class="font-body-sm text-body-sm text-text-secondary mt-0.5">Partisipasi SD/MI</div>
+</button>
+</div>
+</section>
+<!-- Middle Row: Visual Charts -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Bar Chart: Kehadiran per Sekolah -->
+<div class="lg:col-span-5 bg-surface-card rounded-[14px] p-space-lg card-shadow flex flex-col justify-between">
+<div class="flex items-start justify-between mb-4">
+<div>
+<h2 class="font-title-lg text-title-lg text-text-primary">Kehadiran per Sekolah</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Persentase keaktifan anggota (%) per satuan pendidikan</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">Rata-rata 92,4%</span>
+</div>
+<!-- Bar Chart SVG -->
+<div class="space-y-3.5 my-2">
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-text-primary font-medium">SDN 01 Harapan Jaya</span>
+<span class="text-text-primary font-semibold">98%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-active rounded-full" style="width: 98%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-text-primary font-medium">SDN 03 Suka Maju</span>
+<span class="text-text-primary font-semibold">95%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-active rounded-full" style="width: 95%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-text-primary font-medium">SDN 02 Karya Bakti</span>
+<span class="text-text-primary font-semibold">91%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-active rounded-full" style="width: 91%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-text-primary font-medium">SDN 05 Mekar Sari</span>
+<span class="text-text-primary font-semibold">88%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 88%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-body-sm text-body-sm mb-1">
+<span class="text-text-primary font-medium">MI Al-Hidayah</span>
+<span class="text-text-primary font-semibold">84%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 84%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pie / Donut Chart: Distribusi Kehadiran -->
+<div class="lg:col-span-3 bg-surface-card rounded-[14px] p-space-lg card-shadow flex flex-col justify-between">
+<div>
+<h2 class="font-title-lg text-title-lg text-text-primary">Status Kehadiran</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Proporsi total 320 peserta</p>
+</div>
+<div class="flex items-center justify-center my-4">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#E9EEF4" stroke-width="3.8"></circle>
+<!-- Hadir: 92% -> 92 -->
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#1E6FD9" stroke-dasharray="92 8" stroke-dashoffset="0" stroke-width="3.8"></circle>
+<!-- Izin: 5% -> 5 -->
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#D97706" stroke-dasharray="5 95" stroke-dashoffset="-92" stroke-width="3.8"></circle>
+<!-- Tanpa Keterangan: 3% -> 3 -->
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#ba1a1a" stroke-dasharray="3 97" stroke-dashoffset="-97" stroke-width="3.8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md text-text-primary">92%</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Hadir</span>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-active"></span>
+<span class="text-text-secondary">Hadir</span>
+</div>
+<span class="font-semibold text-text-primary">295 (92%)</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-upcoming"></span>
+<span class="text-text-secondary">Izin / Tugas</span>
+</div>
+<span class="font-semibold text-text-primary">16 (5%)</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="text-text-secondary">Tanpa Keterangan</span>
+</div>
+<span class="font-semibold text-text-primary">9 (3%)</span>
+</div>
+</div>
+</div>
+<!-- Line Chart: Tren Kegiatan Bulanan -->
+<div class="lg:col-span-4 bg-surface-card rounded-[14px] p-space-lg card-shadow flex flex-col justify-between">
+<div class="flex items-start justify-between mb-2">
+<div>
+<h2 class="font-title-lg text-title-lg text-text-primary">Tren Kegiatan Bulanan</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">Jumlah pertemuan KKG &amp; KKKS (Jan - Jun)</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-status-completed/10 text-status-completed font-label-md text-label-md">+18%</span>
+</div>
+<div class="w-full pt-4">
+<svg class="w-full h-40 overflow-visible" viewbox="0 0 320 150">
+<!-- Horizontal Grid Lines -->
+<line stroke="#E9EEF4" stroke-width="1" x1="25" x2="310" y1="20" y2="20"></line>
+<line stroke="#E9EEF4" stroke-width="1" x1="25" x2="310" y1="55" y2="55"></line>
+<line stroke="#E9EEF4" stroke-width="1" x1="25" x2="310" y1="90" y2="90"></line>
+<line stroke="#E9EEF4" stroke-width="1" x1="25" x2="310" y1="125" y2="125"></line>
+<!-- Y-Axis Labels -->
+<text fill="#6B7A90" font-size="10" x="0" y="24">12</text>
+<text fill="#6B7A90" font-size="10" x="0" y="59">8</text>
+<text fill="#6B7A90" font-size="10" x="0" y="94">4</text>
+<text fill="#6B7A90" font-size="10" x="0" y="129">0</text>
+<!-- Area Fill -->
+<polygon fill="rgba(30, 111, 217, 0.08)" points="35,90 90,72 145,80 200,48 255,35 305,25 305,125 35,125"></polygon>
+<!-- Line -->
+<polyline fill="none" points="35,90 90,72 145,80 200,48 255,35 305,25" stroke="#1E6FD9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline>
+<!-- Data Points -->
+<circle cx="35" cy="90" fill="#FFFFFF" r="4" stroke="#1E6FD9" stroke-width="2"></circle>
+<circle cx="90" cy="72" fill="#FFFFFF" r="4" stroke="#1E6FD9" stroke-width="2"></circle>
+<circle cx="145" cy="80" fill="#FFFFFF" r="4" stroke="#1E6FD9" stroke-width="2"></circle>
+<circle cx="200" cy="48" fill="#FFFFFF" r="4" stroke="#1E6FD9" stroke-width="2"></circle>
+<circle cx="255" cy="35" fill="#FFFFFF" r="4" stroke="#1E6FD9" stroke-width="2"></circle>
+<circle cx="305" cy="25" fill="#1E6FD9" r="4.5" stroke="#FFFFFF" stroke-width="2"></circle>
+<!-- X-Axis Labels -->
+<text fill="#6B7A90" font-size="10" x="27" y="144">Jan</text>
+<text fill="#6B7A90" font-size="10" x="82" y="144">Feb</text>
+<text fill="#6B7A90" font-size="10" x="137" y="144">Mar</text>
+<text fill="#6B7A90" font-size="10" x="192" y="144">Apr</text>
+<text fill="#6B7A90" font-size="10" x="247" y="144">Mei</text>
+<text fill="#1A2638" font-size="10" font-weight="600" x="297" y="144">Jun</text>
+</svg>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Filter Bar + Summary Table -->
+<section class="bg-surface-card rounded-[14px] p-space-lg card-shadow space-y-space-md">
+<!-- Filter Bar -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md pb-space-md border-b border-surface-container">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm flex-1">
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">Periode</label>
+<select class="w-full rounded-[10px] border-outline-variant bg-surface-card font-body-md text-body-md text-text-primary focus:border-status-active focus:ring-status-active">
+<option>Semester Genap 2024/2025</option>
+<option>Semester Ganjil 2024/2025</option>
+<option>Triwulan II (Apr - Jun 2025)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">Forum KKG/KKKS</label>
+<select class="w-full rounded-[10px] border-outline-variant bg-surface-card font-body-md text-body-md text-text-primary focus:border-status-active focus:ring-status-active">
+<option>Semua Forum (KKG &amp; KKKS)</option>
+<option>KKKS Gugus II</option>
+<option>KKG Guru Kelas</option>
+<option>KKG PJOK &amp; Agama</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-secondary mb-1">Sekolah</label>
+<select class="w-full rounded-[10px] border-outline-variant bg-surface-card font-body-md text-body-md text-text-primary focus:border-status-active focus:ring-status-active">
+<option>Semua Sekolah (12 SD/MI)</option>
+<option>SDN 01 Harapan Jaya</option>
+<option>SDN 02 Karya Bakti</option>
+<option>SDN 03 Suka Maju</option>
+<option>SDN 05 Mekar Sari</option>
+</select>
+</div>
+</div>
+<div class="flex items-end gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-surface-card border border-outline-variant text-text-primary hover:bg-surface-container font-label-md text-label-md transition-colors" onclick="showToast('Mengunduh laporan format PDF...')">
+<span class="material-symbols-outlined text-[18px] text-error">picture_as_pdf</span>
+<span>Unduh PDF</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-status-active text-on-primary hover:bg-secondary font-label-md text-label-md transition-colors" onclick="showToast('Mengunduh laporan format Excel...')">
+<span class="material-symbols-outlined text-[18px]">table_view</span>
+<span>Unduh Excel</span>
+</button>
+</div>
+</div>
+<!-- Summary Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-container text-text-secondary font-label-md text-label-md">
+<th class="py-3 px-3">Nama Kegiatan</th>
+<th class="py-3 px-3">Forum</th>
+<th class="py-3 px-3">Tanggal</th>
+<th class="py-3 px-3">Sekolah Tuan Rumah</th>
+<th class="py-3 px-3">Kehadiran</th>
+<th class="py-3 px-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md">
+<tr class="hover:bg-status-active/5 transition-colors">
+<td class="py-3.5 px-3 font-medium text-text-primary">Workshop Kurikulum Merdeka &amp; Asesmen</td>
+<td class="py-3.5 px-3 text-text-secondary">KKG Guru Kelas</td>
+<td class="py-3.5 px-3 text-text-secondary">14 Jun 2025</td>
+<td class="py-3.5 px-3 text-text-secondary">SDN 01 Harapan Jaya</td>
+<td class="py-3.5 px-3 font-semibold text-text-primary">98% (44/45)</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-completed/10 text-status-completed font-label-md text-label-md">Selesai</span>
+</td>
+</tr>
+<tr class="hover:bg-status-active/5 transition-colors">
+<td class="py-3.5 px-3 font-medium text-text-primary">Rapat Koordinasi Kepala Sekolah Gugus II</td>
+<td class="py-3.5 px-3 text-text-secondary">KKKS Gugus II</td>
+<td class="py-3.5 px-3 text-text-secondary">10 Jun 2025</td>
+<td class="py-3.5 px-3 text-text-secondary">SDN 03 Suka Maju</td>
+<td class="py-3.5 px-3 font-semibold text-text-primary">100% (12/12)</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-completed/10 text-status-completed font-label-md text-label-md">Selesai</span>
+</td>
+</tr>
+<tr class="hover:bg-status-active/5 transition-colors">
+<td class="py-3.5 px-3 font-medium text-text-primary">Pelatihan Media Pembelajaran Interaktif</td>
+<td class="py-3.5 px-3 text-text-secondary">KKG Guru Kelas</td>
+<td class="py-3.5 px-3 text-text-secondary">04 Jun 2025</td>
+<td class="py-3.5 px-3 text-text-secondary">SDN 02 Karya Bakti</td>
+<td class="py-3.5 px-3 font-semibold text-text-primary">91% (38/42)</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-completed/10 text-status-completed font-label-md text-label-md">Selesai</span>
+</td>
+</tr>
+<tr class="hover:bg-status-active/5 transition-colors">
+<td class="py-3.5 px-3 font-medium text-text-primary">Evaluasi Program Kerja Semester Genap</td>
+<td class="py-3.5 px-3 text-text-secondary">KKKS Gugus II</td>
+<td class="py-3.5 px-3 text-text-secondary">24 Jun 2025</td>
+<td class="py-3.5 px-3 text-text-secondary">SDN 05 Mekar Sari</td>
+<td class="py-3.5 px-3 text-text-secondary">-</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-upcoming/10 text-status-upcoming font-label-md text-label-md">Akan Datang</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-primary text-on-primary shadow-lg font-body-md text-body-md" id="toast">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span id="toast-message"></span>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function selectReport(el, title) {
+      document.querySelectorAll('.report-card').forEach(card => {
+        card.classList.remove('border-status-active', 'ring-2', 'ring-status-active/10');
+        card.classList.add('border-transparent');
+      });
+      el.classList.remove('border-transparent');
+      el.classList.add('border-status-active', 'ring-2', 'ring-status-active/10');
+      showToast('Menampilkan laporan: ' + title);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

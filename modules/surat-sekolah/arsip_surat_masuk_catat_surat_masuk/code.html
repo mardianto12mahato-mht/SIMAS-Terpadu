@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arsip Surat Masuk &amp; Catat Surat Masuk - Template Surat Sekolah v2.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#59658d",
+            "on-error-container": "#93000a",
+            "on-background": "#151c27",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "dark-border": "#334155",
+            "on-tertiary-fixed-variant": "#3a456c",
+            "surface-container": "#e7eefe",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#424654",
+            "surface-tint": "#0d56ce",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004a76",
+            "on-tertiary-container": "#dfe4ff",
+            "tertiary": "#414d74",
+            "inverse-surface": "#2a313d",
+            "secondary-fixed-dim": "#96ccff",
+            "surface-variant": "#dce2f3",
+            "on-surface": "#151c27",
+            "on-tertiary-fixed": "#0c193e",
+            "dark-card": "#1E293B",
+            "on-secondary-fixed": "#001d32",
+            "surat-masuk": "#F7A21B",
+            "on-secondary-container": "#004167",
+            "outline-variant": "#c3c6d6",
+            "secondary-fixed": "#cee5ff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-canvas": "#F4F6FB",
+            "dark-canvas": "#0F172A",
+            "tertiary-fixed-dim": "#b9c5f3",
+            "primary": "#0047b0",
+            "template-info": "#1CC4EE",
+            "penting-dibatalkan": "#F05A3C",
+            "surface-container-high": "#e2e8f8",
+            "sidebar-text": "#A7B1CC",
+            "tertiary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#001847",
+            "primary-fixed-dim": "#b2c5ff",
+            "outline": "#737785",
+            "on-primary-container": "#dee4ff",
+            "inverse-on-surface": "#ebf1ff",
+            "terbit-success": "#22B07D",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1f5fd6",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "surface-border": "#E6EAF2",
+            "on-primary-fixed-variant": "#0040a0",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d3daea",
+            "on-error": "#ffffff",
+            "secondary": "#00639a",
+            "surface-container-highest": "#dce2f3",
+            "secondary-container": "#46afff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Poppins"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Poppins"],
+            "headline-lg-mobile": ["Poppins"],
+            "headline-md": ["Poppins"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body-md text-body-md antialiased">
+<div class="flex min-h-screen">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed lg:sticky top-0 left-0 z-40 flex flex-col w-64 h-screen px-4 py-6 bg-on-tertiary-fixed dark:bg-dark-canvas border-r border-surface-border dark:border-dark-border shadow-sm dark:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0" id="sidebar">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-6">
+<img alt="Logo Sekolah" class="w-10 h-10 rounded-xl object-cover bg-surface-container-lowest shrink-0" data-alt="A clean, modern school emblem logo featuring an open book, a bright torch, and geometric shield lines in royal blue and gold on a crisp white circular badge, designed in a flat corporate vector style for an educational administration portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8szPk-uARbYt-RaEIKxbn-ARGbY_Js9mwijN9Vwd0dO1GtjFIKxIJzAEjyw1ANvw9Ku0WZYaHRsHvMM4kZBHBe9ln1tSvwlsqNah_387lqnYa4qH6JXsXbBEDmRXU-SaHVkvFe4l2HghhkfCRCdkEtEECJzc9gUhDnM9U3_xvFwhhBUiOtlnc7yibMB6-fSNA_LRtm011Uh2krr1NHpT5glsyafm60OYBPEp1mOBt"/>
+<div class="flex flex-col min-w-0">
+<span class="text-title-md font-title-md text-on-primary dark:text-inverse-on-surface truncate">Surat Sekolah</span>
+<span class="text-label-sm font-label-sm text-sidebar-text">v2.0 Admin</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto space-y-1 pr-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_document</span>
+<span>Buat Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Cetak Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-primary-container text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Grafik Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span>Data Referensi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Kelola Template</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest dark:bg-dark-card shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 min-w-0">
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-title-md font-title-md text-on-surface dark:text-inverse-on-surface font-bold tracking-tight truncate hidden sm:inline">Template Surat Sekolah v2.0</span>
+<!-- Search Bar on Left -->
+<div class="relative hidden md:flex items-center w-72">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg border border-surface-border bg-surface-canvas text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="Cari surat, agenda, pengirim..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150" type="button">
+<span>+ Buat Surat</span>
+</button>
+<button aria-label="Notifikasi" class="p-2 rounded-lg text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-card hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-penting-dibatalkan"></span>
+</button>
+<button aria-label="Mode Gelap" class="p-2 rounded-lg text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-card hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" onclick="toggleDarkMode()" type="button">
+<span class="material-symbols-outlined text-[22px]">dark_mode</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Admin TU" class="w-9 h-9 rounded-full object-cover border border-surface-border" data-alt="A friendly, professional portrait of an Indonesian school administrative staff member wearing a neat navy blue uniform blazer, smiling warmly in a bright, modern office with soft natural lighting and a clean light-mode background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqFrVmPTUIyT72dkGsR01wtzjgqA0XCoydS25QTjWBMHkDXyEuJ8B4Mi-GquH-MIvhw7oyNe2yjNg0oNORSrM2QgKltAdF7I_rRKr8GEqm3QC1MM1JpShw1zAIEx1ZUTW39BYotBevO9vI0f0qtaOGe5hR2VA0LsxGzHmAPX5GVfqaa9qWffKzzW2sF7a-LFMK0n2AbC16PGhILqM93pDA4sCsPa8To2umFxX08LCD"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 space-y-6 max-w-7xl w-full mx-auto">
+<!-- Page Title & Breadcrumb -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h1 class="text-headline-sm font-headline-sm text-on-surface">Arsip Surat Masuk &amp; Catat Surat Masuk</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Kelola pencatatan surat masuk baru, unggah pindaian dokumen, dan telusuri arsip surat sekolah.</p>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant">
+<span>Surat Masuk</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-semibold">Arsip &amp; Pencatatan</span>
+</div>
+</div>
+<!-- Part 1: Collapsible Panel "Catat Surat Masuk Baru" -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-border shadow-sm overflow-hidden">
+<div class="flex items-center justify-between px-6 py-4 bg-surface-container-low/50 border-b border-surface-border">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/10 text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">note_add</span>
+</div>
+<div>
+<h2 class="text-title-md font-title-md text-on-surface">Catat Surat Masuk Baru</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Isi detail surat yang diterima untuk disimpan ke buku agenda</p>
+</div>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" id="toggle-form-btn" onclick="toggleFormPanel()" type="button">
+<span id="toggle-form-text">Tutup Panel</span>
+<span class="material-symbols-outlined text-[18px]" id="toggle-form-icon">expand_less</span>
+</button>
+</div>
+<form class="p-6 space-y-5" id="catat-surat-form" onsubmit="handleFormSubmit(event)">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- No. Agenda (Auto) -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">No. Agenda</label>
+<div class="relative">
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-low text-body-md font-body-md font-semibold text-primary focus:outline-none" readonly="" type="text" value="042/SM/2026"/>
+<span class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-primary-container/10 text-primary-container text-label-sm font-label-sm">Otomatis</span>
+</div>
+</div>
+<!-- Tanggal Terima -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="tanggal-terima">Tanggal Terima</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="tanggal-terima" required="" type="date" value="2026-04-15"/>
+</div>
+<!-- Nomor Surat Asal -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="nomor-surat">Nomor Surat Asal</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="nomor-surat" placeholder="Contoh: 421.3/108/Disdik/2026" required="" type="text"/>
+</div>
+<!-- Tanggal Surat -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="tanggal-surat">Tanggal Surat</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="tanggal-surat" required="" type="date" value="2026-04-14"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Pengirim -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="pengirim">Pengirim</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="pengirim" placeholder="Nama instansi atau pengirim" required="" type="text"/>
+</div>
+<!-- Perihal -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="perihal">Perihal</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="perihal" placeholder="Ringkasan isi atau perihal surat" required="" type="text"/>
+</div>
+<!-- Sifat -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="sifat">Sifat Surat</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="sifat">
+<option value="Biasa">Biasa</option>
+<option value="Penting">Penting</option>
+<option value="Segera">Segera</option>
+<option value="Rahasia">Rahasia</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Keterangan -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="keterangan">Keterangan</label>
+<textarea class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="keterangan" placeholder="Catatan tambahan atau disposisi awal..." rows="4"></textarea>
+</div>
+<!-- Dashed Dropzone -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Lampiran Dokumen</label>
+<label class="flex flex-col items-center justify-center h-[114px] px-4 py-3 border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low/40 hover:bg-surface-container-low hover:border-primary-container cursor-pointer transition-colors duration-150 text-center" for="file-upload">
+<div class="flex items-center gap-3 mb-1.5 text-primary-container">
+<span class="material-symbols-outlined text-[26px]">photo_camera</span>
+<span class="material-symbols-outlined text-[26px]">upload_file</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface" id="file-label">Unggah Scan / Foto Kamera (PDF/JPG/PNG maks. 5 MB)</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Seret file ke sini atau klik untuk memilih</p>
+<input accept=".pdf,.jpg,.jpeg,.png" class="hidden" id="file-upload" onchange="updateFileName(this)" type="file"/>
+</label>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center justify-end gap-3 pt-2 border-t border-surface-border">
+<button class="px-4 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-label-lg font-label-lg text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="reset">
+                Reset Form
+              </button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150" type="submit">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Simpan Surat Masuk</span>
+</button>
+</div>
+</form>
+</section>
+<!-- Part 2: Main Table Card "Daftar Surat Masuk" -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-border shadow-sm overflow-hidden">
+<!-- Card Header & Filters -->
+<div class="p-6 border-b border-surface-border space-y-4">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Daftar Surat Masuk</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Menampilkan arsip surat masuk yang telah tercatat di sistem</p>
+</div>
+<!-- Search Input -->
+<div class="relative w-full md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg border border-surface-border bg-surface-canvas text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="table-search" oninput="filterTable()" placeholder="Cari nomor agenda, pengirim, perihal..." type="text"/>
+</div>
+</div>
+<!-- Filter Chips (Bulan, Sifat, Tahun) -->
+<div class="flex flex-wrap items-center gap-2 overflow-x-auto pb-1">
+<span class="text-label-md font-label-md text-on-surface-variant mr-1">Filter:</span>
+<select class="px-3.5 py-1.5 rounded-full border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface focus:outline-none focus:border-primary-container" id="filter-bulan" onchange="filterTable()">
+<option value="">Bulan: Semua</option>
+<option value="04">April</option>
+<option value="03">Maret</option>
+<option value="02">Februari</option>
+</select>
+<select class="px-3.5 py-1.5 rounded-full border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface focus:outline-none focus:border-primary-container" id="filter-sifat" onchange="filterTable()">
+<option value="">Sifat: Semua</option>
+<option value="Segera">Segera</option>
+<option value="Penting">Penting</option>
+<option value="Biasa">Biasa</option>
+<option value="Rahasia">Rahasia</option>
+</select>
+<select class="px-3.5 py-1.5 rounded-full border border-surface-border bg-surface-container-lowest text-label-md font-label-md text-on-surface focus:outline-none focus:border-primary-container" id="filter-tahun" onchange="filterTable()">
+<option value="2026">Tahun: 2026</option>
+<option value="2025">Tahun: 2025</option>
+</select>
+</div>
+</div>
+<!-- Responsive Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/60 border-b border-surface-border text-label-md font-label-md text-on-surface-variant">
+<th class="py-3.5 px-6 whitespace-nowrap">No. Agenda</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Tanggal Terima</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Pengirim</th>
+<th class="py-3.5 px-4">Perihal</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Sifat</th>
+<th class="py-3.5 px-4 text-center whitespace-nowrap">Scan</th>
+<th class="py-3.5 px-6 text-right whitespace-nowrap">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-border text-body-md font-body-md" id="surat-table-body">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150" data-bulan="04" data-sifat="Segera">
+<td class="py-4 px-6 font-semibold text-primary whitespace-nowrap">041/SM/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">15 Apr 2026</td>
+<td class="py-4 px-4 font-medium text-on-surface">Dinas Pendidikan Provinsi</td>
+<td class="py-4 px-4 text-on-surface">Undangan Rapat Koordinasi Persiapan Ujian Sekolah 2026</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-penting-dibatalkan/15 text-penting-dibatalkan">Segera</span>
+</td>
+<td class="py-4 px-4 text-center whitespace-nowrap">
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-penting-dibatalkan/10 text-penting-dibatalkan hover:bg-penting-dibatalkan/20 transition-colors duration-150" title="Unduh PDF" type="button">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</button>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-2 rounded-lg text-primary-container hover:bg-surface-container-low transition-colors duration-150" title="Lihat Scan" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-2 rounded-lg text-surat-masuk hover:bg-surat-masuk/10 transition-colors duration-150" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-penting-dibatalkan hover:bg-penting-dibatalkan/10 transition-colors duration-150" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150" data-bulan="04" data-sifat="Penting">
+<td class="py-4 px-6 font-semibold text-primary whitespace-nowrap">040/SM/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">12 Apr 2026</td>
+<td class="py-4 px-4 font-medium text-on-surface">Komite Sekolah</td>
+<td class="py-4 px-4 text-on-surface">Usulan Program Beasiswa Prestasi Semester Genap</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-surat-masuk/15 text-surat-masuk">Penting</span>
+</td>
+<td class="py-4 px-4 text-center whitespace-nowrap">
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-penting-dibatalkan/10 text-penting-dibatalkan hover:bg-penting-dibatalkan/20 transition-colors duration-150" title="Unduh PDF" type="button">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</button>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-2 rounded-lg text-primary-container hover:bg-surface-container-low transition-colors duration-150" title="Lihat Scan" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-2 rounded-lg text-surat-masuk hover:bg-surat-masuk/10 transition-colors duration-150" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-penting-dibatalkan hover:bg-penting-dibatalkan/10 transition-colors duration-150" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150" data-bulan="03" data-sifat="Biasa">
+<td class="py-4 px-6 font-semibold text-primary whitespace-nowrap">039/SM/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">28 Mar 2026</td>
+<td class="py-4 px-4 font-medium text-on-surface">Puskesmas Kecamatan</td>
+<td class="py-4 px-4 text-on-surface">Pemberitahuan Jadwal Pemeriksaan Kesehatan Berkala Siswa</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-template-info/15 text-template-info">Biasa</span>
+</td>
+<td class="py-4 px-4 text-center whitespace-nowrap">
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-penting-dibatalkan/10 text-penting-dibatalkan hover:bg-penting-dibatalkan/20 transition-colors duration-150" title="Unduh PDF" type="button">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</button>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-2 rounded-lg text-primary-container hover:bg-surface-container-low transition-colors duration-150" title="Lihat Scan" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-2 rounded-lg text-surat-masuk hover:bg-surat-masuk/10 transition-colors duration-150" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-penting-dibatalkan hover:bg-penting-dibatalkan/10 transition-colors duration-150" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors duration-150" data-bulan="03" data-sifat="Penting">
+<td class="py-4 px-6 font-semibold text-primary whitespace-nowrap">038/SM/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">20 Mar 2026</td>
+<td class="py-4 px-4 font-medium text-on-surface">Penerbit Erlangga</td>
+<td class="py-4 px-4 text-on-surface">Penawaran Pengadaan Buku Kurikulum Merdeka Tahun Ajaran Baru</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-surat-masuk/15 text-surat-masuk">Penting</span>
+</td>
+<td class="py-4 px-4 text-center whitespace-nowrap">
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-penting-dibatalkan/10 text-penting-dibatalkan hover:bg-penting-dibatalkan/20 transition-colors duration-150" title="Unduh PDF" type="button">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</button>
+</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-2 rounded-lg text-primary-container hover:bg-surface-container-low transition-colors duration-150" title="Lihat Scan" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-2 rounded-lg text-surat-masuk hover:bg-surat-masuk/10 transition-colors duration-150" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-penting-dibatalkan hover:bg-penting-dibatalkan/10 transition-colors duration-150" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-4 border-t border-surface-border bg-surface-container-low/30 text-body-sm font-body-sm text-on-surface-variant">
+<span>Menampilkan 1–4 dari 41 surat masuk</span>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150" type="button">Sebelumnya</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-semibold" type="button">1</button>
+<button class="px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150" type="button">2</button>
+<button class="px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150" type="button">Berikutnya</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Mobile Floating Action Button -->
+<button aria-label="Catat Surat Masuk" class="md:hidden fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-primary-container text-on-primary shadow-lg flex items-center justify-center hover:bg-primary transition-colors duration-150" onclick="scrollToForm()" type="button">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function toggleFormPanel() {
+      const form = document.getElementById('catat-surat-form');
+      const text = document.getElementById('toggle-form-text');
+      const icon = document.getElementById('toggle-form-icon');
+      const isHidden = form.classList.toggle('hidden');
+      text.textContent = isHidden ? 'Buka Panel' : 'Tutup Panel';
+      icon.textContent = isHidden ? 'expand_more' : 'expand_less';
+    }
+
+    function updateFileName(input) {
+      const label = document.getElementById('file-label');
+      if (input.files && input.files.length > 0) {
+        label.textContent = 'File dipilih: ' + input.files[0].name;
+      } else {
+        label.textContent = 'Unggah Scan / Foto Kamera (PDF/JPG/PNG maks. 5 MB)';
+      }
+    }
+
+    function filterTable() {
+      const query = document.getElementById('table-search').value.toLowerCase();
+      const bulan = document.getElementById('filter-bulan').value;
+      const sifat = document.getElementById('filter-sifat').value;
+      const rows = document.querySelectorAll('#surat-table-body tr');
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowSifat = row.getAttribute('data-sifat');
+        const rowBulan = row.getAttribute('data-bulan');
+        const matchQuery = text.includes(query);
+        const matchSifat = !sifat || rowSifat === sifat;
+        const matchBulan = !bulan || rowBulan === bulan;
+        row.style.display = (matchQuery && matchSifat && matchBulan) ? '' : 'none';
+      });
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert('Surat masuk baru (042/SM/2026) berhasil disimpan ke arsip!');
+    }
+
+    function scrollToForm() {
+      const form = document.getElementById('catat-surat-form');
+      if (form.classList.contains('hidden')) {
+        toggleFormPanel();
+      }
+      form.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

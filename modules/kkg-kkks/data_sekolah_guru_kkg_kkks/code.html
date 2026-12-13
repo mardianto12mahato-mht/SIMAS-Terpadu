@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data - Aplikasi Manajemen KKG dan KKKS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#444650",
+            "primary-container": "#0b2f6b",
+            "status-completed": "#16A34A",
+            "on-background": "#171c21",
+            "on-tertiary-fixed-variant": "#743411",
+            "tertiary-fixed": "#ffdbcc",
+            "primary": "#001a47",
+            "status-active": "#1E6FD9",
+            "surface-tint": "#415d9b",
+            "secondary-fixed-dim": "#acc7ff",
+            "outline": "#747781",
+            "text-secondary": "#6B7A90",
+            "secondary": "#005cbd",
+            "surface-container-high": "#e4e9ef",
+            "on-primary-fixed-variant": "#274581",
+            "secondary-fixed": "#d7e2ff",
+            "surface-variant": "#dee3e9",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#ecf1f7",
+            "surface-container": "#e9eef4",
+            "inverse-surface": "#2b3136",
+            "on-secondary-container": "#002b5f",
+            "on-tertiary-container": "#da845b",
+            "status-upcoming": "#D97706",
+            "inverse-primary": "#b0c6ff",
+            "background": "#f6faff",
+            "on-secondary-fixed-variant": "#004591",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#351000",
+            "on-primary-container": "#7d99db",
+            "on-surface": "#171c21",
+            "tertiary-container": "#592000",
+            "on-secondary-fixed": "#001a40",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d5dae0",
+            "tertiary-fixed-dim": "#ffb694",
+            "surface-container-highest": "#dee3e9",
+            "text-primary": "#1A2638",
+            "on-primary-fixed": "#001945",
+            "on-error": "#ffffff",
+            "tertiary": "#371100",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#4e92fe",
+            "primary-fixed-dim": "#b0c6ff",
+            "primary-fixed": "#d9e2ff",
+            "surface": "#f6faff",
+            "surface-container-low": "#eff4fa",
+            "surface-card": "#FFFFFF",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d1",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f6faff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 10px rgba(11, 47, 107, 0.08);
+    }
+    .modal-shadow {
+      box-shadow: 0 8px 24px rgba(11, 47, 107, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-text-primary font-body-md text-body-md antialiased min-h-screen">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-xs z-30 hidden lg:hidden" id="mobile-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[240px] flex flex-col justify-between p-space-md z-40 bg-gradient-to-b from-primary-container to-status-active dark:from-primary dark:to-primary-container shadow-md dark:shadow-none -translate-x-full lg:translate-x-0 transition-transform duration-300" id="sidebar">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm pt-space-xs">
+<div class="w-10 h-10 rounded-xl bg-on-primary/15 flex items-center justify-center shrink-0">
+<img alt="Logo Aplikasi Manajemen KKG dan KKKS" class="w-7 h-7 rounded-lg object-cover" data-alt="A clean, modern institutional education emblem featuring an open book and a rising sun in crisp white and royal blue tones, set against a minimalist navy background, flat vector corporate style with high contrast and balanced geometric lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvU94uU55WrGq18ZAZ27-igGnjMyXZgIof-Qb11pYaPA3AmAcHUcWCCBiKZhsWs_tbZ67tTugcfwYefA1NAvPHVkWkihTl89XpYxFqzZsEHJ93kM5HTANUJDvXX9Deu0B8meIgUjACOmFjd44saLJrjJXYobXcDNyTWhh2u1lodp4Ff8yWtgl0eE4iQaDVMMRRFUO-ttmL4tJecw33Cczrry1LDm0UCFnhA_LzKIEp"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-primary dark:text-on-primary leading-tight">KKG &amp; KKKS</span>
+<span class="font-label-sm text-label-sm text-on-primary/75">Manajemen Gugus</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span>Kalender</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary font-bold bg-on-primary/15 rounded-xl hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Data</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Materi &amp; Tutor</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Dokumentasi</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Kepengurusan</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Action -->
+<div class="pt-space-md">
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="lg:pl-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex items-center justify-between w-full px-margin py-space-md bg-surface-card dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md text-text-primary dark:text-inverse-on-surface tracking-tight font-bold">Aplikasi Manajemen KKG dan KKKS</h1>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary active:scale-98 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button aria-label="Pesan" class="p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary active:scale-98 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">mail</span>
+</button>
+<div class="h-6 w-px bg-surface-variant mx-1"></div>
+<button class="flex items-center gap-space-sm p-1 rounded-full hover:bg-surface-container transition-colors" type="button">
+<img alt="Foto Profil Pengguna" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container" data-alt="Professional headshot portrait of an Indonesian elementary school educator wearing a neat batik shirt, warm confident smile, soft natural studio lighting against a clean light gray-blue background, crisp modern corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ-ndY-31K33SYvZxE2d8sp7gN3nrkqcsSzUw5wHuduho2lq9tjbXLHvkqpablZGQI04ITxdp9bByUHbpF9TBcOLWPutMA16k69s9B6YaaCWGI9nNUeLcJJnX3avKYdDl9tVyZwG9XfNZ9LrIAGtC8tf5WWffx7jgVfRjYvC4iiEmzgL4K4lQxFxN3M8oxIvA3zOvf4V96-DMlfOxXKgVNDboQmuyuIqT2OKvWWd4U"/>
+</button>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 p-margin max-w-[1440px] w-full mx-auto flex flex-col gap-space-lg">
+<!-- Page Header & Top Tabs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Manajemen Data</h2>
+<p class="font-body-md text-body-md text-text-secondary">Kelola data sekolah, kepala sekolah, dan guru anggota gugus KKG &amp; KKKS.</p>
+</div>
+<!-- Top Tabs: Sekolah, Kepala Sekolah, Guru -->
+<div aria-label="Kategori Data" class="inline-flex p-1 bg-surface-card rounded-[14px] card-shadow self-start" role="tablist">
+<button aria-selected="false" class="tab-btn px-4 py-2 rounded-[10px] font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" onclick="switchTab(this, 'Sekolah')" role="tab" type="button">
+            Sekolah
+          </button>
+<button aria-selected="false" class="tab-btn px-4 py-2 rounded-[10px] font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all" onclick="switchTab(this, 'Kepala Sekolah')" role="tab" type="button">
+            Kepala Sekolah
+          </button>
+<button aria-selected="true" class="tab-btn px-4 py-2 rounded-[10px] font-label-md text-label-md bg-status-active text-on-primary shadow-sm transition-all" onclick="switchTab(this, 'Guru')" role="tab" type="button">
+            Guru
+          </button>
+</div>
+</div>
+<!-- Filter Bar Card -->
+<section class="bg-surface-card rounded-[14px] p-space-lg card-shadow flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md flex-1">
+<!-- School Dropdown -->
+<div class="relative min-w-[240px]">
+<label class="sr-only" for="school-filter">Filter Sekolah</label>
+<select class="w-full rounded-[10px] bg-surface-card border border-outline-variant/60 text-text-primary font-body-md text-body-md py-2.5 pl-3.5 pr-10 focus:border-status-active focus:ring-2 focus:ring-status-active/20 transition-all" id="school-filter" onchange="filterTable()">
+<option value="Semua Sekolah">Semua Sekolah</option>
+<option value="SDN 016 Tambusai Utara">SDN 016 Tambusai Utara</option>
+<option value="SDN 024 Tambusai Utara">SDN 024 Tambusai Utara</option>
+<option value="SDN 034 Tambusai Utara">SDN 034 Tambusai Utara</option>
+<option value="SDN 039 Tambusai Utara">SDN 039 Tambusai Utara</option>
+<option value="SDS Muhammadiyah">SDS Muhammadiyah</option>
+<option value="SDS IT Rhaudatussalam">SDS IT Rhaudatussalam</option>
+</select>
+</div>
+<!-- Name Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px] pointer-events-none">search</span>
+<input class="w-full rounded-[10px] bg-surface-card border border-outline-variant/60 text-text-primary placeholder:text-text-secondary font-body-md text-body-md py-2.5 pl-10 pr-4 focus:border-status-active focus:ring-2 focus:ring-status-active/20 transition-all" id="name-search" oninput="filterTable()" placeholder="Cari nama atau NIP..." type="text"/>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="inline-flex items-center justify-center gap-space-xs px-5 py-2.5 rounded-[10px] bg-status-active hover:bg-secondary text-on-primary font-label-md text-label-md shadow-sm active:scale-98 transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Tambah Data</span>
+</button>
+</section>
+<!-- Data Table Card -->
+<section class="bg-surface-card rounded-[14px] card-shadow overflow-hidden">
+<div class="px-space-lg py-space-md flex items-center justify-between border-b border-surface-container">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-lg text-title-lg text-text-primary" id="table-title">Daftar Guru</span>
+<span class="px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md" id="row-count">6 Data</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-secondary hidden sm:inline">Gugus KKG &amp; KKKS Tambusai Utara</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-text-secondary font-label-md text-label-md border-b border-surface-container">
+<th class="py-3.5 px-space-lg">Nama</th>
+<th class="py-3.5 px-space-md">NIP</th>
+<th class="py-3.5 px-space-md">Sekolah</th>
+<th class="py-3.5 px-space-md">Mapel/Kelas</th>
+<th class="py-3.5 px-space-md">No. HP</th>
+<th class="py-3.5 px-space-lg text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-text-primary" id="data-table-body">
+<!-- Row 1 -->
+<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Siti Rahmawati, S.Pd" data-school="SDN 016 Tambusai Utara">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-3">
+<img alt="Foto Siti Rahmawati" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a friendly Indonesian female elementary school teacher wearing a neat navy hijab and light blue blouse, natural warm lighting, clean white-gray studio backdrop, modern corporate portrait photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSSo7RQjFCe3NmvurYBlWAFsEyao9EK4OAldBozShd3opZYLquuJmx3TGL5WgHrnLCjvE63Wzi0OW5CtaVkjtNOcrCZxq8sPRieIHZauFs4UJpngfvYGFVuJfjre3sJ6Jo6CQwiLKwX1zW5trI9cZ9MbM3Teiud0PUoQX7HRw2wQB19b8TWRnIlLVeJ5ojGPOxupGr7OJeoZkAHaMAnXEFwq052o8JgrpXNSI2gm-E"/>
+<span class="font-title-md text-title-md text-text-primary">Siti Rahmawati, S.Pd</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">198504122010012014</td>
+<td class="py-3.5 px-space-md">SDN 016 Tambusai Utara</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">Guru Kelas V</span>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">0812-7654-3210</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Siti Rahmawati, S.Pd')" type="button">Hapus</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Ahmad Fauzi, S.Pd.SD" data-school="SDN 024 Tambusai Utara">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-3">
+<img alt="Foto Ahmad Fauzi" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a professional Indonesian male elementary teacher in his 30s wearing a crisp batik shirt, approachable smile, soft daylight studio lighting, clean neutral light-blue background, corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTFYF05KRtIORWbRjCbqm8a0SguujuRkgLF64FbTOolZlfJV0JI5rqxJ0UXD62Eov2Ur2FPvpMz76yHujVxTlegsRcdZb3uBMbRCSFRntf12DULIiIKfAb6oxCRylOrOQeiRd4u8iLV1B5ddfrmnFuobaX5doGyVIbvcIAIIKTKoUqtr0gZwBJkBxii_N4z2AisPqzAxY1695G_KHZQVLx4eisHas6vNScmh6NM2s"/>
+<span class="font-title-md text-title-md text-text-primary">Ahmad Fauzi, S.Pd.SD</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">198811032014021005</td>
+<td class="py-3.5 px-space-md">SDN 024 Tambusai Utara</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">Matematika / VI</span>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">0813-6543-2198</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Ahmad Fauzi, S.Pd.SD')" type="button">Hapus</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Dewi Sartika, S.Pd" data-school="SDN 034 Tambusai Utara">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-3">
+<img alt="Foto Dewi Sartika" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a cheerful Indonesian female teacher wearing a soft cream hijab and dark navy blazer, bright studio lighting, clean light-gray background, modern institutional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaVntwrLoJ6sCHAu1AFJXeLvEXop21ViK_uPGun64X_V538GFiE6oSw0rfuMYaQvfWVa3P1TPZX5HY8F9okmjaPOC2Eglx9KGJdrAi7qqZL9RikcfHhQk4C74smSBUZ5OKwkXXUygygs56IDWJp9I6WqGOx65nZj-4LXN7LpQUmTeeZzszZ7cbqbrzBC-RqumDCEFH6gH5cKpmnqTeV2u6ofSb0IZl_AD9Jhb9huLU"/>
+<span class="font-title-md text-title-md text-text-primary">Dewi Sartika, S.Pd</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">199002182019032009</td>
+<td class="py-3.5 px-space-md">SDN 034 Tambusai Utara</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">Bahasa Indonesia</span>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">0852-7123-8890</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Dewi Sartika, S.Pd')" type="button">Hapus</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Budi Santoso, S.Pd" data-school="SDN 039 Tambusai Utara">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-3">
+<img alt="Foto Budi Santoso" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a seasoned Indonesian male teacher with glasses and a neat white-and-blue collared shirt, calm trustworthy expression, soft studio lighting, clean light-slate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkm7MgpnMxWm-iOOoaUOdFpNMTH-2EL1ctxCLcv6pz25n-kNlmrfdIKtMqf9-TyBJ0QT35olLRIMApiTQDorzaoY15SoOVZeN4RZ21oOBzwOsQlenz0b6uPcov8_KsSXlt3MKpHe5JIiWGRC0qT9UeR0XoBYJSmtXhNnecOzvxpaHx397IxahVwSn4mPDPvsdC49oq-yKlIjd6u-yQYTFYTY3uWdD03jjrIuLYw0Zr"/>
+<span class="font-title-md text-title-md text-text-primary">Budi Santoso, S.Pd</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">198307252008011004</td>
+<td class="py-3.5 px-space-md">SDN 039 Tambusai Utara</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">PJOK / I-VI</span>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">0821-7098-4412</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Budi Santoso, S.Pd')" type="button">Hapus</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Nurul Hidayah, S.Pd.I" data-school="SDS Muhammadiyah">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-3">
+<img alt="Foto Nurul Hidayah" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a warm Indonesian female educator wearing a pastel blue hijab and formal white blouse, gentle smile, even studio lighting, clean minimalist light-gray backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBM8nNb_PIMj1R0CgqY_YHAjNh79vspZYlMwWx5oWpdIhnLK6q-44xgsgvM9w_iSWfasGGPBf9ujPTuGTAJcvidrcxu9ctwa3jbsdZlBp06RItar-67q9ZIE6IHG7m2HKr-Mpb0wA5s_eQsc_N68HGRPAKHCXSz_RoFo6h1PiPOLcCpzprZ1sUsg3m5HQAs3T5Dql-pHcyRAOSSTy1nYMa3R0DzApb_lrrqg4KzrT8"/>
+<span class="font-title-md text-title-md text-text-primary">Nurul Hidayah, S.Pd.I</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">199209142020122011</td>
+<td class="py-3.5 px-space-md">SDS Muhammadiyah</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">PAI / IV-VI</span>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">0853-6211-9034</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Nurul Hidayah, S.Pd.I')" type="button">Hapus</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Rizki Pratama, S.Pd" data-school="SDS IT Rhaudatussalam">
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center gap-3">
+<img alt="Foto Rizki Pratama" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a young Indonesian male teacher wearing a neat navy-blue collared shirt, confident friendly expression, bright natural studio lighting, clean light-gray background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJLwVoTsQGXMUpNEJQD9LJK9jDYhEAuvGhOfEtXrxcekMsU31oLsEpcbHFfR5LunYAekBz4fQHDFP9FMSbSF9oYQJ-H81SdIDsRrktXQ3buSGMxN2VU9jShu7NVgR9ipxRJyDzRy35WQOWQ8PJiYiM4xXHV718K_TJDpAopNRFANXsdEWAib0kAm4K-E0H3i1LfORQeLwnirndFIG7bpK3DZV14-Klai5xNZV6L2bO"/>
+<span class="font-title-md text-title-md text-text-primary">Rizki Pratama, S.Pd</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">199405202022031007</td>
+<td class="py-3.5 px-space-md">SDS IT Rhaudatussalam</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">IPAS / IV</span>
+</td>
+<td class="py-3.5 px-space-md text-text-secondary">0812-8877-5543</td>
+<td class="py-3.5 px-space-lg">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
+<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Rizki Pratama, S.Pd')" type="button">Hapus</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Visible Red Confirmation Modal Overlay -->
+<div aria-labelledby="delete-modal-title" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/40 backdrop-blur-[2px]" id="delete-modal" role="dialog">
+<div class="bg-surface-card rounded-[14px] max-w-md w-full p-space-lg modal-shadow border-t-4 border-error">
+<div class="flex items-start gap-space-md">
+<div class="w-11 h-11 rounded-full bg-error-container flex items-center justify-center shrink-0 text-error">
+<span class="material-symbols-outlined text-[24px]">warning</span>
+</div>
+<div class="flex flex-col gap-space-xs flex-1">
+<h3 class="font-headline-sm text-headline-sm text-error" id="delete-modal-title">Konfirmasi Hapus Data</h3>
+<p class="font-body-md text-body-md text-text-secondary">
+            Apakah Anda yakin ingin menghapus data <strong class="text-text-primary font-semibold" id="delete-target-name">Siti Rahmawati, S.Pd</strong>? Tindakan ini tidak dapat dibatalkan.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm mt-space-lg">
+<button class="px-4 py-2 rounded-[10px] bg-surface-card border border-outline-variant/60 text-text-primary hover:bg-surface-container font-label-md text-label-md transition-colors" onclick="closeDeleteModal()" type="button">
+          Batal
+        </button>
+<button class="px-4 py-2 rounded-[10px] bg-error hover:bg-on-error-container text-on-error font-label-md text-label-md shadow-sm transition-colors" onclick="closeDeleteModal()" type="button">
+          Hapus
+        </button>
+</div>
+</div>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function switchTab(button, label) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-status-active', 'text-on-primary', 'shadow-sm');
+        btn.classList.add('text-text-secondary');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      button.classList.add('bg-status-active', 'text-on-primary', 'shadow-sm');
+      button.classList.remove('text-text-secondary');
+      button.setAttribute('aria-selected', 'true');
+      document.getElementById('table-title').textContent = 'Daftar ' + label;
+    }
+
+    function filterTable() {
+      const school = document.getElementById('school-filter').value;
+      const query = document.getElementById('name-search').value.toLowerCase();
+      const rows = document.querySelectorAll('#data-table-body tr');
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const rowSchool = row.getAttribute('data-school');
+        const rowText = row.textContent.toLowerCase();
+        const matchesSchool = school === 'Semua Sekolah' || rowSchool === school;
+        const matchesQuery = rowText.includes(query);
+
+        if (matchesSchool && matchesQuery) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('row-count').textContent = visibleCount + ' Data';
+    }
+
+    function openDeleteModal(name) {
+      document.getElementById('delete-target-name').textContent = name;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

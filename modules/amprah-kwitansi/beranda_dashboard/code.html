@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Beranda — Aplikasi Amprah &amp; Kwitansi SDN 039 Tambusai Utara</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#87bbce",
+            "tertiary-container": "#5e4000",
+            "surface-bright": "#f1fbff",
+            "inverse-surface": "#263236",
+            "on-background": "#111d21",
+            "secondary-container": "#97efe8",
+            "primary-fixed": "#b6ebfe",
+            "tertiary-fixed-dim": "#f3be65",
+            "on-tertiary-fixed-variant": "#604100",
+            "on-surface-variant": "#40484b",
+            "error-container": "#ffdad6",
+            "status-purple": "#7A5C8A",
+            "primary-fixed-dim": "#9acee1",
+            "on-secondary-container": "#006f6a",
+            "on-secondary": "#ffffff",
+            "tertiary": "#412b00",
+            "surface-container-low": "#e9f6fb",
+            "surface-tint": "#306576",
+            "outline-variant": "#c0c8cb",
+            "surface-container-highest": "#d8e5ea",
+            "primary-container": "#0f4c5c",
+            "surface-container-high": "#ddeaf0",
+            "inverse-primary": "#9acee1",
+            "tertiary-fixed": "#ffdeac",
+            "on-secondary-fixed-variant": "#00504c",
+            "canvas-cream": "#F5F1E8",
+            "on-primary": "#ffffff",
+            "background": "#f1fbff",
+            "on-primary-fixed-variant": "#114d5d",
+            "on-secondary-fixed": "#00201e",
+            "on-tertiary-container": "#deab54",
+            "surface-dim": "#cfdce1",
+            "on-tertiary-fixed": "#281900",
+            "surface-container": "#e3f0f5",
+            "secondary": "#006a66",
+            "surface": "#f1fbff",
+            "on-primary-fixed": "#001f28",
+            "secondary-fixed": "#9af2eb",
+            "on-tertiary": "#ffffff",
+            "status-draft": "#6B7280",
+            "outline": "#70787c",
+            "on-error": "#ffffff",
+            "surface-variant": "#d8e5ea",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#7dd5cf",
+            "primary": "#003441",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#e6f3f8",
+            "surface-container-lowest": "#ffffff",
+            "surface-warm": "#FFFDF8",
+            "on-surface": "#111d21"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Playfair Display"]
+          },
+          "fontSize": {
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-card-shadow {
+      box-shadow: 0 2px 12px rgba(30, 42, 46, 0.06);
+    }
+    .kpi-wave-watermark {
+      background-image: radial-gradient(circle at 100% 100%, rgba(15, 76, 92, 0.05) 0%, rgba(15, 76, 92, 0.05) 28%, transparent 29%),
+                        radial-gradient(circle at 100% 100%, rgba(212, 162, 76, 0.06) 0%, rgba(212, 162, 76, 0.06) 44%, transparent 45%);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-canvas-cream text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="min-h-screen flex">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="bg-primary-container dark:bg-inverse-surface shadow-sm dark:shadow-none docked full-height left-0 w-64 hidden lg:flex flex-col fixed inset-y-0 left-0 z-40 justify-between px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-xl bg-secondary/30 flex items-center justify-center shrink-0 overflow-hidden">
+<img alt="Logo SDN 039 Tambusai Utara" class="w-full h-full object-cover" data-alt="Official school emblem logo for SDN 039 Tambusai Utara featuring an open book, torch, and subtle gold crest on a deep teal circular badge, rendered in a clean minimalist editorial institutional style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDup7edpkTZyABJHyxYrLQC6KiaE_7nz2MTm7kJIVsPDkm7CENiiCj1HP5O9Ribgd3kVJYSHYtMiMj3XYki4qMZx6bmC16_9hF-Omug_vGnwBL5bR0F0-1ORKYXD3iDEGLfdQFHX1K09VlmUz3HZERXoVL--dSdgLDXVCNbToKj5JQkXlK2WkzHwhzAz1SwJICzLtGeI5D3ibDXhiaWRcBo8mnSF_6_BXCN5YVht64"/>
+</div>
+<div class="min-w-0">
+<h1 class="font-title-md text-title-md font-bold text-on-primary dark:text-inverse-on-surface truncate">SDN 039 Tambusai Utara</h1>
+<p class="font-label-md text-label-md text-on-primary-container truncate">Amprah &amp; Kwitansi</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Menu Utama" class="space-y-1.5">
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-secondary/40 text-on-primary dark:text-inverse-on-surface font-semibold transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">home</span>
+<span class="font-label-lg text-label-lg">Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">receipt_long</span>
+<span class="font-label-lg text-label-lg">Amprah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">payments</span>
+<span class="font-label-lg text-label-lg">Kwitansi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">group</span>
+<span class="font-label-lg text-label-lg">Daftar Pegawai</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">bar_chart</span>
+<span class="font-label-lg text-label-lg">Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">settings</span>
+<span class="font-label-lg text-label-lg">Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Info -->
+<div class="px-3 py-3 rounded-xl bg-primary/40">
+<p class="font-label-sm text-label-sm text-on-primary-container">Tahun Anggaran 2026</p>
+<p class="font-body-sm text-body-sm text-on-primary mt-0.5">Dana BOS Reguler</p>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 lg:pl-64 flex flex-col min-w-0 pb-20 lg:pb-0">
+<!-- TopNavBar -->
+<header class="bg-surface-warm dark:bg-inverse-surface shadow-sm dark:shadow-none sticky top-0 z-30 flex items-center justify-between w-full px-4 sm:px-6 py-3 gap-4">
+<div class="flex items-center gap-4 flex-1 min-w-0">
+<h2 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight shrink-0">Beranda</h2>
+<!-- Search Input -->
+<div class="relative hidden sm:block max-w-xs w-full ml-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl bg-canvas-cream/70 border-0 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-secondary focus:bg-surface-warm transition-all" placeholder="Cari amprah..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<!-- Month Range Picker -->
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-canvas-cream/80 hover:bg-canvas-cream text-on-surface font-label-lg text-label-lg transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span>
+<span>Maret 2026</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+</button>
+<!-- Profile Avatar -->
+<div class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-on-tertiary-container/30 shrink-0">
+<img alt="Foto Profil Bendahara" class="w-full h-full object-cover" data-alt="Warm editorial portrait of an Indonesian school treasurer in neat batik attire inside a sunlit school office, soft natural lighting, calm trustworthy expression, warm cream and deep teal color harmony." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU8D4LbuAqYd98PImQZDTPeLIpTsLOr985QNJOcBdadWaDNXFcKUkcctX5CVw5PKypuD6yZdpPTCFWLQnvWRx5UfD9OnoRnlfUYqfwTIXPnZkeSf1QawtVsvi1o90TCWRmb_zgBkrhWBKvURfqUpziCN5str3C08X3tfy9RE_H2cemHHTV0TdvsQ3TrXsCTez2eWrfH0tDHzOwFzD5n6p-TgVLasNJmfWAoRVcMUA"/>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Content -->
+<main class="p-4 sm:p-6 space-y-6 max-w-7xl w-full mx-auto">
+<!-- 4 Summary KPI Cards -->
+<section aria-label="Ringkasan Keuangan Bulan Ini" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+<!-- Card 1 -->
+<div class="bg-surface-warm rounded-[14px] p-5 ambient-card-shadow kpi-wave-watermark relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Amprah bulan ini</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm tabular-nums">+15%</span>
+</div>
+<div class="mt-4">
+<p class="font-headline-lg text-headline-lg text-primary tabular-nums">12</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Dokumen diajukan</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-warm rounded-[14px] p-5 ambient-card-shadow kpi-wave-watermark relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Menunggu persetujuan</span>
+<span class="px-2.5 py-0.5 rounded-full bg-status-purple/15 text-status-purple font-label-sm text-label-sm tabular-nums">-25%</span>
+</div>
+<div class="mt-4">
+<p class="font-headline-lg text-headline-lg text-primary tabular-nums">3</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Perlu tanda tangan Kepsek</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-warm rounded-[14px] p-5 ambient-card-shadow kpi-wave-watermark relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Kwitansi terbit</span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant font-label-sm text-label-sm tabular-nums">+10%</span>
+</div>
+<div class="mt-4">
+<p class="font-headline-lg text-headline-lg text-primary tabular-nums">9</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Siap cetak &amp; arsip</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-warm rounded-[14px] p-5 ambient-card-shadow kpi-wave-watermark relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Total nominal bulan ini</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm tabular-nums">+8%</span>
+</div>
+<div class="mt-4">
+<p class="font-headline-md text-headline-md sm:font-headline-lg sm:text-headline-lg text-primary tabular-nums">Rp 14.850.000</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Realisasi anggaran Maret</p>
+</div>
+</div>
+</section>
+<!-- Below Grid: Left (Menunggu Persetujuan) & Right (Line Chart) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Left: Menunggu Persetujuan (5 cols) -->
+<div class="lg:col-span-5 bg-surface-warm rounded-[14px] p-5 ambient-card-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Menunggu Persetujuan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Tinjauan cepat Kepala Sekolah</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-status-purple/15 text-status-purple font-label-sm text-label-sm">3 Pending</span>
+</div>
+<div class="divide-y divide-outline-variant/40">
+<!-- Row 1 -->
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Transport KKG/KKKS</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 tabular-nums">12 Mar 2026 · Rp 1.250.000</p>
+</div>
+<button class="shrink-0 px-3.5 py-2 rounded-[10px] bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all duration-200 active:scale-[0.98]" type="button">
+                    Setuju Bayar
+                  </button>
+</div>
+<!-- Row 2 -->
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Honor Ekstrakurikuler</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 tabular-nums">14 Mar 2026 · Rp 2.400.000</p>
+</div>
+<button class="shrink-0 px-3.5 py-2 rounded-[10px] bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all duration-200 active:scale-[0.98]" type="button">
+                    Setuju Bayar
+                  </button>
+</div>
+<!-- Row 3 -->
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Transport Rapat Dinas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 tabular-nums">16 Mar 2026 · Rp 850.000</p>
+</div>
+<button class="shrink-0 px-3.5 py-2 rounded-[10px] bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all duration-200 active:scale-[0.98]" type="button">
+                    Setuju Bayar
+                  </button>
+</div>
+</div>
+</div>
+<div class="pt-3 mt-2 border-t border-outline-variant/40 flex justify-end">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">
+<span>Lihat semua amprah</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Right: Line Chart of Weekly Total Nominal (7 cols) -->
+<div class="lg:col-span-7 bg-surface-warm rounded-[14px] p-5 ambient-card-shadow flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Tren Nominal Mingguan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Perbandingan total amprah bulan ini vs bulan lalu</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bulan Ini</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-status-purple"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bulan Lalu</span>
+</div>
+</div>
+</div>
+<!-- SVG Line Chart -->
+<div class="w-full overflow-x-auto">
+<svg aria-label="Grafik garis perbandingan nominal mingguan" class="w-full h-auto min-w-[420px]" role="img" viewbox="0 0 600 220">
+<!-- Horizontal Grid Lines -->
+<line stroke="#c0c8cb" stroke-dasharray="4 4" stroke-opacity="0.4" x1="55" x2="575" y1="25" y2="25"></line>
+<line stroke="#c0c8cb" stroke-dasharray="4 4" stroke-opacity="0.4" x1="55" x2="575" y1="70" y2="70"></line>
+<line stroke="#c0c8cb" stroke-dasharray="4 4" stroke-opacity="0.4" x1="55" x2="575" y1="115" y2="115"></line>
+<line stroke="#c0c8cb" stroke-opacity="0.6" x1="55" x2="575" y1="160" y2="160"></line>
+<!-- Y-Axis Labels -->
+<text class="fill-on-surface-variant text-[11px] font-label-sm" text-anchor="end" x="45" y="29">6 Jt</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm" text-anchor="end" x="45" y="74">4 Jt</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm" text-anchor="end" x="45" y="119">2 Jt</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm" text-anchor="end" x="45" y="164">0</text>
+<!-- X-Axis Labels -->
+<text class="fill-on-surface-variant text-[11px] font-label-sm" text-anchor="middle" x="105" y="186">Minggu 1</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm" text-anchor="middle" x="245" y="186">Minggu 2</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm" text-anchor="middle" x="385" y="186">Minggu 3</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm" text-anchor="middle" x="525" y="186">Minggu 4</text>
+<!-- Last Month Line (#7A5C8A / status-purple) -->
+<polyline fill="none" points="105,112 245,88 385,98 525,72" stroke="#7A5C8A" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline>
+<circle cx="105" cy="112" fill="#FFFDF8" r="4" stroke="#7A5C8A" stroke-width="2"></circle>
+<circle cx="245" cy="88" fill="#FFFDF8" r="4" stroke="#7A5C8A" stroke-width="2"></circle>
+<circle cx="385" cy="98" fill="#FFFDF8" r="4" stroke="#7A5C8A" stroke-width="2"></circle>
+<circle cx="525" cy="72" fill="#FFFDF8" r="4" stroke="#7A5C8A" stroke-width="2"></circle>
+<!-- This Month Line (#1A7F7A / secondary) -->
+<polyline fill="none" points="105,96 245,62 385,78 525,38" stroke="#1A7F7A" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+<circle cx="105" cy="96" fill="#1A7F7A" r="5" stroke="#FFFDF8" stroke-width="2"></circle>
+<circle cx="245" cy="62" fill="#1A7F7A" r="5" stroke="#FFFDF8" stroke-width="2"></circle>
+<circle cx="385" cy="78" fill="#1A7F7A" r="5" stroke="#FFFDF8" stroke-width="2"></circle>
+<circle cx="525" cy="38" fill="#1A7F7A" r="5" stroke="#FFFDF8" stroke-width="2"></circle>
+</svg>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Bar (< lg) -->
+<nav aria-label="Navigasi Bawah" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-primary-container shadow-sm flex items-center justify-around px-2 py-2">
+<a aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl bg-secondary/40 text-on-primary font-semibold" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">home</span>
+<span class="font-label-sm text-label-sm">Beranda</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-on-primary-container" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">receipt_long</span>
+<span class="font-label-sm text-label-sm">Amprah</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-on-primary-container" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">payments</span>
+<span class="font-label-sm text-label-sm">Kwitansi</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-on-primary-container" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">group</span>
+<span class="font-label-sm text-label-sm">Pegawai</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-on-primary-container" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">bar_chart</span>
+<span class="font-label-sm text-label-sm">Laporan</span>
+</a>
+</nav>
+</div>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

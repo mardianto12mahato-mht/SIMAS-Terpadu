@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Generator PBD Sekolah - 5. Kertas Kerja Pra-ARKAS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c4c5d7",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#b7c4ff",
+            "outline": "#747686",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#832700",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#cad3ff",
+            "on-primary-fixed": "#001551",
+            "secondary-fixed": "#dbe1ff",
+            "secondary": "#0051d5",
+            "surface-container": "#e5eeff",
+            "surface-tint": "#2151da",
+            "background": "#f8f9ff",
+            "tertiary": "#7f2500",
+            "on-background": "#0b1c30",
+            "on-primary-fixed-variant": "#0039b5",
+            "surface-container-highest": "#d3e4fe",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-secondary-container": "#fefcff",
+            "tertiary-container": "#a73400",
+            "on-tertiary-fixed": "#390c00",
+            "inverse-surface": "#213145",
+            "on-surface-variant": "#434655",
+            "primary-fixed": "#dce1ff",
+            "surface-variant": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#316bf3",
+            "tertiary-fixed": "#ffdbcf",
+            "primary": "#0037b0",
+            "on-tertiary-container": "#ffc9b7",
+            "primary-container": "#1d4ed8",
+            "inverse-primary": "#b7c4ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<header class="w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none sticky top-0 z-30">
+<div class="max-w-7xl mx-auto px-6 w-full flex flex-col gap-4 pt-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="school">school</span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface">Generator PBD Sekolah</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-label-sm font-label-sm text-on-surface-variant">
+            TA 2025 • SD Negeri 01 Harapan
+          </span>
+</div>
+</div>
+<nav class="flex items-center gap-6 overflow-x-auto no-scrollbar">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-base" data-icon="check_circle" style="color: #16A34A;">check_circle</span>
+          1. Upload
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-base" data-icon="check_circle" style="color: #16A34A;">check_circle</span>
+          2. Identitas Sekolah
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-base" data-icon="check_circle" style="color: #16A34A;">check_circle</span>
+          3. Matriks RKJM (4 Tahun)
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-base" data-icon="check_circle" style="color: #16A34A;">check_circle</span>
+          4. RKT
+        </a>
+<a class="border-b-2 border-primary-container text-primary-container dark:border-inverse-primary dark:text-inverse-primary font-label-lg text-label-lg pb-3 transition-colors duration-200 whitespace-nowrap" href="#">
+          5. Kertas Kerja Pra-ARKAS
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap" href="#">
+          6. Unduh Dokumen
+        </a>
+</nav>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8 w-full flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Kertas Kerja Pra-ARKAS</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+          Pemetaan rincian kegiatan RKT ke kode rekening BOSP dan perhitungan volume anggaran.
+        </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+          Tambah Baris
+        </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-200 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="save">save</span>
+          Simpan &amp; Lanjut
+        </button>
+</div>
+</div>
+<!-- Top Budget Meter Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ringkasan Anggaran Pra-ARKAS vs Pagu BOSP</h2>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-md text-label-md" style="background-color: #DCFCE7; color: #166534;">
+<span class="material-symbols-outlined text-base" data-icon="check_circle" style="color: #16A34A;">check_circle</span>
+          Dalam Batas Pagu (Sisa Rp 42.500.000)
+        </div>
+</div>
+<div class="flex flex-wrap items-baseline justify-between gap-4 pt-1">
+<div class="flex flex-wrap items-baseline gap-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Total Rancangan</span>
+<span class="font-headline-md text-headline-md text-on-surface">Rp 142.500.000</span>
+</div>
+<span class="text-on-surface-variant font-body-md text-body-md">vs</span>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Pagu BOSP</span>
+<span class="font-headline-md text-headline-md text-on-surface-variant">Rp 185.000.000</span>
+</div>
+</div>
+<span class="font-label-lg text-label-lg" style="color: #16A34A;">77,0% Terpakai</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+<div class="h-full rounded-full transition-all duration-300" style="width: 77%; background-color: #16A34A;"></div>
+</div>
+</section>
+<!-- Pra-ARKAS Mapping Table Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Rincian Pemetaan Pra-ARKAS</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Daftar kegiatan prioritas yang telah dipetakan ke kode rekening belanja.</p>
+</div>
+<span class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm border border-outline-variant">
+          4 Kegiatan Terpetakan
+        </span>
+</div>
+<div class="overflow-x-auto max-h-[480px]">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 z-10 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<tr>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Kegiatan</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Kode Rekening</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Komponen (Label Berwarna)</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Volume &amp; Satuan</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant text-right whitespace-nowrap">Total Biaya (Rp)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">
+                Pengadaan Buku Bacaan Pengayaan &amp; Referensi Siswa
+              </td>
+<td class="py-4 px-6 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">
+                5.2.05.01.01.0001
+              </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm" style="background-color: #DBEAFE; color: #1E40AF;">
+                  Pengembangan Perpustakaan
+                </span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface whitespace-nowrap">
+                250 Eksemplar
+              </td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap">
+                Rp 32.500.000
+              </td>
+</tr>
+<tr class="bg-surface hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">
+                Workshop Implementasi Kurikulum Merdeka &amp; Asesmen Diagnostik
+              </td>
+<td class="py-4 px-6 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">
+                5.1.02.02.01.0003
+              </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm" style="background-color: #FEF3C7; color: #92400E;">
+                  Peningkatan Kompetensi Guru
+                </span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface whitespace-nowrap">
+                18 Orang / 2 Hari
+              </td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap">
+                Rp 24.000.000
+              </td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">
+                Pengadaan Alat Peraga IPA &amp; Matematika Berbasis Proyek
+              </td>
+<td class="py-4 px-6 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">
+                5.1.02.01.01.0024
+              </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm" style="background-color: #D1FAE5; color: #065F46;">
+                  Kegiatan Pembelajaran
+                </span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface whitespace-nowrap">
+                12 Paket Kelas
+              </td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap">
+                Rp 48.000.000
+              </td>
+</tr>
+<tr class="bg-surface hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">
+                Langganan Aplikasi Perpustakaan Digital &amp; Katalog Daring
+              </td>
+<td class="py-4 px-6 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">
+                5.1.02.02.01.0063
+              </td>
+<td class="py-4 px-6 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm" style="background-color: #DBEAFE; color: #1E40AF;">
+                  Pengembangan Perpustakaan
+                </span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface whitespace-nowrap">
+                12 Bulan
+              </td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap">
+                Rp 38.000.000
+              </td>
+</tr>
+</tbody>
+<tfoot class="bg-surface-container-low border-t border-outline-variant">
+<tr>
+<td class="py-4 px-6 font-headline-sm text-headline-sm text-on-surface text-right" colspan="4">
+                Total Rancangan Anggaran
+              </td>
+<td class="py-4 px-6 font-headline-sm text-headline-sm text-primary-container text-right whitespace-nowrap">
+                Rp 142.500.000
+              </td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+</main>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

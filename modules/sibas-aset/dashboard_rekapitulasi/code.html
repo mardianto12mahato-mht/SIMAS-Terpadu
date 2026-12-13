@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Rekapitulasi - SIBAS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#74777f",
+            "on-secondary-fixed": "#291800",
+            "tertiary": "#341f00",
+            "surface-dim": "#cbdbf5",
+            "status-rusak-ringan-bg": "#FEF9C3",
+            "tertiary-container": "#503300",
+            "surface-container-highest": "#d3e4fe",
+            "tertiary-fixed-dim": "#edbf7f",
+            "surface-variant": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "tertiary-fixed": "#ffddb2",
+            "surface-container-high": "#dce9ff",
+            "inverse-surface": "#213145",
+            "surface": "#f8f9ff",
+            "border-subtle": "#E2E8F0",
+            "on-surface": "#0b1c30",
+            "on-surface-variant": "#43474e",
+            "primary": "#022448",
+            "secondary-container": "#feae2c",
+            "primary-fixed": "#d5e3ff",
+            "secondary": "#835500",
+            "secondary-fixed-dim": "#ffb955",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#c69b5f",
+            "on-tertiary": "#ffffff",
+            "status-rusak-berat-text": "#991B1B",
+            "status-rusak-ringan-text": "#854D0E",
+            "primary-container": "#1e3a5f",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "status-baik-bg": "#DCFCE7",
+            "surface-tint": "#455f87",
+            "status-rusak-berat-bg": "#FEE2E2",
+            "primary-fixed-dim": "#adc8f5",
+            "background": "#f8f9ff",
+            "surface-card": "#FFFFFF",
+            "secondary-fixed": "#ffddb4",
+            "on-background": "#0b1c30",
+            "on-tertiary-fixed": "#291800",
+            "on-tertiary-fixed-variant": "#60410c",
+            "on-primary-container": "#8aa4cf",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#6b4500",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed-variant": "#2d486d",
+            "text-primary": "#1A1A2E",
+            "surface-canvas": "#F5F7FA",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c4c6cf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#633f00",
+            "status-baik-text": "#166534",
+            "inverse-primary": "#adc8f5",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#001c3b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-text-primary font-body-md antialiased">
+<!-- Mobile Drawer Overlay -->
+<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="mobile-overlay" onclick="toggleSidebar()"></div>
+<!-- SideNavBar (Persistent) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container dark:bg-primary text-on-primary dark:text-on-primary border-r border-border-subtle dark:border-outline-variant shadow-sm dark:shadow-none z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div class="flex flex-col justify-between h-full py-6 px-3">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 pb-6 mb-4 border-b border-on-primary/15">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-primary font-bold" data-icon="school">school</span>
+</div>
+<div class="min-w-0">
+<div class="text-title-lg font-title-lg text-on-primary dark:text-on-primary tracking-tight">SIBAS</div>
+<div class="text-label-sm font-label-sm text-on-primary/75 truncate">Sistem Inventaris Barang Sekolah</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg bg-on-primary/10 text-on-primary dark:text-on-primary font-semibold border-l-4 border-secondary-container dark:border-secondary-fixed-dim pl-3 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-body-md font-body-md font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span class="text-body-md font-body-md">Data Inventaris (Buku Induk)</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="meeting_room">meeting_room</span>
+<span class="text-body-md font-body-md">KIR per Ruangan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span class="text-body-md font-body-md">Rekap Kondisi</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="print">print</span>
+<span class="text-body-md font-body-md">Cetak KIR</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-body-md font-body-md">Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Info -->
+<div class="px-3 pt-4 border-t border-on-primary/15">
+<div class="rounded-lg bg-on-primary/10 p-3">
+<div class="text-label-sm font-label-sm text-secondary-fixed-dim mb-1">Tahun Anggaran 2025</div>
+<div class="text-body-sm font-body-sm text-on-primary/80">Audit Dana BOS &amp; Aset Daerah</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Wrapper -->
+<div class="lg:pl-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 bg-surface-card dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full h-16 px-6">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-150" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-title-md font-title-md font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">
+            SIBAS - Sistem Inventaris Barang Sekolah
+          </h1>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-on-surface dark:hover:text-on-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<div class="flex items-center gap-3 pl-3 border-l border-border-subtle">
+<div class="hidden sm:block text-right">
+<div class="text-label-md font-label-md text-text-primary">Wakasek Sarpras</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Administrator Aset</div>
+</div>
+<img alt="Wakasek Sarpras" class="w-9 h-9 rounded-full object-cover border border-border-subtle" data-alt="Formal portrait of an Indonesian school vice principal in a neat navy batik shirt inside a bright modern school administration office, soft natural lighting, clean corporate institutional aesthetic, high-key light mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcFlPNVdPIyb5jA7R1VpHjyPZlQc1Hpg_LI42MVIUKP0_a2m8UQFxA0YBFH1GJEdAe_Xl2vM5FvGan7rkfgBHSpS1K3GslOhemHRuV-R3-0KWO4BfjekA6LCpnhB8d8PiscQoM00ejaDcEGIbPMzhfxatHKz1TqhxAeYhTU69iFteL3CLJCfSlxTHp7Ev1i3DsOHR2uChnMqbhqUOJu71e5Sg8njorPIK7g2DPzLQ"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- Page Header & Quick Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h2 class="text-headline-md font-headline-md text-text-primary">Dashboard Rekapitulasi</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">
+            Ringkasan kondisi aset sekolah, persentase kelayakan, dan distribusi barang per kategori ruangan.
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-card border border-border-subtle text-text-primary text-body-sm font-label-md hover:bg-surface-canvas transition-colors duration-150 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="print">print</span>
+<span>Cetak Rekap</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-body-sm font-label-md hover:bg-primary transition-colors duration-150 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Tambah Inventaris</span>
+</button>
+</div>
+</div>
+<!-- Top Row: Four KPI Summary Cards -->
+<section aria-label="Ringkasan KPI Inventaris" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1: Total Unit Barang -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex flex-col justify-between">
+<div class="flex items-start justify-between gap-3">
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Total Unit Barang</span>
+<div class="text-headline-lg font-headline-lg text-text-primary mt-2">1,248 Unit</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]" data-icon="inventory_2">inventory_2</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Sumber: Buku Induk</span>
+<span class="text-status-baik-text font-semibold">Terverifikasi</span>
+</div>
+</div>
+<!-- KPI 2: Persentase Kelayakan (with Circular Progress Ring) -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex items-center justify-between gap-4">
+<div class="flex flex-col justify-between h-full">
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Persentase Kelayakan</span>
+<div class="text-headline-lg font-headline-lg text-text-primary mt-2">86.4%</div>
+</div>
+<div class="mt-4 pt-3 border-t border-border-subtle text-body-sm font-body-sm text-on-surface-variant">
+<span>1,078 Unit Layak Pakai</span>
+</div>
+</div>
+<!-- Circular Progress Ring (#1E3A5F & #F5A623) -->
+<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+<svg class="w-20 h-20 -rotate-90" viewbox="0 0 80 80">
+<circle class="text-border-subtle" cx="40" cy="40" fill="none" r="32" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary-container" cx="40" cy="40" fill="none" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="27.34" stroke-linecap="round" stroke-width="8"></circle>
+<circle class="text-secondary-container" cx="40" cy="40" fill="none" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="185" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-label-md font-label-md text-primary-container">86.4%</span>
+</div>
+</div>
+<!-- KPI 3: Total Nilai Aset -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex flex-col justify-between">
+<div class="flex items-start justify-between gap-3">
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Total Nilai Aset</span>
+<div class="text-headline-md font-headline-md text-text-primary mt-2">Rp 842.500.000</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-secondary-fixed/60 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Dana BOS, APBD &amp; Hibah</span>
+</div>
+</div>
+<!-- KPI 4: Total Item Terdaftar -->
+<div class="bg-surface-card rounded-xl border border-border-subtle p-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex flex-col justify-between">
+<div class="flex items-start justify-between gap-3">
+<div>
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Total Item Terdaftar</span>
+<div class="text-headline-lg font-headline-lg text-text-primary mt-2">42 Jenis Item</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-surface-container text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]" data-icon="category">category</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>5 Kategori Ruangan</span>
+</div>
+</div>
+</section>
+<!-- Middle Section: Condition Breakdown Card -->
+<section aria-label="Rekapitulasi Kondisi Barang" class="bg-surface-card rounded-xl border border-border-subtle p-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+<div>
+<h3 class="text-title-lg font-title-lg text-text-primary">Rekapitulasi Kondisi Barang Seluruh Sekolah</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Distribusi status kelayakan berdasarkan kode standar inventaris (B, RR, RB)</p>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant">Total: 1,248 Unit (100%)</span>
+</div>
+<!-- Horizontal Stacked Bar -->
+<div aria-label="Grafik batang horizontal kondisi barang: Baik 86.4%, Rusak Ringan 9.5%, Rusak Berat 4.1%" class="w-full h-8 rounded-lg overflow-hidden flex border border-border-subtle bg-surface-canvas mb-6" role="img">
+<div class="bg-status-baik-text h-full transition-all duration-500 flex items-center justify-center text-on-primary text-label-sm font-label-sm" style="width: 86.4%;" title="Baik: 1,078 Unit (86.4%)">
+            86.4%
+          </div>
+<div class="bg-status-rusak-ringan-text h-full transition-all duration-500 flex items-center justify-center text-on-primary text-label-sm font-label-sm" style="width: 9.5%;" title="Rusak Ringan: 118 Unit (9.5%)">
+            9.5%
+          </div>
+<div class="bg-status-rusak-berat-text h-full transition-all duration-500 flex items-center justify-center text-on-primary text-label-sm font-label-sm" style="width: 4.1%;" title="Rusak Berat: 52 Unit (4.1%)">
+</div>
+</div>
+<!-- Condition Breakdown Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Baik -->
+<div class="rounded-lg border border-border-subtle p-4 bg-status-baik-bg/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-status-baik-bg text-status-baik-text text-label-sm font-label-sm">Baik (B)</span>
+<div>
+<div class="text-title-md font-title-md text-text-primary">1,078 Unit</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Layak Pakai</div>
+</div>
+</div>
+<div class="text-title-lg font-title-lg text-status-baik-text">86.4%</div>
+</div>
+<!-- Rusak Ringan -->
+<div class="rounded-lg border border-border-subtle p-4 bg-status-rusak-ringan-bg/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-status-rusak-ringan-bg text-status-rusak-ringan-text text-label-sm font-label-sm">Rusak Ringan (RR)</span>
+<div>
+<div class="text-title-md font-title-md text-text-primary">118 Unit</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Perlu Perbaikan</div>
+</div>
+</div>
+<div class="text-title-lg font-title-lg text-status-rusak-ringan-text">9.5%</div>
+</div>
+<!-- Rusak Berat -->
+<div class="rounded-lg border border-border-subtle p-4 bg-status-rusak-berat-bg/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-status-rusak-berat-bg text-status-rusak-berat-text text-label-sm font-label-sm">Rusak Berat (RB)</span>
+<div>
+<div class="text-title-md font-title-md text-text-primary">52 Unit</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Usul Penghapusan</div>
+</div>
+</div>
+<div class="text-title-lg font-title-lg text-status-rusak-berat-text">4.1%</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Bar Chart per Room Category -->
+<section aria-label="Distribusi Kondisi per Kategori Ruangan" class="bg-surface-card rounded-xl border border-border-subtle p-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+<div>
+<h3 class="text-title-lg font-title-lg text-text-primary">Distribusi Kondisi Barang per Kategori Ruangan</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Perbandingan jumlah unit Baik, Rusak Ringan (RR), dan Rusak Berat (RB) di tiap ruangan</p>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-4 text-label-md font-label-md">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-status-baik-text"></span>
+<span class="text-text-primary">Baik</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-status-rusak-ringan-text"></span>
+<span class="text-text-primary">RR (Rusak Ringan)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-status-rusak-berat-text"></span>
+<span class="text-text-primary">RB (Rusak Berat)</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart Grid -->
+<div class="overflow-x-auto pb-2">
+<div class="min-w-[640px]">
+<div class="grid grid-cols-5 gap-6 items-end h-64 pt-6 pb-2 px-4 border-b border-border-subtle bg-surface-canvas/50 rounded-t-lg">
+<!-- 1. Ruang Kelas (Total: 540 -> Baik: 468, RR: 52, RB: 20) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-48 w-full justify-center">
+<div class="w-6 bg-status-baik-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 92%;" title="Baik: 468 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">468</span>
+</div>
+<div class="w-6 bg-status-rusak-ringan-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 18%;" title="RR: 52 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">52</span>
+</div>
+<div class="w-6 bg-status-rusak-berat-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 8%;" title="RB: 20 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">20</span>
+</div>
+</div>
+</div>
+<!-- 2. Ruang Guru & TU (Total: 195 -> Baik: 172, RR: 16, RB: 7) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-48 w-full justify-center">
+<div class="w-6 bg-status-baik-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 44%;" title="Baik: 172 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">172</span>
+</div>
+<div class="w-6 bg-status-rusak-ringan-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 9%;" title="RR: 16 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">16</span>
+</div>
+<div class="w-6 bg-status-rusak-berat-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 4%;" title="RB: 7 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">7</span>
+</div>
+</div>
+</div>
+<!-- 3. Perpustakaan (Total: 218 -> Baik: 194, RR: 18, RB: 6) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-48 w-full justify-center">
+<div class="w-6 bg-status-baik-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 50%;" title="Baik: 194 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">194</span>
+</div>
+<div class="w-6 bg-status-rusak-ringan-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 10%;" title="RR: 18 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">18</span>
+</div>
+<div class="w-6 bg-status-rusak-berat-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 4%;" title="RB: 6 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">6</span>
+</div>
+</div>
+</div>
+<!-- 4. Laboratorium (Total: 205 -> Baik: 168, RR: 22, RB: 15) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-48 w-full justify-center">
+<div class="w-6 bg-status-baik-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 43%;" title="Baik: 168 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">168</span>
+</div>
+<div class="w-6 bg-status-rusak-ringan-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 12%;" title="RR: 22 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">22</span>
+</div>
+<div class="w-6 bg-status-rusak-berat-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 7%;" title="RB: 15 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">15</span>
+</div>
+</div>
+</div>
+<!-- 5. UKS & Umum (Total: 90 -> Baik: 76, RR: 10, RB: 4) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1.5 h-48 w-full justify-center">
+<div class="w-6 bg-status-baik-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 24%;" title="Baik: 76 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">76</span>
+</div>
+<div class="w-6 bg-status-rusak-ringan-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 7%;" title="RR: 10 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">10</span>
+</div>
+<div class="w-6 bg-status-rusak-berat-text rounded-t transition-all duration-300 relative group-hover:opacity-90" style="height: 3%;" title="RB: 4 Unit">
+<span class="-top-5 left-1/2 -translate-x-1/2 absolute text-label-sm font-label-sm text-text-primary">4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="grid grid-cols-5 gap-6 pt-3 px-4 text-center">
+<div>
+<div class="text-label-md font-label-md text-text-primary">Ruang Kelas</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">540 Unit</div>
+</div>
+<div>
+<div class="text-label-md font-label-md text-text-primary">Ruang Guru &amp; TU</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">195 Unit</div>
+</div>
+<div>
+<div class="text-label-md font-label-md text-text-primary">Perpustakaan</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">218 Unit</div>
+</div>
+<div>
+<div class="text-label-md font-label-md text-text-primary">Laboratorium</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">205 Unit</div>
+</div>
+<div>
+<div class="text-label-md font-label-md text-text-primary">UKS &amp; Umum</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">90 Unit</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('mobile-overlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

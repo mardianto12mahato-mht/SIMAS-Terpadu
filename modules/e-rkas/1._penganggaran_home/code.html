@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Penganggaran - e-RKAS Sekolah</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "highlight": "#FEF9C3",
+            "surface-variant": "#dce2f3",
+            "on-tertiary-fixed-variant": "#0040a0",
+            "inverse-primary": "#b4c5ff",
+            "danger-bg": "#FEE2E2",
+            "on-surface": "#151c27",
+            "text-realized": "#9CA3AF",
+            "primary": "#004ac6",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "secondary": "#4e5c91",
+            "highlight-border": "#FACC15",
+            "secondary-container": "#b6c4ff",
+            "surface-container": "#e7eefe",
+            "bg": "#F5F7FB",
+            "warning-bg": "#FEF3C7",
+            "info-bg": "#DBEAFE",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#dce1ff",
+            "primary-dark": "#111827",
+            "tertiary-container": "#2166e4",
+            "inverse-on-surface": "#ebf1ff",
+            "on-tertiary-fixed": "#001847",
+            "danger": "#DC2626",
+            "on-tertiary-container": "#eef0ff",
+            "success": "#16A34A",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "surface-dim": "#d3daea",
+            "inverse-surface": "#2a313d",
+            "neutral-bg": "#F3F4F6",
+            "accent-banner": "#F5A623",
+            "cash-row": "#EFF6FF",
+            "on-secondary-container": "#425084",
+            "surface": "#FFFFFF",
+            "on-primary-fixed": "#00174b",
+            "success-bg": "#DCFCE7",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-tint": "#0053db",
+            "warning": "#D97706",
+            "surface-container-lowest": "#ffffff",
+            "border": "#E5E7EB",
+            "tertiary": "#004ebe",
+            "on-secondary-fixed": "#051749",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e2e8f8",
+            "text": "#111827",
+            "tertiary-fixed-dim": "#b1c5ff",
+            "secondary-fixed-dim": "#b6c4ff",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c3c6d7",
+            "on-background": "#151c27",
+            "on-surface-variant": "#434655",
+            "tertiary-fixed": "#dae2ff",
+            "on-primary-container": "#eeefff",
+            "surface-container-highest": "#dce2f3",
+            "primary-container": "#2563eb",
+            "outline": "#737686",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "info": "#2563EB",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-secondary-fixed-variant": "#364477"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "badge": ["Inter"],
+            "label-md": ["Inter"],
+            "summary-nominal": ["Inter"],
+            "body-semibold": ["Inter"],
+            "card-title": ["Inter"],
+            "table-header": ["Inter"],
+            "caption": ["Inter"],
+            "summary-nominal-sm": ["Inter"],
+            "table-cell": ["Inter"],
+            "page-title": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "badge": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "summary-nominal": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+            "body-semibold": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "card-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "table-header": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "summary-nominal-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "table-cell": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-bg text-text antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between py-space-md px-space-sm z-40 bg-primary-dark border-r border-border">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-2 mb-space-lg">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-xl" data-icon="account_balance">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-page-title text-page-title text-on-primary leading-tight">e-RKAS Sekolah</span>
+<span class="font-caption text-caption text-text-realized">v4.0</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Navigasi Utama" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-on-primary font-body-semibold text-body-semibold border-l-4 border-primary-container pl-3 bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary-container text-xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Penganggaran</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="menu_book">menu_book</span>
+<span>Penatausahaan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="folder_open">folder_open</span>
+<span>Arsip</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="verified">verified</span>
+<span>Pengesahan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-space-md border-t border-inverse-surface">
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="play_circle">play_circle</span>
+<span>Tutorial</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="help">help</span>
+<span>Pertanyaan Umum</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="support_agent">support_agent</span>
+<span>Hubungi Kami</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 flex items-center justify-between px-margin z-30 bg-surface shadow-sm">
+<div class="flex items-center gap-3">
+<h1 class="font-card-title text-card-title text-text tracking-tight">SDN 01 Jakarta Pusat</h1>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-neutral-bg hover:text-text transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<div class="h-6 w-px bg-border"></div>
+<button class="flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg hover:bg-neutral-bg transition-colors duration-150" type="button">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-body-semibold text-body-semibold">
+            BS
+          </div>
+<div class="hidden sm:flex flex-col items-start text-left">
+<span class="font-body-semibold text-body-semibold text-text leading-tight">Bendahara Sekolah</span>
+<span class="font-caption text-caption text-on-surface-variant leading-tight">Operator ARKAS</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-margin max-w-7xl w-full mx-auto">
+<!-- Page Header -->
+<div class="mb-space-lg">
+<h2 class="font-page-title text-page-title text-text">Penganggaran</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Kelola Rencana Kegiatan dan Anggaran Sekolah (RKAS) berdasarkan sumber dana dan tahun anggaran.</p>
+</div>
+<!-- Success Info Banner -->
+<div class="mb-space-lg bg-success-bg border border-success/20 rounded-xl p-space-md flex items-start gap-3">
+<span class="material-symbols-outlined text-success text-xl shrink-0 mt-0.5" data-icon="check_circle">check_circle</span>
+<div class="flex-1">
+<p class="font-body-semibold text-body-semibold text-success">RKAS BOSP Reguler 2026 sudah disahkan!</p>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Pengingat: Pastikan realisasi belanja minimal 50% pada Tahap 1 sesuai ketentuan penyaluran BOSP Reguler.</p>
+</div>
+</div>
+<!-- Horizontal Funding Source Tabs -->
+<div class="border-b border-border mb-space-lg overflow-x-auto">
+<nav aria-label="Sumber Dana" class="flex gap-6 min-w-max" id="funding-tabs">
+<button class="tab-btn pb-3 border-b-2 border-primary-container text-primary-container font-body-semibold text-body-semibold transition-colors duration-150" data-tab="bosp-reguler" type="button">
+            BOSP Reguler
+          </button>
+<button class="tab-btn pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-text font-body-md text-body-md transition-colors duration-150" data-tab="bosp-daerah" type="button">
+            BOSP Daerah
+          </button>
+<button class="tab-btn pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-text font-body-md text-body-md transition-colors duration-150" data-tab="bosp-kinerja" type="button">
+            BOSP Kinerja
+          </button>
+<button class="tab-btn pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-text font-body-md text-body-md transition-colors duration-150" data-tab="silpa-bosp-kinerja" type="button">
+            SiLPA BOSP Kinerja
+          </button>
+<button class="tab-btn pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-text font-body-md text-body-md transition-colors duration-150" data-tab="lainnya" type="button">
+            Lainnya
+          </button>
+</nav>
+</div>
+<!-- Annual Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1: Kertas Kerja BOSP Reguler 2027 (Draf) -->
+<div class="bg-surface border border-border rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-4">
+<div>
+<div class="flex items-start justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">
+                Draf
+              </span>
+<span class="font-caption text-caption text-on-surface-variant">TA 2027</span>
+</div>
+<h3 class="font-card-title text-card-title text-text mb-1">Kertas Kerja BOSP Reguler 2027</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pagu Anggaran: <span class="font-body-semibold text-text tabular-nums">Rp 145.200.000</span></p>
+</div>
+<div class="pt-3 border-t border-border flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant">Diperbarui 2 hari lalu</span>
+<div class="flex items-center gap-1">
+<button aria-label="Edit" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-neutral-bg hover:text-primary-container transition-colors duration-150" title="Edit Kertas Kerja" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button aria-label="Hapus" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-danger-bg hover:text-danger transition-colors duration-150" title="Hapus Kertas Kerja" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+<button aria-label="Cetak" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-neutral-bg hover:text-text transition-colors duration-150" title="Cetak Draf" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="print">print</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: RKAS BOSP Reguler 2026 (Sudah Disahkan) -->
+<div class="bg-surface border border-border rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-4">
+<div>
+<div class="flex items-start justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-bg text-success font-badge text-badge">
+                Sudah Disahkan
+              </span>
+<span class="font-caption text-caption text-on-surface-variant">TA 2026</span>
+</div>
+<h3 class="font-card-title text-card-title text-text mb-1">RKAS BOSP Reguler 2026</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pagu Anggaran: <span class="font-body-semibold text-text tabular-nums">Rp 142.800.000</span></p>
+</div>
+<div class="pt-3 border-t border-border flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant">Disahkan 14 Jan 2026</span>
+<div class="flex items-center gap-1">
+<button aria-label="Lihat" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-neutral-bg hover:text-primary-container transition-colors duration-150" title="Lihat RKAS" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button aria-label="Cetak" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-neutral-bg hover:text-text transition-colors duration-150" title="Cetak RKAS" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="print">print</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: RKAS BOSP Reguler 2025 (Sudah Disahkan) -->
+<div class="bg-surface border border-border rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-4">
+<div>
+<div class="flex items-start justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-bg text-success font-badge text-badge">
+                Sudah Disahkan
+              </span>
+<span class="font-caption text-caption text-on-surface-variant">TA 2025</span>
+</div>
+<h3 class="font-card-title text-card-title text-text mb-1">RKAS BOSP Reguler 2025</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pagu Anggaran: <span class="font-body-semibold text-text tabular-nums">Rp 138.500.000</span></p>
+</div>
+<div class="pt-3 border-t border-border flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant">Disahkan 10 Jan 2025</span>
+<div class="flex items-center gap-1">
+<button aria-label="Lihat" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-neutral-bg hover:text-primary-container transition-colors duration-150" title="Lihat RKAS" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button aria-label="Cetak" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-neutral-bg hover:text-text transition-colors duration-150" title="Cetak RKAS" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="print">print</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Kertas Kerja BOSP Reguler 2028 (Belum Aktif) -->
+<div class="bg-surface border border-border rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-4">
+<div>
+<div class="flex items-start justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-bg text-on-surface-variant font-badge text-badge">
+                Belum Aktif
+              </span>
+<span class="font-caption text-caption text-on-surface-variant">TA 2028</span>
+</div>
+<h3 class="font-card-title text-card-title text-text mb-1">Kertas Kerja BOSP Reguler 2028</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Perencanaan T-1 tersedia untuk diaktifkan dan diisi.</p>
+</div>
+<div class="pt-3 border-t border-border flex items-center justify-end">
+<button class="h-9 px-4 rounded-lg bg-primary-container text-on-primary font-body-semibold text-body-semibold hover:bg-primary transition-colors duration-150 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="add_circle">add_circle</span>
+<span>Aktivasi Kertas Kerja</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Notification Card (Bottom Right) -->
+<div aria-live="polite" class="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-surface border border-border rounded-xl shadow-lg p-space-md flex items-start gap-3" id="floating-notif" role="status">
+<div class="w-9 h-9 rounded-lg bg-info-bg text-info flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl" data-icon="campaign">campaign</span>
+</div>
+<div class="flex-1">
+<div class="flex items-start justify-between gap-2">
+<p class="font-body-semibold text-body-semibold text-text">Perencanaan T-1</p>
+<button aria-label="Tutup notifikasi" class="text-on-surface-variant hover:text-text p-0.5 rounded" id="close-notif" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5 mb-3">
+        Kertas Kerja BOSP Reguler 2028 sudah bisa diisi!
+      </p>
+<button class="h-9 px-3.5 rounded-lg bg-primary-container text-on-primary font-body-semibold text-body-semibold hover:bg-primary transition-colors duration-150 w-full" type="button">
+        Aktivasi Kertas Kerja
+      </button>
+</div>
+</div>
+<script>
+    // Tab switching interaction
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.classList.remove('border-primary-container', 'text-primary-container', 'font-body-semibold', 'text-body-semibold');
+          b.classList.add('border-transparent', 'text-on-surface-variant', 'font-body-md', 'text-body-md');
+        });
+        btn.classList.remove('border-transparent', 'text-on-surface-variant', 'font-body-md', 'text-body-md');
+        btn.classList.add('border-primary-container', 'text-primary-container', 'font-body-semibold', 'text-body-semibold');
+      });
+    });
+
+    // Dismiss floating notification
+    const closeNotif = document.getElementById('close-notif');
+    const floatingNotif = document.getElementById('floating-notif');
+    if (closeNotif && floatingNotif) {
+      closeNotif.addEventListener('click', () => {
+        floatingNotif.classList.add('hidden');
+      });
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

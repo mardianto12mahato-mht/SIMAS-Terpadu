@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard — Template Surat Sekolah v2.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#59658d",
+            "on-error-container": "#93000a",
+            "on-background": "#151c27",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "dark-border": "#334155",
+            "on-tertiary-fixed-variant": "#3a456c",
+            "surface-container": "#e7eefe",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#424654",
+            "surface-tint": "#0d56ce",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004a76",
+            "on-tertiary-container": "#dfe4ff",
+            "tertiary": "#414d74",
+            "inverse-surface": "#2a313d",
+            "secondary-fixed-dim": "#96ccff",
+            "surface-variant": "#dce2f3",
+            "on-surface": "#151c27",
+            "on-tertiary-fixed": "#0c193e",
+            "dark-card": "#1E293B",
+            "on-secondary-fixed": "#001d32",
+            "surat-masuk": "#F7A21B",
+            "on-secondary-container": "#004167",
+            "outline-variant": "#c3c6d6",
+            "secondary-fixed": "#cee5ff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-canvas": "#F4F6FB",
+            "dark-canvas": "#0F172A",
+            "tertiary-fixed-dim": "#b9c5f3",
+            "primary": "#0047b0",
+            "template-info": "#1CC4EE",
+            "penting-dibatalkan": "#F05A3C",
+            "surface-container-high": "#e2e8f8",
+            "sidebar-text": "#A7B1CC",
+            "tertiary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#001847",
+            "primary-fixed-dim": "#b2c5ff",
+            "outline": "#737785",
+            "on-primary-container": "#dee4ff",
+            "inverse-on-surface": "#ebf1ff",
+            "terbit-success": "#22B07D",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1f5fd6",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "surface-border": "#E6EAF2",
+            "on-primary-fixed-variant": "#0040a0",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d3daea",
+            "on-error": "#ffffff",
+            "secondary": "#00639a",
+            "surface-container-highest": "#dce2f3",
+            "secondary-container": "#46afff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Poppins"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Poppins"],
+            "headline-lg-mobile": ["Poppins"],
+            "headline-md": ["Poppins"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+    .card-ambient {
+      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas dark:bg-dark-canvas text-on-surface dark:text-inverse-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary">
+<div class="flex min-h-screen">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/50 z-40 hidden lg:hidden transition-opacity duration-150" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar (Docked Left) -->
+<aside class="fixed lg:sticky top-0 left-0 z-50 flex flex-col w-64 h-screen px-4 py-6 bg-on-tertiary-fixed dark:bg-dark-canvas border-r border-surface-border dark:border-dark-border shadow-sm dark:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0" id="sidebar">
+<!-- Header Brand -->
+<div class="flex items-center justify-between px-2 mb-6">
+<div class="flex items-center gap-3">
+<img alt="Logo Sekolah" class="w-10 h-10 rounded-xl object-cover bg-surface-container-lowest p-0.5 shrink-0" data-alt="A clean, modern Indonesian school crest emblem featuring a minimalist open book, rising sun, and geometric shield in deep navy blue and bright royal blue accents on a crisp white circular badge. The style is corporate, authoritative, and approachable, matching a modern light-mode administrative web dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1sY4qsN6AK_Tw7ZcT-lUOON3GOExfTjAvatRsfTKrMx_UOvva33IuDW06s1E4gj2qeBtgGuJIEBSq8bgJU33oRZCeL18tqvMRXGertqBaE6QD4Jh6I_ldnnHHGKTZlvKzXa9zkIfDmMllNZB6kQqoJb0KxQJ5sR8MUcE_lUySMM_EuVN9FWGPgW7VpWB6mVEMcjEP39edNop2-9bHugOC0MEqZtb1VTypfl-mrkXd"/>
+<div>
+<div class="text-title-md font-title-md text-on-primary dark:text-inverse-on-surface font-bold tracking-tight leading-tight">Surat Sekolah</div>
+<div class="text-label-sm font-label-sm text-sidebar-text">v2.0 Admin</div>
+</div>
+</div>
+<button class="lg:hidden text-sidebar-text hover:text-on-primary p-1 rounded-lg" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Navigation Links (11 items) -->
+<nav class="flex-1 overflow-y-auto space-y-1 pr-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary-container/25 text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-lg font-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_document</span>
+<span class="text-label-lg font-label-lg">Buat Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span class="text-label-lg font-label-lg">Cetak Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+<span class="text-label-lg font-label-lg">Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+<span class="text-label-lg font-label-lg">Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-label-lg font-label-lg">Grafik Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="text-label-lg font-label-lg">Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span class="text-label-lg font-label-lg">Data Referensi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="text-label-lg font-label-lg">Kelola Template</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-label-lg font-label-lg">Pengguna</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-label-lg font-label-lg">Pengaturan</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest dark:bg-dark-card shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-6 py-3 gap-4">
+<!-- Left: Mobile Menu + Brand + Search Bar -->
+<div class="flex items-center gap-4 flex-1 min-w-0">
+<button aria-label="Buka Menu" class="lg:hidden flex items-center justify-center w-11 h-11 rounded-xl text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-dark-canvas transition-colors duration-150" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="hidden sm:inline-block text-title-md font-title-md font-extrabold tracking-tight text-on-surface dark:text-inverse-on-surface whitespace-nowrap">
+              Template Surat Sekolah v2.0
+            </span>
+<div class="relative flex-1 max-w-md hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl border border-surface-border dark:border-dark-border bg-surface-canvas dark:bg-dark-canvas text-body-md font-body-md text-on-surface dark:text-inverse-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" placeholder="Cari nomor surat, perihal, atau template..." type="text"/>
+</div>
+</div>
+<!-- Right: Primary Action, Icons, Profile -->
+<div class="flex items-center gap-2 sm:gap-3 shrink-0">
+<button class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors duration-150 shadow-sm" type="button">
+              + Buat Surat
+            </button>
+<button aria-label="Notifikasi" class="relative flex items-center justify-center w-11 h-11 rounded-xl text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-canvas hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-penting-dibatalkan"></span>
+</button>
+<button aria-label="Mode Gelap" class="flex items-center justify-center w-11 h-11 rounded-xl text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-canvas hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" onclick="toggleDarkMode()" type="button">
+<span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-surface-border dark:border-dark-border">
+<img alt="Admin TU" class="w-9 h-9 rounded-full object-cover border border-surface-border dark:border-dark-border" data-alt="A warm, professional portrait headshot of Siti Aminah, an Indonesian female school administrator wearing a neat navy blazer and soft blue hijab, smiling warmly in a bright modern school office with soft natural daylight. The photo uses clean light-mode tones, crisp focus, and a welcoming corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgJ-WUu9s8WBnCTRjPYwR5CgRsv8f3uyTJm3UXCH-GsnxgbDd1Qh0P73MM8rVvaPqBMckw1lkHpml1-7oZGhY3bkgwpDDObwoe8-UQW237bUxDMQINYJdrosGtVfTIj0UJdTn-j8ZrAlh_ymS4KniDf50GmE2E9ts2nm9BEFlegDcWRwKGAz3DjXjK1zA0ghGfj7r4z_hVmLCynamM5hVCpgHXUQJjkHVqkxFBCCXE"/>
+<div class="hidden xl:block text-left">
+<div class="text-label-md font-label-md text-on-surface dark:text-inverse-on-surface font-semibold leading-tight">Siti Aminah</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Admin TU</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 sm:p-6 space-y-6 max-w-[1440px] w-full mx-auto">
+<!-- 1. Welcome Banner -->
+<section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-container to-secondary-container p-6 sm:p-8 text-on-primary card-ambient">
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+<div class="space-y-2">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-on-primary/15 text-label-md font-label-md text-on-primary">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Rabu, 9 Desember 2026</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile sm:font-headline-md sm:text-headline-md text-on-primary">
+                Selamat Datang, Siti Aminah (Admin TU)
+              </h1>
+<p class="text-body-md font-body-md text-on-primary/90 max-w-2xl">
+                Kelola surat masuk, surat keluar, dan arsip administrasi sekolah dengan cepat dan terstruktur hari ini.
+              </p>
+</div>
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-container-lowest text-primary-container hover:bg-surface-container-low text-label-lg font-label-lg font-semibold transition-colors duration-150 shadow-sm min-h-[44px]" type="button">
+                + Buat Surat Baru
+              </button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-on-primary/40 bg-on-primary/10 hover:bg-on-primary/20 text-on-primary text-label-lg font-label-lg transition-colors duration-150 min-h-[44px]" type="button">
+<span class="material-symbols-outlined text-[18px]">inbox</span>
+                Catat Surat Masuk
+              </button>
+</div>
+</div>
+<!-- Subtle decorative circles -->
+<div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-on-primary/10 pointer-events-none"></div>
+<div class="absolute right-24 -bottom-16 w-36 h-36 rounded-full bg-on-primary/10 pointer-events-none"></div>
+</section>
+<!-- 2. Four Stat Cards -->
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Stat 1: Surat Keluar -->
+<div class="bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-5 card-ambient flex flex-col justify-between gap-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text">Surat Keluar Bulan Ini</p>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface mt-1">48</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-container/10 text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">outbox</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-terbit-success/10 text-terbit-success text-label-md font-label-md">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                +12% vs bulan lalu
+              </span>
+</div>
+</div>
+<!-- Stat 2: Surat Masuk -->
+<div class="bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-5 card-ambient flex flex-col justify-between gap-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text">Surat Masuk Bulan Ini</p>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface mt-1">23</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surat-masuk/10 text-surat-masuk flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">inbox</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-terbit-success/10 text-terbit-success text-label-md font-label-md">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                +5% vs bulan lalu
+              </span>
+</div>
+</div>
+<!-- Stat 3: Total Template Aktif -->
+<div class="bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-5 card-ambient flex flex-col justify-between gap-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text">Total Template Aktif</p>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface mt-1">37</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-template-info/10 text-template-info flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">description</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-template-info/10 text-template-info text-label-md font-label-md">
+                12 inti terpasang
+              </span>
+</div>
+</div>
+<!-- Stat 4: Menunggu / Draf -->
+<div class="bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-5 card-ambient flex flex-col justify-between gap-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text">Menunggu / Draf</p>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface mt-1">4</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-penting-dibatalkan/10 text-penting-dibatalkan flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-penting-dibatalkan/10 text-penting-dibatalkan text-label-md font-label-md">
+                2 segera/penting
+              </span>
+</div>
+</div>
+</section>
+<!-- 3. Two-Column Main Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left (Wider): Surat Keluar Terbaru -->
+<div class="lg:col-span-8 bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-6 card-ambient flex flex-col">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">Surat Keluar Terbaru</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-sidebar-text">Daftar surat resmi yang baru diterbitkan atau masih dalam draf</p>
+</div>
+<a class="text-label-lg font-label-lg text-primary-container hover:text-primary transition-colors duration-150 inline-flex items-center gap-1" href="#">
+                Lihat Semua
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Desktop Table -->
+<div class="hidden md:block overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-border dark:border-dark-border text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text">
+<th class="pb-3 pr-4 font-medium">Nomor Surat</th>
+<th class="pb-3 pr-4 font-medium">Perihal</th>
+<th class="pb-3 pr-4 font-medium">Tujuan</th>
+<th class="pb-3 pr-4 font-medium">Tanggal</th>
+<th class="pb-3 pr-4 font-medium">Status</th>
+<th class="pb-3 text-right font-medium">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-border dark:divide-dark-border text-body-md font-body-md">
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-dark-canvas/50 transition-colors duration-150">
+<td class="py-3.5 pr-4 font-medium text-on-surface dark:text-inverse-on-surface whitespace-nowrap">421.3/108/SMK/XII/2026</td>
+<td class="py-3.5 pr-4 text-on-surface dark:text-inverse-on-surface">Surat Keterangan Siswa Aktif</td>
+<td class="py-3.5 pr-4 text-on-surface-variant dark:text-sidebar-text">Orang Tua / Wali</td>
+<td class="py-3.5 pr-4 text-on-surface-variant dark:text-sidebar-text whitespace-nowrap">09 Des 2026</td>
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-terbit-success/10 text-terbit-success text-label-md font-label-md">Terbit</span>
+</td>
+<td class="py-3.5 text-right whitespace-nowrap">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low transition-colors" title="Lihat" type="button"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low transition-colors" title="Cetak" type="button"><span class="material-symbols-outlined text-[18px]">print</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-dark-canvas/50 transition-colors duration-150">
+<td class="py-3.5 pr-4 font-medium text-on-surface dark:text-inverse-on-surface whitespace-nowrap">421.3/107/SMK/XII/2026</td>
+<td class="py-3.5 pr-4 text-on-surface dark:text-inverse-on-surface">Surat Tugas Guru Pendamping</td>
+<td class="py-3.5 pr-4 text-on-surface-variant dark:text-sidebar-text">Dinas Pendidikan</td>
+<td class="py-3.5 pr-4 text-on-surface-variant dark:text-sidebar-text whitespace-nowrap">08 Des 2026</td>
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-terbit-success/10 text-terbit-success text-label-md font-label-md">Terbit</span>
+</td>
+<td class="py-3.5 text-right whitespace-nowrap">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low transition-colors" title="Lihat" type="button"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low transition-colors" title="Cetak" type="button"><span class="material-symbols-outlined text-[18px]">print</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-dark-canvas/50 transition-colors duration-150">
+<td class="py-3.5 pr-4 font-medium text-on-surface dark:text-inverse-on-surface whitespace-nowrap">421.3/106/SMK/XII/2026</td>
+<td class="py-3.5 pr-4 text-on-surface dark:text-inverse-on-surface">Undangan Rapat Komite Sekolah</td>
+<td class="py-3.5 pr-4 text-on-surface-variant dark:text-sidebar-text">Pengurus Komite</td>
+<td class="py-3.5 pr-4 text-on-surface-variant dark:text-sidebar-text whitespace-nowrap">08 Des 2026</td>
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surat-masuk/10 text-surat-masuk text-label-md font-label-md">Draf</span>
+</td>
+<td class="py-3.5 text-right whitespace-nowrap">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low transition-colors" title="Edit" type="button"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low transition-colors" title="Lihat" type="button"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-dark-canvas/50 transition-colors duration-150">
+<td class="py-3.5 pr-4 font-medium text-on-surface dark:text-inverse-on-surface whitespace-nowrap">421.3/105/SMK/XII/2026</td>
+<td class="py-3.5 pr-4 text-on-surface dark:text-inverse-on-surface">Surat Izin Dispensasi Lomba</td>
+<td class="py-3.5 pr-4 text-on-surface-variant dark:text-sidebar-text">Panitia LKS Provinsi</td>
+<td class="py-3.5 pr-4 text-on-surface-variant dark:text-sidebar-text whitespace-nowrap">06 Des 2026</td>
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-penting-dibatalkan/10 text-penting-dibatalkan text-label-md font-label-md">Dibatalkan</span>
+</td>
+<td class="py-3.5 text-right whitespace-nowrap">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low transition-colors" title="Lihat" type="button"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low transition-colors" title="Lainnya" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Stacked Cards -->
+<div class="md:hidden space-y-3">
+<div class="p-4 rounded-xl border border-surface-border dark:border-dark-border bg-surface-canvas/50 dark:bg-dark-canvas/50 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">421.3/108/SMK/XII/2026</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-terbit-success/10 text-terbit-success text-label-md font-label-md">Terbit</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface dark:text-inverse-on-surface">Surat Keterangan Siswa Aktif</p>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Tujuan: Orang Tua / Wali</span>
+<span>09 Des 2026</span>
+</div>
+</div>
+<div class="p-4 rounded-xl border border-surface-border dark:border-dark-border bg-surface-canvas/50 dark:bg-dark-canvas/50 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">421.3/106/SMK/XII/2026</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surat-masuk/10 text-surat-masuk text-label-md font-label-md">Draf</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface dark:text-inverse-on-surface">Undangan Rapat Komite Sekolah</p>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Tujuan: Pengurus Komite</span>
+<span>08 Des 2026</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Template Sering Dipakai + Grafik 6 Bulan Terakhir -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Template Sering Dipakai -->
+<div class="bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-6 card-ambient">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">Template Sering Dipakai</h2>
+<span class="material-symbols-outlined text-template-info">auto_awesome</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-surface-border dark:border-dark-border bg-surface-canvas dark:bg-dark-canvas hover:border-primary-container hover:bg-primary-container/5 text-label-md font-label-md text-on-surface dark:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-container">description</span>
+                  Surat Keterangan Siswa Aktif
+                </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-surface-border dark:border-dark-border bg-surface-canvas dark:bg-dark-canvas hover:border-primary-container hover:bg-primary-container/5 text-label-md font-label-md text-on-surface dark:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-container">description</span>
+                  Surat Tugas Guru
+                </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-surface-border dark:border-dark-border bg-surface-canvas dark:bg-dark-canvas hover:border-primary-container hover:bg-primary-container/5 text-label-md font-label-md text-on-surface dark:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-container">description</span>
+                  Surat Undangan Rapat
+                </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-surface-border dark:border-dark-border bg-surface-canvas dark:bg-dark-canvas hover:border-primary-container hover:bg-primary-container/5 text-label-md font-label-md text-on-surface dark:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-container">description</span>
+                  Surat Izin Dispensasi
+                </button>
+</div>
+</div>
+<!-- Grafik 6 Bulan Terakhir -->
+<div class="bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-6 card-ambient">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">Grafik 6 Bulan Terakhir</h2>
+<div class="flex items-center gap-3 text-label-sm font-label-sm">
+<span class="inline-flex items-center gap-1 text-on-surface-variant dark:text-sidebar-text">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span> Keluar
+                  </span>
+<span class="inline-flex items-center gap-1 text-on-surface-variant dark:text-sidebar-text">
+<span class="w-2.5 h-2.5 rounded-full bg-surat-masuk"></span> Masuk
+                  </span>
+</div>
+</div>
+<!-- Mini SVG Bar Chart -->
+<div class="w-full h-40">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 300 130">
+<!-- Grid lines -->
+<line stroke="#E6EAF2" stroke-dasharray="3 3" x1="0" x2="300" y1="20" y2="20"></line>
+<line stroke="#E6EAF2" stroke-dasharray="3 3" x1="0" x2="300" y1="60" y2="60"></line>
+<line stroke="#E6EAF2" x1="0" x2="300" y1="100" y2="100"></line>
+<!-- Jul -->
+<rect fill="#1f5fd6" height="55" rx="4" width="12" x="12" y="45"></rect>
+<rect fill="#F7A21B" height="35" rx="4" width="12" x="26" y="65"></rect>
+<text class="fill-on-surface-variant text-[10px] font-label-sm" text-anchor="middle" x="25" y="118">Jul</text>
+<!-- Agu -->
+<rect fill="#1f5fd6" height="65" rx="4" width="12" x="60" y="35"></rect>
+<rect fill="#F7A21B" height="40" rx="4" width="12" x="74" y="60"></rect>
+<text class="fill-on-surface-variant text-[10px] font-label-sm" text-anchor="middle" x="73" y="118">Agu</text>
+<!-- Sep -->
+<rect fill="#1f5fd6" height="60" rx="4" width="12" x="108" y="40"></rect>
+<rect fill="#F7A21B" height="45" rx="4" width="12" x="122" y="55"></rect>
+<text class="fill-on-surface-variant text-[10px] font-label-sm" text-anchor="middle" x="121" y="118">Sep</text>
+<!-- Okt -->
+<rect fill="#1f5fd6" height="72" rx="4" width="12" x="156" y="28"></rect>
+<rect fill="#F7A21B" height="42" rx="4" width="12" x="170" y="58"></rect>
+<text class="fill-on-surface-variant text-[10px] font-label-sm" text-anchor="middle" x="169" y="118">Okt</text>
+<!-- Nov -->
+<rect fill="#1f5fd6" height="68" rx="4" width="12" x="204" y="32"></rect>
+<rect fill="#F7A21B" height="38" rx="4" width="12" x="218" y="62"></rect>
+<text class="fill-on-surface-variant text-[10px] font-label-sm" text-anchor="middle" x="217" y="118">Nov</text>
+<!-- Des -->
+<rect fill="#1f5fd6" height="80" rx="4" width="12" x="252" y="20"></rect>
+<rect fill="#F7A21B" height="48" rx="4" width="12" x="266" y="52"></rect>
+<text class="fill-on-surface-variant text-[10px] font-label-sm font-semibold" text-anchor="middle" x="265" y="118">Des</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Bottom Section: Aktivitas Terbaru -->
+<section class="bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-6 card-ambient">
+<div class="flex items-center justify-between mb-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">Aktivitas Terbaru</h2>
+<span class="text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text">Hari ini</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="w-9 h-9 rounded-full bg-terbit-success/10 text-terbit-success flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface">
+<span class="font-semibold">Siti Aminah</span> menerbitkan <span class="font-medium text-primary-container">Surat Keterangan Siswa Aktif (421.3/108/SMK/XII/2026)</span>
+</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-sidebar-text mt-0.5">10 menit yang lalu</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-9 h-9 rounded-full bg-surat-masuk/10 text-surat-masuk flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">inbox</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface">
+<span class="font-semibold">Budi Santoso (Staff TU)</span> mencatat surat masuk dari <span class="font-medium">Dinas Pendidikan Provinsi</span>
+</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-sidebar-text mt-0.5">1 jam yang lalu</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-9 h-9 rounded-full bg-template-info/10 text-template-info flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface">
+<span class="font-semibold">Siti Aminah</span> memperbarui template <span class="font-medium">Surat Undangan Rapat Komite</span>
+</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-sidebar-text mt-0.5">3 jam yang lalu</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Mobile Floating Action Button -->
+<button aria-label="Buat Surat Baru" class="sm:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-primary-container text-on-primary shadow-lg flex items-center justify-center hover:bg-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const icon = document.getElementById('dark-mode-icon');
+      html.classList.toggle('dark');
+      icon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

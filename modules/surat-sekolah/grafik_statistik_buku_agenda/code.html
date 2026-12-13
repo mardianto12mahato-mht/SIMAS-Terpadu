@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grafik Statistik &amp; Buku Agenda - Template Surat Sekolah v2.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#59658d",
+            "on-error-container": "#93000a",
+            "on-background": "#151c27",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "dark-border": "#334155",
+            "on-tertiary-fixed-variant": "#3a456c",
+            "surface-container": "#e7eefe",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#424654",
+            "surface-tint": "#0d56ce",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004a76",
+            "on-tertiary-container": "#dfe4ff",
+            "tertiary": "#414d74",
+            "inverse-surface": "#2a313d",
+            "secondary-fixed-dim": "#96ccff",
+            "surface-variant": "#dce2f3",
+            "on-surface": "#151c27",
+            "on-tertiary-fixed": "#0c193e",
+            "dark-card": "#1E293B",
+            "on-secondary-fixed": "#001d32",
+            "surat-masuk": "#F7A21B",
+            "on-secondary-container": "#004167",
+            "outline-variant": "#c3c6d6",
+            "secondary-fixed": "#cee5ff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-canvas": "#F4F6FB",
+            "dark-canvas": "#0F172A",
+            "tertiary-fixed-dim": "#b9c5f3",
+            "primary": "#0047b0",
+            "template-info": "#1CC4EE",
+            "penting-dibatalkan": "#F05A3C",
+            "surface-container-high": "#e2e8f8",
+            "sidebar-text": "#A7B1CC",
+            "tertiary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#001847",
+            "primary-fixed-dim": "#b2c5ff",
+            "outline": "#737785",
+            "on-primary-container": "#dee4ff",
+            "inverse-on-surface": "#ebf1ff",
+            "terbit-success": "#22B07D",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1f5fd6",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "surface-border": "#E6EAF2",
+            "on-primary-fixed-variant": "#0040a0",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d3daea",
+            "on-error": "#ffffff",
+            "secondary": "#00639a",
+            "surface-container-highest": "#dce2f3",
+            "secondary-container": "#46afff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Poppins"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Poppins"],
+            "headline-lg-mobile": ["Poppins"],
+            "headline-md": ["Poppins"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas dark:bg-dark-canvas text-on-surface dark:text-inverse-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 z-40 bg-on-surface/50 backdrop-blur-sm hidden lg:hidden transition-opacity duration-150" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed lg:sticky top-0 left-0 z-50 flex flex-col w-64 h-screen px-4 py-6 bg-on-tertiary-fixed dark:bg-dark-canvas border-r border-surface-border dark:border-dark-border shadow-sm dark:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0" id="side-nav">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-6">
+<img alt="Logo Sekolah" class="w-10 h-10 rounded-xl object-cover bg-primary-container shrink-0" data-alt="A clean, modern geometric school emblem logo featuring an open book and a stylized graduation cap in crisp white and royal blue tones, set against a circular badge with soft ambient lighting, matching a corporate modern educational administration aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCflfm4D9sBW3m6o7lW1ttsETJZOSfN6PHZ_0vx1ShHNR3UQ0R8pI_4Z0l-O5w40qCyISWJn_eWX__VBZ_qU3x55HuJxLFtGoECEoADoa7ci0sZbYGvwMiPJJ_ELFgbGRYq9Txa9HoUVGye_LmnM1FPQtVVypi-qEFcMdBu1YQacoDHMwARKhbVuThnQ54jrBjqyWEAigal5tI85czNcEiqLYMPdTf4bThM9NAqiirV"/>
+<div class="flex flex-col min-w-0">
+<span class="text-title-md font-title-md text-on-primary dark:text-inverse-on-surface truncate">Surat Sekolah</span>
+<span class="text-label-md font-label-md text-sidebar-text">v2.0 Admin</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto no-scrollbar space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_document</span>
+<span>Buat Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Cetak Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<!-- Active Item: Grafik Statistik -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg bg-primary-container text-on-primary dark:text-inverse-primary font-bold shadow-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span>Grafik Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span>Data Referensi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Kelola Template</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar (No border-b per Shell Border Ban, separated by shadow-sm) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest dark:bg-dark-card shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1 min-w-0">
+<!-- Mobile Menu Trigger -->
+<button aria-label="Buka Menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-canvas transition-colors duration-150" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Brand / Product Name -->
+<span class="hidden sm:inline-block text-title-md font-title-md font-bold tracking-tight text-on-surface dark:text-inverse-on-surface truncate">Template Surat Sekolah v2.0</span>
+<!-- Search Bar on Left -->
+<div class="relative max-w-xs w-full hidden md:block ml-2">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-4 py-2 rounded-xl border border-surface-border dark:border-dark-border bg-surface-canvas dark:bg-dark-canvas text-body-md font-body-md text-on-surface dark:text-inverse-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors duration-150" placeholder="Cari nomor atau perihal surat..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-2 sm:gap-3 shrink-0">
+<button class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150 shadow-sm" type="button">
+<span>+ Buat Surat</span>
+</button>
+<button aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-xl text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-canvas hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-penting-dibatalkan"></span>
+</button>
+<button aria-label="Ubah Tema" class="inline-flex items-center justify-center w-10 h-10 rounded-xl text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-canvas hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" onclick="toggleDarkMode()" type="button">
+<span class="material-symbols-outlined text-[22px]">dark_mode</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 ml-1 border-l border-surface-border dark:border-dark-border">
+<img alt="Admin TU" class="w-9 h-9 rounded-full object-cover border border-surface-border dark:border-dark-border" data-alt="A friendly, professional portrait of an Indonesian school administration staff member wearing neat formal office attire in a bright, modern school office with soft natural daylight, matching a clean corporate light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUGG5M-V7sxFzblseTHGgX2ITJzUsVBOFelBppXHAWQ-81zQyUUi7n3cP-GSpLhT87Uiz46b-Z7SDy53apQc1X4f0ne_WztS0VvkigW1V_thzsKFQwvrhyjBAIOW5VSj_jd76saKytwDksLhpKFqlNmo7AWxk_Luak4YKH6raEhj_MK5OODjD9ZA2UDFZes5XBNZxnqDEmS1Z_7VOZDrJkM-JmPqYW1jk0PBjH05yr"/>
+<div class="hidden xl:flex flex-col">
+<span class="text-label-md font-label-md text-on-surface dark:text-inverse-on-surface">Admin TU</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Tata Usaha</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 space-y-6 max-w-[1440px] w-full mx-auto">
+<!-- Page Header & Top Tabs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface">Grafik Statistik &amp; Buku Agenda</h1>
+<p class="text-body-md font-body-md text-on-surface-variant dark:text-sidebar-text mt-1">Pantau tren korespondensi sekolah dan ekspor laporan agenda secara instan.</p>
+</div>
+<!-- Top Tabs -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container-lowest dark:bg-dark-card border border-surface-border dark:border-dark-border shadow-sm self-start md:self-auto">
+<button class="px-4 py-2 rounded-lg text-label-lg font-label-lg bg-primary-container text-on-primary shadow-sm transition-colors duration-150" id="tab-grafik" onclick="switchTab('grafik')" type="button">
+              Grafik Statistik
+            </button>
+<button class="px-4 py-2 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-sidebar-text hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" id="tab-agenda" onclick="switchTab('agenda')" type="button">
+              Buku Agenda (Excel &amp; PDF)
+            </button>
+</div>
+</div>
+<!-- 1. Filter Bar & Export Actions -->
+<section class="bg-surface-container-lowest dark:bg-dark-card rounded-xl border border-surface-border dark:border-dark-border p-4 sm:p-5 shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<!-- Filters -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1 max-w-2xl">
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text" for="filter-tahun">Tahun</label>
+<select class="w-full rounded-xl border border-surface-border dark:border-dark-border bg-surface-container-lowest dark:bg-dark-canvas text-body-md font-body-md text-on-surface dark:text-inverse-on-surface py-2 px-3 focus:border-primary-container focus:ring-primary-container" id="filter-tahun">
+<option selected="" value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text" for="filter-jenis">Jenis Surat</label>
+<select class="w-full rounded-xl border border-surface-border dark:border-dark-border bg-surface-container-lowest dark:bg-dark-canvas text-body-md font-body-md text-on-surface dark:text-inverse-on-surface py-2 px-3 focus:border-primary-container focus:ring-primary-container" id="filter-jenis">
+<option selected="" value="semua">Semua Jenis</option>
+<option value="masuk">Surat Masuk</option>
+<option value="keluar">Surat Keluar</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-on-surface-variant dark:text-sidebar-text" for="filter-sifat">Sifat</label>
+<select class="w-full rounded-xl border border-surface-border dark:border-dark-border bg-surface-container-lowest dark:bg-dark-canvas text-body-md font-body-md text-on-surface dark:text-inverse-on-surface py-2 px-3 focus:border-primary-container focus:ring-primary-container" id="filter-sifat">
+<option selected="" value="semua">Semua Sifat</option>
+<option value="biasa">Biasa</option>
+<option value="penting">Penting</option>
+<option value="rahasia">Rahasia</option>
+</select>
+</div>
+</div>
+<!-- Export Buttons -->
+<div class="flex flex-wrap items-center gap-3 pt-2 lg:pt-5 shrink-0">
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-terbit-success text-on-primary text-label-lg font-label-lg hover:opacity-90 transition-opacity duration-150 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">table_view</span>
+<span>Unduh Excel</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+<span>Unduh PDF Lanskap</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 2. Charts Grid -->
+<div class="space-y-6" id="view-grafik">
+<!-- Full-width Top Card: Perbandingan Surat Masuk vs Surat Keluar (2026) -->
+<section class="bg-surface-container-lowest dark:bg-dark-card rounded-xl border border-surface-border dark:border-dark-border p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface">Perbandingan Surat Masuk vs Surat Keluar (2026)</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-sidebar-text mt-0.5">Volume korespondensi bulanan periode Januari – Desember 2026</p>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="text-label-md font-label-md text-on-surface dark:text-inverse-on-surface">Surat Keluar (412)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-surat-masuk"></span>
+<span class="text-label-md font-label-md text-on-surface dark:text-inverse-on-surface">Surat Masuk (286)</span>
+</div>
+</div>
+</div>
+<!-- Grouped Bar Chart (Jan–Des) -->
+<div class="relative pt-4">
+<div class="grid grid-cols-12 gap-2 sm:gap-4 items-end h-64 border-b border-surface-border dark:border-dark-border pb-2">
+<!-- Jan -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 62%;" title="Keluar: 38"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 45%;" title="Masuk: 27"></div>
+</div>
+</div>
+<!-- Feb -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 55%;" title="Keluar: 33"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 38%;" title="Masuk: 23"></div>
+</div>
+</div>
+<!-- Mar -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 78%;" title="Keluar: 47"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 52%;" title="Masuk: 31"></div>
+</div>
+</div>
+<!-- Apr -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 68%;" title="Keluar: 41"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 48%;" title="Masuk: 29"></div>
+</div>
+</div>
+<!-- Mei -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 85%;" title="Keluar: 51"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 60%;" title="Masuk: 36"></div>
+</div>
+</div>
+<!-- Jun -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 92%;" title="Keluar: 55"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 65%;" title="Masuk: 39"></div>
+</div>
+</div>
+<!-- Jul -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 70%;" title="Keluar: 42"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 42%;" title="Masuk: 25"></div>
+</div>
+</div>
+<!-- Agu -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 74%;" title="Keluar: 44"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 50%;" title="Masuk: 30"></div>
+</div>
+</div>
+<!-- Sep -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 58%;" title="Keluar: 35"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 40%;" title="Masuk: 24"></div>
+</div>
+</div>
+<!-- Okt -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 64%;" title="Keluar: 38"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 44%;" title="Masuk: 26"></div>
+</div>
+</div>
+<!-- Nov -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 50%;" title="Keluar: 30"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 36%;" title="Masuk: 22"></div>
+</div>
+</div>
+<!-- Des -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 sm:gap-1.5 w-full justify-center h-full">
+<div class="w-2.5 sm:w-4 bg-primary-container rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 45%;" title="Keluar: 27"></div>
+<div class="w-2.5 sm:w-4 bg-surat-masuk rounded-t-md transition-all duration-200 group-hover:opacity-85" style="height: 30%;" title="Masuk: 18"></div>
+</div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="grid grid-cols-12 gap-2 sm:gap-4 pt-2 text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Jan</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Feb</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Mar</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Apr</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Mei</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Jun</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Jul</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Agu</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Sep</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Okt</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Nov</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Des</span>
+</div>
+</div>
+</section>
+<!-- Bottom 2-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Left: Proporsi Jenis Surat Keluar (Donut Chart) -->
+<section class="bg-surface-container-lowest dark:bg-dark-card rounded-xl border border-surface-border dark:border-dark-border p-6 shadow-sm flex flex-col justify-between">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface">Proporsi Jenis Surat Keluar</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-sidebar-text mt-0.5">Distribusi kategori surat keluar tahun 2026</p>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-8 my-6">
+<!-- SVG Donut Chart -->
+<div class="relative w-44 h-44 shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle class="text-surface-container-low dark:text-dark-canvas" cx="18" cy="18" fill="transparent" r="15.915" stroke="currentColor" stroke-width="4"></circle>
+<!-- Kesiswaan 42% -->
+<circle class="text-primary-container" cx="18" cy="18" fill="transparent" r="15.915" stroke="currentColor" stroke-dasharray="42 58" stroke-dashoffset="0" stroke-width="4"></circle>
+<!-- PTK 26% -->
+<circle class="text-terbit-success" cx="18" cy="18" fill="transparent" r="15.915" stroke="currentColor" stroke-dasharray="26 74" stroke-dashoffset="-42" stroke-width="4"></circle>
+<!-- Kurikulum 19% -->
+<circle class="text-surat-masuk" cx="18" cy="18" fill="transparent" r="15.915" stroke="currentColor" stroke-dasharray="19 81" stroke-dashoffset="-68" stroke-width="4"></circle>
+<!-- Umum 13% -->
+<circle class="text-template-info" cx="18" cy="18" fill="transparent" r="15.915" stroke="currentColor" stroke-dasharray="13 87" stroke-dashoffset="-87" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface">412</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-sidebar-text">Total Surat</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="w-full space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface">Kesiswaan</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface dark:text-inverse-on-surface">42% (173)</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-terbit-success"></span>
+<span class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface">PTK</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface dark:text-inverse-on-surface">26% (107)</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-surat-masuk"></span>
+<span class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface">Kurikulum</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface dark:text-inverse-on-surface">19% (78)</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-template-info"></span>
+<span class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface">Umum</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface dark:text-inverse-on-surface">13% (54)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right: 5 Pengirim Surat Masuk Terbanyak (Horizontal Bar Chart) -->
+<section class="bg-surface-container-lowest dark:bg-dark-card rounded-xl border border-surface-border dark:border-dark-border p-6 shadow-sm flex flex-col justify-between">
+<div class="mb-5">
+<h2 class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface">5 Pengirim Surat Masuk Terbanyak</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-sidebar-text mt-0.5">Instansi pengirim dengan frekuensi surat tertinggi</p>
+</div>
+<div class="space-y-4">
+<!-- 1. Dinas Pendidikan Kota -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface dark:text-inverse-on-surface font-medium">Dinas Pendidikan Kota</span>
+<span class="text-label-lg font-label-lg text-primary dark:text-inverse-primary">84 surat</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low dark:bg-dark-canvas overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 92%;"></div>
+</div>
+</div>
+<!-- 2. Kementerian Agama -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface dark:text-inverse-on-surface font-medium">Kementerian Agama</span>
+<span class="text-label-lg font-label-lg text-primary dark:text-inverse-primary">62 surat</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low dark:bg-dark-canvas overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 70%;"></div>
+</div>
+</div>
+<!-- 3. Puskesmas Kecamatan -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface dark:text-inverse-on-surface font-medium">Puskesmas Kecamatan</span>
+<span class="text-label-lg font-label-lg text-primary dark:text-inverse-primary">48 surat</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low dark:bg-dark-canvas overflow-hidden">
+<div class="h-full rounded-full bg-surat-masuk" style="width: 55%;"></div>
+</div>
+</div>
+<!-- 4. Polsek Setempat -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface dark:text-inverse-on-surface font-medium">Polsek Setempat</span>
+<span class="text-label-lg font-label-lg text-primary dark:text-inverse-primary">34 surat</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low dark:bg-dark-canvas overflow-hidden">
+<div class="h-full rounded-full bg-terbit-success" style="width: 40%;"></div>
+</div>
+</div>
+<!-- 5. Komite Sekolah -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface dark:text-inverse-on-surface font-medium">Komite Sekolah</span>
+<span class="text-label-lg font-label-lg text-primary dark:text-inverse-primary">26 surat</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low dark:bg-dark-canvas overflow-hidden">
+<div class="h-full rounded-full bg-template-info" style="width: 30%;"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Mobile Floating Action Button -->
+<button aria-label="Buat Surat" class="sm:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-primary-container text-on-primary shadow-lg flex items-center justify-center hover:bg-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[26px]">add</span>
+</button>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('side-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function switchTab(tab) {
+      const tabGrafik = document.getElementById('tab-grafik');
+      const tabAgenda = document.getElementById('tab-agenda');
+      if (tab === 'grafik') {
+        tabGrafik.className = 'px-4 py-2 rounded-lg text-label-lg font-label-lg bg-primary-container text-on-primary shadow-sm transition-colors duration-150';
+        tabAgenda.className = 'px-4 py-2 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-sidebar-text hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150';
+      } else {
+        tabAgenda.className = 'px-4 py-2 rounded-lg text-label-lg font-label-lg bg-primary-container text-on-primary shadow-sm transition-colors duration-150';
+        tabGrafik.className = 'px-4 py-2 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-sidebar-text hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150';
+      }
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

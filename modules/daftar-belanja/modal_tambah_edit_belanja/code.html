@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daftar Belanja Barang &amp; Aset - SIPLah / BOSP</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#316bf3",
+            "tertiary-fixed": "#7ffc97",
+            "on-background": "#0b1c30",
+            "surface": "#f8f9ff",
+            "surface-container-highest": "#d3e4fe",
+            "border-outline-btn": "#CBD5E1",
+            "surface-variant": "#d3e4fe",
+            "tertiary-fixed-dim": "#62df7d",
+            "secondary": "#0051d5",
+            "surface-container-lowest": "#ffffff",
+            "status-belum-text": "#991B1B",
+            "secondary-fixed-dim": "#b4c5ff",
+            "outline-variant": "#c5c5d3",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed-variant": "#264191",
+            "status-proses-text": "#854D0E",
+            "tertiary-container": "#004b1d",
+            "primary-container": "#1e3a8a",
+            "on-primary-container": "#90a8ff",
+            "on-tertiary-fixed-variant": "#005320",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "inverse-surface": "#213145",
+            "secondary-fixed": "#dbe1ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary-fixed": "#00164e",
+            "on-secondary-container": "#fefcff",
+            "btn-print": "#374151",
+            "surface-container-low": "#eff4ff",
+            "tertiary": "#003211",
+            "surface-card": "#FFFFFF",
+            "row-kurang-bg": "#FEF9C3",
+            "on-surface-variant": "#444651",
+            "surface-container-high": "#dce9ff",
+            "status-lunas-text": "#166534",
+            "primary-fixed-dim": "#b6c4ff",
+            "row-kurang-text": "#B91C1C",
+            "status-proses-bg": "#FEF9C3",
+            "outline": "#757682",
+            "on-secondary": "#ffffff",
+            "primary": "#00236f",
+            "on-tertiary-container": "#44c365",
+            "surface-tint": "#4059aa",
+            "on-secondary-fixed-variant": "#003ea8",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "on-surface": "#0b1c30",
+            "border-default": "#E2E8F0",
+            "background": "#f8f9ff",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#b6c4ff",
+            "bg-canvas": "#F8FAFC",
+            "primary-fixed": "#dce1ff",
+            "status-lunas-bg": "#DCFCE7",
+            "on-tertiary-fixed": "#002109",
+            "surface-dim": "#cbdbf5",
+            "status-belum-bg": "#FEE2E2",
+            "on-secondary-fixed": "#00174b",
+            "surface-bright": "#f8f9ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "table-numeric": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "table-header": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "table-cell": ["Inter"],
+            "caption": ["Inter"]
+          },
+          "fontSize": {
+            "table-numeric": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "table-header": ["13px", { "lineHeight": "18px", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-sm": ["15px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "table-cell": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "caption": ["11px", { "lineHeight": "14px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-bg-canvas text-on-surface antialiased min-h-screen flex overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="docked full-height left-0 w-64 bg-primary-container border-r border-border-default shadow-sm flex flex-col justify-between h-screen py-space-md px-space-sm shrink-0">
+<div>
+<!-- Header -->
+<div class="flex items-center gap-3 px-3 pb-6 border-b border-on-primary/10">
+<div class="w-10 h-10 rounded-lg bg-on-primary/15 flex items-center justify-center shrink-0">
+<img alt="School Emblem" class="w-7 h-7 object-contain rounded" data-alt="A clean, modern Indonesian school administrative emblem featuring an open book and geometric shield in deep navy blue and crisp white, flat vector style on a light background, evoking institutional trust and clerical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4T6zDNyNItlBof0vV0ZqtuQnem7pQ5pgI46W93H3FBjIOT3uOB8hEYb_d_7RaDT3BAzzsIflsbb4qZ3yWolb0z_br3XZLu5-k6pNNWgc4jFToswJo7fjiS60VEcDKZZPYy7_pGRiX3ttnLhxvZcTyhQTvunJTxesYDAqVpMxjSEaXfsjw-VNgRP2oRBD_1MHVA9SnAmjlQr-fvY1caNPvrqYZFWKL_kJExrfHGg"/>
+</div>
+<div class="min-w-0">
+<div class="text-headline-sm font-headline-sm text-on-primary truncate">SIPLah / BOSP</div>
+<div class="text-caption font-caption text-on-primary-container truncate">Administrasi Sekolah</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="mt-6 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-primary-container hover:bg-primary hover:text-on-primary active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-md font-label-md text-on-primary font-bold border-l-2 border-on-primary pl-3 bg-primary/60 hover:bg-primary hover:text-on-primary active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span>Daftar Belanja</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-primary-container hover:bg-primary hover:text-on-primary active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Inventaris / KIB</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-primary-container hover:bg-primary hover:text-on-primary active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<div class="px-3 pt-4 border-t border-on-primary/10">
+<div class="text-caption font-caption text-on-primary-container">Tahun Anggaran 2026</div>
+<div class="text-label-sm font-label-sm text-on-primary mt-0.5">SDN 01 Harapan Bangsa</div>
+</div>
+</aside>
+<!-- Main Content Area (Dimmed Background) -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar (Shared Component) -->
+<header class="docked full-width top-0 bg-surface-card border-b border-border-default shadow-sm flex justify-between items-center w-full px-margin py-space-sm shrink-0">
+<h1 class="text-headline-md font-headline-md text-on-surface">Daftar Belanja Barang &amp; Aset</h1>
+<div class="flex items-center gap-3">
+<span class="text-label-md font-label-md text-on-surface-variant">Bendahara BOSP</span>
+<img alt="Bendahara BOSP Profile" class="w-8 h-8 rounded-full object-cover border border-border-default" data-alt="A professional portrait avatar of an Indonesian school treasurer in neat corporate attire, soft neutral studio lighting, clean light-mode background, conveying clerical accuracy and trustworthiness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWkSLtIW1rS_uNYfu5DQQl2zZuYnc6m21M3mtVREXMPyCEKJm752w51GEBsnx8V3es5yaPnke-I5MXk0DETu6Hr3rIVWcK-cWte_unvcBRlp9m3_InQWCyRit5-aXRMtPr3_pWlBGrKKyAXI5vCitQeHELeCmvKtE2thJbm2wVhT4S6KUeBiC49t6hjqQsPwY43f5ob_AJ1LI2CQmnjDYSvc3hIZsIekHyS6W_4w"/>
+</div>
+</header>
+<!-- Background Ledger Content -->
+<main class="flex-1 overflow-y-auto p-margin space-y-space-md">
+<!-- Category Tabs -->
+<div class="flex items-center gap-6 border-b border-border-default">
+<button class="pb-3 text-label-md font-label-md text-primary-container font-bold border-b-2 border-primary-container flex items-center gap-2">
+<span>1. Belanja Barang (300rb s.d 999rb)</span>
+<span class="px-2 py-0.5 rounded-full text-caption font-caption bg-primary-fixed text-primary-container">24</span>
+</button>
+<button class="pb-3 text-label-md font-label-md text-on-surface-variant flex items-center gap-2">
+<span>2. Belanja Modal Peralatan &amp; Mesin</span>
+<span class="px-2 py-0.5 rounded-full text-caption font-caption bg-surface-container text-on-surface-variant">12</span>
+</button>
+<button class="pb-3 text-label-md font-label-md text-on-surface-variant flex items-center gap-2">
+<span>3. Belanja Aset Lainnya (Buku)</span>
+<span class="px-2 py-0.5 rounded-full text-caption font-caption bg-surface-container text-on-surface-variant">8</span>
+</button>
+</div>
+<!-- Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="px-3.5 py-2 rounded-lg bg-secondary-container text-on-secondary text-label-md font-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Tambah Belanja</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-on-tertiary-fixed-variant text-on-tertiary text-label-md font-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Ekspor Excel</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-btn-print text-on-primary text-label-md font-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Cetak F4 (Folio)</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-surface-card border border-border-outline-btn text-on-surface-variant text-label-md font-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Impor Excel</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<span class="material-symbols-outlined text-[16px] text-outline absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="pl-9 pr-3 py-2 rounded-lg bg-surface-card border border-border-outline-btn text-table-cell font-table-cell w-64" placeholder="Cari barang, penyedia, SIPLah..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-card border border-border-default rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary-container text-on-primary text-table-header font-table-header">
+<th class="py-space-sm px-3">No</th>
+<th class="py-space-sm px-3">Sumber Dana</th>
+<th class="py-space-sm px-3">Rincian / Jenis Barang</th>
+<th class="py-space-sm px-3 text-right">Pesanan</th>
+<th class="py-space-sm px-3 text-right">Datang</th>
+<th class="py-space-sm px-3 text-right">Kurang</th>
+<th class="py-space-sm px-3 text-right">Harga Satuan</th>
+<th class="py-space-sm px-3 text-right">Jumlah Nilai</th>
+<th class="py-space-sm px-3">Nomor SIPLah</th>
+<th class="py-space-sm px-3">Penyedia</th>
+<th class="py-space-sm px-3">Status Bayar</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-default text-table-cell font-table-cell">
+<tr class="bg-row-kurang-bg text-row-kurang-text">
+<td class="py-space-sm px-3 tabular-nums">1</td>
+<td class="py-space-sm px-3">BOSP Reguler</td>
+<td class="py-space-sm px-3 font-medium">Printer Inkjet Multifungsi Epson L3210</td>
+<td class="py-space-sm px-3 text-right tabular-nums">5</td>
+<td class="py-space-sm px-3 text-right tabular-nums">3</td>
+<td class="py-space-sm px-3 text-right tabular-nums font-bold">2</td>
+<td class="py-space-sm px-3 text-right tabular-nums">Rp 2.450.000</td>
+<td class="py-space-sm px-3 text-right tabular-nums">Rp 12.250.000</td>
+<td class="py-space-sm px-3">SP-2026-089124</td>
+<td class="py-space-sm px-3">CV. Mitra Edukasi Nusantara</td>
+<td class="py-space-sm px-3">
+<span class="inline-block px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-status-proses-bg text-status-proses-text">Proses Transfer</span>
+</td>
+</tr>
+<tr class="bg-surface-card">
+<td class="py-space-sm px-3 tabular-nums">2</td>
+<td class="py-space-sm px-3">BOSP Reguler</td>
+<td class="py-space-sm px-3">Kertas HVS A4 80gr Sinar Dunia (Rim)</td>
+<td class="py-space-sm px-3 text-right tabular-nums">40</td>
+<td class="py-space-sm px-3 text-right tabular-nums">40</td>
+<td class="py-space-sm px-3 text-right tabular-nums">0</td>
+<td class="py-space-sm px-3 text-right tabular-nums">Rp 52.000</td>
+<td class="py-space-sm px-3 text-right tabular-nums">Rp 2.080.000</td>
+<td class="py-space-sm px-3">SP-2026-088901</td>
+<td class="py-space-sm px-3">Toko Buku Jaya Abadi</td>
+<td class="py-space-sm px-3">
+<span class="inline-block px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-status-lunas-bg text-status-lunas-text">Lunas</span>
+</td>
+</tr>
+<tr class="bg-surface-card">
+<td class="py-space-sm px-3 tabular-nums">3</td>
+<td class="py-space-sm px-3">BOSP Kinerja</td>
+<td class="py-space-sm px-3">Tinta Printer Epson 003 Original Set</td>
+<td class="py-space-sm px-3 text-right tabular-nums">12</td>
+<td class="py-space-sm px-3 text-right tabular-nums">12</td>
+<td class="py-space-sm px-3 text-right tabular-nums">0</td>
+<td class="py-space-sm px-3 text-right tabular-nums">Rp 340.000</td>
+<td class="py-space-sm px-3 text-right tabular-nums">Rp 4.080.000</td>
+<td class="py-space-sm px-3">SP-2026-088750</td>
+<td class="py-space-sm px-3">CV. Sumber Makmur</td>
+<td class="py-space-sm px-3">
+<span class="inline-block px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-status-belum-bg text-status-belum-text">Belum Bayar</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal Backdrop (Dimmed Overlay) -->
+<div class="fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
+<!-- Centered Modal Dialog: Tambah / Edit Belanja -->
+<div aria-labelledby="modal-title" aria-modal="true" class="bg-surface-card border border-border-default rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden my-auto" role="dialog">
+<!-- Modal Header -->
+<div class="flex items-center justify-between px-space-lg py-space-md border-b border-border-default">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface" id="modal-title">Tambah / Edit Belanja</h2>
+<p class="text-caption font-caption text-on-surface-variant mt-0.5">Lengkapi rincian pengadaan barang dan status pembayaran BOSP</p>
+</div>
+<button aria-label="Tutup" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body: Two-Column Form Layout -->
+<form class="p-space-lg space-y-space-md max-h-[768px] overflow-y-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Sumber Dana -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="sumber-dana">Sumber Dana</label>
+<select class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-cell font-table-cell text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="sumber-dana">
+<option selected="" value="BOSP Reguler">BOSP Reguler</option>
+<option value="BOSP Kinerja">BOSP Kinerja</option>
+<option value="BOSDA">BOSDA</option>
+</select>
+</div>
+<!-- Tahun -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="tahun">Tahun</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-numeric font-table-numeric tabular-nums text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="tahun" type="text" value="2026"/>
+</div>
+<!-- Rincian / Jenis Barang (Full Width) -->
+<div class="md:col-span-2">
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="rincian-barang">Rincian / Jenis Barang</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-cell font-table-cell text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="rincian-barang" type="text" value="Printer Inkjet Multifungsi Epson L3210"/>
+</div>
+<!-- Pesanan & Datang & Kurang -->
+<div class="grid grid-cols-3 gap-space-sm md:col-span-2">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="pesanan">Pesanan</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-numeric font-table-numeric tabular-nums text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="pesanan" type="number" value="5"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="datang">Datang</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-numeric font-table-numeric tabular-nums text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="datang" type="number" value="3"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="kurang">Kurang</label>
+<input class="w-full rounded-lg bg-bg-canvas border border-border-default text-table-numeric font-table-numeric tabular-nums font-bold text-row-kurang-text px-3 py-2 cursor-not-allowed focus:outline-none" id="kurang" readonly="" type="text" value="2"/>
+</div>
+</div>
+<!-- Harga Satuan (Rp) -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="harga-satuan">Harga Satuan (Rp)</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-numeric font-table-numeric tabular-nums text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="harga-satuan" type="text" value="Rp 2.450.000"/>
+</div>
+<!-- Jumlah Nilai (Rp) -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="jumlah-nilai">Jumlah Nilai (Rp)</label>
+<input class="w-full rounded-lg bg-bg-canvas border border-border-default text-table-numeric font-table-numeric tabular-nums font-semibold text-on-surface px-3 py-2 cursor-not-allowed focus:outline-none" id="jumlah-nilai" readonly="" type="text" value="Rp 12.250.000"/>
+</div>
+<!-- Tgl Pesan -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="tgl-pesan">Tgl Pesan</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-numeric font-table-numeric tabular-nums text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="tgl-pesan" type="text" value="12/02/2026"/>
+</div>
+<!-- Nomor SIPLah (with Inline Validation Example) -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="nomor-siplah">Nomor SIPLah</label>
+<input class="w-full rounded-lg bg-surface-card border border-error text-table-numeric font-table-numeric tabular-nums text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-error/30 focus:border-error" id="nomor-siplah" type="text" value="SP-2026-089124"/>
+<p class="mt-1 text-caption font-caption text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span>Nomor SIPLah harus sesuai dengan dokumen BAST resmi.</span>
+</p>
+</div>
+<!-- Penyedia -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="penyedia">Penyedia</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-cell font-table-cell text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="penyedia" type="text" value="CV. Mitra Edukasi Nusantara"/>
+</div>
+<!-- Status Bayar -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="status-bayar">Status Bayar</label>
+<select class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-cell font-table-cell text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="status-bayar">
+<option value="Lunas">Lunas</option>
+<option selected="" value="Proses Transfer">Proses Transfer</option>
+<option value="Belum Bayar">Belum Bayar</option>
+</select>
+</div>
+<!-- Tgl Bayar -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="tgl-bayar">Tgl Bayar</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-numeric font-table-numeric tabular-nums text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="tgl-bayar" type="text" value="18/02/2026"/>
+</div>
+<!-- Keterangan -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="keterangan">Keterangan</label>
+<input class="w-full rounded-lg bg-surface-card border border-border-outline-btn text-table-cell font-table-cell text-on-surface px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary-container focus:border-secondary-container" id="keterangan" type="text" value="Pengiriman tahap 1, kurang 2 unit"/>
+</div>
+</div>
+</form>
+<!-- Modal Footer -->
+<div class="flex items-center justify-end gap-space-sm px-space-lg py-space-md bg-bg-canvas border-t border-border-default">
+<button class="px-4 py-2 rounded-lg bg-surface-card border border-border-outline-btn text-on-surface-variant text-label-md font-label-md hover:bg-surface-container-low transition-colors" type="button">
+          Batal
+        </button>
+<button class="px-4 py-2 rounded-lg bg-secondary-container text-on-secondary text-label-md font-label-md font-semibold hover:bg-secondary transition-colors" type="submit">
+          Simpan
+        </button>
+</div>
+</div>
+</div>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arsip Surat Keluar - Template Surat Sekolah v2.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#59658d",
+            "on-error-container": "#93000a",
+            "on-background": "#151c27",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "dark-border": "#334155",
+            "on-tertiary-fixed-variant": "#3a456c",
+            "surface-container": "#e7eefe",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#424654",
+            "surface-tint": "#0d56ce",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004a76",
+            "on-tertiary-container": "#dfe4ff",
+            "tertiary": "#414d74",
+            "inverse-surface": "#2a313d",
+            "secondary-fixed-dim": "#96ccff",
+            "surface-variant": "#dce2f3",
+            "on-surface": "#151c27",
+            "on-tertiary-fixed": "#0c193e",
+            "dark-card": "#1E293B",
+            "on-secondary-fixed": "#001d32",
+            "surat-masuk": "#F7A21B",
+            "on-secondary-container": "#004167",
+            "outline-variant": "#c3c6d6",
+            "secondary-fixed": "#cee5ff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-canvas": "#F4F6FB",
+            "dark-canvas": "#0F172A",
+            "tertiary-fixed-dim": "#b9c5f3",
+            "primary": "#0047b0",
+            "template-info": "#1CC4EE",
+            "penting-dibatalkan": "#F05A3C",
+            "surface-container-high": "#e2e8f8",
+            "sidebar-text": "#A7B1CC",
+            "tertiary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#001847",
+            "primary-fixed-dim": "#b2c5ff",
+            "outline": "#737785",
+            "on-primary-container": "#dee4ff",
+            "inverse-on-surface": "#ebf1ff",
+            "terbit-success": "#22B07D",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1f5fd6",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "surface-border": "#E6EAF2",
+            "on-primary-fixed-variant": "#0040a0",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d3daea",
+            "on-error": "#ffffff",
+            "secondary": "#00639a",
+            "surface-container-highest": "#dce2f3",
+            "secondary-container": "#46afff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Poppins"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Poppins"],
+            "headline-lg-mobile": ["Poppins"],
+            "headline-md": ["Poppins"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-poppins {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 z-40 hidden bg-on-tertiary-fixed/50 backdrop-blur-xs lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed inset-y-0 left-0 z-50 flex flex-col w-64 h-screen px-4 py-6 bg-on-tertiary-fixed dark:bg-dark-canvas border-r border-surface-border dark:border-dark-border shadow-sm dark:shadow-none transform -translate-x-full transition-transform duration-200 ease-in-out lg:translate-x-0 lg:sticky lg:top-0" id="sidebar">
+<!-- Sidebar Header -->
+<div class="flex items-center justify-between px-2 mb-8">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-container text-on-primary shadow-sm shrink-0">
+<img alt="Logo Sekolah" class="w-6 h-6 object-contain rounded" data-alt="A clean, modern minimalist school emblem logo featuring an open book and a stylized graduation cap in crisp white and royal blue tones, set against a deep navy background, flat vector corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV0cZ3gGi3SaGh8vlghI4syQZU92WhugdPaHTt5jeHVoK6waPgISBjfgh8TsV5sGql2R4zp3LIadOLbBj9pwIusz6omZ-d9fTk9MXSi9Klm5rcaiTpUocFI1RdyoQ-wi0ge334Cvnb8rdMM3sGDa2lXiJObSrXsQcvgLCw8CiW4BxRvXKfa7tdn-XxTEM63b957zizABx_14YN11jU-znAaDAUQhILQAyNcmm3AcBc"/>
+</div>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-primary dark:text-inverse-on-surface leading-tight">Surat Sekolah</span>
+<span class="text-label-sm font-label-sm text-sidebar-text">v2.0 Admin</span>
+</div>
+</div>
+<button aria-label="Tutup Menu" class="lg:hidden text-sidebar-text hover:text-on-primary p-1 rounded-lg" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1 overflow-y-auto pr-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_document</span>
+<span>Buat Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Cetak Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<!-- Active Item: Surat Keluar -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md bg-primary-container text-on-primary dark:text-inverse-primary font-bold shadow-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Grafik Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span>Data Referensi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Kelola Template</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-md font-body-md text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest dark:bg-dark-card shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4">
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="hidden sm:inline-block text-title-md font-title-md font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">
+            Template Surat Sekolah v2.0
+          </span>
+<!-- Search Bar on Left -->
+<div class="relative hidden md:block w-72 lg:w-80 ml-2">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-4 py-1.5 text-body-md font-body-md bg-surface-canvas border border-surface-border rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container transition-all" placeholder="Cari cepat menu atau surat..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150 shadow-sm" href="#">
+<span>+ Buat Surat</span>
+</a>
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-penting-dibatalkan"></span>
+</button>
+<button aria-label="Mode Gelap" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">dark_mode</span>
+</button>
+<div class="h-6 w-px bg-surface-border mx-1 hidden sm:block"></div>
+<button class="flex items-center gap-2.5 p-1 rounded-full hover:bg-surface-container-low transition-colors" type="button">
+<img alt="Admin TU" class="w-8 h-8 rounded-full object-cover border border-surface-border" data-alt="A friendly, professional portrait of an Indonesian school administration staff member wearing neat formal batik attire, soft natural office lighting, clean light background, corporate modern photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCiEE3yihnAp1IgrnF1VCQLnrfvR532yZAULFn-Z1Cpj_uJssVEncpfWvJ396PCSsSCh6dpRJYpj3x5jsS_71vL4JhbMcolvl8AMhfVdQ1blVJaFCzhnRGZ_016W6nh3nIMtrQ7OKPLlwiD5EKTdiiTjfwD9Ex1W485LnLxumrkuea-Zrsvtlw6AzyCiOqUKfJOQJJr2GablmXYnbanFIndfr8MfdZCdOE865CfWe4"/>
+<span class="hidden lg:inline-block text-label-lg font-label-lg text-on-surface">Admin TU</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 sm:p-6 space-y-6 max-w-[1440px] w-full mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-headline-md font-headline-md text-on-surface">Arsip Surat Keluar</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">
+              Kelola, pantau, dan unduh seluruh arsip surat keluar resmi sekolah.
+            </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>+ Buat Surat Baru</span>
+</button>
+</div>
+</div>
+<!-- Filter Bar Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-border p-4 sm:p-5 shadow-sm space-y-4">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+<!-- Search Input -->
+<div class="lg:col-span-5 relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 text-body-md font-body-md bg-surface-container-lowest border border-surface-border rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container transition-all" id="search-input" placeholder="Cari nomor surat, perihal, atau tujuan..." type="text"/>
+</div>
+<!-- Dropdown Filters: Bulan, Tahun, Status -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="relative">
+<select class="w-full px-3.5 py-2.5 text-body-md font-body-md bg-surface-container-lowest border border-surface-border rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="filter-bulan">
+<option selected="" value="Desember 2026">Desember 2026</option>
+<option value="November 2026">November 2026</option>
+<option value="Oktober 2026">Oktober 2026</option>
+<option value="Semua Bulan">Semua Bulan</option>
+</select>
+</div>
+<div class="relative">
+<select class="w-full px-3.5 py-2.5 text-body-md font-body-md bg-surface-container-lowest border border-surface-border rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="filter-tahun">
+<option selected="" value="2026">Tahun: 2026</option>
+<option value="2025">Tahun: 2025</option>
+<option value="2024">Tahun: 2024</option>
+</select>
+</div>
+<div class="relative">
+<select class="w-full px-3.5 py-2.5 text-body-md font-body-md bg-surface-container-lowest border border-surface-border rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="filter-status">
+<option selected="" value="Semua">Status: Semua</option>
+<option value="Terbit">Terbit</option>
+<option value="Draf">Draf</option>
+<option value="Gagal">Gagal</option>
+<option value="Dibatalkan">Dibatalkan</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Filter Chips for Jenis -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1">
+<span class="text-label-md font-label-md text-on-surface-variant shrink-0 mr-1">Jenis Surat:</span>
+<button class="jenis-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-colors shrink-0" data-jenis="Semua" type="button">
+              Semua
+            </button>
+<button class="jenis-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-canvas text-on-surface-variant border border-surface-border hover:bg-surface-container-low transition-colors shrink-0" data-jenis="Kesiswaan" type="button">
+              Kesiswaan
+            </button>
+<button class="jenis-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-canvas text-on-surface-variant border border-surface-border hover:bg-surface-container-low transition-colors shrink-0" data-jenis="PTK" type="button">
+              PTK
+            </button>
+<button class="jenis-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-canvas text-on-surface-variant border border-surface-border hover:bg-surface-container-low transition-colors shrink-0" data-jenis="Kurikulum" type="button">
+              Kurikulum
+            </button>
+<button class="jenis-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-canvas text-on-surface-variant border border-surface-border hover:bg-surface-container-low transition-colors shrink-0" data-jenis="Umum" type="button">
+              Umum
+            </button>
+</div>
+</section>
+<!-- Data Table Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-border shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-border bg-surface-canvas/60">
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Nomor Surat</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Tanggal</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant">Perihal</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant">Tujuan</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Jenis</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Dibuat Oleh</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Status</th>
+<th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant text-right whitespace-nowrap">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-border text-body-md font-body-md" id="table-body">
+<!-- Row 1 -->
+<tr class="letter-row hover:bg-surface-container-low/50 transition-colors" data-jenis="Umum" data-status="Terbit">
+<td class="py-4 px-4 font-medium text-primary whitespace-nowrap">421.3/108/SMAN1/XII/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">18 Des 2026</td>
+<td class="py-4 px-4 text-on-surface font-medium max-w-xs">Undangan Rapat Pleno Komite Sekolah &amp; Orang Tua</td>
+<td class="py-4 px-4 text-on-surface-variant">Ketua Komite &amp; Wali Murid Kelas XII</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant">Umum</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">Siti Aminah, S.Pd</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-terbit-success/10 text-terbit-success">
+<span class="w-1.5 h-1.5 rounded-full bg-terbit-success"></span>
+                      Terbit
+                    </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Pratinjau PDF" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Unduh" type="button">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Duplikat" type="button">
+<span class="material-symbols-outlined text-[19px]">content_copy</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Kirim Email" type="button">
+<span class="material-symbols-outlined text-[19px]">mail</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-penting-dibatalkan hover:bg-error-container/40 transition-colors" title="Batalkan" type="button">
+<span class="material-symbols-outlined text-[19px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="letter-row hover:bg-surface-container-low/50 transition-colors" data-jenis="PTK" data-status="Terbit">
+<td class="py-4 px-4 font-medium text-primary whitespace-nowrap">800/094/SMAN1/XII/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">16 Des 2026</td>
+<td class="py-4 px-4 text-on-surface font-medium max-w-xs">Surat Tugas Pendampingan Olimpiade Sains Nasional</td>
+<td class="py-4 px-4 text-on-surface-variant">Budi Santoso, M.Pd (Guru Fisika)</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant">PTK</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">Admin TU</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-terbit-success/10 text-terbit-success">
+<span class="w-1.5 h-1.5 rounded-full bg-terbit-success"></span>
+                      Terbit
+                    </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Pratinjau PDF" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Unduh" type="button">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Duplikat" type="button">
+<span class="material-symbols-outlined text-[19px]">content_copy</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Kirim Email" type="button">
+<span class="material-symbols-outlined text-[19px]">mail</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-penting-dibatalkan hover:bg-error-container/40 transition-colors" title="Batalkan" type="button">
+<span class="material-symbols-outlined text-[19px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="letter-row hover:bg-surface-container-low/50 transition-colors" data-jenis="Kesiswaan" data-status="Draf">
+<td class="py-4 px-4 font-medium text-on-surface-variant whitespace-nowrap">421.5/DRAF-12/XII/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">15 Des 2026</td>
+<td class="py-4 px-4 text-on-surface font-medium max-w-xs">Surat Keterangan Aktif Siswa untuk Beasiswa PIP</td>
+<td class="py-4 px-4 text-on-surface-variant">Dinas Pendidikan Provinsi</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant">Kesiswaan</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">Rina Wijaya, S.Kom</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-surat-masuk/15 text-surat-masuk">
+<span class="w-1.5 h-1.5 rounded-full bg-surat-masuk"></span>
+                      Draf
+                    </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Pratinjau PDF" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Unduh" type="button">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Duplikat" type="button">
+<span class="material-symbols-outlined text-[19px]">content_copy</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Kirim Email" type="button">
+<span class="material-symbols-outlined text-[19px]">mail</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-penting-dibatalkan hover:bg-error-container/40 transition-colors" title="Batalkan" type="button">
+<span class="material-symbols-outlined text-[19px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="letter-row hover:bg-surface-container-low/50 transition-colors" data-jenis="Kurikulum" data-status="Terbit">
+<td class="py-4 px-4 font-medium text-primary whitespace-nowrap">422/087/SMAN1/XII/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">12 Des 2026</td>
+<td class="py-4 px-4 text-on-surface font-medium max-w-xs">Edaran Jadwal Penilaian Akhir Semester (PAS) Ganjil</td>
+<td class="py-4 px-4 text-on-surface-variant">Seluruh Guru &amp; Siswa</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant">Kurikulum</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">Drs. Hendra Kusuma</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-terbit-success/10 text-terbit-success">
+<span class="w-1.5 h-1.5 rounded-full bg-terbit-success"></span>
+                      Terbit
+                    </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Pratinjau PDF" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Unduh" type="button">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Duplikat" type="button">
+<span class="material-symbols-outlined text-[19px]">content_copy</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Kirim Email" type="button">
+<span class="material-symbols-outlined text-[19px]">mail</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-penting-dibatalkan hover:bg-error-container/40 transition-colors" title="Batalkan" type="button">
+<span class="material-symbols-outlined text-[19px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="letter-row hover:bg-surface-container-low/50 transition-colors" data-jenis="Umum" data-status="Dibatalkan">
+<td class="py-4 px-4 font-medium text-on-surface-variant line-through whitespace-nowrap">005/079/SMAN1/XII/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">09 Des 2026</td>
+<td class="py-4 px-4 text-on-surface font-medium max-w-xs">Permohonan Izin Penggunaan Gedung Olahraga Daerah</td>
+<td class="py-4 px-4 text-on-surface-variant">Dispora Kota</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant">Umum</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">Admin TU</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-penting-dibatalkan/15 text-penting-dibatalkan">
+<span class="w-1.5 h-1.5 rounded-full bg-penting-dibatalkan"></span>
+                      Dibatalkan
+                    </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Pratinjau PDF" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Unduh" type="button">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Duplikat" type="button">
+<span class="material-symbols-outlined text-[19px]">content_copy</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Kirim Email" type="button">
+<span class="material-symbols-outlined text-[19px]">mail</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline/40 cursor-not-allowed" disabled="" title="Batalkan" type="button">
+<span class="material-symbols-outlined text-[19px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="letter-row hover:bg-surface-container-low/50 transition-colors" data-jenis="Kesiswaan" data-status="Terbit">
+<td class="py-4 px-4 font-medium text-primary whitespace-nowrap">421.7/071/SMAN1/XII/2026</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">04 Des 2026</td>
+<td class="py-4 px-4 text-on-surface font-medium max-w-xs">Surat Rekomendasi Peserta Lomba Karya Ilmiah Remaja</td>
+<td class="py-4 px-4 text-on-surface-variant">Panitia LKIR Nasional LIPI</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant">Kesiswaan</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">Siti Aminah, S.Pd</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-md font-label-md bg-terbit-success/10 text-terbit-success">
+<span class="w-1.5 h-1.5 rounded-full bg-terbit-success"></span>
+                      Terbit
+                    </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Pratinjau PDF" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Unduh" type="button">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Duplikat" type="button">
+<span class="material-symbols-outlined text-[19px]">content_copy</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Kirim Email" type="button">
+<span class="material-symbols-outlined text-[19px]">mail</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-penting-dibatalkan hover:bg-error-container/40 transition-colors" title="Batalkan" type="button">
+<span class="material-symbols-outlined text-[19px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-4 sm:px-6 py-4 border-t border-surface-border bg-surface-container-lowest">
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Menampilkan <span class="font-semibold text-on-surface">1–6</span> dari <span class="font-semibold text-on-surface">48</span> surat keluar
+            </p>
+<div class="flex items-center gap-1.5">
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-surface-border text-outline/50 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md shadow-xs" type="button">1</button>
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-surface-border text-on-surface-variant hover:bg-surface-container-low text-label-md font-label-md transition-colors" type="button">2</button>
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-surface-border text-on-surface-variant hover:bg-surface-container-low text-label-md font-label-md transition-colors" type="button">3</button>
+<span class="px-1.5 text-on-surface-variant text-body-sm">...</span>
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-surface-border text-on-surface-variant hover:bg-surface-container-low text-label-md font-label-md transition-colors" type="button">8</button>
+<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-surface-border text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    // Interactive Filtering
+    const searchInput = document.getElementById('search-input');
+    const statusSelect = document.getElementById('filter-status');
+    const jenisChips = document.querySelectorAll('.jenis-chip');
+    const rows = document.querySelectorAll('.letter-row');
+
+    let activeJenis = 'Semua';
+
+    function filterTable() {
+      const query = searchInput.value.toLowerCase().trim();
+      const statusFilter = statusSelect.value;
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowJenis = row.getAttribute('data-jenis');
+        const rowStatus = row.getAttribute('data-status');
+
+        const matchesQuery = text.includes(query);
+        const matchesJenis = activeJenis === 'Semua' || rowJenis === activeJenis;
+        const matchesStatus = statusFilter === 'Semua' || rowStatus === statusFilter;
+
+        if (matchesQuery && matchesJenis && matchesStatus) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+
+    searchInput.addEventListener('input', filterTable);
+    statusSelect.addEventListener('change', filterTable);
+
+    jenisChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        jenisChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary');
+          c.classList.add('bg-surface-canvas', 'text-on-surface-variant', 'border', 'border-surface-border');
+        });
+        chip.classList.remove('bg-surface-canvas', 'text-on-surface-variant', 'border', 'border-surface-border');
+        chip.classList.add('bg-primary-container', 'text-on-primary');
+
+        activeJenis = chip.getAttribute('data-jenis');
+        filterTable();
+      });
+    });
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

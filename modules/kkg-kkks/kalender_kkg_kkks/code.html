@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kalender - Aplikasi Manajemen KKG dan KKKS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#444650",
+            "primary-container": "#0b2f6b",
+            "status-completed": "#16A34A",
+            "on-background": "#171c21",
+            "on-tertiary-fixed-variant": "#743411",
+            "tertiary-fixed": "#ffdbcc",
+            "primary": "#001a47",
+            "status-active": "#1E6FD9",
+            "surface-tint": "#415d9b",
+            "secondary-fixed-dim": "#acc7ff",
+            "outline": "#747781",
+            "text-secondary": "#6B7A90",
+            "secondary": "#005cbd",
+            "surface-container-high": "#e4e9ef",
+            "on-primary-fixed-variant": "#274581",
+            "secondary-fixed": "#d7e2ff",
+            "surface-variant": "#dee3e9",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#ecf1f7",
+            "surface-container": "#e9eef4",
+            "inverse-surface": "#2b3136",
+            "on-secondary-container": "#002b5f",
+            "on-tertiary-container": "#da845b",
+            "status-upcoming": "#D97706",
+            "inverse-primary": "#b0c6ff",
+            "background": "#f6faff",
+            "on-secondary-fixed-variant": "#004591",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#351000",
+            "on-primary-container": "#7d99db",
+            "on-surface": "#171c21",
+            "tertiary-container": "#592000",
+            "on-secondary-fixed": "#001a40",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d5dae0",
+            "tertiary-fixed-dim": "#ffb694",
+            "surface-container-highest": "#dee3e9",
+            "text-primary": "#1A2638",
+            "on-primary-fixed": "#001945",
+            "on-error": "#ffffff",
+            "tertiary": "#371100",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#4e92fe",
+            "primary-fixed-dim": "#b0c6ff",
+            "primary-fixed": "#d9e2ff",
+            "surface": "#f6faff",
+            "surface-container-low": "#eff4fa",
+            "surface-card": "#FFFFFF",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d1",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f6faff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-text-primary font-body-md text-body-md antialiased">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar (Persistent on Desktop, Slide-over on Mobile) -->
+<aside class="fixed left-0 top-0 h-screen w-[240px] flex flex-col justify-between p-space-md z-40 bg-gradient-to-b from-primary-container to-status-active dark:from-primary dark:to-primary-container shadow-md dark:shadow-none -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-on-primary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[24px]">school</span>
+</div>
+<div class="min-w-0">
+<div class="text-headline-sm font-headline-sm text-on-primary dark:text-on-primary truncate">KKG &amp; KKKS</div>
+<div class="text-label-sm font-label-sm text-on-primary/80 truncate">Manajemen Gugus</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span class="text-label-md font-label-md">Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-primary font-bold bg-on-primary/15 rounded-xl transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="text-label-md font-label-md">Kalender</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span class="text-label-md font-label-md">Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="text-label-md font-label-md">Materi &amp; Tutor</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span class="text-label-md font-label-md">Dokumentasi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="text-label-md font-label-md">Kepengurusan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-label-md font-label-md">Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-label-md font-label-md">Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Action -->
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-primary/80 dark:text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-label-md font-label-md">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="lg:pl-[240px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex items-center justify-between w-full px-margin py-space-md bg-surface-card dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<button class="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<h1 class="text-headline-md font-headline-md text-text-primary dark:text-inverse-on-surface tracking-tight">Kalender</h1>
+<p class="text-body-sm font-body-sm text-text-secondary hidden sm:block">Aplikasi Manajemen KKG dan KKKS</p>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-status-active"></span>
+</button>
+<button aria-label="Pesan" class="p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Foto Profil Pengguna" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container" data-alt="A professional headshot portrait of an Indonesian elementary school principal in formal batik attire, smiling warmly against a soft, bright, clean light-gray studio background. High-key natural lighting, crisp focus, institutional and approachable corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ1yBxv7mMt6tk6EWgo2EbEIlDyKJMiXWifAr3IJfRqjAa9vkH6gmtTGSLA1oItBOB7kchLsHU2ajemNqD3QLlrLGQgpGwBbLOTK-OpTTvcr5IG6VnTfOLtJhXnfFSu3ZGv2hwxfo00mb_NTcqqYe7uRWCzdvyI_T7oGMBXLjQK5HsW2BqgqX_K1Gm6pnPo551noPdLvhWkemm_7o7u1NYARS3v6B6U5S1gORSWqjV"/>
+<div class="hidden md:block text-left">
+<div class="text-title-md font-title-md text-text-primary leading-tight">Drs. Hendra Wijaya</div>
+<div class="text-label-sm font-label-sm text-text-secondary">Ketua KKKS Gugus II</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-space-md lg:p-margin max-w-[1440px] w-full mx-auto flex flex-col gap-space-lg">
+<!-- Top Toolbar -->
+<section class="bg-surface-card rounded-[14px] p-space-md shadow-[0_2px_10px_rgba(11,47,107,0.08)] flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Month / Week Toggle -->
+<div class="inline-flex items-center bg-surface-container p-1 rounded-[10px]">
+<button class="px-3.5 py-1.5 rounded-lg text-label-md font-label-md bg-surface-card text-status-active shadow-sm transition-all" id="btn-bulanan" onclick="setViewMode('bulanan')" type="button">Bulanan</button>
+<button class="px-3.5 py-1.5 rounded-lg text-label-md font-label-md text-text-secondary hover:text-text-primary transition-all" id="btn-mingguan" onclick="setViewMode('mingguan')" type="button">Mingguan</button>
+</div>
+<div class="h-6 w-px bg-surface-variant hidden sm:block"></div>
+<!-- Forum Filter Pills -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-all" data-filter="semua" onclick="filterForum('semua')" type="button">Semua</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-status-active/10 text-status-active hover:bg-status-active/20 transition-all inline-flex items-center gap-1.5" data-filter="KKG" onclick="filterForum('KKG')" type="button">
+<span class="w-2 h-2 rounded-full bg-status-active"></span>
+              KKG
+            </button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-status-completed/10 text-status-completed hover:bg-status-completed/20 transition-all inline-flex items-center gap-1.5" data-filter="KKKS" onclick="filterForum('KKKS')" type="button">
+<span class="w-2 h-2 rounded-full bg-status-completed"></span>
+              KKKS
+            </button>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] bg-status-active text-on-primary text-label-md font-label-md hover:bg-secondary transition-all duration-200 active:scale-98 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Tambah Jadwal</span>
+</button>
+</section>
+<!-- 12-Column Fluid Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Area: Monthly Calendar Grid (8 cols) -->
+<section class="lg:col-span-8 bg-surface-card rounded-[14px] p-space-lg shadow-[0_2px_10px_rgba(11,47,107,0.08)]">
+<!-- Calendar Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-space-lg">
+<div class="flex items-center gap-3">
+<h2 class="text-headline-sm font-headline-sm text-text-primary">Oktober 2024</h2>
+<div class="flex items-center gap-1">
+<button aria-label="Bulan Sebelumnya" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button aria-label="Bulan Berikutnya" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Google Calendar Sync Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-status-completed/10 text-status-completed text-label-md font-label-md self-start sm:self-auto">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Tersinkronisasi Google Calendar</span>
+</div>
+</div>
+<!-- Day Names -->
+<div class="grid grid-cols-7 gap-2 mb-2 text-center">
+<div class="text-label-md font-label-md text-text-secondary py-2">Min</div>
+<div class="text-label-md font-label-md text-text-secondary py-2">Sen</div>
+<div class="text-label-md font-label-md text-text-secondary py-2">Sel</div>
+<div class="text-label-md font-label-md text-text-secondary py-2">Rab</div>
+<div class="text-label-md font-label-md text-text-secondary py-2">Kam</div>
+<div class="text-label-md font-label-md text-text-secondary py-2">Jum</div>
+<div class="text-label-md font-label-md text-text-secondary py-2">Sab</div>
+</div>
+<!-- Calendar Grid Cells -->
+<div class="grid grid-cols-7 gap-2">
+<!-- Prev Month -->
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/60 text-text-secondary/50 text-body-sm font-body-sm">29</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/60 text-text-secondary/50 text-body-sm font-body-sm">30</div>
+<!-- Oct 1 - 5 -->
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">1</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">2</div>
+<button class="event-chip w-full text-left px-2 py-1 rounded-lg bg-status-active/15 text-status-active text-label-sm font-label-sm truncate hover:bg-status-active/25 transition-colors" data-forum="KKG" onclick="selectEvent('ev1')" type="button">
+                Rapat KKG Kelas IV
+              </button>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">3</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">4</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">5</div>
+<button class="event-chip w-full text-left px-2 py-1 rounded-lg bg-status-completed/15 text-status-completed text-label-sm font-label-sm truncate hover:bg-status-completed/25 transition-colors" data-forum="KKKS" onclick="selectEvent('ev2')" type="button">
+                Rakor Kepala Sekolah
+              </button>
+</div>
+<!-- Oct 6 - 12 -->
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-secondary mb-1">6</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">7</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">8</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">9</div>
+<button class="event-chip w-full text-left px-2 py-1 rounded-lg bg-status-active/15 text-status-active text-label-sm font-label-sm truncate hover:bg-status-active/25 transition-colors" data-forum="KKG" onclick="selectEvent('ev3')" type="button">
+                Pelatihan Literasi
+              </button>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">10</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">11</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">12</div>
+</div>
+<!-- Oct 13 - 19 -->
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-secondary mb-1">13</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">14</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">15</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">16</div>
+</div>
+<!-- Selected Date: Oct 17 -->
+<div class="min-h-[88px] p-2 rounded-xl bg-status-active/5 ring-2 ring-status-active transition-colors">
+<div class="flex items-center justify-between mb-1">
+<span class="text-body-sm font-title-md text-status-active">17</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-active"></span>
+</div>
+<button class="event-chip w-full text-left px-2 py-1 rounded-lg bg-status-active text-on-primary text-label-sm font-label-sm truncate shadow-sm" data-forum="KKG" onclick="selectEvent('ev4')" type="button">
+                Workshop IKM
+              </button>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">18</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">19</div>
+</div>
+<!-- Oct 20 - 26 -->
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-secondary mb-1">20</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">21</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">22</div>
+<button class="event-chip w-full text-left px-2 py-1 rounded-lg bg-status-completed/15 text-status-completed text-label-sm font-label-sm truncate hover:bg-status-completed/25 transition-colors" data-forum="KKKS" onclick="selectEvent('ev5')" type="button">
+                Evaluasi Supervisi
+              </button>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">23</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">24</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">25</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">26</div>
+</div>
+<!-- Oct 27 - 31 -->
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-secondary mb-1">27</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">28</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">29</div>
+<button class="event-chip w-full text-left px-2 py-1 rounded-lg bg-status-active/15 text-status-active text-label-sm font-label-sm truncate hover:bg-status-active/25 transition-colors" data-forum="KKG" onclick="selectEvent('ev6')" type="button">
+                Bedah Soal ANBK
+              </button>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">30</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/40 hover:bg-surface-container transition-colors">
+<div class="text-body-sm font-body-sm text-text-primary mb-1">31</div>
+</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/60 text-text-secondary/50 text-body-sm font-body-sm">1</div>
+<div class="min-h-[88px] p-2 rounded-xl bg-surface-container-low/60 text-text-secondary/50 text-body-sm font-body-sm">2</div>
+</div>
+</section>
+<!-- Right Side Panel: Event Detail Card (4 cols) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg">
+<div class="bg-surface-card rounded-[14px] p-space-lg shadow-[0_2px_10px_rgba(11,47,107,0.08)]">
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="px-3 py-1 rounded-full bg-status-active/12 text-status-active text-label-md font-label-md" id="detail-forum-badge">KKG</span>
+<span class="px-3 py-1 rounded-full bg-status-upcoming/12 text-status-upcoming text-label-md font-label-md" id="detail-status-badge">Akan Datang</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-5" id="detail-title">Workshop Implementasi Kurikulum Merdeka</h3>
+<div class="flex flex-col gap-4 mb-6">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-text-secondary text-[20px] mt-0.5">menu_book</span>
+<div>
+<div class="text-label-sm font-label-sm text-text-secondary">Materi</div>
+<div class="text-body-md font-title-md text-text-primary" id="detail-materi">Penyusunan Modul Ajar Berdiferensiasi</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-text-secondary text-[20px] mt-0.5">person</span>
+<div>
+<div class="text-label-sm font-label-sm text-text-secondary">Tutor</div>
+<div class="text-body-md font-title-md text-text-primary" id="detail-tutor">Dr. Siti Aminah, M.Pd.</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-text-secondary text-[20px] mt-0.5">location_on</span>
+<div>
+<div class="text-label-sm font-label-sm text-text-secondary">Tempat</div>
+<div class="text-body-md font-title-md text-text-primary" id="detail-tempat">SDN 01 Harapan Bangsa (Aula Utama)</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-text-secondary text-[20px] mt-0.5">schedule</span>
+<div>
+<div class="text-label-sm font-label-sm text-text-secondary">Tanggal &amp; Jam</div>
+<div class="text-body-md font-title-md text-text-primary" id="detail-waktu">Kamis, 17 Oktober 2024 • 08:30 - 12:00 WIB</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-2.5 pt-4 border-t border-surface-container">
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-surface-card border border-outline-variant text-text-primary text-label-md font-label-md hover:bg-surface-container transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Ubah</span>
+</button>
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-status-active text-on-primary text-label-md font-label-md hover:bg-secondary transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Sinkron Google Calendar</span>
+</button>
+</div>
+</div>
+<!-- Compact Monthly Summary Card -->
+<div class="bg-surface-card rounded-[14px] p-space-lg shadow-[0_2px_10px_rgba(11,47,107,0.08)]">
+<h4 class="text-title-lg font-title-lg text-text-primary mb-4">Ringkasan Oktober 2024</h4>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 rounded-xl bg-status-active/8">
+<div class="text-label-sm font-label-sm text-status-active">Kegiatan KKG</div>
+<div class="text-headline-md font-headline-md text-text-primary mt-1">4 Jadwal</div>
+</div>
+<div class="p-3 rounded-xl bg-status-completed/8">
+<div class="text-label-sm font-label-sm text-status-completed">Kegiatan KKKS</div>
+<div class="text-headline-md font-headline-md text-text-primary mt-1">2 Jadwal</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    const eventsData = {
+      ev1: {
+        title: "Rapat Koordinasi KKG Kelas IV",
+        forum: "KKG",
+        status: "Selesai",
+        materi: "Sinkronisasi Program Semester Ganjil",
+        tutor: "Budi Santoso, S.Pd.",
+        tempat: "SDN 03 Maju Jaya",
+        waktu: "Rabu, 2 Oktober 2024 • 09:00 - 11:30 WIB"
+      },
+      ev2: {
+        title: "Rakor Kepala Sekolah Gugus II",
+        forum: "KKKS",
+        status: "Selesai",
+        materi: "Pengelolaan Dana BOS & RKAS 2025",
+        tutor: "Drs. Hendra Wijaya",
+        tempat: "SDN 01 Harapan Bangsa",
+        waktu: "Sabtu, 5 Oktober 2024 • 08:00 - 12:00 WIB"
+      },
+      ev3: {
+        title: "Pelatihan Literasi & Numerasi",
+        forum: "KKG",
+        status: "Selesai",
+        materi: "Strategi Pembelajaran Membaca Pemahaman",
+        tutor: "Dra. Ratna Dewi, M.Pd.",
+        tempat: "Aula Kecamatan Gugus II",
+        waktu: "Rabu, 9 Oktober 2024 • 08:30 - 13:00 WIB"
+      },
+      ev4: {
+        title: "Workshop Implementasi Kurikulum Merdeka",
+        forum: "KKG",
+        status: "Akan Datang",
+        materi: "Penyusunan Modul Ajar Berdiferensiasi",
+        tutor: "Dr. Siti Aminah, M.Pd.",
+        tempat: "SDN 01 Harapan Bangsa (Aula Utama)",
+        waktu: "Kamis, 17 Oktober 2024 • 08:30 - 12:00 WIB"
+      },
+      ev5: {
+        title: "Evaluasi Supervisi Akademik",
+        forum: "KKKS",
+        status: "Akan Datang",
+        materi: "Instrumen Penilaian Kinerja Guru",
+        tutor: "H. Agus Salim, M.Pd.",
+        tempat: "SDN 05 Cendekia",
+        waktu: "Selasa, 22 Oktober 2024 • 09:00 - 12:00 WIB"
+      },
+      ev6: {
+        title: "Bedah Soal & Persiapan ANBK",
+        forum: "KKG",
+        status: "Akan Datang",
+        materi: "Analisis Soal AKM Literasi & Numerasi",
+        tutor: "Rina Kusuma, S.Pd., M.Pd.",
+        tempat: "SDN 02 Pelita",
+        waktu: "Selasa, 29 Oktober 2024 • 08:30 - 12:30 WIB"
+      }
+    };
+
+    function selectEvent(id) {
+      const ev = eventsData[id];
+      if (!ev) return;
+
+      document.getElementById('detail-title').textContent = ev.title;
+      document.getElementById('detail-materi').textContent = ev.materi;
+      document.getElementById('detail-tutor').textContent = ev.tutor;
+      document.getElementById('detail-tempat').textContent = ev.tempat;
+      document.getElementById('detail-waktu').textContent = ev.waktu;
+
+      const forumBadge = document.getElementById('detail-forum-badge');
+      forumBadge.textContent = ev.forum;
+      if (ev.forum === 'KKG') {
+        forumBadge.className = 'px-3 py-1 rounded-full bg-status-active/12 text-status-active text-label-md font-label-md';
+      } else {
+        forumBadge.className = 'px-3 py-1 rounded-full bg-status-completed/12 text-status-completed text-label-md font-label-md';
+      }
+
+      const statusBadge = document.getElementById('detail-status-badge');
+      statusBadge.textContent = ev.status;
+      if (ev.status === 'Selesai') {
+        statusBadge.className = 'px-3 py-1 rounded-full bg-status-completed/12 text-status-completed text-label-md font-label-md';
+      } else {
+        statusBadge.className = 'px-3 py-1 rounded-full bg-status-upcoming/12 text-status-upcoming text-label-md font-label-md';
+      }
+    }
+
+    function setViewMode(mode) {
+      const btnBulanan = document.getElementById('btn-bulanan');
+      const btnMingguan = document.getElementById('btn-mingguan');
+      if (mode === 'bulanan') {
+        btnBulanan.className = 'px-3.5 py-1.5 rounded-lg text-label-md font-label-md bg-surface-card text-status-active shadow-sm transition-all';
+        btnMingguan.className = 'px-3.5 py-1.5 rounded-lg text-label-md font-label-md text-text-secondary hover:text-text-primary transition-all';
+      } else {
+        btnMingguan.className = 'px-3.5 py-1.5 rounded-lg text-label-md font-label-md bg-surface-card text-status-active shadow-sm transition-all';
+        btnBulanan.className = 'px-3.5 py-1.5 rounded-lg text-label-md font-label-md text-text-secondary hover:text-text-primary transition-all';
+      }
+    }
+
+    function filterForum(forum) {
+      const chips = document.querySelectorAll('.event-chip');
+      chips.forEach(chip => {
+        if (forum === 'semua' || chip.dataset.forum === forum) {
+          chip.classList.remove('opacity-25');
+        } else {
+          chip.classList.add('opacity-25');
+        }
+      });
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

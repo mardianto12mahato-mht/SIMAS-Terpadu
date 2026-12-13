@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Generator PBD Sekolah - 1. Upload</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c4c5d7",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#b7c4ff",
+            "outline": "#747686",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#832700",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#cad3ff",
+            "on-primary-fixed": "#001551",
+            "secondary-fixed": "#dbe1ff",
+            "secondary": "#0051d5",
+            "surface-container": "#e5eeff",
+            "surface-tint": "#2151da",
+            "background": "#f8f9ff",
+            "tertiary": "#7f2500",
+            "on-background": "#0b1c30",
+            "on-primary-fixed-variant": "#0039b5",
+            "surface-container-highest": "#d3e4fe",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-secondary-container": "#fefcff",
+            "tertiary-container": "#a73400",
+            "on-tertiary-fixed": "#390c00",
+            "inverse-surface": "#213145",
+            "on-surface-variant": "#434655",
+            "primary-fixed": "#dce1ff",
+            "surface-variant": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#316bf3",
+            "tertiary-fixed": "#ffdbcf",
+            "primary": "#0037b0",
+            "on-tertiary-container": "#ffc9b7",
+            "primary-container": "#1d4ed8",
+            "inverse-primary": "#b7c4ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased">
+<header class="w-full sticky top-0 z-30 border-b border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="max-w-7xl mx-auto px-6 w-full flex flex-col gap-4 pt-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<h1 class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-tight">Generator PBD Sekolah</h1>
+</div>
+<div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tahun Anggaran 2025</span>
+</div>
+</div>
+<nav aria-label="Wizard Navigation" class="flex items-center gap-6 overflow-x-auto no-scrollbar">
+<a class="whitespace-nowrap border-b-2 border-primary-container text-primary-container dark:border-inverse-primary dark:text-inverse-primary font-label-lg text-label-lg pb-3 transition-colors duration-200" href="#">1. Upload</a>
+<a class="whitespace-nowrap text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">2. Identitas Sekolah</a>
+<a class="whitespace-nowrap text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">3. Matriks RKJM (4 Tahun)</a>
+<a class="whitespace-nowrap text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">4. RKT</a>
+<a class="whitespace-nowrap text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">5. Kertas Kerja Pra-ARKAS</a>
+<a class="whitespace-nowrap text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">6. Unduh Dokumen</a>
+</nav>
+</div>
+</header>
+<main class="flex-1 w-full max-w-4xl mx-auto px-6 py-8 flex flex-col gap-6">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Upload Rapor Pendidikan (PDF)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Unggah dokumen Rapor Pendidikan resmi dalam format PDF untuk ekstraksi data otomatis.</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-primary-container font-label-sm text-label-sm">Wajib</span>
+</div>
+<div class="dropzone group cursor-pointer border-2 border-dashed border-outline-variant bg-surface rounded-xl p-8 flex flex-col items-center justify-center text-center transition-colors duration-200 hover:border-primary-container hover:bg-surface-container-low" id="pdf-dropzone">
+<input accept=".pdf" class="hidden" id="pdf-input" type="file"/>
+<div class="w-12 h-12 rounded-full bg-surface-container-low text-primary-container flex items-center justify-center mb-3 group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Seret &amp; lepas file Rapor Pendidikan (.pdf) di sini, atau klik untuk memilih file</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Maksimal ukuran file 25 MB</p>
+</div>
+<div class="mt-4 flex items-center justify-between gap-3">
+<div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant" id="pdf-file-chip">
+<span class="material-symbols-outlined text-[18px] text-primary-container">picture_as_pdf</span>
+<span class="font-label-md text-label-md text-on-surface" id="pdf-file-name">Rapor_Pendidikan_SDN_01_Maju_2025.pdf</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Data Pendukung ARKAS / EDS (Opsional)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Tambahkan lembar kerja Excel atau CSV untuk sinkronisasi kode rekening dan pagu anggaran.</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Opsional</span>
+</div>
+<div class="dropzone group cursor-pointer border-2 border-dashed border-outline-variant bg-surface rounded-xl p-6 flex flex-col items-center justify-center text-center transition-colors duration-200 hover:border-primary-container hover:bg-surface-container-low" id="excel-dropzone">
+<input accept=".xlsx,.xls,.csv" class="hidden" id="excel-input" type="file"/>
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center mb-2.5 group-hover:text-primary-container group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Seret &amp; lepas file Excel (.xlsx, .csv) di sini, atau klik untuk memilih file</p>
+</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">table_view</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="excel-status">Belum ada file Excel dipilih</span>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Konfigurasi Server &amp; Proses</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Tentukan alamat server pemrosesan AI atau lanjutkan pengisian secara manual.</p>
+</div>
+<div class="flex flex-col gap-1.5 mb-6">
+<label class="font-label-md text-label-md text-on-surface" for="backend-url">Backend URL</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" id="backend-url" type="url" value="https://pbd-generator.vercel.app"/>
+</div>
+<div class="flex flex-wrap items-center gap-3 pt-2 border-t border-outline-variant">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors shadow-sm" id="btn-process-ai" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Proses Otomatis via Server AI</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" id="btn-offline-mode" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit_note</span>
+<span>Mode Offline (Isi Manual)</span>
+</button>
+</div>
+</section>
+</main>
+<div class="fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 shadow-sm" id="toast-notification">
+<span class="material-symbols-outlined text-[20px] text-primary-container" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="font-label-md text-label-md text-on-surface" id="toast-message">Siap memproses Rapor Pendidikan</span>
+<button aria-label="Tutup notifikasi" class="ml-2 text-on-surface-variant hover:text-on-surface transition-colors" id="close-toast" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<script>
+    const pdfDropzone = document.getElementById('pdf-dropzone');
+    const pdfInput = document.getElementById('pdf-input');
+    const pdfFileName = document.getElementById('pdf-file-name');
+
+    const excelDropzone = document.getElementById('excel-dropzone');
+    const excelInput = document.getElementById('excel-input');
+    const excelStatus = document.getElementById('excel-status');
+
+    const toast = document.getElementById('toast-notification');
+    const closeToast = document.getElementById('close-toast');
+
+    pdfDropzone.addEventListener('click', () => pdfInput.click());
+    pdfInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        pdfFileName.textContent = e.target.files[0].name;
+      }
+    });
+
+    excelDropzone.addEventListener('click', () => excelInput.click());
+    excelInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        excelStatus.textContent = e.target.files[0].name;
+      }
+    });
+
+    [pdfDropzone, excelDropzone].forEach((zone) => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('border-primary-container', 'bg-surface-container-low');
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('border-primary-container', 'bg-surface-container-low');
+      });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('border-primary-container', 'bg-surface-container-low');
+        if (e.dataTransfer.files.length > 0) {
+          if (zone === pdfDropzone) {
+            pdfFileName.textContent = e.dataTransfer.files[0].name;
+          } else {
+            excelStatus.textContent = e.dataTransfer.files[0].name;
+          }
+        }
+      });
+    });
+
+    closeToast.addEventListener('click', () => {
+      toast.classList.add('hidden');
+    });
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

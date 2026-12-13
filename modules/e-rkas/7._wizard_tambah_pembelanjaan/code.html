@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tambah Pembelanjaan - e-RKAS Sekolah v4.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "highlight": "#FEF9C3",
+            "surface-variant": "#dce2f3",
+            "on-tertiary-fixed-variant": "#0040a0",
+            "inverse-primary": "#b4c5ff",
+            "danger-bg": "#FEE2E2",
+            "on-surface": "#151c27",
+            "text-realized": "#9CA3AF",
+            "primary": "#004ac6",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "secondary": "#4e5c91",
+            "highlight-border": "#FACC15",
+            "secondary-container": "#b6c4ff",
+            "surface-container": "#e7eefe",
+            "bg": "#F5F7FB",
+            "warning-bg": "#FEF3C7",
+            "info-bg": "#DBEAFE",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#dce1ff",
+            "primary-dark": "#111827",
+            "tertiary-container": "#2166e4",
+            "inverse-on-surface": "#ebf1ff",
+            "on-tertiary-fixed": "#001847",
+            "danger": "#DC2626",
+            "on-tertiary-container": "#eef0ff",
+            "success": "#16A34A",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "surface-dim": "#d3daea",
+            "inverse-surface": "#2a313d",
+            "neutral-bg": "#F3F4F6",
+            "accent-banner": "#F5A623",
+            "cash-row": "#EFF6FF",
+            "on-secondary-container": "#425084",
+            "surface": "#FFFFFF",
+            "on-primary-fixed": "#00174b",
+            "success-bg": "#DCFCE7",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-tint": "#0053db",
+            "warning": "#D97706",
+            "surface-container-lowest": "#ffffff",
+            "border": "#E5E7EB",
+            "tertiary": "#004ebe",
+            "on-secondary-fixed": "#051749",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e2e8f8",
+            "text": "#111827",
+            "tertiary-fixed-dim": "#b1c5ff",
+            "secondary-fixed-dim": "#b6c4ff",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c3c6d7",
+            "on-background": "#151c27",
+            "on-surface-variant": "#434655",
+            "tertiary-fixed": "#dae2ff",
+            "on-primary-container": "#eeefff",
+            "surface-container-highest": "#dce2f3",
+            "primary-container": "#2563eb",
+            "outline": "#737686",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "info": "#2563EB",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-secondary-fixed-variant": "#364477"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "badge": ["Inter"],
+            "label-md": ["Inter"],
+            "summary-nominal": ["Inter"],
+            "body-semibold": ["Inter"],
+            "card-title": ["Inter"],
+            "table-header": ["Inter"],
+            "caption": ["Inter"],
+            "summary-nominal-sm": ["Inter"],
+            "table-cell": ["Inter"],
+            "page-title": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "badge": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "summary-nominal": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+            "body-semibold": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "card-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "table-header": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "summary-nominal-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "table-cell": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg text-text font-body-md text-body-md antialiased">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between py-space-md px-space-sm z-40 bg-primary-dark dark:bg-inverse-surface border-r border-border dark:border-outline-variant">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-space-sm mb-space-xl">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-on-primary">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-page-title text-page-title text-on-primary dark:text-inverse-on-surface leading-tight">e-RKAS Sekolah</span>
+<span class="font-caption text-caption text-text-realized">v4.0</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Navigasi Utama" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Penganggaran</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 rounded-r-lg text-on-primary dark:text-inverse-on-surface font-body-semibold text-body-semibold border-l-4 border-primary-container pl-3 bg-inverse-surface/60 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary-container">menu_book</span>
+<span>Penatausahaan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span>Arsip</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">verified</span>
+<span>Pengesahan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-space-md border-t border-inverse-surface">
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+<span>Tutorial</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Pertanyaan Umum</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span>Hubungi Kami</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 flex items-center justify-between px-margin z-30 bg-surface dark:bg-inverse-surface border-b border-border dark:border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="font-card-title text-card-title text-text dark:text-inverse-on-surface">SDN 01 Jakarta Pusat</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-badge text-badge">BOSP Reguler 2025</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="p-2 rounded-xl text-on-surface-variant hover:bg-neutral-bg hover:text-text transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="w-2 h-2 rounded-full bg-danger absolute top-2 right-2"></span>
+</button>
+<div class="h-6 w-px bg-border"></div>
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-body-semibold text-body-semibold">
+            BS
+          </div>
+<div class="flex flex-col text-left">
+<span class="font-body-semibold text-body-semibold text-text leading-none">Bendahara Sekolah</span>
+<span class="font-caption text-caption text-on-surface-variant mt-0.5">Operator BKU</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin max-w-6xl w-full mx-auto">
+<!-- Breadcrumb & Page Title -->
+<div class="mb-space-lg">
+<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-caption text-caption text-on-surface-variant mb-space-xs">
+<a class="hover:text-primary-container transition-colors" href="#">Penatausahaan</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary-container transition-colors" href="#">Buku Kas Umum (BKU)</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-text font-label-md">Tambah Pembelanjaan</span>
+</nav>
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-page-title text-page-title text-text">Tambah Pembelanjaan</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Catat transaksi pengeluaran belanja barang atau jasa ke dalam Buku Kas Umum (BKU) bulan Juni.</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-info-bg text-info font-badge text-badge">Periode: Juni 2025</span>
+</div>
+</div>
+<!-- 3-Step Wizard Indicator -->
+<div class="bg-surface border border-border rounded-xl p-space-md mb-space-lg shadow-sm">
+<ol aria-label="Langkah Pengisian" class="grid grid-cols-3 gap-gutter">
+<!-- Step 1: Active -->
+<li class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low border border-primary-container/30">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-body-semibold text-body-semibold shrink-0">
+              1
+            </div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-primary-container font-body-semibold">Langkah 1</span>
+<span class="font-body-semibold text-body-semibold text-text">Informasi Transaksi</span>
+</div>
+</li>
+<!-- Step 2: Inactive -->
+<li class="flex items-center gap-3 p-3 rounded-xl bg-surface border border-transparent">
+<div class="w-8 h-8 rounded-full bg-neutral-bg text-on-surface-variant border border-border flex items-center justify-center font-body-semibold text-body-semibold shrink-0">
+              2
+            </div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Langkah 2</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Rincian Barang/Jasa</span>
+</div>
+</li>
+<!-- Step 3: Inactive -->
+<li class="flex items-center gap-3 p-3 rounded-xl bg-surface border border-transparent">
+<div class="w-8 h-8 rounded-full bg-neutral-bg text-on-surface-variant border border-border flex items-center justify-center font-body-semibold text-body-semibold shrink-0">
+              3
+            </div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Langkah 3</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Pajak &amp; Lampiran</span>
+</div>
+</li>
+</ol>
+</div>
+<!-- Kotak Panduan -->
+<div class="bg-info-bg border border-primary-container/20 rounded-xl p-space-md mb-space-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-info shrink-0 mt-0.5">info</span>
+<div class="font-body-md text-body-md text-text">
+<span class="font-body-semibold">Panduan Pengisian:</span> Pastikan tanggal transaksi sesuai dengan bukti kuitansi atau nota pembelian. Field yang ditandai dengan bintang merah (<span class="text-danger font-body-semibold">*</span>) wajib diisi sebelum melanjutkan ke tahap rincian barang/jasa.
+        </div>
+</div>
+<!-- Form Card -->
+<form class="bg-surface border border-border rounded-xl shadow-sm overflow-hidden" id="wizard-step-1-form" novalidate="">
+<div class="px-space-lg py-space-md border-b border-border flex items-center justify-between bg-surface">
+<h2 class="font-card-title text-card-title text-text">Informasi Transaksi</h2>
+<span class="font-caption text-caption text-on-surface-variant"><span class="text-danger font-body-semibold">*</span> Wajib diisi</span>
+</div>
+<div class="p-space-lg space-y-6">
+<!-- Row 1: Tanggal Transaksi & Nomor Bukti -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div>
+<label class="block font-label-md text-label-md text-text mb-1.5" for="tanggal-transaksi">
+                Tanggal Transaksi <span class="text-danger">*</span>
+</label>
+<input class="w-full h-9 px-3 rounded-lg border border-border bg-surface text-text font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" id="tanggal-transaksi" name="tanggal_transaksi" required="" type="date" value="2025-06-14"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text mb-1.5" for="nomor-bukti">
+                Nomor Bukti
+              </label>
+<div class="relative">
+<input class="w-full h-9 px-3 rounded-lg border border-border bg-neutral-bg text-on-surface-variant font-body-semibold text-body-semibold cursor-not-allowed focus:outline-none" id="nomor-bukti" name="nomor_bukti" readonly="" type="text" value="BKU-06-04"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 font-caption text-caption text-on-surface-variant">Otomatis</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Cara Bayar & SIPLah -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg items-start">
+<div>
+<span class="block font-label-md text-label-md text-text mb-1.5">
+                Cara Bayar <span class="text-danger">*</span>
+</span>
+<div class="grid grid-cols-2 gap-3">
+<label class="flex items-center gap-2.5 h-9 px-3 rounded-lg border border-primary-container bg-surface-container-low cursor-pointer transition-colors" id="label-tunai">
+<input checked="" class="text-primary-container focus:ring-primary-container border-border" name="cara_bayar" type="radio" value="Tunai"/>
+<span class="font-body-semibold text-body-semibold text-text">Tunai</span>
+</label>
+<label class="flex items-center gap-2.5 h-9 px-3 rounded-lg border border-border bg-surface cursor-pointer hover:bg-neutral-bg transition-colors" id="label-nontunai">
+<input class="text-primary-container focus:ring-primary-container border-border" name="cara_bayar" type="radio" value="Nontunai"/>
+<span class="font-body-md text-body-md text-text">Nontunai</span>
+</label>
+</div>
+</div>
+<div class="pt-6">
+<label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+<input class="w-4 h-4 rounded border-border text-primary-container focus:ring-primary-container" id="siplah-checkbox" name="is_siplah" type="checkbox"/>
+<span class="font-body-semibold text-body-semibold text-text">Belanja melalui SIPLah</span>
+</label>
+<p class="font-caption text-caption text-on-surface-variant ml-6 mt-0.5">Centang jika transaksi dilakukan melalui Sistem Informasi Pengadaan Sekolah.</p>
+</div>
+</div>
+<hr class="border-border"/>
+<!-- Row 3: Nama Penerima / Toko & NPWP / NIK -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg items-start">
+<div>
+<label class="block font-label-md text-label-md text-text mb-1.5" for="nama-penerima">
+                Nama Penerima / Toko <span class="text-danger">*</span>
+</label>
+<input class="w-full h-9 px-3 rounded-lg border border-border bg-surface text-text font-body-md text-body-md placeholder:text-text-realized focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" id="nama-penerima" name="nama_penerima" placeholder="Contoh: Toko Buku Gramedia / CV Maju Jaya" required="" type="text"/>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block font-label-md text-label-md text-text" for="npwp-nik">
+                  NPWP / NIK <span class="text-danger" id="npwp-required-star">*</span>
+</label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+<input class="w-3.5 h-3.5 rounded border-border text-primary-container focus:ring-primary-container" id="tanpa-npwp" name="tanpa_npwp" type="checkbox"/>
+<span class="font-caption text-caption text-on-surface-variant font-label-md">Tanpa NPWP</span>
+</label>
+</div>
+<input class="w-full h-9 px-3 rounded-lg border border-border bg-surface text-text font-body-md text-body-md placeholder:text-text-realized focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow tabular-nums" id="npwp-nik" name="npwp_nik" placeholder="Masukkan 15/16 digit NPWP atau NIK" required="" type="text"/>
+</div>
+</div>
+<!-- Row 4: Alamat Penerima & Nomor Nota -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div>
+<label class="block font-label-md text-label-md text-text mb-1.5" for="alamat-penerima">
+                Alamat Penerima
+              </label>
+<input class="w-full h-9 px-3 rounded-lg border border-border bg-surface text-text font-body-md text-body-md placeholder:text-text-realized focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" id="alamat-penerima" name="alamat_penerima" placeholder="Masukkan alamat lengkap toko atau penerima" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text mb-1.5" for="nomor-nota">
+                Nomor Nota
+              </label>
+<input class="w-full h-9 px-3 rounded-lg border border-border bg-surface text-text font-body-md text-body-md placeholder:text-text-realized focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" id="nomor-nota" name="nomor_nota" placeholder="Contoh: INV/2025/06/012" type="text"/>
+</div>
+</div>
+</div>
+<!-- Form Footer Actions -->
+<div class="px-space-lg py-space-md bg-neutral-bg/60 border-t border-border flex items-center justify-between">
+<button class="h-9 px-4 rounded-lg border border-border bg-surface text-text font-body-semibold text-body-semibold hover:bg-neutral-bg transition-colors duration-150" type="button">
+            Batal
+          </button>
+<button class="h-9 px-5 rounded-lg bg-primary-container text-on-primary font-body-semibold text-body-semibold hover:bg-primary transition-colors duration-150 inline-flex items-center gap-1.5" type="submit">
+<span>Lanjut ke Rincian →</span>
+</button>
+</div>
+</form>
+</main>
+</div>
+<!-- Validation Toast (Hidden by default) -->
+<div aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-primary-dark text-on-primary px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 border border-inverse-surface" id="form-toast" role="alert">
+<span class="material-symbols-outlined text-accent-banner">warning</span>
+<span class="font-body-md text-body-md" id="form-toast-message">Mohon lengkapi semua field wajib yang ditandai (*).</span>
+</div>
+<script>
+    (function () {
+      const tanpaNpwpCheckbox = document.getElementById('tanpa-npwp');
+      const npwpInput = document.getElementById('npwp-nik');
+      const npwpStar = document.getElementById('npwp-required-star');
+
+      tanpaNpwpCheckbox.addEventListener('change', function () {
+        if (this.checked) {
+          npwpInput.value = '';
+          npwpInput.disabled = true;
+          npwpInput.required = false;
+          npwpInput.classList.add('bg-neutral-bg', 'cursor-not-allowed', 'text-on-surface-variant');
+          npwpInput.classList.remove('bg-surface');
+          npwpStar.classList.add('hidden');
+        } else {
+          npwpInput.disabled = false;
+          npwpInput.required = true;
+          npwpInput.classList.remove('bg-neutral-bg', 'cursor-not-allowed', 'text-on-surface-variant');
+          npwpInput.classList.add('bg-surface');
+          npwpStar.classList.remove('hidden');
+        }
+      });
+
+      const radioTunai = document.querySelector('input[name="cara_bayar"][value="Tunai"]');
+      const radioNontunai = document.querySelector('input[name="cara_bayar"][value="Nontunai"]');
+      const labelTunai = document.getElementById('label-tunai');
+      const labelNontunai = document.getElementById('label-nontunai');
+
+      function updateCaraBayarStyles() {
+        if (radioTunai.checked) {
+          labelTunai.classList.add('border-primary-container', 'bg-surface-container-low');
+          labelTunai.classList.remove('border-border', 'bg-surface');
+          labelNontunai.classList.remove('border-primary-container', 'bg-surface-container-low');
+          labelNontunai.classList.add('border-border', 'bg-surface');
+        } else {
+          labelNontunai.classList.add('border-primary-container', 'bg-surface-container-low');
+          labelNontunai.classList.remove('border-border', 'bg-surface');
+          labelTunai.classList.remove('border-primary-container', 'bg-surface-container-low');
+          labelTunai.classList.add('border-border', 'bg-surface');
+        }
+      }
+
+      radioTunai.addEventListener('change', updateCaraBayarStyles);
+      radioNontunai.addEventListener('change', updateCaraBayarStyles);
+
+      const form = document.getElementById('wizard-step-1-form');
+      const toast = document.getElementById('form-toast');
+      const toastMsg = document.getElementById('form-toast-message');
+      let toastTimer;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          toastMsg.textContent = 'Mohon lengkapi semua field wajib yang ditandai (*).';
+          toast.classList.remove('hidden');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+          return;
+        }
+        toastMsg.textContent = 'Informasi transaksi valid. Melanjutkan ke Langkah 2: Rincian Barang/Jasa...';
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+      });
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

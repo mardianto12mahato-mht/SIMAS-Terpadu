@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pratinjau Cetak F4 (Folio) — Daftar Belanja Barang &amp; Aset</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#316bf3",
+            "tertiary-fixed": "#7ffc97",
+            "on-background": "#0b1c30",
+            "surface": "#f8f9ff",
+            "surface-container-highest": "#d3e4fe",
+            "border-outline-btn": "#CBD5E1",
+            "surface-variant": "#d3e4fe",
+            "tertiary-fixed-dim": "#62df7d",
+            "secondary": "#0051d5",
+            "surface-container-lowest": "#ffffff",
+            "status-belum-text": "#991B1B",
+            "secondary-fixed-dim": "#b4c5ff",
+            "outline-variant": "#c5c5d3",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed-variant": "#264191",
+            "status-proses-text": "#854D0E",
+            "tertiary-container": "#004b1d",
+            "primary-container": "#1e3a8a",
+            "on-primary-container": "#90a8ff",
+            "on-tertiary-fixed-variant": "#005320",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "inverse-surface": "#213145",
+            "secondary-fixed": "#dbe1ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary-fixed": "#00164e",
+            "on-secondary-container": "#fefcff",
+            "btn-print": "#374151",
+            "surface-container-low": "#eff4ff",
+            "tertiary": "#003211",
+            "surface-card": "#FFFFFF",
+            "row-kurang-bg": "#FEF9C3",
+            "on-surface-variant": "#444651",
+            "surface-container-high": "#dce9ff",
+            "status-lunas-text": "#166534",
+            "primary-fixed-dim": "#b6c4ff",
+            "row-kurang-text": "#B91C1C",
+            "status-proses-bg": "#FEF9C3",
+            "outline": "#757682",
+            "on-secondary": "#ffffff",
+            "primary": "#00236f",
+            "on-tertiary-container": "#44c365",
+            "surface-tint": "#4059aa",
+            "on-secondary-fixed-variant": "#003ea8",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "on-surface": "#0b1c30",
+            "border-default": "#E2E8F0",
+            "background": "#f8f9ff",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#b6c4ff",
+            "bg-canvas": "#F8FAFC",
+            "primary-fixed": "#dce1ff",
+            "status-lunas-bg": "#DCFCE7",
+            "on-tertiary-fixed": "#002109",
+            "surface-dim": "#cbdbf5",
+            "status-belum-bg": "#FEE2E2",
+            "on-secondary-fixed": "#00174b",
+            "surface-bright": "#f8f9ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "table-numeric": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "table-header": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "table-cell": ["Inter"],
+            "caption": ["Inter"]
+          },
+          "fontSize": {
+            "table-numeric": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "table-header": ["13px", { "lineHeight": "18px", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-sm": ["15px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "table-cell": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "caption": ["11px", { "lineHeight": "14px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      @page {
+        size: 330mm 215mm;
+        margin: 10mm;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-border-default text-on-background min-h-screen flex flex-col">
+<!-- Top Action Bar -->
+<header class="no-print sticky top-0 z-30 bg-surface-card border-b border-border-default shadow-sm px-margin py-space-sm">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">description</span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">
+          Pratinjau Cetak F4 (Folio) — Landscape 215 x 330 mm
+        </h1>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-1.5 bg-surface-card border border-border-outline-btn text-on-surface-variant hover:bg-bg-canvas px-3.5 py-2 rounded-lg font-label-md text-label-md transition-colors active:scale-98" onclick="window.history.back()" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">close</span>
+<span>Tutup</span>
+</button>
+<button class="inline-flex items-center gap-1.5 bg-btn-print text-on-primary hover:opacity-90 px-3.5 py-2 rounded-lg font-label-md text-label-md transition-all active:scale-98 shadow-sm" onclick="window.print()" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">print</span>
+<span>Cetak Sekarang</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Centered White Paper Sheet (F4 Landscape Proportions) -->
+<main class="flex-1 py-space-lg px-space-md overflow-x-auto flex justify-center items-start">
+<div class="print-sheet bg-surface-card text-on-background w-full max-w-[1240px] min-w-[1024px] p-space-xl shadow-xl border border-border-default">
+<!-- Official Indonesian School Letterhead (Kop Sekolah) -->
+<div class="text-center pb-space-sm border-b-4 border-double border-on-background mb-space-md">
+<p class="font-headline-sm text-headline-sm tracking-wide">PEMERINTAH KABUPATEN/KOTA — DINAS PENDIDIKAN</p>
+<h2 class="font-headline-lg text-headline-lg tracking-tight mt-0.5">SDN 01 HARAPAN BANGSA</h2>
+<p class="font-caption text-caption mt-1">
+          Jl. Pendidikan No. 45, Kec. Harapan, Kab. Harapan Bangsa, Kode Pos 12345 | Telp. (021) 555-0192 | Email: sdn01harapanbangsa@pendidikan.go.id
+        </p>
+</div>
+<!-- Document Title & Category Subtitle -->
+<div class="text-center mb-space-md">
+<h3 class="font-headline-sm text-headline-sm font-bold tracking-tight">
+          DAFTAR BELANJA BARANG &amp; ASET SEKOLAH (SIPLah / BOSP) — TAHUN ANGGARAN 2026
+        </h3>
+<p class="font-label-md text-label-md mt-1">
+          Kategori: 1. Belanja Barang (300rb s.d 999rb)
+        </p>
+</div>
+<!-- 16-Column Crisp Black-Bordered Print Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full border-collapse border border-on-background text-left">
+<thead>
+<tr class="bg-bg-canvas">
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-center">Kode Transaksi</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-center">Sumber Dana</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-center">Thn</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold">Rincian/Jenis Barang</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-right">Pesanan</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-right">Datang</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-right">Kurang</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-right">Harga Satuan</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-right">Jumlah Nilai</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-center">Tgl Pesan</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold">Nomor SIPLah</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold">Penyedia</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-center">Status Bayar</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-center">Tgl Bayar</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold">Keterangan</th>
+<th class="border border-on-background px-1.5 py-1.5 font-caption text-caption font-bold text-center">Paraf/Aksi</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1 -->
+<tr>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">TRX-2026-001</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center">BOSP Reguler</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Kertas HVS A4 80gr (10 Rim)</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">10</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">10</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">0</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp 55.000</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp 550.000</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">12/01/2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption tabular-nums">SP-260112-084</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">CV. Pustaka Jaya</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center font-semibold">Lunas</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">15/01/2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Lengkap sesuai BAST</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center"></td>
+</tr>
+<!-- Row 2 -->
+<tr>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">TRX-2026-002</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center">BOSP Reguler</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Tinta Printer Epson 003 (Set 4 Warna)</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">2</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">2</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">0</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp 380.000</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp 760.000</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">18/01/2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption tabular-nums">SP-260118-112</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">PT. Mitra Edukasi</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center font-semibold">Lunas</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">21/01/2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Diterima ruang TU</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center"></td>
+</tr>
+<!-- Row 3 (With Kurang > 0) -->
+<tr>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">TRX-2026-003</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center">BOSP Kinerja</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Spidol Whiteboard Snowman (Lusin)</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">6</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">4</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums font-bold">2</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp 110.000</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp 660.000</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">03/02/2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption tabular-nums">SP-260203-019</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Toko Buku Harapan</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center font-semibold">Proses Transfer</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">-</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Kurang 2 lusin, menyusul</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center"></td>
+</tr>
+<!-- Row 4 -->
+<tr>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">TRX-2026-004</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center">BOSP Reguler</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Peralatan Kebersihan Kelas (Paket)</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">1</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">1</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">0</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp 850.000</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp 850.000</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">14/02/2026</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption tabular-nums">SP-260214-205</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">UD. Karya Mandiri</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center font-semibold">Belum Bayar</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">-</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">Menunggu verifikasi BAST</td>
+<td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center"></td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-bg-canvas font-bold">
+<td class="border border-on-background px-2 py-2 font-caption text-caption font-bold text-right" colspan="4">
+                TOTAL KESELURUHAN
+              </td>
+<td class="border border-on-background px-1.5 py-2 font-caption text-caption font-bold text-right tabular-nums">19</td>
+<td class="border border-on-background px-1.5 py-2 font-caption text-caption font-bold text-right tabular-nums">17</td>
+<td class="border border-on-background px-1.5 py-2 font-caption text-caption font-bold text-right tabular-nums">2</td>
+<td class="border border-on-background px-1.5 py-2 font-caption text-caption font-bold text-right">-</td>
+<td class="border border-on-background px-1.5 py-2 font-caption text-caption font-bold text-right tabular-nums">Rp 2.820.000</td>
+<td class="border border-on-background px-1.5 py-2 font-caption text-caption" colspan="7"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+<!-- Official Signature Block (Kolom Pengesahan) -->
+<div class="mt-space-xl grid grid-cols-2 gap-space-xl px-space-lg">
+<!-- Left Column -->
+<div class="text-center">
+<p class="font-label-md text-label-md">Mengetahui,</p>
+<p class="font-label-md text-label-md font-semibold">Kepala Sekolah</p>
+<div class="h-20"></div>
+<p class="font-label-md text-label-md font-bold underline underline-offset-4">Drs. H. Ahmad Fauzi, M.Pd.</p>
+<p class="font-caption text-caption mt-0.5 tabular-nums">NIP. 19750412 200003 1 004</p>
+</div>
+<!-- Right Column -->
+<div class="text-center">
+<p class="font-label-md text-label-md">Harapan Bangsa, 24 Februari 2026</p>
+<p class="font-label-md text-label-md font-semibold">Bendahara BOSP / Pengurus Barang</p>
+<div class="h-20"></div>
+<p class="font-label-md text-label-md font-bold underline underline-offset-4">Siti Aminah, S.Pd.</p>
+<p class="font-caption text-caption mt-0.5 tabular-nums">NIP. 19840817 201001 2 012</p>
+</div>
+</div>
+</div>
+</main>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

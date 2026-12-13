@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menyusun Kertas Kerja - e-RKAS Sekolah</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "highlight": "#FEF9C3",
+            "surface-variant": "#dce2f3",
+            "on-tertiary-fixed-variant": "#0040a0",
+            "inverse-primary": "#b4c5ff",
+            "danger-bg": "#FEE2E2",
+            "on-surface": "#151c27",
+            "text-realized": "#9CA3AF",
+            "primary": "#004ac6",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "secondary": "#4e5c91",
+            "highlight-border": "#FACC15",
+            "secondary-container": "#b6c4ff",
+            "surface-container": "#e7eefe",
+            "bg": "#F5F7FB",
+            "warning-bg": "#FEF3C7",
+            "info-bg": "#DBEAFE",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#dce1ff",
+            "primary-dark": "#111827",
+            "tertiary-container": "#2166e4",
+            "inverse-on-surface": "#ebf1ff",
+            "on-tertiary-fixed": "#001847",
+            "danger": "#DC2626",
+            "on-tertiary-container": "#eef0ff",
+            "success": "#16A34A",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "surface-dim": "#d3daea",
+            "inverse-surface": "#2a313d",
+            "neutral-bg": "#F3F4F6",
+            "accent-banner": "#F5A623",
+            "cash-row": "#EFF6FF",
+            "on-secondary-container": "#425084",
+            "surface": "#FFFFFF",
+            "on-primary-fixed": "#00174b",
+            "success-bg": "#DCFCE7",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-tint": "#0053db",
+            "warning": "#D97706",
+            "surface-container-lowest": "#ffffff",
+            "border": "#E5E7EB",
+            "tertiary": "#004ebe",
+            "on-secondary-fixed": "#051749",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e2e8f8",
+            "text": "#111827",
+            "tertiary-fixed-dim": "#b1c5ff",
+            "secondary-fixed-dim": "#b6c4ff",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c3c6d7",
+            "on-background": "#151c27",
+            "on-surface-variant": "#434655",
+            "tertiary-fixed": "#dae2ff",
+            "on-primary-container": "#eeefff",
+            "surface-container-highest": "#dce2f3",
+            "primary-container": "#2563eb",
+            "outline": "#737686",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "info": "#2563EB",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-secondary-fixed-variant": "#364477"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "badge": ["Inter"],
+            "label-md": ["Inter"],
+            "summary-nominal": ["Inter"],
+            "body-semibold": ["Inter"],
+            "card-title": ["Inter"],
+            "table-header": ["Inter"],
+            "caption": ["Inter"],
+            "summary-nominal-sm": ["Inter"],
+            "table-cell": ["Inter"],
+            "page-title": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "badge": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "summary-nominal": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+            "body-semibold": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "card-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "table-header": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "summary-nominal-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "table-cell": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-bg text-text antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 bg-primary-dark border-r border-border flex flex-col justify-between py-space-md px-space-sm z-40">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 pb-5 mb-3 border-b border-outline/20">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary font-card-title text-card-title shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div>
+<div class="font-page-title text-page-title text-on-primary leading-tight">e-RKAS Sekolah</div>
+<div class="font-caption text-caption text-text-realized">v4.0</div>
+</div>
+</div>
+<!-- Main Navigation -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary font-body-semibold text-body-semibold border-l-4 border-primary-container pl-3 bg-inverse-surface/40 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary-container">account_balance_wallet</span>
+<span>Penganggaran</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Penatausahaan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span>Arsip</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span>Pengesahan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-4 border-t border-outline/20 space-y-1">
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Tutorial</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span>Pertanyaan Umum</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized font-body-md text-body-md pl-4 hover:text-on-primary hover:bg-inverse-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span>Hubungi Kami</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 pl-64 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-16 bg-surface border-b border-border flex items-center justify-between px-margin z-30">
+<div class="flex items-center gap-3">
+<span class="font-card-title text-card-title text-text">SDN 01 Jakarta Pusat</span>
+<span class="px-2.5 py-0.5 rounded-full bg-neutral-bg text-on-surface-variant font-badge text-badge">NPSN: 20104512</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-neutral-bg hover:text-text transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<div class="h-6 w-px bg-border"></div>
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-body-semibold text-body-semibold">
+            BS
+          </div>
+<div class="text-left leading-tight hidden sm:block">
+<div class="font-body-semibold text-body-semibold text-text">Budi Santoso</div>
+<div class="font-caption text-caption text-on-surface-variant">Bendahara Sekolah</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-margin space-y-4 max-w-[1600px] w-full mx-auto">
+<!-- Breadcrumb / Back Link & Page Title -->
+<div class="flex flex-col gap-1.5">
+<a class="inline-flex items-center gap-1.5 text-primary-container hover:text-primary font-body-semibold text-body-semibold w-fit transition-colors" href="#">
+<span>← Kembali ke Penganggaran</span>
+</a>
+<div class="flex items-center justify-between gap-4">
+<h1 class="font-page-title text-page-title text-text">Menyusun Kertas Kerja</h1>
+<span class="inline-flex items-center gap-1.5 font-caption text-caption text-success bg-success-bg px-3 py-1 rounded-full">
+<span>✓ Tersimpan otomatis pukul 10:42</span>
+</span>
+</div>
+</div>
+<!-- Kotak Panduan (Guide Box) -->
+<div class="bg-info-bg border border-info/20 rounded-xl p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-info text-[20px] mt-0.5 shrink-0">info</span>
+<div class="space-y-1">
+<div class="font-body-semibold text-body-semibold text-text">Panduan Penyusunan Kertas Kerja (Juknis BOSP)</div>
+<ul class="list-disc list-inside font-body-md text-body-md text-on-surface-variant space-y-0.5">
+<li>Minimal <span class="font-body-semibold text-text">50% anggaran</span> dialokasikan di Tahap 1 (Januari–Juni).</li>
+<li>Maksimal belanja <span class="font-body-semibold text-text">honor sebesar 50%</span> dari total pagu BOSP Reguler.</li>
+<li>Panjang teks <span class="font-body-semibold text-text">uraian maksimal 500 karakter</span> per rincian kegiatan.</li>
+</ul>
+</div>
+</div>
+<!-- Kartu Pagu Anggaran BOSP Reguler 2027 -->
+<section class="bg-surface border border-border rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<h2 class="font-card-title text-card-title text-text">Pagu Anggaran BOSP Reguler 2027</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-badge text-badge">Tahap 1 &amp; 2</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Sumber Dana: BOSP Reguler</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Pagu -->
+<div class="bg-bg border border-border rounded-xl p-4">
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">Pagu</div>
+<div class="font-summary-nominal text-summary-nominal text-text tabular-nums">Rp339.200.000</div>
+</div>
+<!-- Sudah Dianggarkan -->
+<div class="bg-bg border border-border rounded-xl p-4">
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">Sudah Dianggarkan</div>
+<div class="font-summary-nominal text-summary-nominal text-text tabular-nums">Rp320.000.000</div>
+</div>
+<!-- Belum Dianggarkan -->
+<div class="bg-danger-bg/40 border border-danger/30 rounded-xl p-4">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-danger">Belum Dianggarkan</span>
+<span class="text-danger font-badge text-badge" title="Sisa pagu harus Rp0 sebelum diajukan">⚠</span>
+</div>
+<div class="font-summary-nominal text-summary-nominal text-danger tabular-nums flex items-center gap-2">
+<span>Rp19.200.000</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Toolbar -->
+<div class="bg-surface border border-border rounded-xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="h-9 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-body-semibold text-body-semibold inline-flex items-center gap-1.5 transition-colors" type="button">
+<span>+ Tambah Kegiatan</span>
+</button>
+<button class="h-9 px-3.5 rounded-lg bg-surface border border-border hover:bg-neutral-bg text-text font-body-semibold text-body-semibold inline-flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">sync</span>
+<span>Perbarui Data Referensi</span>
+</button>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="h-9 pl-9 pr-3 w-64 rounded-lg border border-border bg-surface text-text font-body-md text-body-md placeholder:text-text-realized focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="search-input" placeholder="Cari kegiatan, rekening, atau uraian..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="h-9 px-4 rounded-lg bg-surface border border-border hover:bg-neutral-bg text-text font-body-semibold text-body-semibold inline-flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">fact_check</span>
+<span>Review</span>
+</button>
+<!-- Disabled Ajukan Pengesahan with Tooltip -->
+<div class="relative group">
+<button class="h-9 px-4 rounded-lg bg-neutral-bg border border-border text-text-realized font-body-semibold text-body-semibold inline-flex items-center gap-1.5 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Ajukan Pengesahan</span>
+</button>
+<div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-0 bottom-full mb-2 w-64 p-2.5 rounded-lg bg-primary-dark text-on-primary font-caption text-caption shadow-lg z-50">
+              Tidak dapat mengajukan pengesahan karena sisa <strong>Belum Dianggarkan</strong> belum Rp0.
+            </div>
+</div>
+</div>
+</div>
+<!-- Month Tabs + Dense Accounting Table Card -->
+<section class="bg-surface border border-border rounded-xl shadow-sm overflow-hidden">
+<!-- 12 Month Tabs + Semua -->
+<div class="border-b border-border px-3 pt-2 flex items-center gap-1 overflow-x-auto no-scrollbar bg-surface">
+<button class="month-tab px-3.5 py-2.5 font-body-semibold text-body-semibold text-primary-container border-b-2 border-primary-container whitespace-nowrap transition-colors" data-month="Semua" type="button">Semua</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Januari" type="button">Januari</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Februari" type="button">Februari</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Maret" type="button">Maret</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="April" type="button">April</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Mei" type="button">Mei</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Juni" type="button">Juni</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Juli" type="button">Juli</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Agustus" type="button">Agustus</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="September" type="button">September</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Oktober" type="button">Oktober</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="November" type="button">November</button>
+<button class="month-tab px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant hover:text-text border-b-2 border-transparent whitespace-nowrap transition-colors" data-month="Desember" type="button">Desember</button>
+</div>
+<!-- Dense Accounting Table (13px) -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-neutral-bg border-b border-border sticky top-0 z-10">
+<tr class="font-table-header text-table-header text-on-surface-variant">
+<th class="py-2.5 px-3 w-12 text-center">No</th>
+<th class="py-2.5 px-3 min-w-[160px]">Program Kegiatan</th>
+<th class="py-2.5 px-3 min-w-[190px]">Kegiatan</th>
+<th class="py-2.5 px-3 min-w-[180px]">Rekening Belanja</th>
+<th class="py-2.5 px-3 min-w-[220px]">Uraian</th>
+<th class="py-2.5 px-3 text-right w-20">Jumlah</th>
+<th class="py-2.5 px-3 w-24">Satuan</th>
+<th class="py-2.5 px-3 text-right w-32">Harga Satuan</th>
+<th class="py-2.5 px-3 text-right w-36">Total</th>
+<th class="py-2.5 px-3 text-center w-16">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-table-cell text-table-cell text-text" id="kertas-kerja-body">
+<tr class="hover:bg-bg/70 transition-colors" data-month="Januari">
+<td class="py-2.5 px-3 text-center text-on-surface-variant tabular-nums">1</td>
+<td class="py-2.5 px-3">
+<span class="inline-block px-2 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">03. Standar Proses</span>
+</td>
+<td class="py-2.5 px-3">Pelaksanaan Pembelajaran</td>
+<td class="py-2.5 px-3 text-on-surface-variant">5.1.02.01.01.0024 - Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor</td>
+<td class="py-2.5 px-3">Kertas HVS A4 80gr untuk keperluan administrasi dan ujian kelas</td>
+<td class="py-2.5 px-3 text-right tabular-nums">40</td>
+<td class="py-2.5 px-3">Rim</td>
+<td class="py-2.5 px-3 text-right tabular-nums">Rp55.000</td>
+<td class="py-2.5 px-3 text-right font-body-semibold tabular-nums">Rp2.200.000</td>
+<td class="py-2.5 px-3 text-center">
+<button aria-label="Aksi baris 1" class="p-1 rounded hover:bg-neutral-bg text-on-surface-variant" type="button">…</button>
+</td>
+</tr>
+<!-- Highlighted Row (Baru / Diubah) -->
+<tr class="bg-highlight border-l-4 border-highlight-border transition-colors" data-month="Februari">
+<td class="py-2.5 px-3 text-center text-on-surface-variant tabular-nums">2</td>
+<td class="py-2.5 px-3">
+<span class="inline-block px-2 py-0.5 rounded-full bg-success-bg text-success font-badge text-badge">02. Standar Isi</span>
+</td>
+<td class="py-2.5 px-3">Pengembangan Perpustakaan</td>
+<td class="py-2.5 px-3 text-on-surface-variant">5.2.05.01.01.0001 - Belanja Modal Buku Umum</td>
+<td class="py-2.5 px-3">Buku Teks Pendamping Kurikulum Merdeka Kelas 1–6 (Sisipan Baru)</td>
+<td class="py-2.5 px-3 text-right tabular-nums">120</td>
+<td class="py-2.5 px-3">Eksemplar</td>
+<td class="py-2.5 px-3 text-right tabular-nums">Rp75.000</td>
+<td class="py-2.5 px-3 text-right font-body-semibold tabular-nums">Rp9.000.000</td>
+<td class="py-2.5 px-3 text-center">
+<button aria-label="Aksi baris 2" class="p-1 rounded hover:bg-warning-bg text-text" type="button">…</button>
+</td>
+</tr>
+<tr class="hover:bg-bg/70 transition-colors" data-month="Maret">
+<td class="py-2.5 px-3 text-center text-on-surface-variant tabular-nums">3</td>
+<td class="py-2.5 px-3">
+<span class="inline-block px-2 py-0.5 rounded-full bg-warning-bg text-warning font-badge text-badge">05. Sarpras</span>
+</td>
+<td class="py-2.5 px-3">Pemeliharaan Sarana dan Prasarana</td>
+<td class="py-2.5 px-3 text-on-surface-variant">5.1.02.03.02.0117 - Belanja Pemeliharaan Alat Kantor</td>
+<td class="py-2.5 px-3">Servis rutin dan isi ulang freon AC ruang kelas 1 s.d. 6</td>
+<td class="py-2.5 px-3 text-right tabular-nums">12</td>
+<td class="py-2.5 px-3">Unit</td>
+<td class="py-2.5 px-3 text-right tabular-nums">Rp250.000</td>
+<td class="py-2.5 px-3 text-right font-body-semibold tabular-nums">Rp3.000.000</td>
+<td class="py-2.5 px-3 text-center">
+<button aria-label="Aksi baris 3" class="p-1 rounded hover:bg-neutral-bg text-on-surface-variant" type="button">…</button>
+</td>
+</tr>
+<tr class="hover:bg-bg/70 transition-colors" data-month="April">
+<td class="py-2.5 px-3 text-center text-on-surface-variant tabular-nums">4</td>
+<td class="py-2.5 px-3">
+<span class="inline-block px-2 py-0.5 rounded-full bg-surface-container text-primary font-badge text-badge">04. PTK</span>
+</td>
+<td class="py-2.5 px-3">Pembayaran Honor</td>
+<td class="py-2.5 px-3 text-on-surface-variant">5.1.02.02.01.0013 - Belanja Jasa Tenaga Pendidikan</td>
+<td class="py-2.5 px-3">Honorarium Guru Tidak Tetap (GTT) bulan April 2027</td>
+<td class="py-2.5 px-3 text-right tabular-nums">4</td>
+<td class="py-2.5 px-3">Orang/Bulan</td>
+<td class="py-2.5 px-3 text-right tabular-nums">Rp2.500.000</td>
+<td class="py-2.5 px-3 text-right font-body-semibold tabular-nums">Rp10.000.000</td>
+<td class="py-2.5 px-3 text-center">
+<button aria-label="Aksi baris 4" class="p-1 rounded hover:bg-neutral-bg text-on-surface-variant" type="button">…</button>
+</td>
+</tr>
+<tr class="hover:bg-bg/70 transition-colors" data-month="Mei">
+<td class="py-2.5 px-3 text-center text-on-surface-variant tabular-nums">5</td>
+<td class="py-2.5 px-3">
+<span class="inline-block px-2 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">08. Penilaian</span>
+</td>
+<td class="py-2.5 px-3">Pelaksanaan Evaluasi Pembelajaran</td>
+<td class="py-2.5 px-3 text-on-surface-variant">5.1.02.01.01.0026 - Belanja Bahan Cetak</td>
+<td class="py-2.5 px-3">Penggandaan soal Sumatif Akhir Semester Genap</td>
+<td class="py-2.5 px-3 text-right tabular-nums">450</td>
+<td class="py-2.5 px-3">Lembar</td>
+<td class="py-2.5 px-3 text-right tabular-nums">Rp300</td>
+<td class="py-2.5 px-3 text-right font-body-semibold tabular-nums">Rp135.000</td>
+<td class="py-2.5 px-3 text-center">
+<button aria-label="Aksi baris 5" class="p-1 rounded hover:bg-neutral-bg text-on-surface-variant" type="button">…</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    (function () {
+      const tabs = document.querySelectorAll('.month-tab');
+      const rows = document.querySelectorAll('#kertas-kerja-body tr');
+      const searchInput = document.getElementById('search-input');
+      let activeMonth = 'Semua';
+
+      function filterRows() {
+        const query = (searchInput.value || '').toLowerCase().trim();
+        rows.forEach((row) => {
+          const rowMonth = row.getAttribute('data-month');
+          const matchesMonth = activeMonth === 'Semua' || rowMonth === activeMonth;
+          const matchesSearch = !query || row.textContent.toLowerCase().includes(query);
+          row.style.display = matchesMonth && matchesSearch ? '' : 'none';
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeMonth = tab.getAttribute('data-month');
+          tabs.forEach((t) => {
+            t.classList.remove('font-body-semibold', 'text-body-semibold', 'text-primary-container', 'border-primary-container');
+            t.classList.add('font-body-md', 'text-body-md', 'text-on-surface-variant', 'border-transparent');
+          });
+          tab.classList.remove('font-body-md', 'text-body-md', 'text-on-surface-variant', 'border-transparent');
+          tab.classList.add('font-body-semibold', 'text-body-semibold', 'text-primary-container', 'border-primary-container');
+          filterRows();
+        });
+      });
+
+      searchInput.addEventListener('input', filterRows);
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

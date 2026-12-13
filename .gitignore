@@ -1,0 +1,21 @@
+# Jangan pernah mengunggah kode backend Google Apps Script ke repositori publik GitHub Pages
+backend-gas/
+
+# Lindungi catatan akun, kata sandi, atau dokumen rahasia lokal agar tidak terunggah ke GitHub publik
+AKUN SIMAS TERPADU.txt
+*AKUN*
+*akun*
+*SANDI*
+*sandi*
+*PASSWORD*
+*password*
+*SECRET*
+*secret*
+*.env
+*.key
+
+# Berkas sistem & editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

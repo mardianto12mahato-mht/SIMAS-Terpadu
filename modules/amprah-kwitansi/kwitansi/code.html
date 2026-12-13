@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kwitansi Pembayaran - Aplikasi Amprah &amp; Kwitansi SDN 039 Tambusai Utara</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#87bbce",
+            "tertiary-container": "#5e4000",
+            "surface-bright": "#f1fbff",
+            "inverse-surface": "#263236",
+            "on-background": "#111d21",
+            "secondary-container": "#97efe8",
+            "primary-fixed": "#b6ebfe",
+            "tertiary-fixed-dim": "#f3be65",
+            "on-tertiary-fixed-variant": "#604100",
+            "on-surface-variant": "#40484b",
+            "error-container": "#ffdad6",
+            "status-purple": "#7A5C8A",
+            "primary-fixed-dim": "#9acee1",
+            "on-secondary-container": "#006f6a",
+            "on-secondary": "#ffffff",
+            "tertiary": "#412b00",
+            "surface-container-low": "#e9f6fb",
+            "surface-tint": "#306576",
+            "outline-variant": "#c0c8cb",
+            "surface-container-highest": "#d8e5ea",
+            "primary-container": "#0f4c5c",
+            "surface-container-high": "#ddeaf0",
+            "inverse-primary": "#9acee1",
+            "tertiary-fixed": "#ffdeac",
+            "on-secondary-fixed-variant": "#00504c",
+            "canvas-cream": "#F5F1E8",
+            "on-primary": "#ffffff",
+            "background": "#f1fbff",
+            "on-primary-fixed-variant": "#114d5d",
+            "on-secondary-fixed": "#00201e",
+            "on-tertiary-container": "#deab54",
+            "surface-dim": "#cfdce1",
+            "on-tertiary-fixed": "#281900",
+            "surface-container": "#e3f0f5",
+            "secondary": "#006a66",
+            "surface": "#f1fbff",
+            "on-primary-fixed": "#001f28",
+            "secondary-fixed": "#9af2eb",
+            "on-tertiary": "#ffffff",
+            "status-draft": "#6B7280",
+            "outline": "#70787c",
+            "on-error": "#ffffff",
+            "surface-variant": "#d8e5ea",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#7dd5cf",
+            "primary": "#003441",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#e6f3f8",
+            "surface-container-lowest": "#ffffff",
+            "surface-warm": "#FFFDF8",
+            "on-surface": "#111d21"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Playfair Display"]
+          },
+          "fontSize": {
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-shadow {
+      box-shadow: 0 2px 12px rgba(30, 42, 46, 0.06);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas-cream text-on-surface font-body-md antialiased min-h-screen flex">
+<!-- SideNavBar (Desktop Persistent) -->
+<aside class="no-print bg-primary-container dark:bg-inverse-surface shadow-sm dark:shadow-none docked full-height left-0 w-64 hidden lg:flex flex-col fixed inset-y-0 z-40 justify-between px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Logo SDN 039 Tambusai Utara" class="w-10 h-10 rounded-full object-cover bg-surface-warm p-0.5 shrink-0" data-alt="Official Indonesian elementary school emblem for SDN 039 Tambusai Utara featuring warm burnished gold and deep teal academic crest elements on a clean circular badge, minimalist editorial style, soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqeugFRUjt2E5CBFH-XapWM3dRCxbrLKSiaQsdV29iTmGkhh9scQp7oiK9HEPfZYBHkEu3mKcEeHUGb8JQolAP-IuvdI50V7B-wsp-6IXufZawjGFKa9LUBz-lA2PJTNJ3STrS0YG1ggtP-kAFXt4Fh8oirhlMMotW9uSHPBEzDHEz5z7V_D4aUu3JXiWuCdXZ8246ABoRYuUE6NEYjl8IphOcpStc-WbSRYdrOGQ"/>
+<div class="min-w-0">
+<div class="text-title-md font-title-md font-bold text-on-primary dark:text-inverse-on-surface truncate">SDN 039 Tambusai Utara</div>
+<div class="text-label-sm font-label-sm text-on-primary-container truncate">Amprah &amp; Kwitansi</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="home">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="receipt_long">receipt_long</span>
+<span>Amprah</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg bg-secondary/40 text-on-primary dark:text-inverse-on-surface font-semibold transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Kwitansi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="group">group</span>
+<span>Daftar Pegawai</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="bar_chart">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="settings">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Info -->
+<div class="px-3 py-3 rounded-xl bg-primary/40 text-on-primary-container text-body-sm font-body-sm">
+<div class="font-semibold text-on-primary">Tahun Anggaran 2026</div>
+<div>Dana BOS Reguler</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col lg:pl-64 min-w-0">
+<!-- TopNavBar -->
+<header class="no-print bg-surface-warm dark:bg-inverse-surface shadow-sm dark:shadow-none sticky top-0 z-30 flex items-center justify-between w-full px-4 md:px-6 py-3">
+<div class="flex items-center gap-4 flex-1">
+<!-- Mobile Brand -->
+<span class="lg:hidden text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">Amprah &amp; Kwitansi</span>
+<!-- Search Bar on Left -->
+<div class="hidden sm:flex items-center relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg bg-canvas-cream/70 border-none text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-secondary" id="searchInput" placeholder="Cari nomor kwitansi atau kegiatan..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Foto Profil Bendahara" class="w-9 h-9 rounded-full object-cover ring-2 ring-tertiary-fixed-dim" data-alt="Professional portrait of an Indonesian school treasurer wearing neat batik attire in a warm, well-lit school office, calm and trustworthy expression, soft cream and teal background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0Zrpp8B1J3YtN7uvoWSmLv3TQTMmMZLLgLADf3WIs7zdV4ZLsVK2sLDDrK0I-lQcglSG3ci3qU_YjtQ5-a9Zp08WqXVfKu7tdDeRIRLBQ3CzkXziIWI5uIGAQXcOmh43GHZ949SKSQmxBPCLSTaOHGKW1Lhqm4OHqBamGSxXP7eearS3ybPzP9VysLh0VaQLA-Ed5bS2YsPCBFn2wDoX5NVSKHPIIum13h2TFEKE"/>
+<div class="hidden md:block text-left">
+<div class="text-label-md font-label-md text-on-surface">Siti Aminah, S.Pd</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Bendahara BOS</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-4 md:p-margin max-w-7xl w-full mx-auto pb-24 lg:pb-8">
+<!-- Page Header -->
+<div class="no-print mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Kwitansi Pembayaran</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Daftar kwitansi resmi yang terhubung dengan amprah yang telah disetujui.</p>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant bg-surface-warm px-3 py-1.5 rounded-lg ambient-shadow">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="verified">verified</span>
+<span>4 Kwitansi Terbit</span>
+</div>
+</div>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: List of Receipts -->
+<section aria-label="Daftar Kwitansi" class="no-print lg:col-span-5 space-y-3">
+<!-- Receipt Card 1 (Active) -->
+<button class="receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ring-2 ring-primary-container transition-all duration-200 hover:bg-surface-warm/90" id="receipt-card-0" onclick="selectReceipt(0)" type="button">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                Kwitansi terbit
+              </span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">BPU01/SDN039TU/III/2026</span>
+</div>
+<h2 class="text-title-md font-title-md text-on-surface mb-1">Honorarium Guru Honorer Bulan Maret 2026</h2>
+<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-outline-variant/40">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Amprah: AMP/01/III/2026</span>
+<span class="text-title-md font-title-md text-primary-container tabular-nums">Rp 450.000</span>
+</div>
+</button>
+<!-- Receipt Card 2 -->
+<button class="receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ring-1 ring-outline-variant/30 transition-all duration-200 hover:ring-primary-container/50" id="receipt-card-1" onclick="selectReceipt(1)" type="button">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                Kwitansi terbit
+              </span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">BPU02/SDN039TU/III/2026</span>
+</div>
+<h2 class="text-title-md font-title-md text-on-surface mb-1">Belanja Alat Tulis Kantor (ATK) Triwulan I</h2>
+<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-outline-variant/40">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Amprah: AMP/02/III/2026</span>
+<span class="text-title-md font-title-md text-primary-container tabular-nums">Rp 1.250.000</span>
+</div>
+</button>
+<!-- Receipt Card 3 -->
+<button class="receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ring-1 ring-outline-variant/30 transition-all duration-200 hover:ring-primary-container/50" id="receipt-card-2" onclick="selectReceipt(2)" type="button">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                Kwitansi terbit
+              </span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">BPU03/SDN039TU/III/2026</span>
+</div>
+<h2 class="text-title-md font-title-md text-on-surface mb-1">Pemeliharaan Rutin Ruang Kelas &amp; Sanitasi</h2>
+<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-outline-variant/40">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Amprah: AMP/03/III/2026</span>
+<span class="text-title-md font-title-md text-primary-container tabular-nums">Rp 850.000</span>
+</div>
+</button>
+<!-- Receipt Card 4 -->
+<button class="receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ring-1 ring-outline-variant/30 transition-all duration-200 hover:ring-primary-container/50" id="receipt-card-3" onclick="selectReceipt(3)" type="button">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                Kwitansi terbit
+              </span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">BPU04/SDN039TU/III/2026</span>
+</div>
+<h2 class="text-title-md font-title-md text-on-surface mb-1">Transportasi Pengambilan &amp; Pelaporan Dana BOS</h2>
+<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-outline-variant/40">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Amprah: AMP/04/III/2026</span>
+<span class="text-title-md font-title-md text-primary-container tabular-nums">Rp 300.000</span>
+</div>
+</button>
+</section>
+<!-- Right Column: Pratinjau Dokumen Cetak (F4 Landscape) -->
+<section class="lg:col-span-7 bg-surface-warm rounded-xl p-4 md:p-6 ambient-shadow">
+<div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-outline-variant/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="description">description</span>
+<h2 class="text-title-md font-title-md text-on-surface">Pratinjau Dokumen Cetak (F4 Landscape)</h2>
+</div>
+<button class="inline-flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2 rounded-lg text-label-lg font-label-lg hover:bg-primary transition-colors active:scale-95" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="print">print</span>
+<span>Cetak PDF</span>
+</button>
+</div>
+<!-- Formal Black-and-White Official Paper Receipt Preview -->
+<div class="bg-surface-container-lowest text-on-surface border border-on-surface p-5 md:p-8 rounded-sm shadow-inner overflow-x-auto">
+<div class="min-w-[540px]">
+<!-- 3-Line Header + KWITANSI Number Box -->
+<div class="flex items-start justify-between gap-4 pb-3 border-b-4 border-double border-on-surface">
+<div class="text-center flex-1">
+<div class="text-body-md font-bold tracking-wide uppercase">PEMERINTAH KABUPATEN ROKAN HULU</div>
+<div class="text-body-md font-bold tracking-wide uppercase">DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</div>
+<div class="text-title-md font-bold tracking-wider uppercase mt-0.5">SDN 039 TAMBUSAI UTARA</div>
+</div>
+<div class="border-2 border-on-surface px-3 py-1.5 text-right shrink-0">
+<div class="text-label-sm font-bold tracking-widest uppercase border-b border-on-surface pb-0.5 mb-1">KWITANSI</div>
+<div class="text-body-sm font-semibold tabular-nums" id="preview-number">No: BPU01/SDN039TU/III/2026</div>
+</div>
+</div>
+<!-- Receipt Fields -->
+<div class="mt-6 space-y-4 text-body-md">
+<div class="grid grid-cols-12 gap-2 items-baseline">
+<div class="col-span-4 font-semibold">Sudah Terima Dari</div>
+<div class="col-span-8">: Bendahara BOS SDN 039 Tambusai Utara</div>
+</div>
+<div class="grid grid-cols-12 gap-2 items-center">
+<div class="col-span-4 font-semibold">Banyaknya Uang</div>
+<div class="col-span-8 flex items-center gap-2">
+<span>:</span>
+<div class="flex-1 border border-on-surface bg-surface-variant/20 px-3 py-1.5 italic font-semibold" id="preview-terbilang">
+                      Terbilang: Empat Ratus Lima Puluh Ribu Rupiah
+                    </div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-2 items-baseline">
+<div class="col-span-4 font-semibold">Untuk Pembayaran</div>
+<div class="col-span-8" id="preview-purpose">: Honorarium Guru Honorer Bulan Maret 2026</div>
+</div>
+<!-- Amount Box -->
+<div class="pt-3 flex items-center justify-between border-b border-on-surface pb-4">
+<div class="border-2 border-on-surface px-4 py-2 inline-flex items-center gap-3 font-bold text-title-md tabular-nums">
+<span>Jumlah</span>
+<span id="preview-amount">Rp 450.000</span>
+</div>
+<div class="text-body-sm text-right">
+                    Tambusai Utara, 24 Maret 2026
+                  </div>
+</div>
+</div>
+<!-- 3 Signature Columns -->
+<div class="mt-8 grid grid-cols-3 gap-4 text-center text-body-sm">
+<div class="flex flex-col justify-between min-h-[110px]">
+<div>
+<div>Mengetahui,</div>
+<div class="font-semibold">Kepala Sekolah</div>
+</div>
+<div>
+<div class="font-bold underline">H. Sudirman, S.Pd</div>
+<div>NIP. 19720514 199803 1 004</div>
+</div>
+</div>
+<div class="flex flex-col justify-between min-h-[110px]">
+<div>
+<div>Lunas Dibayar,</div>
+<div class="font-semibold">Bendahara</div>
+</div>
+<div>
+<div class="font-bold underline">Siti Aminah, S.Pd</div>
+<div>NIP. 19840812 201001 2 015</div>
+</div>
+</div>
+<div class="flex flex-col justify-between min-h-[110px]">
+<div>
+<div> </div>
+<div class="font-semibold">Yang Menerima</div>
+</div>
+<div>
+<div class="font-bold underline" id="preview-recipient">Rina Marlina, S.Pd</div>
+<div class="text-body-sm">Guru Honorer</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav aria-label="Navigasi Seluler" class="no-print lg:hidden fixed bottom-0 inset-x-0 bg-primary-container text-on-primary-container shadow-lg z-40 flex items-center justify-around py-2 px-1">
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-label-sm font-label-sm" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl" data-icon="home">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-label-sm font-label-sm" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl" data-icon="receipt_long">receipt_long</span>
+<span>Amprah</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-label-sm font-label-sm text-on-primary font-semibold" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Kwitansi</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-label-sm font-label-sm" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl" data-icon="group">group</span>
+<span>Pegawai</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-label-sm font-label-sm" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl" data-icon="bar_chart">bar_chart</span>
+<span>Laporan</span>
+</a>
+</nav>
+<script>
+    const receipts = [
+      {
+        number: "No: BPU01/SDN039TU/III/2026",
+        terbilang: "Terbilang: Empat Ratus Lima Puluh Ribu Rupiah",
+        purpose: ": Honorarium Guru Honorer Bulan Maret 2026",
+        amount: "Rp 450.000",
+        recipient: "Rina Marlina, S.Pd"
+      },
+      {
+        number: "No: BPU02/SDN039TU/III/2026",
+        terbilang: "Terbilang: Satu Juta Dua Ratus Lima Puluh Ribu Rupiah",
+        purpose: ": Belanja Alat Tulis Kantor (ATK) Triwulan I",
+        amount: "Rp 1.250.000",
+        recipient: "Toko Pustaka Jaya"
+      },
+      {
+        number: "No: BPU03/SDN039TU/III/2026",
+        terbilang: "Terbilang: Delapan Ratus Lima Puluh Ribu Rupiah",
+        purpose: ": Pemeliharaan Rutin Ruang Kelas & Sanitasi",
+        amount: "Rp 850.000",
+        recipient: "Ahmad Fauzi"
+      },
+      {
+        number: "No: BPU04/SDN039TU/III/2026",
+        terbilang: "Terbilang: Tiga Ratus Ribu Rupiah",
+        purpose: ": Transportasi Pengambilan & Pelaporan Dana BOS",
+        amount: "Rp 300.000",
+        recipient: "Siti Aminah, S.Pd"
+      }
+    ];
+
+    function selectReceipt(index) {
+      const data = receipts[index];
+      document.getElementById("preview-number").textContent = data.number;
+      document.getElementById("preview-terbilang").textContent = data.terbilang;
+      document.getElementById("preview-purpose").textContent = data.purpose;
+      document.getElementById("preview-amount").textContent = data.amount;
+      document.getElementById("preview-recipient").textContent = data.recipient;
+
+      document.querySelectorAll(".receipt-card").forEach((card, i) => {
+        if (i === index) {
+          card.classList.remove("ring-1", "ring-outline-variant/30");
+          card.classList.add("ring-2", "ring-primary-container");
+        } else {
+          card.classList.remove("ring-2", "ring-primary-container");
+          card.classList.add("ring-1", "ring-outline-variant/30");
+        }
+      });
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

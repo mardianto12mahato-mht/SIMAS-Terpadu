@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMAS Terpadu — Aplikasi Administrasi &amp; Keuangan Sekolah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <!-- LAYAR LOGIN AMAN (Otomatis aktif saat terhubung ke Server Google Apps Script) -->
+  <div class="login-gate hidden" id="loginGate">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="brand-badge" style="width:46px;height:46px;font-size:18px;border-radius:13px">SM</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.06em">Akses Terenkripsi • Token Sesi HMAC</div>
+          <h1 style="margin:2px 0 0;font-size:21px;font-weight:800;color:#0b1c36">Masuk SIMAS Terpadu</h1>
+        </div>
+      </div>
+      <p style="margin:0;font-size:13px;color:#475569;line-height:1.5">
+        Data tersimpan aman di <strong>Google Drive &amp; Google Sheets</strong> milik sekolah. Gunakan akun resmi Anda (atau <code>admin_darurat</code> saat pemasangan pertama).
+      </p>
+      <div class="login-error hidden" id="loginError"></div>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:13px">
+        <div class="field-group">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" type="text" required autocomplete="username" placeholder="Contoh: admin_darurat / kepsek / bendahara" />
+        </div>
+        <div class="field-group">
+          <label for="loginPassword">Kata Sandi</label>
+          <input id="loginPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi Anda" />
+        </div>
+        <button type="submit" class="btn-primary" id="btnLoginSubmit" style="justify-content:center;padding:11px 16px;font-size:13.5px">
+          <span class="material-symbols-outlined" style="font-size:18px">lock_open</span>
+          <span>Masuk ke Aplikasi</span>
+        </button>
+      </form>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:11.5px;color:#64748b">
+        <span id="loginServerInfo">Server GAS Terhubung</span>
+        <button type="button" class="btn-secondary" id="btnSwitchOfflineDemo" style="padding:5px 10px;font-size:11.5px">Keluar ke Mode Lokal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- TIER 1: Navigasi 7 Menu Utama + Status Cloud + Role SSO + Pengaturan Terpusat -->
+    <header class="topbar">
+      <button class="brand-btn" id="btnBrandHome" title="Kembali ke Beranda Utama">
+        <div class="brand-badge" id="brandBadge">SM</div>
+        <div class="brand-meta">
+          <span class="brand-title">SIMAS Terpadu</span>
+          <span class="brand-sub" id="brandSchoolSub">SDN 039 Tambusai Utara</span>
+        </div>
+      </button>
+
+      <div class="topbar-divider"></div>
+
+      <nav class="main-menu-strip" id="mainMenuStrip" aria-label="Menu Utama Aplikasi"></nav>
+
+      <div class="topbar-actions">
+        <span class="ta-badge" id="topbarTaBadge" title="Tahun Anggaran Aktif">TA 2026</span>
+        <button class="cloud-pill" id="btnCloudStatus" title="Status Koneksi Penyimpanan Google Sheets">
+          <span class="cloud-dot" id="cloudDot"></span>
+          <span id="cloudLabel">Lokal</span>
+        </button>
+        <select class="role-select" id="topbarRoleSelect" title="Simulasi Role (Mode Lokal)"></select>
+        <div class="user-pill hidden" id="topbarUserPill">
+          <span class="material-symbols-outlined" style="font-size:15px">verified_user</span>
+          <span id="topbarUserText">Admin</span>
+        </div>
+        <button class="settings-btn" id="btnGlobalSettings" title="Pengaturan Terpusat SIMAS">
+          <span class="material-symbols-outlined">tune</span>
+          <span>Pengaturan</span>
+        </button>
+        <button class="icon-btn hidden" id="btnLogout" title="Keluar &amp; cabut sesi aman">
+          <span class="material-symbols-outlined">logout</span>
+        </button>
+        <button class="icon-btn" id="btnOpenSearch" title="Cari modul atau layar (Ctrl+K)">
+          <span class="material-symbols-outlined">search</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TIER 2: Bar Sub-Layar Kontekstual + Aksi Alur Data Antar-Modul -->
+    <div class="subbar hidden" id="subbar">
+      <div class="subbar-module-pill" id="subbarModulePill"></div>
+      <div class="subbar-screens" id="subbarScreens" aria-label="Sub-layar Modul"></div>
+      <div class="subbar-tools">
+        <div id="subbarPipelineSlot" style="display:flex;align-items:center;gap:6px"></div>
+        <button class="subbar-tool-btn" id="btnPrintScreen" title="Cetak layar aktif">
+          <span class="material-symbols-outlined">print</span>
+          <span>Cetak</span>
+        </button>
+        <a class="subbar-tool-btn" id="btnOpenRaw" href="#" target="_blank" rel="noopener" title="Buka berkas layar asli di tab baru">
+          <span class="material-symbols-outlined">open_in_new</span>
+          <span>Tab Baru</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- AREA KONTEN UTAMA -->
+    <main class="main-stage">
+      <section class="view-panel" id="homeView"></section>
+      <section class="view-panel hidden" id="settingsView"></section>
+
+      <section class="iframe-stage hidden" id="iframeStage">
+        <div class="iframe-loader" id="iframeLoader">
+          <div class="spinner"></div>
+          <span>Memuat layar modul &amp; menyinkronkan pengaturan...</span>
+        </div>
+        <iframe class="module-iframe" id="moduleFrame" title="Layar Modul Aktif"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Pencarian Cepat (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="searchBackdrop" role="dialog" aria-modal="true" aria-label="Pencarian Cepat Layar">
+    <div class="modal-box">
+      <div class="search-input-wrap">
+        <span class="material-symbols-outlined" style="color:#64748b">search</span>
+        <input type="text" id="searchInput" placeholder="Cari modul atau layar (mis. Kwitansi, BKU, RKJM, KIR, Surat Masuk)..." autocomplete="off" />
+        <span style="font-size:11px;color:#94a3b8;font-weight:600">ESC</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Modal Kirim Data Antar-Modul (Data Pipeline) -->
+  <div class="modal-backdrop hidden" id="pipelineModalBackdrop" role="dialog" aria-modal="true" aria-label="Kirim Data Antar-Modul">
+    <div class="modal-box" style="padding:20px 22px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.04em">Jembatan Data Antar-Modul</div>
+          <h3 id="pipelineModalTitle" style="margin:2px 0 0;font-size:16px;font-weight:800">Kirim Data ke Modul Tujuan</h3>
+        </div>
+        <button type="button" class="btn-secondary" id="btnClosePipelineModal" style="padding:5px 10px">Tutup</button>
+      </div>
+      <form id="pipelineTransferForm" style="display:flex;flex-direction:column;gap:12px">
+        <input type="hidden" name="flow" id="pfFlow" />
+        <div class="field-group">
+          <label for="pfTitle">Uraian Kegiatan / Barang / Pembayaran</label>
+          <input id="pfTitle" name="title" type="text" required placeholder="Contoh: Pengadaan LCD Proyektor Kelas VI" />
+        </div>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="pfCode">Kode Rekening / Referensi BPU / Sumber</label>
+            <input id="pfCode" name="code" type="text" required />
+          </div>
+          <div class="field-group">
+            <label for="pfQty">Volume / Satuan</label>
+            <input id="pfQty" name="qty" type="text" value="1 Paket" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="pfAmount">Nominal (Rp)</label>
+          <input id="pfAmount" name="amount" type="number" min="0" step="1000" value="5000000" required />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px">
+          <button type="button" class="btn-secondary" id="btnCancelPipelineModal">Batal</button>
+          <button type="submit" class="btn-primary">
+            <span class="material-symbols-outlined" style="font-size:16px">send</span>
+            Kirim ke Antrean Modul Tujuan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Hubungkan Server Google Apps Script -->
+  <div class="modal-backdrop hidden" id="cloudModalBackdrop" role="dialog" aria-modal="true" aria-label="Hubungkan Server Google Apps Script">
+    <div class="modal-box" style="padding:20px 22px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:0.04em">Penyimpanan Aman Google Sheets</div>
+          <h3 style="margin:2px 0 0;font-size:16px;font-weight:800">Hubungkan Backend Google Apps Script</h3>
+        </div>
+        <button type="button" class="btn-secondary" id="btnCloseCloudModal" style="padding:5px 10px">Tutup</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:12.5px;color:#475569;line-height:1.5">
+        Tempelkan <strong>URL Aplikasi Web (<code>/exec</code>)</strong> hasil deploy folder <code>backend-gas/</code> untuk menguji koneksi langsung sekarang. Untuk pemasangan permanen di GitHub Pages, simpan URL tersebut ke <code>assets/config.js</code>.
+      </p>
+      <form id="cloudConnectForm" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field-group">
+          <label for="inputGasUrl">URL Aplikasi Web Google Apps Script (/exec)</label>
+          <input id="inputGasUrl" type="url" required placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+        </div>
+        <div id="cloudTestStatus" style="font-size:12px;color:#475569"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-secondary" id="btnDisconnectCloud">Putuskan / Mode Lokal</button>
+          <button type="submit" class="btn-primary" id="btnTestConnectCloud">
+            <span class="material-symbols-outlined" style="font-size:16px">cloud_done</span>
+            Uji &amp; Hubungkan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/registry.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/store.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

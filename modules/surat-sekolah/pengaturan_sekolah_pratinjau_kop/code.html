@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengaturan Sekolah — Template Surat Sekolah v2.0</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#59658d",
+            "on-error-container": "#93000a",
+            "on-background": "#151c27",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "dark-border": "#334155",
+            "on-tertiary-fixed-variant": "#3a456c",
+            "surface-container": "#e7eefe",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#424654",
+            "surface-tint": "#0d56ce",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004a76",
+            "on-tertiary-container": "#dfe4ff",
+            "tertiary": "#414d74",
+            "inverse-surface": "#2a313d",
+            "secondary-fixed-dim": "#96ccff",
+            "surface-variant": "#dce2f3",
+            "on-surface": "#151c27",
+            "on-tertiary-fixed": "#0c193e",
+            "dark-card": "#1E293B",
+            "on-secondary-fixed": "#001d32",
+            "surat-masuk": "#F7A21B",
+            "on-secondary-container": "#004167",
+            "outline-variant": "#c3c6d6",
+            "secondary-fixed": "#cee5ff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-canvas": "#F4F6FB",
+            "dark-canvas": "#0F172A",
+            "tertiary-fixed-dim": "#b9c5f3",
+            "primary": "#0047b0",
+            "template-info": "#1CC4EE",
+            "penting-dibatalkan": "#F05A3C",
+            "surface-container-high": "#e2e8f8",
+            "sidebar-text": "#A7B1CC",
+            "tertiary-fixed": "#dbe1ff",
+            "on-primary-fixed": "#001847",
+            "primary-fixed-dim": "#b2c5ff",
+            "outline": "#737785",
+            "on-primary-container": "#dee4ff",
+            "inverse-on-surface": "#ebf1ff",
+            "terbit-success": "#22B07D",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1f5fd6",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "surface-border": "#E6EAF2",
+            "on-primary-fixed-variant": "#0040a0",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d3daea",
+            "on-error": "#ffffff",
+            "secondary": "#00639a",
+            "surface-container-highest": "#dce2f3",
+            "secondary-container": "#46afff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Poppins"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Poppins"],
+            "headline-lg-mobile": ["Poppins"],
+            "headline-md": ["Poppins"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .double-divider {
+      border-top: 3px solid #151c27;
+      border-bottom: 1px solid #151c27;
+      height: 6px;
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body-md text-body-md antialiased min-h-screen flex">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed lg:sticky top-0 left-0 z-40 flex flex-col w-64 h-screen px-4 py-6 bg-on-tertiary-fixed dark:bg-dark-canvas border-r border-surface-border dark:border-dark-border shadow-sm dark:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0 overflow-y-auto" id="side-nav">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Logo Sekolah" class="w-10 h-10 rounded-lg object-cover bg-surface-container-lowest p-0.5 shrink-0" data-alt="A clean, official Indonesian junior high school emblem featuring a golden shield, open book, and torch on a deep navy blue background, rendered in a crisp modern vector flat style with subtle highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp5sG2vUodfEIL8zcvvkaNycMEWh4oPr8K3dWUlGkyY0GLLRbv3WUy7AMeRKfKu69XPwnNEkBOlz_Y0VP9hYriXup9cmc2-tiEtuBrcDDXajcvn2LwtHoH_-rXA4RSMVGybESNM4fJRMSQyQ6nyRh97uDUBkfZXsB1sCab0tu1Bhw9NHNPN3f6ZO-LHTJD7RVdO8Qd6v3-Nz2EGxzVAWbASTaKYb04CZqGTYs3u4TQ"/>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md text-on-primary dark:text-inverse-on-surface leading-tight">Surat Sekolah</span>
+<span class="text-label-sm font-label-sm text-sidebar-text">v2.0 Admin</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span>Buat Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">print</span>
+<span>Cetak Surat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>Grafik Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dataset</span>
+<span>Data Referensi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Kelola Template</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-sidebar-text dark:text-sidebar-text hover:bg-tertiary-container dark:hover:bg-dark-card hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Pengguna</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-tertiary-container/60 text-on-primary dark:text-inverse-primary font-bold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-6 py-3 bg-surface-container-lowest dark:bg-dark-card shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" onclick="toggleMobileSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="hidden sm:inline-block text-title-md font-title-md font-bold tracking-tight text-on-surface dark:text-inverse-on-surface whitespace-nowrap">Template Surat Sekolah v2.0</span>
+<div class="relative flex-1 max-w-xs hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg border border-surface-border bg-surface-canvas text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Cari pengaturan atau template..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors duration-150" type="button">
+<span>+ Buat Surat</span>
+</button>
+<button aria-label="Notifikasi" class="p-2 rounded-lg text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-card hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-penting-dibatalkan"></span>
+</button>
+<button aria-label="Mode Gelap" class="p-2 rounded-lg text-on-surface-variant dark:text-sidebar-text hover:bg-surface-container-low dark:hover:bg-dark-card hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" onclick="document.documentElement.classList.toggle('dark')" type="button">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-surface-border">
+<img alt="Admin TU" class="w-9 h-9 rounded-full object-cover border border-surface-border" data-alt="Portrait of an Indonesian school administration staff member in neat formal batik attire, smiling warmly in a bright, modern office setting with soft natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNxCJB_Qn53eSKHzToYWhjh4z5Jdgoqw7NKTfhsY1DIFtPad6GHt4n4jcN5XnimdTyUM7GfUM1OnIi_QFw8OxSBwuf7iz4BGISmcEhw2p_drnaVjMGihePn8632MrGA3FjBkdCh-iYwcdsekostK0aqaRIdgvIj3KYwZI3VsJPxf8Lu6YFDcHmBZwsgltiUKFjx9RRiTHap6pZbRdjlVQ07B1vtbfRUdvzMA0cH6C2"/>
+<div class="hidden xl:flex flex-col text-left">
+<span class="text-label-md font-label-md text-on-surface leading-tight">Admin TU</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Tata Usaha</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+<!-- Page Header & Top Tabs -->
+<div class="space-y-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Kelola Template &amp; Pengaturan Sekolah</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Atur identitas resmi sekolah, format kop surat, ukuran kertas cetak, dan konfigurasi verifikasi QR.</p>
+</div>
+<!-- Horizontal Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 border-b border-surface-border">
+<button class="px-4 py-2.5 rounded-t-lg text-label-lg font-label-lg bg-surface-container-lowest text-primary-container border-b-2 border-primary-container whitespace-nowrap" type="button">
+            Identitas &amp; Kop Sekolah
+          </button>
+<button class="px-4 py-2.5 rounded-t-lg text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/60 transition-colors whitespace-nowrap" type="button">
+            Format Nomor (400.3.x)
+          </button>
+<button class="px-4 py-2.5 rounded-t-lg text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/60 transition-colors whitespace-nowrap" type="button">
+            Kelola Template (37)
+          </button>
+<button class="px-4 py-2.5 rounded-t-lg text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/60 transition-colors whitespace-nowrap" type="button">
+            Migrasi Data v1
+          </button>
+</div>
+</div>
+<!-- Main 2-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Form Card -->
+<section class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-surface-border shadow-sm p-6">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-surface-border">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Identitas Sekolah &amp; Pengaturan Kertas</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Perubahan akan langsung terlihat pada pratinjau kop surat di sebelah kanan.</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-primary-container font-label-md text-label-md">Aktif</span>
+</div>
+<form class="space-y-4" id="school-settings-form" onsubmit="event.preventDefault(); showSaveToast();">
+<!-- Row 1: Nama Sekolah & Singkatan -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="sm:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="nama_sekolah">Nama Sekolah</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="nama_sekolah" oninput="updatePreview()" type="text" value="SMP NEGERI 1 NUSANTARA"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="singkatan">Singkatan</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="singkatan" type="text" value="SMPN1"/>
+</div>
+</div>
+<!-- Row 2: NPSN & Ukuran Kertas -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="npsn">NPSN</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="npsn" type="text" value="20104567"/>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface mb-1.5">Ukuran Kertas</span>
+<div class="grid grid-cols-2 p-1 rounded-lg bg-surface-canvas border border-surface-border">
+<button class="py-2 px-3 rounded-md font-label-md text-label-md bg-primary-container text-on-primary shadow-sm transition-all" id="btn-f4" onclick="setPaperSize('F4 (215×330mm)')" type="button">
+                    F4 (215×330mm)
+                  </button>
+<button class="py-2 px-3 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" id="btn-a4" onclick="setPaperSize('A4 (210×297mm)')" type="button">
+                    A4 (210×297mm)
+                  </button>
+</div>
+</div>
+</div>
+<!-- Row 3: Alamat -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="alamat">Alamat Lengkap</label>
+<textarea class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="alamat" oninput="updatePreview()" rows="2">Jl. Pendidikan Raya No. 12, Kec. Nusantara Tengah, Kota Nusantara 10110 • Telp. (021) 555-0192</textarea>
+</div>
+<!-- Row 4: Kop Instansi & Kop Dinas -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="kop_instansi">Kop Instansi (Baris 1)</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="kop_instansi" oninput="updatePreview()" type="text" value="PEMERINTAH KOTA NUSANTARA"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="kop_dinas">Kop Dinas (Baris 2)</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="kop_dinas" oninput="updatePreview()" type="text" value="DINAS PENDIDIKAN DAN KEBUDAYAAN"/>
+</div>
+</div>
+<!-- Row 5: Nama & NIP Kepala Sekolah -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="nama_kepsek">Nama Kepala Sekolah</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="nama_kepsek" oninput="updatePreview()" type="text" value="Drs. H. Ahmad Fauzi, M.Pd."/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="nip_kepsek">NIP Kepala Sekolah</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="nip_kepsek" oninput="updatePreview()" type="text" value="19680512 199412 1 003"/>
+</div>
+</div>
+<!-- Row 6: URL Frontend (untuk QR) -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="url_qr">URL Frontend (untuk QR Verifikasi)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant">qr_code_2</span>
+<input class="w-full pl-11 pr-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="url_qr" oninput="updatePreview()" type="url" value="https://surat.smpn1nusantara.sch.id/verifikasi"/>
+</div>
+</div>
+<!-- Row 7: Logo Sekolah Upload Box -->
+<div>
+<span class="block font-label-md text-label-md text-on-surface mb-1.5">Logo Sekolah</span>
+<div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border-2 border-dashed border-surface-border bg-surface-canvas/60 hover:border-primary-container transition-colors">
+<img alt="Preview Logo Sekolah" class="w-16 h-16 rounded-lg object-contain bg-surface-container-lowest p-1 border border-surface-border shrink-0" data-alt="Official Indonesian school crest emblem in navy blue and gold, featuring an open book, rice stalks, and a central star, isolated on a clean white background in crisp flat vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCARY2Sp86CqbZqXCjrAzKfnOgm_ViyZW5D3MZcPBUjeQPF7mTSt6aFseCPtw1sAywdqTVmyWTmGOtBrE5mS7lntC_KgoAZBZEdubvl_870pXM5fmK0nCug1DtWVnLzC2SXK2I6rfx_kIxBZb43tIaM6mk1WlkHs7V_PAPbrNtPDIZoAu8c8gMe-x2oby2oVLsiKckoikZMoDRUK-hqNA55pouRaDHIA66TayXvdhr6"/>
+<div class="flex-1 text-center sm:text-left">
+<p class="font-label-lg text-label-lg text-on-surface">Unggah Logo Resmi Sekolah</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Format PNG atau SVG transparan, maksimal 2 MB (disarankan 512×512 px).</p>
+</div>
+<label class="cursor-pointer px-4 py-2 rounded-lg bg-surface-container-lowest border border-surface-border font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors shrink-0">
+<span>Pilih Berkas</span>
+<input accept="image/png,image/jpeg,image/svg+xml" class="hidden" type="file"/>
+</label>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-4 flex items-center justify-end gap-3 border-t border-surface-border">
+<button class="px-5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+                Reset Default
+              </button>
+<button class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors shadow-sm" type="submit">
+<span class="material-symbols-outlined">save</span>
+<span>Simpan Pengaturan</span>
+</button>
+</div>
+</form>
+</section>
+<!-- Right Column: Live Preview Card -->
+<aside class="lg:col-span-5 bg-surface-container-lowest rounded-xl border border-surface-border shadow-sm p-6 lg:sticky lg:top-20">
+<div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-border">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">visibility</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Pratinjau Kop Surat Langsung</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-primary-container font-label-sm text-label-sm" id="preview-paper-badge">
+              F4 (215×330mm)
+            </span>
+</div>
+<!-- Paper Sheet Preview -->
+<div class="bg-surface-container-lowest border border-surface-border rounded-lg p-5 sm:p-6 shadow-sm space-y-5">
+<!-- Official Letterhead -->
+<div class="flex items-center gap-4">
+<img alt="Logo Kop Surat" class="w-16 h-16 object-contain shrink-0" data-alt="Official Indonesian school crest emblem in navy blue and gold, featuring an open book, rice stalks, and a central star, isolated on a clean white background in crisp flat vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbXp2AcvZEPV6eWk14eQAyYKtGTsrQqHgu94zdXFQTIEaaUaWUWJmODAafvm5a9p8iV6SmyoOsWGV8L3HkWWI-qrl_zCo0-Wq4qvoHzSVXC0vkrK0LL3zs5zNQm5tH4f7OXv9RThUozGHUvqPclWTZhEQ5vCT7OkMb1DxC3T3uJp9YKUI_vlTwLVeDzojBkm2Zpxii22jd-NRCGadaxt6jrJNv5TRjQ9Hw4ebjyUbq"/>
+<div class="flex-1 text-center">
+<p class="font-title-md text-title-md font-bold text-on-surface tracking-wide leading-snug" id="preview-instansi">PEMERINTAH KOTA NUSANTARA</p>
+<p class="font-title-md text-title-md font-bold text-on-surface tracking-wide leading-snug" id="preview-dinas">DINAS PENDIDIKAN DAN KEBUDAYAAN</p>
+<p class="font-headline-sm text-headline-sm font-bold text-on-surface mt-0.5 leading-snug" id="preview-sekolah">SMP NEGERI 1 NUSANTARA</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-tight" id="preview-alamat">Jl. Pendidikan Raya No. 12, Kec. Nusantara Tengah, Kota Nusantara 10110 • Telp. (021) 555-0192</p>
+</div>
+</div>
+<!-- Double Horizontal Divider Line -->
+<div class="double-divider w-full"></div>
+<!-- Sample Letter Body Snippet -->
+<div class="space-y-3 py-2 text-on-surface">
+<div class="flex justify-between items-start text-body-sm font-body-sm">
+<div class="space-y-0.5">
+<p><span class="inline-block w-16 text-on-surface-variant">Nomor</span>: 400.3.5 / 142 / SMPN1 / 2025</p>
+<p><span class="inline-block w-16 text-on-surface-variant">Perihal</span>: <span class="font-semibold">Surat Keterangan Aktif Siswa</span></p>
+</div>
+<p class="text-on-surface-variant">Nusantara, 12 Mei 2025</p>
+</div>
+<div class="space-y-2 pt-2">
+<div class="h-2.5 bg-surface-container-high rounded w-3/4"></div>
+<div class="h-2.5 bg-surface-container-high rounded w-full"></div>
+<div class="h-2.5 bg-surface-container-high rounded w-5/6"></div>
+</div>
+<!-- Signature & Sample QR Verification Badge -->
+<div class="pt-4 flex items-end justify-between gap-4">
+<!-- QR Verification Badge -->
+<div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-canvas border border-surface-border max-w-[210px]">
+<div class="w-11 h-11 rounded bg-surface-container-lowest border border-surface-border flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface" style="font-size: 32px;">qr_code_2</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-terbit-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 13px;">verified</span>
+<span>Terverifikasi QR</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate" id="preview-qr-url">https://surat.smpn1nusantara.sch.id/verifikasi</p>
+</div>
+</div>
+<!-- Principal Signature -->
+<div class="text-left text-body-sm font-body-sm">
+<p class="text-on-surface-variant">Kepala Sekolah,</p>
+<div class="h-10"></div>
+<p class="font-semibold text-on-surface underline" id="preview-kepsek">Drs. H. Ahmad Fauzi, M.Pd.</p>
+<p class="text-on-surface-variant" id="preview-nip">NIP. 19680512 199412 1 003</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Save Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-on-tertiary-fixed text-on-primary shadow-lg" id="save-toast">
+<span class="material-symbols-outlined text-terbit-success">check_circle</span>
+<span class="font-label-lg text-label-lg">Pengaturan sekolah berhasil disimpan!</span>
+</div>
+<script>
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('side-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function setPaperSize(size) {
+      const btnF4 = document.getElementById('btn-f4');
+      const btnA4 = document.getElementById('btn-a4');
+      const badge = document.getElementById('preview-paper-badge');
+
+      if (size.startsWith('F4')) {
+        btnF4.className = 'py-2 px-3 rounded-md font-label-md text-label-md bg-primary-container text-on-primary shadow-sm transition-all';
+        btnA4.className = 'py-2 px-3 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all';
+      } else {
+        btnA4.className = 'py-2 px-3 rounded-md font-label-md text-label-md bg-primary-container text-on-primary shadow-sm transition-all';
+        btnF4.className = 'py-2 px-3 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all';
+      }
+      badge.textContent = size;
+    }
+
+    function updatePreview() {
+      document.getElementById('preview-instansi').textContent = document.getElementById('kop_instansi').value || 'PEMERINTAH KOTA NUSANTARA';
+      document.getElementById('preview-dinas').textContent = document.getElementById('kop_dinas').value || 'DINAS PENDIDIKAN DAN KEBUDAYAAN';
+      document.getElementById('preview-sekolah').textContent = document.getElementById('nama_sekolah').value || 'SMP NEGERI 1 NUSANTARA';
+      document.getElementById('preview-alamat').textContent = document.getElementById('alamat').value || '';
+      document.getElementById('preview-kepsek').textContent = document.getElementById('nama_kepsek').value || '';
+      document.getElementById('preview-nip').textContent = 'NIP. ' + (document.getElementById('nip_kepsek').value || '');
+      document.getElementById('preview-qr-url').textContent = document.getElementById('url_qr').value || '';
+    }
+
+    function showSaveToast() {
+      const toast = document.getElementById('save-toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data Inventaris (Buku Induk) - SIBAS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#74777f",
+            "on-secondary-fixed": "#291800",
+            "tertiary": "#341f00",
+            "surface-dim": "#cbdbf5",
+            "status-rusak-ringan-bg": "#FEF9C3",
+            "tertiary-container": "#503300",
+            "surface-container-highest": "#d3e4fe",
+            "tertiary-fixed-dim": "#edbf7f",
+            "surface-variant": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "tertiary-fixed": "#ffddb2",
+            "surface-container-high": "#dce9ff",
+            "inverse-surface": "#213145",
+            "surface": "#f8f9ff",
+            "border-subtle": "#E2E8F0",
+            "on-surface": "#0b1c30",
+            "on-surface-variant": "#43474e",
+            "primary": "#022448",
+            "secondary-container": "#feae2c",
+            "primary-fixed": "#d5e3ff",
+            "secondary": "#835500",
+            "secondary-fixed-dim": "#ffb955",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#c69b5f",
+            "on-tertiary": "#ffffff",
+            "status-rusak-berat-text": "#991B1B",
+            "status-rusak-ringan-text": "#854D0E",
+            "primary-container": "#1e3a5f",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "status-baik-bg": "#DCFCE7",
+            "surface-tint": "#455f87",
+            "status-rusak-berat-bg": "#FEE2E2",
+            "primary-fixed-dim": "#adc8f5",
+            "background": "#f8f9ff",
+            "surface-card": "#FFFFFF",
+            "secondary-fixed": "#ffddb4",
+            "on-background": "#0b1c30",
+            "on-tertiary-fixed": "#291800",
+            "on-tertiary-fixed-variant": "#60410c",
+            "on-primary-container": "#8aa4cf",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#6b4500",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed-variant": "#2d486d",
+            "text-primary": "#1A1A2E",
+            "surface-canvas": "#F5F7FA",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c4c6cf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#633f00",
+            "status-baik-text": "#166534",
+            "inverse-primary": "#adc8f5",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#001c3b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .sticky-col-shadow {
+      box-shadow: 4px 0 8px -4px rgba(11, 28, 48, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-text-primary font-body-md text-body-md antialiased">
+<!-- Persistent SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-primary-container dark:bg-primary text-on-primary dark:text-on-primary border-r border-border-subtle dark:border-outline-variant shadow-sm dark:shadow-none z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div class="flex flex-col justify-between h-full py-6 px-3">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 pb-6 mb-4 border-b border-on-primary/15">
+<img alt="Logo Sekolah SIBAS" class="w-10 h-10 rounded-lg object-cover bg-surface-card p-0.5 shrink-0" data-alt="A clean, minimalist institutional school emblem logo for SIBAS featuring a stylized navy blue shield, an open book, and a subtle golden academic star on a crisp white circular badge. The lighting is bright and flat, matching a modern corporate light-mode administrative software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUwipnOiAc1wku0IglM_JuNRKMV2QPLX4Bngq1ibX3z2Pmp1KQk9G720bCFTJaboMcAmWIobuSzZ4iXdInVjYz3emOikQMV5WrXuW_6xCn2uUkFmMwrA8kpWmmgUWNwBjS3mAHcQXpAG2uJhHQ1GcYvoUV0gHwW7hfr-vDLLJCzQLxdNZlsU63IjZ5xvJAy44A8SyRm9IhblziCWGdyd6qAOrafJhfsxq-UvPxnZk"/>
+<div class="min-w-0">
+<div class="text-title-lg font-title-lg text-on-primary dark:text-on-primary tracking-tight">SIBAS</div>
+<p class="text-label-sm font-label-sm text-on-primary/75 truncate">Sistem Inventaris Barang Sekolah</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 rounded-r-lg bg-on-primary/10 text-on-primary dark:text-on-primary font-semibold border-l-4 border-secondary-container dark:border-secondary-fixed-dim pl-3 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-body-md font-body-md">Data Inventaris (Buku Induk)</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="text-body-md font-body-md">KIR per Ruangan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-body-md font-body-md">Rekap Kondisi</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">print</span>
+<span class="text-body-md font-body-md">Cetak KIR</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary/80 dark:text-on-primary/80 pl-4 hover:bg-on-primary/10 dark:hover:bg-on-primary/10 hover:text-on-primary dark:hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md font-body-md">Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Info -->
+<div class="px-3 pt-4 border-t border-on-primary/15">
+<div class="rounded-lg bg-on-primary/10 p-3">
+<p class="text-label-sm font-label-sm text-on-primary/90">Tahun Anggaran 2025/2026</p>
+<p class="text-body-sm font-body-sm text-on-primary/70 mt-0.5">Sinkronisasi BOS &amp; Dapodik Aktif</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- Main Wrapper -->
+<div class="lg:pl-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 bg-surface-card dark:bg-inverse-surface border-b border-border-subtle dark:border-outline-variant shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full h-16 px-4 lg:px-6">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-title-md font-title-md text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">SIBAS - Sistem Inventaris Barang Sekolah</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-primary-container hover:text-on-surface dark:hover:text-on-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<div class="h-6 w-px bg-border-subtle"></div>
+<div class="flex items-center gap-2.5">
+<img alt="Wakasek Sarpras" class="w-9 h-9 rounded-full object-cover border border-border-subtle" data-alt="A professional studio portrait of an Indonesian school vice principal for facilities and infrastructure in formal batik attire, smiling warmly with a confident, trustworthy expression. Soft, bright natural office lighting against a clean light gray background, matching a modern institutional light-mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8EYGImp3vt0jERKraaeLAvsSoN_3f0xoghmBjQXCdjVuMXVUG-f1uO-LHoB6hR3Wata9krV5C3cqCmuVArz1onipNtGAv1WUwsV0cIt784UWOsZglfOxVJ6OAQePoazvpw65IZ0qHee_yDbNCLI7irPGY3RJ0rEn1WT7SXaOSXu12sNursy5hf6HPNuPn9gu7Tsxuq_TARaG7P-EOm1CiEBwZ8sXCIb8P0gZh598"/>
+<div class="hidden sm:block text-left">
+<p class="text-body-sm font-body-sm font-semibold text-text-primary leading-tight">Wakasek Sarpras</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Admin Inventaris</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-4 lg:p-6 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-text-primary">Data Inventaris (Buku Induk)</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Pencatatan terpusat aset sekolah, sumber dana, nilai perolehan, dan pemantauan kondisi fisik barang.</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md font-medium hover:bg-surface-canvas transition-colors" onclick="exportToCSV()" type="button">
+<span class="material-symbols-outlined text-on-surface-variant">download</span>
+<span>Ekspor CSV</span>
+</button>
+</div>
+</div>
+<!-- Top Toolbar -->
+<section class="bg-surface-card rounded-xl border border-border-subtle p-4 shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+<div class="flex flex-col sm:flex-row flex-1 gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[220px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg border border-border-subtle bg-surface-card text-text-primary placeholder-on-surface-variant/70 font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="searchInput" placeholder="Cari kode atau nama barang..." type="text"/>
+</div>
+<!-- Kategori Ruangan Filter -->
+<div class="sm:w-56">
+<select aria-label="Filter Kategori Ruangan" class="w-full h-10 px-3 rounded-lg border border-border-subtle bg-surface-card text-text-primary font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="roomFilter">
+<option value="Semua">Semua Ruangan</option>
+<option value="Ruang Kelas">Ruang Kelas</option>
+<option value="Ruang Guru &amp; TU">Ruang Guru &amp; TU</option>
+<option value="Perpustakaan">Perpustakaan</option>
+<option value="Laboratorium">Laboratorium</option>
+<option value="UKS &amp; Umum">UKS &amp; Umum</option>
+</select>
+</div>
+<!-- Kondisi Filter -->
+<div class="sm:w-44">
+<select aria-label="Filter Kondisi Barang" class="w-full h-10 px-3 rounded-lg border border-border-subtle bg-surface-card text-text-primary font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="conditionFilter">
+<option value="Semua">Semua Kondisi</option>
+<option value="B">B (Baik)</option>
+<option value="RR">RR (Rusak Ringan)</option>
+<option value="RB">RB (Rusak Berat)</option>
+</select>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-md text-body-md font-semibold hover:bg-primary transition-colors shrink-0" onclick="openAddModal()" type="button">
+<span>+ Tambah Barang</span>
+</button>
+</div>
+</section>
+<!-- Main White Card Data Table -->
+<section class="bg-surface-card rounded-xl border border-border-subtle shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1160px]">
+<thead>
+<tr class="bg-surface-canvas border-b border-border-subtle">
+<th class="sticky left-0 z-10 bg-surface-canvas px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider w-14 sticky-col-shadow">No</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Kode Barang</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Nama Barang</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Kategori Ruangan</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Tahun</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Sumber Dana</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Jumlah</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Harga Satuan (Rp)</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Total Nilai (Rp)</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Kondisi</th>
+<th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status Kelayakan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle" id="inventoryTableBody">
+<!-- Rows populated by JavaScript -->
+</tbody>
+</table>
+</div>
+<!-- Table Footer -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 bg-surface-canvas border-t border-border-subtle">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="tableSummary">Menampilkan 10 dari 10 barang inventaris</p>
+<p class="font-body-sm text-body-sm font-semibold text-text-primary" id="totalAssetSummary">Total Nilai Aset: Rp 0</p>
+</div>
+</section>
+</main>
+</div>
+<!-- Add Item Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/50 p-4" id="addModal">
+<div class="bg-surface-card rounded-xl border border-border-subtle shadow-lg w-full max-w-lg overflow-hidden">
+<div class="flex items-center justify-between px-6 py-4 border-b border-border-subtle">
+<h2 class="font-title-lg text-title-lg text-text-primary">Tambah Barang Inventaris</h2>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-canvas" onclick="closeAddModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="p-6 space-y-4" id="addItemForm">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Kode Barang</label>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newKode" placeholder="Contoh: KLS-02" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Tahun Perolehan</label>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newTahun" max="2030" min="2000" required="" type="number" value="2025"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Nama Barang</label>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newNama" placeholder="Contoh: Kursi Siswa" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Kategori Ruangan</label>
+<select class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newRuangan">
+<option value="Ruang Kelas">Ruang Kelas</option>
+<option value="Ruang Guru &amp; TU">Ruang Guru &amp; TU</option>
+<option value="Perpustakaan">Perpustakaan</option>
+<option value="Laboratorium">Laboratorium</option>
+<option value="UKS &amp; Umum">UKS &amp; Umum</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Sumber Dana</label>
+<select class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newSumber">
+<option value="Dana BOS">Dana BOS</option>
+<option value="APBD">APBD</option>
+<option value="Hibah">Hibah</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Jumlah</label>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newJumlah" min="1" required="" type="number" value="1"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Harga Satuan (Rp)</label>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newHarga" min="0" required="" type="number" value="500000"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Kondisi</label>
+<select class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newKondisi">
+<option value="B">B (Baik)</option>
+<option value="RR">RR (Rusak Ringan)</option>
+<option value="RB">RB (Rusak Berat)</option>
+</select>
+</div>
+</div>
+<div class="flex justify-end gap-3 pt-4 border-t border-border-subtle">
+<button class="px-4 py-2 rounded-lg border border-border-subtle bg-surface-card text-text-primary font-body-md text-body-md hover:bg-surface-canvas" onclick="closeAddModal()" type="button">Batal</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-body-md text-body-md font-semibold hover:bg-primary" type="submit">Simpan Barang</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const inventoryData = [
+      { id: 1, kode: "KLS-01", nama: "Meja Siswa (Tunggal / Ganda)", ruangan: "Ruang Kelas", tahun: 2023, sumber: "Dana BOS", jumlah: 180, harga: 450000, kondisi: "B" },
+      { id: 2, kode: "KLS-05", nama: "Papan Tulis (Whiteboard 120x240 cm)", ruangan: "Ruang Kelas", tahun: 2022, sumber: "Dana BOS", jumlah: 12, harga: 850000, kondisi: "B" },
+      { id: 3, kode: "KTR-03", nama: "Komputer Desktop (PC) / Laptop Operasional", ruangan: "Ruang Guru & TU", tahun: 2024, sumber: "Dana BOS", jumlah: 8, harga: 7500000, kondisi: "B" },
+      { id: 4, kode: "KTR-06", nama: "Lemari Arsip Besi (Filling Cabinet)", ruangan: "Ruang Guru & TU", tahun: 2020, sumber: "APBD", jumlah: 4, harga: 2200000, kondisi: "RR" },
+      { id: 5, kode: "PRP-01", nama: "Rak Buku Dua Muka (Double Face)", ruangan: "Perpustakaan", tahun: 2021, sumber: "APBD", jumlah: 10, harga: 3100000, kondisi: "B" },
+      { id: 6, kode: "PRP-06", nama: "Buku Teks Pelajaran (Kurikulum)", ruangan: "Perpustakaan", tahun: 2024, sumber: "Dana BOS", jumlah: 450, harga: 65000, kondisi: "B" },
+      { id: 7, kode: "LAB-03", nama: "Mikroskop Binokuler / Monokuler", ruangan: "Laboratorium", tahun: 2019, sumber: "Hibah", jumlah: 15, harga: 2800000, kondisi: "RR" },
+      { id: 8, kode: "LAB-06", nama: "Komputer Klien Siswa & Server Utama", ruangan: "Laboratorium", tahun: 2023, sumber: "APBD", jumlah: 32, harga: 6800000, kondisi: "B" },
+      { id: 9, kode: "UKS-01", nama: "Tempat Tidur Pasien (Examination Bed)", ruangan: "UKS & Umum", tahun: 2018, sumber: "Dana BOS", jumlah: 2, harga: 2400000, kondisi: "RB" },
+      { id: 10, kode: "UMM-02", nama: "APAR (Alat Pemadam Api Ringan)", ruangan: "UKS & Umum", tahun: 2024, sumber: "Dana BOS", jumlah: 6, harga: 750000, kondisi: "B" }
+    ];
+
+    function formatRupiah(num) {
+      return new Intl.NumberFormat('id-ID').format(num);
+    }
+
+    function getStatusKelayakan(kondisi) {
+      if (kondisi === "B") return "Layak Pakai";
+      if (kondisi === "RR") return "Perlu Perbaikan";
+      if (kondisi === "RB") return "Usul Penghapusan";
+      return "Kode Salah";
+    }
+
+    function getConditionClasses(kondisi) {
+      if (kondisi === "B") return "bg-status-baik-bg text-status-baik-text border-status-baik-text/20";
+      if (kondisi === "RR") return "bg-status-rusak-ringan-bg text-status-rusak-ringan-text border-status-rusak-ringan-text/20";
+      return "bg-status-rusak-berat-bg text-status-rusak-berat-text border-status-rusak-berat-text/20";
+    }
+
+    function renderTable() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const room = document.getElementById("roomFilter").value;
+      const cond = document.getElementById("conditionFilter").value;
+
+      const filtered = inventoryData.filter(item => {
+        const matchSearch = item.kode.toLowerCase().includes(search) || item.nama.toLowerCase().includes(search);
+        const matchRoom = room === "Semua" || item.ruangan === room;
+        const matchCond = cond === "Semua" || item.kondisi === cond;
+        return matchSearch && matchRoom && matchCond;
+      });
+
+      const tbody = document.getElementById("inventoryTableBody");
+      tbody.innerHTML = "";
+
+      let totalAsset = 0;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11" class="px-4 py-10 text-center text-on-surface-variant font-body-md text-body-md">
+              Tidak ada data barang inventaris yang sesuai dengan filter.
+            </td>
+          </tr>
+        `;
+      } else {
+        filtered.forEach((item, index) => {
+          const totalNilai = item.jumlah * item.harga;
+          totalAsset += totalNilai;
+          const status = getStatusKelayakan(item.kondisi);
+          const condClass = getConditionClasses(item.kondisi);
+
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-surface-canvas/70 transition-colors group";
+          tr.innerHTML = `
+            <td class="sticky left-0 z-10 bg-surface-card group-hover:bg-surface-canvas/70 px-4 py-3 font-body-md text-body-md text-on-surface-variant font-medium sticky-col-shadow">${index + 1}</td>
+            <td class="px-4 py-3 font-label-md text-label-md text-primary-container whitespace-nowrap">${item.kode}</td>
+            <td class="px-4 py-3 font-body-md text-body-md text-text-primary font-medium">${item.nama}</td>
+            <td class="px-4 py-3 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">${item.ruangan}</td>
+            <td class="px-4 py-3 font-body-md text-body-md text-on-surface-variant">${item.tahun}</td>
+            <td class="px-4 py-3 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">${item.sumber}</td>
+            <td class="px-4 py-3 font-body-md text-body-md text-text-primary text-right font-medium">${item.jumlah}</td>
+            <td class="px-4 py-3 font-body-md text-body-md text-on-surface-variant text-right whitespace-nowrap">${formatRupiah(item.harga)}</td>
+            <td class="px-4 py-3 font-body-md text-body-md text-text-primary text-right font-semibold whitespace-nowrap">${formatRupiah(totalNilai)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <select onchange="updateCondition(${item.id}, this.value)" aria-label="Kondisi ${item.nama}" class="px-2.5 py-1 rounded-full border font-label-sm text-label-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container/20 ${condClass}">
+                <option value="B" ${item.kondisi === "B" ? "selected" : ""}>B</option>
+                <option value="RR" ${item.kondisi === "RR" ? "selected" : ""}>RR</option>
+                <option value="RB" ${item.kondisi === "RB" ? "selected" : ""}>RB</option>
+              </select>
+            </td>
+            <td class="px-4 py-3 font-body-md text-body-md text-text-primary whitespace-nowrap">${status}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("tableSummary").textContent = `Menampilkan ${filtered.length} dari ${inventoryData.length} barang inventaris`;
+      document.getElementById("totalAssetSummary").textContent = `Total Nilai Aset: Rp ${formatRupiah(totalAsset)}`;
+    }
+
+    function updateCondition(id, newCondition) {
+      const item = inventoryData.find(i => i.id === id);
+      if (item) {
+        item.kondisi = newCondition;
+        renderTable();
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      sidebar.classList.toggle("-translate-x-full");
+      backdrop.classList.toggle("hidden");
+    }
+
+    function openAddModal() {
+      const modal = document.getElementById("addModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAddModal() {
+      const modal = document.getElementById("addModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("addItemForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const newItem = {
+        id: Date.now(),
+        kode: document.getElementById("newKode").value.trim(),
+        nama: document.getElementById("newNama").value.trim(),
+        ruangan: document.getElementById("newRuangan").value,
+        tahun: parseInt(document.getElementById("newTahun").value, 10),
+        sumber: document.getElementById("newSumber").value,
+        jumlah: parseInt(document.getElementById("newJumlah").value, 10),
+        harga: parseInt(document.getElementById("newHarga").value, 10),
+        kondisi: document.getElementById("newKondisi").value
+      };
+      inventoryData.unshift(newItem);
+      this.reset();
+      closeAddModal();
+      renderTable();
+    });
+
+    function exportToCSV() {
+      const headers = ["No", "Kode Barang", "Nama Barang", "Kategori Ruangan", "Tahun", "Sumber Dana", "Jumlah", "Harga Satuan (Rp)", "Total Nilai (Rp)", "Kondisi", "Status Kelayakan"];
+      const rows = inventoryData.map((item, idx) => [
+        idx + 1,
+        item.kode,
+        `"${item.nama}"`,
+        `"${item.ruangan}"`,
+        item.tahun,
+        item.sumber,
+        item.jumlah,
+        item.harga,
+        item.jumlah * item.harga,
+        item.kondisi,
+        getStatusKelayakan(item.kondisi)
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "SIBAS_Data_Inventaris_Buku_Induk.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("roomFilter").addEventListener("change", renderTable);
+    document.getElementById("conditionFilter").addEventListener("change", renderTable);
+
+    renderTable();
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

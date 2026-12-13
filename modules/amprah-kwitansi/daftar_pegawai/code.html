@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daftar Pegawai — Aplikasi Amprah &amp; Kwitansi SDN 039 Tambusai Utara</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#87bbce",
+            "tertiary-container": "#5e4000",
+            "surface-bright": "#f1fbff",
+            "inverse-surface": "#263236",
+            "on-background": "#111d21",
+            "secondary-container": "#97efe8",
+            "primary-fixed": "#b6ebfe",
+            "tertiary-fixed-dim": "#f3be65",
+            "on-tertiary-fixed-variant": "#604100",
+            "on-surface-variant": "#40484b",
+            "error-container": "#ffdad6",
+            "status-purple": "#7A5C8A",
+            "primary-fixed-dim": "#9acee1",
+            "on-secondary-container": "#006f6a",
+            "on-secondary": "#ffffff",
+            "tertiary": "#412b00",
+            "surface-container-low": "#e9f6fb",
+            "surface-tint": "#306576",
+            "outline-variant": "#c0c8cb",
+            "surface-container-highest": "#d8e5ea",
+            "primary-container": "#0f4c5c",
+            "surface-container-high": "#ddeaf0",
+            "inverse-primary": "#9acee1",
+            "tertiary-fixed": "#ffdeac",
+            "on-secondary-fixed-variant": "#00504c",
+            "canvas-cream": "#F5F1E8",
+            "on-primary": "#ffffff",
+            "background": "#f1fbff",
+            "on-primary-fixed-variant": "#114d5d",
+            "on-secondary-fixed": "#00201e",
+            "on-tertiary-container": "#deab54",
+            "surface-dim": "#cfdce1",
+            "on-tertiary-fixed": "#281900",
+            "surface-container": "#e3f0f5",
+            "secondary": "#006a66",
+            "surface": "#f1fbff",
+            "on-primary-fixed": "#001f28",
+            "secondary-fixed": "#9af2eb",
+            "on-tertiary": "#ffffff",
+            "status-draft": "#6B7280",
+            "outline": "#70787c",
+            "on-error": "#ffffff",
+            "surface-variant": "#d8e5ea",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#7dd5cf",
+            "primary": "#003441",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#e6f3f8",
+            "surface-container-lowest": "#ffffff",
+            "surface-warm": "#FFFDF8",
+            "on-surface": "#111d21"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Playfair Display"]
+          },
+          "fontSize": {
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-shadow {
+      box-shadow: 0 2px 12px rgba(30, 42, 46, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-canvas-cream text-on-surface font-body-md antialiased min-h-screen flex flex-col lg:flex-row">
+<!-- SideNavBar (Desktop) -->
+<aside class="docked full-height left-0 w-64 hidden lg:flex flex-col fixed inset-y-0 z-40 justify-between px-4 py-6 bg-primary-container dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img class="w-10 h-10 rounded-lg object-cover bg-surface-warm/10 shrink-0" data-alt="Official school emblem logo for SDN 039 Tambusai Utara featuring a warm burnished gold book and torch crest set against a deep teal background, clean minimalist vector style, high-key editorial aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhqhHpP9xwPva4wtX9V3w_Lq44JYniPg7Fh9nJPUgDY_5ehNAm_ETXpgkYYBE_LU5C3Pl15Or8fE8LIJIgYWikhiepJmYN4LfWv1BR3yADi81OlRi7cX82-L1aO09KIWoQdrQOQkeTlsPqd1ZpxzziUQPLpAHMXkh7LnYk_dlsOyLZpDTveHSeEcdDbknArMPnAFQhRXe7zFonGBws1whszZBoQxtC4iYXHAR3rcI"/>
+<div class="min-w-0">
+<p class="text-title-md font-title-md font-bold text-on-primary dark:text-inverse-on-surface truncate leading-tight">SDN 039 Tambusai Utara</p>
+<p class="text-label-sm font-label-sm text-on-primary-container truncate">Amprah &amp; Kwitansi</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">receipt_long</span>
+<span>Amprah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">payments</span>
+<span>Kwitansi</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-secondary/40 text-on-primary dark:text-inverse-on-surface font-semibold active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Daftar Pegawai</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim text-[22px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Sidebar Info -->
+<div class="px-3 py-3 rounded-xl bg-primary/30 text-on-primary-container">
+<p class="text-label-sm font-label-sm uppercase tracking-wider text-on-tertiary-container">Tahun Anggaran</p>
+<p class="text-label-lg font-label-lg text-on-primary mt-0.5">2025 / 2026</p>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex items-center justify-between w-full px-4 sm:px-6 py-3 bg-surface-warm dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary tracking-tight">Amprah &amp; Kwitansi</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-full text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/20 hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-1">
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-primary-container/20" data-alt="Warm editorial portrait of an Indonesian female school treasurer wearing a neat teal hijab and cream blazer in a softly lit modern school office, calm and trustworthy expression, warm cream and deep teal color palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPCAXocTNxuoJT_f3CNmQJjOiQqVBzwCP6Yrgpg9kRmOD4DwY0NaNdevAtVl-0gDn8uz7GGbGzflg0L5B-LZr19ZBCWG8O1OdH-dfa4fcMrVyn8N29gh0uXhs3yHCW-Au6HAx-v9B7fvlvbFtPNv3sJvAoQoBgk1D_Ij8MPuTtLbT9-68KHHnrQP8ywO3bODREozfrLSt7wLntA23nakwPq51SSkxqVMujwPJMOZE"/>
+<div class="hidden sm:block text-left">
+<p class="text-label-md font-label-md text-on-surface leading-tight">Siti Aminah, S.Pd</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Bendahara BOS</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile sm:font-headline-lg sm:text-headline-lg text-primary">Daftar Pegawai</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Kelola data guru dan tenaga kependidikan SDN 039 Tambusai Utara.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-[0.98] transition-all duration-200 shadow-sm shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>+ Tambah Pegawai</span>
+</button>
+</div>
+<!-- Warm White Card Container -->
+<section class="bg-surface-warm rounded-xl ambient-shadow overflow-hidden">
+<!-- Search & Filter Bar -->
+<div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-outline-variant/40">
+<div class="relative w-full sm:max-w-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="searchInput" placeholder="Cari nama atau NIP pegawai..." type="text"/>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant">
+<span>Total Pegawai:</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/50 text-on-secondary-container font-semibold" id="employeeCount">6 Pegawai</span>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50 bg-canvas-cream/50 text-label-md font-label-md text-on-surface-variant">
+<th class="py-3.5 px-4 sm:px-6 w-14">No</th>
+<th class="py-3.5 px-4">Nama Lengkap</th>
+<th class="py-3.5 px-4">NIP</th>
+<th class="py-3.5 px-4">Pangkat/Golongan</th>
+<th class="py-3.5 px-4">Status Aktif</th>
+<th class="py-3.5 px-4 sm:px-6 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-body-md font-body-md text-on-surface" id="employeeTableBody">
+<!-- Row 1 -->
+<tr class="hover:bg-canvas-cream/40 transition-colors">
+<td class="py-4 px-4 sm:px-6 tabular-nums text-on-surface-variant">1</td>
+<td class="py-4 px-4 font-semibold text-primary">Drs. H. Ahmad Fauzi, M.Pd</td>
+<td class="py-4 px-4 tabular-nums text-on-surface-variant">19680512 199403 1 004</td>
+<td class="py-4 px-4">Pembina Tk. I / IV/b</td>
+<td class="py-4 px-4">
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-secondary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2" onclick="toggleStatus(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right">
+<button aria-label="Edit pegawai" class="p-2 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-canvas-cream/40 transition-colors">
+<td class="py-4 px-4 sm:px-6 tabular-nums text-on-surface-variant">2</td>
+<td class="py-4 px-4 font-semibold text-primary">Siti Aminah, S.Pd</td>
+<td class="py-4 px-4 tabular-nums text-on-surface-variant">19790817 200501 2 012</td>
+<td class="py-4 px-4">Penata Tk. I / III/d</td>
+<td class="py-4 px-4">
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-secondary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2" onclick="toggleStatus(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right">
+<button aria-label="Edit pegawai" class="p-2 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-canvas-cream/40 transition-colors">
+<td class="py-4 px-4 sm:px-6 tabular-nums text-on-surface-variant">3</td>
+<td class="py-4 px-4 font-semibold text-primary">Budi Santoso, S.Pd.SD</td>
+<td class="py-4 px-4 tabular-nums text-on-surface-variant">19830421 200902 1 003</td>
+<td class="py-4 px-4">Penata / III/c</td>
+<td class="py-4 px-4">
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-secondary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2" onclick="toggleStatus(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right">
+<button aria-label="Edit pegawai" class="p-2 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-canvas-cream/40 transition-colors">
+<td class="py-4 px-4 sm:px-6 tabular-nums text-on-surface-variant">4</td>
+<td class="py-4 px-4 font-semibold text-primary">Nurhayati, S.Pd.I</td>
+<td class="py-4 px-4 tabular-nums text-on-surface-variant">19861105 201101 2 009</td>
+<td class="py-4 px-4">Penata Muda Tk. I / III/b</td>
+<td class="py-4 px-4">
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-secondary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2" onclick="toggleStatus(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right">
+<button aria-label="Edit pegawai" class="p-2 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-canvas-cream/40 transition-colors">
+<td class="py-4 px-4 sm:px-6 tabular-nums text-on-surface-variant">5</td>
+<td class="py-4 px-4 font-semibold text-primary">Rudi Hartono, S.Pd</td>
+<td class="py-4 px-4 tabular-nums text-on-surface-variant">19910214 201903 1 006</td>
+<td class="py-4 px-4">Penata Muda / III/a</td>
+<td class="py-4 px-4">
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-secondary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2" onclick="toggleStatus(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right">
+<button aria-label="Edit pegawai" class="p-2 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-canvas-cream/40 transition-colors">
+<td class="py-4 px-4 sm:px-6 tabular-nums text-on-surface-variant">6</td>
+<td class="py-4 px-4 font-semibold text-primary">Dewi Sartika, A.Ma.Pd</td>
+<td class="py-4 px-4 tabular-nums text-on-surface-variant">19940729 202221 2 011</td>
+<td class="py-4 px-4">PPPK / Ahli Pertama</td>
+<td class="py-4 px-4">
+<button aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-outline-variant transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2" onclick="toggleStatus(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-0 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right">
+<button aria-label="Edit pegawai" class="p-2 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav aria-label="Navigasi Mobile" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-primary-container text-on-primary-container shadow-sm flex items-center justify-around py-2 px-1">
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-primary-container" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[22px]">home</span>
+<span class="text-label-sm font-label-sm">Beranda</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-primary-container" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[22px]">receipt_long</span>
+<span class="text-label-sm font-label-sm">Amprah</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-primary-container" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[22px]">payments</span>
+<span class="text-label-sm font-label-sm">Kwitansi</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-primary font-semibold" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[22px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-label-sm font-label-sm">Pegawai</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-primary-container" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container text-[22px]">bar_chart</span>
+<span class="text-label-sm font-label-sm">Laporan</span>
+</a>
+</nav>
+<script>
+    function toggleStatus(button) {
+      const isChecked = button.getAttribute('aria-checked') === 'true';
+      const knob = button.querySelector('span');
+      if (isChecked) {
+        button.setAttribute('aria-checked', 'false');
+        button.classList.remove('bg-secondary');
+        button.classList.add('bg-outline-variant');
+        knob.classList.remove('translate-x-5');
+        knob.classList.add('translate-x-0');
+      } else {
+        button.setAttribute('aria-checked', 'true');
+        button.classList.remove('bg-outline-variant');
+        button.classList.add('bg-secondary');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+      }
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const tableBody = document.getElementById('employeeTableBody');
+    const employeeCount = document.getElementById('employeeCount');
+
+    searchInput.addEventListener('input', function () {
+      const query = this.value.toLowerCase().trim();
+      const rows = tableBody.querySelectorAll('tr');
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const name = row.children[1].textContent.toLowerCase();
+        const nip = row.children[2].textContent.toLowerCase();
+        if (name.includes(query) || nip.includes(query)) {
+          row.style.display = '';
+          visibleCount++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      employeeCount.textContent = `${visibleCount} Pegawai`;
+    });
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Generator PBD Sekolah - 3. Matriks RKJM (4 Tahun)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c4c5d7",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#b7c4ff",
+            "outline": "#747686",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#832700",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#cad3ff",
+            "on-primary-fixed": "#001551",
+            "secondary-fixed": "#dbe1ff",
+            "secondary": "#0051d5",
+            "surface-container": "#e5eeff",
+            "surface-tint": "#2151da",
+            "background": "#f8f9ff",
+            "tertiary": "#7f2500",
+            "on-background": "#0b1c30",
+            "on-primary-fixed-variant": "#0039b5",
+            "surface-container-highest": "#d3e4fe",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "on-secondary-fixed": "#00174b",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-secondary-container": "#fefcff",
+            "tertiary-container": "#a73400",
+            "on-tertiary-fixed": "#390c00",
+            "inverse-surface": "#213145",
+            "on-surface-variant": "#434655",
+            "primary-fixed": "#dce1ff",
+            "surface-variant": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#316bf3",
+            "tertiary-fixed": "#ffdbcf",
+            "primary": "#0037b0",
+            "on-tertiary-container": "#ffc9b7",
+            "primary-container": "#1d4ed8",
+            "inverse-primary": "#b7c4ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#b4c5ff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-30 border-b border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="max-w-7xl mx-auto px-6 w-full flex flex-col gap-4 pt-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface">Generator PBD Sekolah</span>
+</div>
+</div>
+<nav aria-label="Wizard Navigation" class="flex items-center gap-6 overflow-x-auto">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">check_circle</span>
+          1. Upload
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">check_circle</span>
+          2. Identitas Sekolah
+        </a>
+<a aria-current="page" class="border-b-2 border-primary-container text-primary-container dark:border-inverse-primary dark:text-inverse-primary font-label-lg text-label-lg pb-3 transition-colors duration-200 whitespace-nowrap" href="#">
+          3. Matriks RKJM (4 Tahun)
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap" href="#">
+          4. RKT
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap" href="#">
+          5. Kertas Kerja Pra-ARKAS
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-3 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 whitespace-nowrap" href="#">
+          6. Unduh Dokumen
+        </a>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8">
+<!-- Header Bar Above Card -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+<h1 class="font-headline-md text-headline-md text-on-surface">
+        Matriks Rencana Kerja Jangka Menengah (RKJM 4 Tahun)
+      </h1>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-primary transition-colors duration-200 shadow-sm" id="add-program-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+<span>+ Tambah Program RKJM</span>
+</button>
+</div>
+<!-- White Card with Interactive Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-10">
+<tr>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant w-60" scope="col">Standar / Indikator</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant min-w-[320px]" scope="col">Program Strategis</th>
+<th class="py-3.5 px-3 font-label-md text-label-md text-on-surface-variant text-center w-20" scope="col">Th 1</th>
+<th class="py-3.5 px-3 font-label-md text-label-md text-on-surface-variant text-center w-20" scope="col">Th 2</th>
+<th class="py-3.5 px-3 font-label-md text-label-md text-on-surface-variant text-center w-20" scope="col">Th 3</th>
+<th class="py-3.5 px-3 font-label-md text-label-md text-on-surface-variant text-center w-20" scope="col">Th 4</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant text-right w-28" scope="col">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60" id="rkjm-table-body">
+<!-- Row 1 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">A.1 Kemampuan Literasi</td>
+<td class="py-3.5 px-4">
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" type="text" value="Penguatan Pojok Baca &amp; Pelatihan Literasi Guru"/>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 1" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 2" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 3" aria-pressed="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" data-checked="false" type="button">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 4" aria-pressed="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" data-checked="false" type="button">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</button>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="delete-row-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-error hover:bg-error-container/50 font-label-md text-label-md transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">delete</span>
+<span>Hapus</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">A.2 Kemampuan Numerasi</td>
+<td class="py-3.5 px-4">
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" type="text" value="Workshop Pembelajaran Numerasi Kontekstual"/>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 1" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 2" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 3" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 4" aria-pressed="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" data-checked="false" type="button">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</button>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="delete-row-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-error hover:bg-error-container/50 font-label-md text-label-md transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">delete</span>
+<span>Hapus</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">D.1 Kualitas Pembelajaran</td>
+<td class="py-3.5 px-4">
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" type="text" value="Supervisi Akademik &amp; Komunitas Belajar Guru"/>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 1" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 2" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 3" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 4" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="delete-row-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-error hover:bg-error-container/50 font-label-md text-label-md transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">delete</span>
+<span>Hapus</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">D.4 Iklim Keamanan Sekolah</td>
+<td class="py-3.5 px-4">
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" type="text" value="Program Sekolah Ramah Anak &amp; Anti Perundungan"/>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 1" aria-pressed="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" data-checked="false" type="button">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 2" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 3" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 4" aria-pressed="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" data-checked="false" type="button">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</button>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="delete-row-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-error hover:bg-error-container/50 font-label-md text-label-md transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">delete</span>
+<span>Hapus</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">E.1 Partisipasi Warga Sekolah</td>
+<td class="py-3.5 px-4">
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" type="text" value="Digitalisasi Komunikasi Komite &amp; Orang Tua"/>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 1" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 2" aria-pressed="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" data-checked="false" type="button">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 3" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-3 text-center">
+<button aria-label="Tahun 4" aria-pressed="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" data-checked="true" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</button>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="delete-row-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-error hover:bg-error-container/50 font-label-md text-label-md transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">delete</span>
+<span>Hapus</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Bottom-right subtle green success toast notification -->
+<div aria-live="polite" class="fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 shadow-sm transition-all duration-300" id="save-toast" role="status">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Perubahan matriks RKJM tersimpan otomatis</span>
+</div>
+<script>
+    const tableBody = document.getElementById('rkjm-table-body');
+    const addBtn = document.getElementById('add-program-btn');
+    const toast = document.getElementById('save-toast');
+    let toastTimeout;
+
+    function showToast() {
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        // Keep visible as subtle persistent indicator, or briefly pulse
+      }, 2500);
+    }
+
+    function bindToggle(btn) {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('data-checked') === 'true';
+        const nextState = !isChecked;
+        btn.setAttribute('data-checked', String(nextState));
+        btn.setAttribute('aria-pressed', String(nextState));
+
+        if (nextState) {
+          btn.className = 'toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200';
+          btn.innerHTML = '<span class="material-symbols-outlined" style="font-size: 16px;">check</span>';
+        } else {
+          btn.className = 'toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200';
+          btn.innerHTML = '<span class="w-2 h-2 rounded-full bg-outline-variant"></span>';
+        }
+        showToast();
+      });
+    }
+
+    function bindDelete(btn) {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        if (row) {
+          row.remove();
+          showToast();
+        }
+      });
+    }
+
+    document.querySelectorAll('.toggle-pill').forEach(bindToggle);
+    document.querySelectorAll('.delete-row-btn').forEach(bindDelete);
+    document.querySelectorAll('#rkjm-table-body input').forEach(input => {
+      input.addEventListener('change', showToast);
+    });
+
+    addBtn.addEventListener('click', () => {
+      const rowCount = tableBody.querySelectorAll('tr').length;
+      const bgClass = rowCount % 2 === 0 ? 'bg-surface-container-lowest' : 'bg-surface';
+      const newRow = document.createElement('tr');
+      newRow.className = `${bgClass} hover:bg-surface-container-low transition-colors duration-150`;
+      newRow.innerHTML = `
+        <td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium">A.3 Karakter</td>
+        <td class="py-3.5 px-4">
+          <input type="text" placeholder="Masukkan nama program strategis..." class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" />
+        </td>
+        <td class="py-3.5 px-3 text-center">
+          <button type="button" data-checked="true" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-primary-container text-on-primary transition-colors duration-200" aria-pressed="true" aria-label="Tahun 1">
+            <span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+          </button>
+        </td>
+        <td class="py-3.5 px-3 text-center">
+          <button type="button" data-checked="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" aria-pressed="false" aria-label="Tahun 2">
+            <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+          </button>
+        </td>
+        <td class="py-3.5 px-3 text-center">
+          <button type="button" data-checked="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" aria-pressed="false" aria-label="Tahun 3">
+            <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+          </button>
+        </td>
+        <td class="py-3.5 px-3 text-center">
+          <button type="button" data-checked="false" class="toggle-pill inline-flex items-center justify-center w-11 h-6 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant transition-colors duration-200" aria-pressed="false" aria-label="Tahun 4">
+            <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+          </button>
+        </td>
+        <td class="py-3.5 px-4 text-right">
+          <button type="button" class="delete-row-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-error hover:bg-error-container/50 font-label-md text-label-md transition-colors duration-150">
+            <span class="material-symbols-outlined" style="font-size: 16px;">delete</span>
+            <span>Hapus</span>
+          </button>
+        </td>
+      `;
+      tableBody.appendChild(newRow);
+      newRow.querySelectorAll('.toggle-pill').forEach(bindToggle);
+      bindDelete(newRow.querySelector('.delete-row-btn'));
+      newRow.querySelector('input').addEventListener('change', showToast);
+      newRow.querySelector('input').focus();
+      showToast();
+    });
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

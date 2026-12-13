@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review &amp; Grafik Proporsi Kertas Kerja - e-RKAS Sekolah</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "highlight": "#FEF9C3",
+            "surface-variant": "#dce2f3",
+            "on-tertiary-fixed-variant": "#0040a0",
+            "inverse-primary": "#b4c5ff",
+            "danger-bg": "#FEE2E2",
+            "on-surface": "#151c27",
+            "text-realized": "#9CA3AF",
+            "primary": "#004ac6",
+            "surface-container-low": "#f0f3ff",
+            "background": "#f9f9ff",
+            "secondary": "#4e5c91",
+            "highlight-border": "#FACC15",
+            "secondary-container": "#b6c4ff",
+            "surface-container": "#e7eefe",
+            "bg": "#F5F7FB",
+            "warning-bg": "#FEF3C7",
+            "info-bg": "#DBEAFE",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#dce1ff",
+            "primary-dark": "#111827",
+            "tertiary-container": "#2166e4",
+            "inverse-on-surface": "#ebf1ff",
+            "on-tertiary-fixed": "#001847",
+            "danger": "#DC2626",
+            "on-tertiary-container": "#eef0ff",
+            "success": "#16A34A",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f9f9ff",
+            "surface-dim": "#d3daea",
+            "inverse-surface": "#2a313d",
+            "neutral-bg": "#F3F4F6",
+            "accent-banner": "#F5A623",
+            "cash-row": "#EFF6FF",
+            "on-secondary-container": "#425084",
+            "surface": "#FFFFFF",
+            "on-primary-fixed": "#00174b",
+            "success-bg": "#DCFCE7",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-tint": "#0053db",
+            "warning": "#D97706",
+            "surface-container-lowest": "#ffffff",
+            "border": "#E5E7EB",
+            "tertiary": "#004ebe",
+            "on-secondary-fixed": "#051749",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e2e8f8",
+            "text": "#111827",
+            "tertiary-fixed-dim": "#b1c5ff",
+            "secondary-fixed-dim": "#b6c4ff",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c3c6d7",
+            "on-background": "#151c27",
+            "on-surface-variant": "#434655",
+            "tertiary-fixed": "#dae2ff",
+            "on-primary-container": "#eeefff",
+            "surface-container-highest": "#dce2f3",
+            "primary-container": "#2563eb",
+            "outline": "#737686",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "info": "#2563EB",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-secondary-fixed-variant": "#364477"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "badge": ["Inter"],
+            "label-md": ["Inter"],
+            "summary-nominal": ["Inter"],
+            "body-semibold": ["Inter"],
+            "card-title": ["Inter"],
+            "table-header": ["Inter"],
+            "caption": ["Inter"],
+            "summary-nominal-sm": ["Inter"],
+            "table-cell": ["Inter"],
+            "page-title": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "badge": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "summary-nominal": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+            "body-semibold": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "card-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "table-header": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "summary-nominal-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "table-cell": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-bg text-text antialiased">
+<div class="min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-primary-dark dark:bg-inverse-surface border-r border-border dark:border-outline-variant fixed top-0 left-0 h-screen w-64 flex flex-col justify-between py-space-md px-space-sm z-40">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-space-sm py-space-sm mb-space-lg">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="min-w-0">
+<div class="font-page-title text-page-title text-on-primary dark:text-inverse-on-surface truncate">e-RKAS Sekolah</div>
+<div class="font-caption text-caption text-text-realized">v4.0</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Menu Utama" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary dark:text-inverse-on-surface font-body-semibold text-body-semibold border-l-4 border-primary-container pl-3 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" data-icon="account_balance_wallet" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary-container dark:text-inverse-primary">account_balance_wallet</span>
+<span>Penganggaran</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" data-icon="menu_book" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Penatausahaan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" data-icon="folder_open" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span>Arsip</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" data-icon="verified" href="#">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span>Pengesahan</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" data-icon="settings" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-space-md border-t border-inverse-surface space-y-1">
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" data-icon="play_circle" href="#">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Tutorial</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" data-icon="help" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span>Pertanyaan Umum</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-text-realized dark:text-outline-variant font-body-md text-body-md pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-inverse-surface dark:hover:bg-surface-dim transition-colors duration-150" data-icon="support_agent" href="#">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span>Hubungi Kami</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface sticky top-0 w-full h-16 flex items-center justify-between px-margin z-30 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="font-card-title text-card-title text-text dark:text-inverse-on-surface font-bold tracking-tight">SDN 01 Jakarta Pusat</span>
+<span class="px-2.5 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">TA 2025</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-neutral-bg dark:hover:bg-surface-dim hover:text-text dark:hover:text-inverse-on-surface transition-colors duration-150" data-icon="notifications" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+<div class="h-6 w-px bg-border"></div>
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-body-semibold text-body-semibold">
+              BS
+            </div>
+<div class="hidden sm:block text-left">
+<div class="font-body-semibold text-body-semibold text-text leading-tight">Bendahara Sekolah</div>
+<div class="font-caption text-caption text-on-surface-variant">Operator ARKAS</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="p-margin space-y-space-lg max-w-[1440px] w-full mx-auto">
+<!-- Page Header & Budget Summary -->
+<section class="bg-surface rounded-xl border border-border p-space-lg shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-4 pb-space-md border-b border-border">
+<div class="flex items-center gap-4">
+<button class="h-9 px-3.5 rounded-lg border border-border bg-surface text-text font-body-semibold text-body-semibold hover:bg-neutral-bg transition-colors duration-150 flex items-center gap-1.5" type="button">
+<span>← Kembali ke Halaman Menyusun</span>
+</button>
+<div>
+<h1 class="font-page-title text-page-title text-text">Review Kertas Kerja &amp; Grafik Proporsi</h1>
+<p class="font-caption text-caption text-on-surface-variant">Sumber Dana: BOSP Reguler • Tahun Anggaran 2025</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="h-9 px-4 rounded-lg bg-primary-dark text-on-primary font-body-semibold text-body-semibold hover:bg-inverse-surface transition-colors duration-150 flex items-center gap-2" data-icon="print" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Cetak</span>
+</button>
+</div>
+</div>
+<!-- Summary Strip: Sudah Dianggarkan / Belum Dianggarkan -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter pt-space-md">
+<div class="p-space-md rounded-xl bg-bg border border-border">
+<div class="font-label-md text-label-md text-on-surface-variant">Total Pagu BOSP Reguler</div>
+<div class="font-summary-nominal text-summary-nominal text-text tabular-nums mt-1">Rp 450.000.000</div>
+</div>
+<div class="p-space-md rounded-xl bg-success-bg/50 border border-success/20">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Sudah Dianggarkan</span>
+<span class="px-2 py-0.5 rounded-full bg-success-bg text-success font-badge text-badge">100,0%</span>
+</div>
+<div class="font-summary-nominal text-summary-nominal text-success tabular-nums mt-1">Rp 450.000.000</div>
+</div>
+<div class="p-space-md rounded-xl bg-bg border border-border">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Belum Dianggarkan</span>
+<span class="px-2 py-0.5 rounded-full bg-neutral-bg text-on-surface-variant font-badge text-badge">0,0%</span>
+</div>
+<div class="font-summary-nominal text-summary-nominal text-text tabular-nums mt-1">Rp 0</div>
+</div>
+</div>
+</section>
+<!-- View Mode Tabs -->
+<div class="flex items-center justify-between flex-wrap gap-3">
+<div aria-label="Pilihan tampilan" class="inline-flex p-1 rounded-xl bg-surface border border-border shadow-sm" role="tablist">
+<button aria-selected="false" class="view-tab px-4 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:text-text hover:bg-neutral-bg transition-colors duration-150" role="tab" type="button">
+              Lihat per Tahapan
+            </button>
+<button aria-selected="false" class="view-tab px-4 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:text-text hover:bg-neutral-bg transition-colors duration-150" role="tab" type="button">
+              Lihat per Tahun
+            </button>
+<button aria-selected="true" class="view-tab px-4 py-2 rounded-lg font-body-semibold text-body-semibold bg-primary-container text-on-primary shadow-sm transition-colors duration-150" role="tab" type="button">
+              Lihat Grafik Proporsi
+            </button>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-info-bg text-info font-caption text-caption">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Proporsi dihitung otomatis berdasarkan Juknis BOSP Reguler terbaru.</span>
+</div>
+</div>
+<!-- 3 Proportion Chart Cards -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Card 1: Belanja Honor dari Total Pagu -->
+<div class="bg-surface rounded-xl border border-border p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h2 class="font-card-title text-card-title text-text">Belanja Honor dari Total Pagu</h2>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-bg text-success font-badge text-badge shrink-0" data-icon="check_circle">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Sesuai Juknis (28,4%)</span>
+</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mb-4">Batas maksimal belanja honor adalah 50% dari total pagu BOSP Reguler.</p>
+<div class="h-28 relative">
+<canvas id="honorChart"></canvas>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-border flex items-center justify-between">
+<div>
+<div class="font-caption text-caption text-on-surface-variant">Total Belanja Honor</div>
+<div class="font-summary-nominal-sm text-summary-nominal-sm text-text tabular-nums">Rp 127.800.000</div>
+</div>
+<div class="text-right">
+<div class="font-caption text-caption text-on-surface-variant">Batas Maksimal (50%)</div>
+<div class="font-body-semibold text-body-semibold text-danger tabular-nums">Rp 225.000.000</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Anggaran Buku dari Total Pagu -->
+<div class="bg-surface rounded-xl border border-border p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h2 class="font-card-title text-card-title text-text">Anggaran Buku dari Total Pagu</h2>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-info-bg text-info font-badge text-badge shrink-0">
+<span>12,8%</span>
+</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mb-4">Alokasi pengadaan buku teks utama, pendamping, dan non-teks perpustakaan.</p>
+<div class="h-28 relative">
+<canvas id="bookChart"></canvas>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-border flex items-center justify-between">
+<div>
+<div class="font-caption text-caption text-on-surface-variant">Total Anggaran Buku</div>
+<div class="font-summary-nominal-sm text-summary-nominal-sm text-text tabular-nums">Rp 57.600.000</div>
+</div>
+<div class="text-right">
+<div class="font-caption text-caption text-on-surface-variant">Dari Total Pagu</div>
+<div class="font-body-semibold text-body-semibold text-text tabular-nums">Rp 450.000.000</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Proporsi Antar Jenis Belanja -->
+<div class="bg-surface rounded-xl border border-border p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<h2 class="font-card-title text-card-title text-text mb-1">Proporsi Antar Jenis Belanja</h2>
+<p class="font-caption text-caption text-on-surface-variant mb-3">Distribusi anggaran berdasarkan klasifikasi jenis belanja.</p>
+<div class="flex items-center gap-4">
+<div class="w-32 h-32 shrink-0 relative">
+<canvas id="spendingTypeChart"></canvas>
+</div>
+<div class="flex-1 space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-primary-container shrink-0"></span>
+<span class="font-body-md text-body-md text-text">Operasional</span>
+</div>
+<div class="text-right tabular-nums">
+<div class="font-body-semibold text-body-semibold text-text">Rp 324.000.000</div>
+<div class="font-caption text-caption text-on-surface-variant">72,0%</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-success shrink-0"></span>
+<span class="font-body-md text-body-md text-text">Alat &amp; Mesin</span>
+</div>
+<div class="text-right tabular-nums">
+<div class="font-body-semibold text-body-semibold text-text">Rp 68.400.000</div>
+<div class="font-caption text-caption text-on-surface-variant">15,2%</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-accent-banner shrink-0"></span>
+<span class="font-body-md text-body-md text-text">Aset</span>
+</div>
+<div class="text-right tabular-nums">
+<div class="font-body-semibold text-body-semibold text-text">Rp 57.600.000</div>
+<div class="font-caption text-caption text-on-surface-variant">12,8%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Collapsible Tree Table: Program / Komponen -> Kegiatan -> Rekening Belanja -> Uraian -->
+<section class="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">
+<div class="p-space-lg border-b border-border flex flex-wrap items-center justify-between gap-4">
+<div>
+<h2 class="font-card-title text-card-title text-text">Rincian Kertas Kerja per Program / Komponen</h2>
+<p class="font-caption text-caption text-on-surface-variant">Klik baris Program atau Kegiatan untuk melipat atau membuka rincian sub-level.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-9 px-3 rounded-lg border border-border bg-surface text-text font-body-semibold text-body-semibold hover:bg-neutral-bg transition-colors duration-150" id="expandAllBtn" type="button">
+                Buka Semua
+              </button>
+<button class="h-9 px-3 rounded-lg border border-border bg-surface text-text font-body-semibold text-body-semibold hover:bg-neutral-bg transition-colors duration-150" id="collapseAllBtn" type="button">
+                Lipat Semua
+              </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-neutral-bg border-b border-border sticky top-0 z-10">
+<tr>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant w-[46%]">Program / Kegiatan / Rekening Belanja / Uraian</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant text-right w-[10%]">Volume</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant w-[10%]">Satuan</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant text-right w-[16%]">Harga Satuan</th>
+<th class="py-3 px-4 font-table-header text-table-header text-on-surface-variant text-right w-[18%]">Total / Subtotal</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-table-cell text-table-cell">
+<!-- PROGRAM 1 -->
+<tr class="bg-surface-container-low/70 hover:bg-surface-container-low cursor-pointer tree-toggle" data-expanded="true" data-target="prog-1">
+<td class="py-3 px-4 font-body-semibold text-body-semibold text-text">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-container transition-transform duration-150 chevron-icon">expand_more</span>
+<span>01. Pengembangan Standar Isi &amp; Proses Pembelajaran</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right font-body-semibold text-body-semibold text-text tabular-nums">Rp 185.400.000</td>
+</tr>
+<!-- Kegiatan 1.1 -->
+<tr class="bg-surface hover:bg-neutral-bg/60 cursor-pointer tree-toggle" data-expanded="true" data-parent="prog-1" data-target="keg-1-1">
+<td class="py-2.5 pl-10 pr-4 font-body-semibold text-body-semibold text-text">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform duration-150 chevron-icon">expand_more</span>
+<span>01.01. Pelaksanaan Kegiatan Pembelajaran dan Ekstrakurikuler</span>
+</div>
+</td>
+<td class="py-2.5 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-right font-body-semibold text-body-semibold text-text tabular-nums">Rp 127.800.000</td>
+</tr>
+<!-- Rekening Belanja 1.1.1 -->
+<tr class="bg-bg/50" data-parent="keg-1-1">
+<td class="py-2 pl-16 pr-4 font-label-md text-label-md text-on-surface-variant">
+                    5.1.02.02.01.0013 — Belanja Jasa Tenaga Pendidikan (Honorarium Guru Honorer)
+                  </td>
+<td class="py-2 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-right font-label-md text-label-md text-text tabular-nums">Rp 127.800.000</td>
+</tr>
+<!-- Uraian 1.1.1.1 -->
+<tr class="hover:bg-neutral-bg/40" data-parent="keg-1-1">
+<td class="py-2 pl-22 pr-4 text-text" style="padding-left: 5.5rem;">
+                    Honorarium Guru Tidak Tetap (GTT) - 4 Orang x 12 Bulan
+                  </td>
+<td class="py-2 px-4 text-right tabular-nums">48</td>
+<td class="py-2 px-4">OB</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 2.200.000</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 105.600.000</td>
+</tr>
+<!-- Uraian 1.1.1.2 -->
+<tr class="hover:bg-neutral-bg/40" data-parent="keg-1-1">
+<td class="py-2 pl-22 pr-4 text-text" style="padding-left: 5.5rem;">
+                    Honorarium Tenaga Kependidikan / Administrasi Sekolah
+                  </td>
+<td class="py-2 px-4 text-right tabular-nums">12</td>
+<td class="py-2 px-4">OB</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 1.850.000</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 22.200.000</td>
+</tr>
+<!-- Kegiatan 1.2 -->
+<tr class="bg-surface hover:bg-neutral-bg/60 cursor-pointer tree-toggle" data-expanded="true" data-parent="prog-1" data-target="keg-1-2">
+<td class="py-2.5 pl-10 pr-4 font-body-semibold text-body-semibold text-text">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform duration-150 chevron-icon">expand_more</span>
+<span>01.02. Pengembangan Perpustakaan &amp; Pengadaan Buku</span>
+</div>
+</td>
+<td class="py-2.5 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-right font-body-semibold text-body-semibold text-text tabular-nums">Rp 57.600.000</td>
+</tr>
+<!-- Rekening Belanja 1.2.1 -->
+<tr class="bg-bg/50" data-parent="keg-1-2">
+<td class="py-2 pl-16 pr-4 font-label-md text-label-md text-on-surface-variant">
+                    5.2.05.01.01.0001 — Belanja Modal Buku Umum (Aset Tetap Lainnya)
+                  </td>
+<td class="py-2 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-right font-label-md text-label-md text-text tabular-nums">Rp 57.600.000</td>
+</tr>
+<!-- Uraian 1.2.1.1 -->
+<tr class="hover:bg-neutral-bg/40" data-parent="keg-1-2">
+<td class="py-2 pr-4 text-text" style="padding-left: 5.5rem;">
+                    Buku Teks Utama Kurikulum Merdeka Kelas I - VI
+                  </td>
+<td class="py-2 px-4 text-right tabular-nums">720</td>
+<td class="py-2 px-4">Eksemplar</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 80.000</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 57.600.000</td>
+</tr>
+<!-- PROGRAM 2 -->
+<tr class="bg-surface-container-low/70 hover:bg-surface-container-low cursor-pointer tree-toggle" data-expanded="true" data-target="prog-2">
+<td class="py-3 px-4 font-body-semibold text-body-semibold text-text">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-container transition-transform duration-150 chevron-icon">expand_more</span>
+<span>02. Pengembangan Sarana dan Prasarana Sekolah</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right font-body-semibold text-body-semibold text-text tabular-nums">Rp 146.400.000</td>
+</tr>
+<!-- Kegiatan 2.1 -->
+<tr class="bg-surface hover:bg-neutral-bg/60 cursor-pointer tree-toggle" data-expanded="true" data-parent="prog-2" data-target="keg-2-1">
+<td class="py-2.5 pl-10 pr-4 font-body-semibold text-body-semibold text-text">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform duration-150 chevron-icon">expand_more</span>
+<span>02.01. Pemeliharaan Sarana &amp; Pengadaan Alat Laboratorium/TIK</span>
+</div>
+</td>
+<td class="py-2.5 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2.5 px-4 text-right font-body-semibold text-body-semibold text-text tabular-nums">Rp 146.400.000</td>
+</tr>
+<!-- Rekening Belanja 2.1.1 -->
+<tr class="bg-bg/50" data-parent="keg-2-1">
+<td class="py-2 pl-16 pr-4 font-label-md text-label-md text-on-surface-variant">
+                    5.2.02.10.01.0002 — Belanja Modal Personal Computer (Alat &amp; Mesin)
+                  </td>
+<td class="py-2 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-right font-label-md text-label-md text-text tabular-nums">Rp 68.400.000</td>
+</tr>
+<!-- Uraian 2.1.1.1 -->
+<tr class="hover:bg-neutral-bg/40" data-parent="keg-2-1">
+<td class="py-2 pr-4 text-text" style="padding-left: 5.5rem;">
+                    Pengadaan Chromebook / Laptop Pembelajaran Siswa
+                  </td>
+<td class="py-2 px-4 text-right tabular-nums">12</td>
+<td class="py-2 px-4">Unit</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 5.700.000</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 68.400.000</td>
+</tr>
+<!-- Rekening Belanja 2.1.2 -->
+<tr class="bg-bg/50" data-parent="keg-2-1">
+<td class="py-2 pl-16 pr-4 font-label-md text-label-md text-on-surface-variant">
+                    5.1.02.03.02.0001 — Belanja Pemeliharaan Bangunan Gedung (Operasional)
+                  </td>
+<td class="py-2 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-2 px-4 text-right font-label-md text-label-md text-text tabular-nums">Rp 78.000.000</td>
+</tr>
+<!-- Uraian 2.1.2.1 -->
+<tr class="hover:bg-neutral-bg/40" data-parent="keg-2-1">
+<td class="py-2 pr-4 text-text" style="padding-left: 5.5rem;">
+                    Pengecatan &amp; Perbaikan Ringan Ruang Kelas I - VI
+                  </td>
+<td class="py-2 px-4 text-right tabular-nums">6</td>
+<td class="py-2 px-4">Ruang</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 13.000.000</td>
+<td class="py-2 px-4 text-right tabular-nums">Rp 78.000.000</td>
+</tr>
+<!-- PROGRAM 3 -->
+<tr class="bg-surface-container-low/70 hover:bg-surface-container-low cursor-pointer tree-toggle" data-expanded="false" data-target="prog-3">
+<td class="py-3 px-4 font-body-semibold text-body-semibold text-text">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-container transition-transform duration-150 chevron-icon -rotate-90">expand_more</span>
+<span>03. Pembiayaan Langganan Daya, Jasa &amp; Operasional Rutin</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-right font-body-semibold text-body-semibold text-text tabular-nums">Rp 118.200.000</td>
+</tr>
+<!-- Kegiatan 3.1 (Collapsed initially) -->
+<tr class="bg-surface hover:bg-neutral-bg/60 hidden" data-parent="prog-3">
+<td class="py-2.5 pl-10 pr-4 font-body-semibold text-body-semibold text-text">
+                    03.01. Pembayaran Listrik, Internet, Air, dan ATK Kantor
+                  </td>
+<td class="py-2.5 px-4 text-right tabular-nums">12</td>
+<td class="py-2.5 px-4">Bulan</td>
+<td class="py-2.5 px-4 text-right tabular-nums">Rp 9.850.000</td>
+<td class="py-2.5 px-4 text-right font-body-semibold text-body-semibold text-text tabular-nums">Rp 118.200.000</td>
+</tr>
+</tbody>
+<tfoot class="bg-neutral-bg border-t-2 border-border">
+<tr>
+<td class="py-3.5 px-4 font-card-title text-card-title text-text text-right" colspan="4">
+                    Total Keseluruhan Anggaran BOSP Reguler
+                  </td>
+<td class="py-3.5 px-4 font-summary-nominal text-summary-nominal text-primary-container text-right tabular-nums">
+                    Rp 450.000.000
+                  </td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    // 1. Chart.js 4: Honorarium Horizontal Bar with 50% Limit Line
+    const honorCtx = document.getElementById('honorChart').getContext('2d');
+    const limitLinePlugin = {
+      id: 'limitLine50',
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+        const xPos = x.getPixelForValue(50);
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#DC2626';
+        ctx.moveTo(xPos, top);
+        ctx.lineTo(xPos, bottom);
+        ctx.stroke();
+
+        ctx.fillStyle = '#DC2626';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Maks 50%', xPos, top - 6);
+        ctx.restore();
+      }
+    };
+
+    new Chart(honorCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Belanja Honor'],
+        datasets: [{
+          label: 'Proporsi Honor (%)',
+          data: [28.4],
+          backgroundColor: '#16A34A',
+          borderRadius: 6,
+          barThickness: 28
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 18, right: 12 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.raw}% (Rp 127.800.000)`
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 100,
+            ticks: {
+              stepSize: 25,
+              callback: (v) => v + '%',
+              font: { family: 'Inter', size: 11 }
+            },
+            grid: { color: '#E5E7EB' }
+          },
+          y: {
+            display: false
+          }
+        }
+      },
+      plugins: [limitLinePlugin]
+    });
+
+    // 2. Chart.js 4: Anggaran Buku Horizontal Bar
+    const bookCtx = document.getElementById('bookChart').getContext('2d');
+    new Chart(bookCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Anggaran Buku'],
+        datasets: [{
+          label: 'Proporsi Buku (%)',
+          data: [12.8],
+          backgroundColor: '#2563EB',
+          borderRadius: 6,
+          barThickness: 28
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 18, right: 12 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.raw}% (Rp 57.600.000)`
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 100,
+            ticks: {
+              stepSize: 25,
+              callback: (v) => v + '%',
+              font: { family: 'Inter', size: 11 }
+            },
+            grid: { color: '#E5E7EB' }
+          },
+          y: {
+            display: false
+          }
+        }
+      }
+    });
+
+    // 3. Chart.js 4: Proporsi Antar Jenis Belanja (Donut)
+    const spendingCtx = document.getElementById('spendingTypeChart').getContext('2d');
+    new Chart(spendingCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Operasional', 'Alat & Mesin', 'Aset'],
+        datasets: [{
+          data: [72.0, 15.2, 12.8],
+          backgroundColor: ['#2563EB', '#16A34A', '#F5A623'],
+          borderWidth: 2,
+          borderColor: '#FFFFFF'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '64%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.label}: ${ctx.raw}%`
+            }
+          }
+        }
+      }
+    });
+
+    // 4. Collapsible Tree Table Logic
+    function setChildrenVisibility(parentId, show) {
+      const children = document.querySelectorAll(`tr[data-parent="${parentId}"]`);
+      children.forEach(child => {
+        if (show) {
+          child.classList.remove('hidden');
+          const childTarget = child.getAttribute('data-target');
+          if (childTarget && child.getAttribute('data-expanded') === 'true') {
+            setChildrenVisibility(childTarget, true);
+          }
+        } else {
+          child.classList.add('hidden');
+          const childTarget = child.getAttribute('data-target');
+          if (childTarget) {
+            setChildrenVisibility(childTarget, false);
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll('.tree-toggle').forEach(row => {
+      row.addEventListener('click', () => {
+        const target = row.getAttribute('data-target');
+        const isExpanded = row.getAttribute('data-expanded') === 'true';
+        const nextState = !isExpanded;
+        row.setAttribute('data-expanded', String(nextState));
+        const icon = row.querySelector('.chevron-icon');
+        if (icon) {
+          icon.classList.toggle('-rotate-90', !nextState);
+        }
+        setChildrenVisibility(target, nextState);
+      });
+    });
+
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.tree-toggle').forEach(row => {
+        row.setAttribute('data-expanded', 'true');
+        const icon = row.querySelector('.chevron-icon');
+        if (icon) icon.classList.remove('-rotate-90');
+        setChildrenVisibility(row.getAttribute('data-target'), true);
+      });
+    });
+
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.tree-toggle').forEach(row => {
+        row.setAttribute('data-expanded', 'false');
+        const icon = row.querySelector('.chevron-icon');
+        if (icon) icon.classList.add('-rotate-90');
+        setChildrenVisibility(row.getAttribute('data-target'), false);
+      });
+    });
+
+    // 5. View Tab Switching Visual State
+    document.querySelectorAll('.view-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.view-tab').forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'view-tab px-4 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:text-text hover:bg-neutral-bg transition-colors duration-150';
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.className = 'view-tab px-4 py-2 rounded-lg font-body-semibold text-body-semibold bg-primary-container text-on-primary shadow-sm transition-colors duration-150';
+      });
+    });
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>

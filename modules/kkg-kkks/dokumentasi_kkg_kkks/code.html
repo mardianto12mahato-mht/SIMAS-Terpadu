@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dokumentasi - Aplikasi Manajemen KKG dan KKKS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#444650",
+            "primary-container": "#0b2f6b",
+            "status-completed": "#16A34A",
+            "on-background": "#171c21",
+            "on-tertiary-fixed-variant": "#743411",
+            "tertiary-fixed": "#ffdbcc",
+            "primary": "#001a47",
+            "status-active": "#1E6FD9",
+            "surface-tint": "#415d9b",
+            "secondary-fixed-dim": "#acc7ff",
+            "outline": "#747781",
+            "text-secondary": "#6B7A90",
+            "secondary": "#005cbd",
+            "surface-container-high": "#e4e9ef",
+            "on-primary-fixed-variant": "#274581",
+            "secondary-fixed": "#d7e2ff",
+            "surface-variant": "#dee3e9",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#ecf1f7",
+            "surface-container": "#e9eef4",
+            "inverse-surface": "#2b3136",
+            "on-secondary-container": "#002b5f",
+            "on-tertiary-container": "#da845b",
+            "status-upcoming": "#D97706",
+            "inverse-primary": "#b0c6ff",
+            "background": "#f6faff",
+            "on-secondary-fixed-variant": "#004591",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#351000",
+            "on-primary-container": "#7d99db",
+            "on-surface": "#171c21",
+            "tertiary-container": "#592000",
+            "on-secondary-fixed": "#001a40",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d5dae0",
+            "tertiary-fixed-dim": "#ffb694",
+            "surface-container-highest": "#dee3e9",
+            "text-primary": "#1A2638",
+            "on-primary-fixed": "#001945",
+            "on-error": "#ffffff",
+            "tertiary": "#371100",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#4e92fe",
+            "primary-fixed-dim": "#b0c6ff",
+            "primary-fixed": "#d9e2ff",
+            "surface": "#f6faff",
+            "surface-container-low": "#eff4fa",
+            "surface-card": "#FFFFFF",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d1",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f6faff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-text-primary font-body-md antialiased min-h-screen">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-primary/40 z-30 hidden md:hidden transition-opacity" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[240px] flex flex-col justify-between p-space-md z-40 bg-gradient-to-b from-primary-container to-status-active shadow-md -translate-x-full md:translate-x-0 transition-transform duration-200" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm py-space-sm mb-space-lg">
+<div class="w-10 h-10 rounded-xl bg-on-primary/15 flex items-center justify-center text-on-primary shrink-0">
+<span aria-label="Logo Aplikasi Manajemen KKG dan KKKS" class="material-symbols-outlined">school</span>
+</div>
+<div class="min-w-0">
+<h1 class="text-headline-sm font-headline-sm text-on-primary truncate">KKG &amp; KKKS</h1>
+<p class="text-body-sm font-body-sm text-on-primary/80 truncate">Manajemen Gugus</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="space-y-1">
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span>Kalender</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Data</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Materi &amp; Tutor</span>
+</a>
+<a aria-current="page" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary font-bold bg-on-primary/15 active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Dokumentasi</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Kepengurusan</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Footer Action -->
+<div class="pt-space-md">
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl text-label-md font-label-md text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="md:pl-[240px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex items-center justify-between w-full px-margin py-space-md bg-surface-card shadow-sm">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<h2 class="text-headline-md font-headline-md text-text-primary">Dokumentasi</h2>
+<p class="text-body-sm font-body-sm text-text-secondary hidden sm:block">Aplikasi Manajemen KKG dan KKKS</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Notifikasi" class="relative p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary active:scale-98 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-status-active"></span>
+</button>
+<button aria-label="Pesan" class="p-2 rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary active:scale-98 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<div class="pl-space-xs">
+<img alt="Foto Profil Pengguna" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container" data-alt="A professional headshot portrait of an Indonesian elementary school educator in a neat batik shirt, smiling warmly in a bright, modern office setting with soft natural lighting and a clean light-toned background matching a corporate education platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcLkOL7-FJU3peFhgBuEKgdU-CoRVqnp34Cc81yzpR7FBf0yVjDfmB1IJmeilZ7osXylD1FXHu5lU_3Xd8vnelvwE5NZNQr7wKOWgHX-Jk5wjnCl1Bm2v2JwdNiKm3oeJz_uuyUmqWg2wQZyK_dXiOMZ5fd1CCtB0JT1zfuz7Cy9aU9R3PKQOCh9n5Pnm9jJrFaqRLYXIBYuIx018TkJDt1ilL8lICGB5xFgFGV30s"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-space-md md:p-margin space-y-space-lg max-w-[1440px] w-full mx-auto">
+<!-- Top Multi-Upload Dropzone Card -->
+<section class="bg-surface-card rounded-[14px] p-space-lg shadow-[0_2px_10px_rgba(11,47,107,0.08)]">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-md">
+<div>
+<h3 class="text-title-lg font-title-lg text-text-primary">Unggah Beberapa Foto Kegiatan ke Google Drive</h3>
+<p class="text-body-sm font-body-sm text-text-secondary mt-0.5">Pilih kegiatan terlebih dahulu, lalu unggah foto dokumentasi secara bersamaan.</p>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+<label class="sr-only" for="activity-selector">Pilih Kegiatan</label>
+<select class="rounded-[10px] border border-outline-variant bg-surface-card text-body-md font-body-md text-text-primary px-space-md py-2 focus:border-status-active focus:ring-1 focus:ring-status-active min-w-[260px]" id="activity-selector">
+<option value="workshop-km">Workshop Kurikulum Merdeka - 12 Okt 2024</option>
+<option value="rakor-kkks">Rapat Koordinasi KKKS - 05 Okt 2024</option>
+<option value="asesmen-diagnostik">Pelatihan Asesmen Diagnostik - 28 Sep 2024</option>
+</select>
+<button class="inline-flex items-center justify-center gap-space-xs px-space-md py-2 rounded-[10px] bg-status-active text-on-primary text-label-md font-label-md hover:bg-secondary active:scale-98 transition-all duration-200" onclick="document.getElementById('file-upload').click()" type="button">
+<span class="material-symbols-outlined text-[18px]">add_photo_alternate</span>
+<span>Pilih Foto</span>
+</button>
+</div>
+</div>
+<!-- Dashed Dropzone -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-space-xl text-center bg-surface-container-low/40 hover:bg-surface-container-low hover:border-status-active transition-colors cursor-pointer" id="dropzone" onclick="document.getElementById('file-upload').click()">
+<input accept="image/*" class="hidden" id="file-upload" multiple="" onchange="handleFileSelect(event)" type="file"/>
+<div class="w-12 h-12 rounded-full bg-status-active/10 text-status-active flex items-center justify-center mx-auto mb-space-sm">
+<span class="material-symbols-outlined text-[28px]">cloud_upload</span>
+</div>
+<p class="text-title-md font-title-md text-text-primary">Seret &amp; lepas beberapa foto di sini, atau klik untuk memilih</p>
+<p class="text-body-sm font-body-sm text-text-secondary mt-1">Mendukung format JPG, PNG, WebP (Maks. 10MB per foto). Otomatis tersimpan ke folder Google Drive Gugus.</p>
+<p class="text-label-md font-label-md text-status-completed mt-space-sm hidden" id="upload-feedback"></p>
+</div>
+</section>
+<!-- Activity Group 1: Workshop Kurikulum Merdeka -->
+<section class="bg-surface-card rounded-[14px] p-space-lg shadow-[0_2px_10px_rgba(11,47,107,0.08)]">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="text-headline-sm font-headline-sm text-text-primary">Workshop Kurikulum Merdeka - 12 Okt 2024</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-status-completed/10 text-status-completed">4 Foto</span>
+</div>
+<a class="inline-flex items-center gap-space-xs text-label-md font-label-md text-status-active hover:underline" href="#">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Buka di Google Drive</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Photo Card 1 -->
+<article class="group bg-surface-card rounded-[14px] border border-surface-container overflow-hidden shadow-[0_2px_10px_rgba(11,47,107,0.04)] hover:shadow-[0_4px_16px_rgba(11,47,107,0.1)] transition-shadow">
+<div class="aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Pembukaan Workshop Kurikulum Merdeka" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Indonesian elementary school teachers attending an interactive Kurikulum Merdeka workshop in a bright, modern classroom. Participants are seated at neat tables with laptops and notebooks, listening attentively to a presenter. Clean natural daylight, institutional educational atmosphere, crisp photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDRvfCOIH4W6zwnNbwnqPbmFc58JYbilmDPkNJVOYCDsMsO9GBdyEQxE7X8edhpKqStyVj7_qcW6F2NPTSL-8wwS0CkIIoloBqDUmPfHkTfeGoTDvAuO3kpAJvrLMwBJRMrzLXCYKyfwIvrxaxklaiITn6v12ABYWCykHVCHs9ocMEhPjvRsJ0dOLl1G3GJqjkl4FJO9mguKaiBDV-GUkT_7I-ujQJjl8Nk0wQDRr7"/>
+</div>
+<div class="p-space-md flex items-start justify-between gap-space-sm">
+<p class="text-body-md font-body-md text-text-primary line-clamp-2">Pembukaan oleh Ketua Gugus dan Pengawas Sekolah</p>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Ubah keterangan" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-status-active transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus foto" class="p-1.5 rounded-lg text-text-secondary hover:bg-error-container hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Photo Card 2 -->
+<article class="group bg-surface-card rounded-[14px] border border-surface-container overflow-hidden shadow-[0_2px_10px_rgba(11,47,107,0.04)] hover:shadow-[0_4px_16px_rgba(11,47,107,0.1)] transition-shadow">
+<div class="aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Diskusi Kelompok Penyusunan Modul Ajar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A small group of elementary school teachers collaborating around a table during a curriculum design session, pointing at printed teaching modules and taking notes. Bright, clean indoor lighting, modern Indonesian school setting, professional documentary photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARQeYpfs95WmVIftmo6sbBbLUTIKKwoAmY40lB9i4vYe2PkWrohjgq8Nva98A6pBIfoQmEFQ4qYiINYPFVAzOmf-l3kc8_c3IRIeS4hbuEaCm__S6e5JsseAfUGoIu2BpIs4YUTB_fZUOXa1YD7H23Ry-bKGVI9N-999UMS_gAvFQoJQXDghrNDO8d4vv8-PFTPgTt8EItho7p2nFLNyETjWdYz8_L3MxvqDQI4uly"/>
+</div>
+<div class="p-space-md flex items-start justify-between gap-space-sm">
+<p class="text-body-md font-body-md text-text-primary line-clamp-2">Diskusi kelompok penyusunan modul ajar fase A &amp; B</p>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Ubah keterangan" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-status-active transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus foto" class="p-1.5 rounded-lg text-text-secondary hover:bg-error-container hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Photo Card 3 -->
+<article class="group bg-surface-card rounded-[14px] border border-surface-container overflow-hidden shadow-[0_2px_10px_rgba(11,47,107,0.04)] hover:shadow-[0_4px_16px_rgba(11,47,107,0.1)] transition-shadow">
+<div class="aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Presentasi Hasil Kerja Kelompok" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="An educator presenting teaching strategies on a large projection screen in front of fellow teachers in a well-lit seminar room. Clean modern corporate-educational aesthetic, crisp focus, balanced natural and indoor lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4hLsP6raHoXqkYqZFkl-beQjPN-J8CDqAFyGRK-SDvIwj0nMLajARwn2Kmhl4HlUu51QhV1-S-sZEy-6qSMgVHZPSnoaq0t0_BDHnV9nJYQ35gh0y3xWnFkHaf2-rUVrfmybE6FOQEyASgs1X1WXLnOn6GOYnG8skSnPb0atUuVLzMQo3msNsOndxUW9SNGTC4iF-lfq8Soxc-hVB2z0GOtuTtd_ubc5oXHEwDXxv"/>
+</div>
+<div class="p-space-md flex items-start justify-between gap-space-sm">
+<p class="text-body-md font-body-md text-text-primary line-clamp-2">Presentasi hasil kerja kelompok oleh perwakilan SDN 02</p>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Ubah keterangan" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-status-active transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus foto" class="p-1.5 rounded-lg text-text-secondary hover:bg-error-container hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Photo Card 4 -->
+<article class="group bg-surface-card rounded-[14px] border border-surface-container overflow-hidden shadow-[0_2px_10px_rgba(11,47,107,0.04)] hover:shadow-[0_4px_16px_rgba(11,47,107,0.1)] transition-shadow">
+<div class="aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Foto Bersama Peserta Workshop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A cheerful group photo of Indonesian elementary school teachers and principals standing together in front of a workshop banner after completing training. Bright, welcoming daylight, neat batik attire, crisp institutional documentary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrAOz5u2ZBwualY-x7gH90BdAiWRjTg8KOpeoYQn3J4_I4ViUXwDMPcy8Hd9TvaLMnNseQTH3R7j6uramhVi7Vl87JnQS0socBCV2Itfh_eXFd0XBFjBr7n4Z7PM3ja94LjBf_Qc7o0JF8ZdPON_5eGL200myqEhpZTBRiciHaQ3BFRtUz0Hbpmz7jB_a_wD0O8fL3lToYaGJznP5VnX8PC08kE_pSm6RAd1jGRJyn"/>
+</div>
+<div class="p-space-md flex items-start justify-between gap-space-sm">
+<p class="text-body-md font-body-md text-text-primary line-clamp-2">Foto bersama seluruh peserta dan narasumber</p>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Ubah keterangan" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-status-active transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus foto" class="p-1.5 rounded-lg text-text-secondary hover:bg-error-container hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Activity Group 2: Rapat Koordinasi KKKS -->
+<section class="bg-surface-card rounded-[14px] p-space-lg shadow-[0_2px_10px_rgba(11,47,107,0.08)]">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="text-headline-sm font-headline-sm text-text-primary">Rapat Koordinasi KKKS - 05 Okt 2024</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-md font-label-md bg-status-active/10 text-status-active">3 Foto</span>
+</div>
+<a class="inline-flex items-center gap-space-xs text-label-md font-label-md text-status-active hover:underline" href="#">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Buka di Google Drive</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Photo Card 1 -->
+<article class="group bg-surface-card rounded-[14px] border border-surface-container overflow-hidden shadow-[0_2px_10px_rgba(11,47,107,0.04)] hover:shadow-[0_4px_16px_rgba(11,47,107,0.1)] transition-shadow">
+<div class="aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Rapat Koordinasi Kepala Sekolah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="School principals seated around a clean conference table during a formal coordination meeting, reviewing printed agendas and laptops. Bright modern meeting room, crisp institutional photography, calm blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI0eZdyr9OK4gQYGkTrutY9rmV_fR6esI-Ur1WeJVbMl0CibeqaQcIlEKBE3OBRjzlHkq4rP-DacaBZ_91Em_RUsKbFHRTYq5fy_20dAUso72cVtmgyYQ5pikvIRPP8IZSu3NhQ8J-ZWC2eeg_D1N9BXs-lJCHXivjWeZwUrvAQgMOFa4XwKf7hBeY9oXBLGJS2SfOdSE0_rEkooAiyND3ywK3s_iidToy-pq5T-I2"/>
+</div>
+<div class="p-space-md flex items-start justify-between gap-space-sm">
+<p class="text-body-md font-body-md text-text-primary line-clamp-2">Pembahasan program kerja semester genap KKKS</p>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Ubah keterangan" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-status-active transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus foto" class="p-1.5 rounded-lg text-text-secondary hover:bg-error-container hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Photo Card 2 -->
+<article class="group bg-surface-card rounded-[14px] border border-surface-container overflow-hidden shadow-[0_2px_10px_rgba(11,47,107,0.04)] hover:shadow-[0_4px_16px_rgba(11,47,107,0.1)] transition-shadow">
+<div class="aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Penandatanganan Berita Acara" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Close-up of a school principal signing an official attendance and agreement document on a neat wooden desk with a pen and folder. Soft natural office lighting, clean corporate-educational aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm82BofFEmP-vMp2zMNyvqoZLjH5iZmN-yyJJHz4NRYrCNcfuBSwNdNUWT0g-ZC0sCwO2rG3iBWck3NIBHCd7pQuUfabvj--JwTehE7h39VyNR9w9qNpCp2nZjlEGmRFob_4PB7KGCoYkwi_07nsUHH_xib7uA5kfh4WBlld1aijmEbBDRgu31JETI6OPV-FTUn6Ep_jHR86w2vvUxqsw3tOmlCLfv52GgJRG67ugz"/>
+</div>
+<div class="p-space-md flex items-start justify-between gap-space-sm">
+<p class="text-body-md font-body-md text-text-primary line-clamp-2">Penandatanganan berita acara kesepakatan gugus</p>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Ubah keterangan" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-status-active transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus foto" class="p-1.5 rounded-lg text-text-secondary hover:bg-error-container hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Photo Card 3 -->
+<article class="group bg-surface-card rounded-[14px] border border-surface-container overflow-hidden shadow-[0_2px_10px_rgba(11,47,107,0.04)] hover:shadow-[0_4px_16px_rgba(11,47,107,0.1)] transition-shadow">
+<div class="aspect-[4/3] overflow-hidden bg-surface-container">
+<img alt="Koordinasi Lanjutan Antar Kepala Sekolah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Two school principals discussing budget and school activity schedules over a tablet in a bright hallway after a meeting. Clean modern Indonesian school environment, natural daylight, authentic documentary style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUABR2v9FARksZSV-MSIuWd59DhdvncLyW5pl5WM-Qb8t_p_0jxCpPB93nqyIsG18Vju8abIgD_nonJltmyCf8P_d-5OCLKM_SN61yoVqfeWRxo3ectQpalT5LAnF-icPApM41qH5bz1UVFFcDcbr38O1nJ8CyvITl8oZN-w1u34gBDXyEGHr6Mkx8868TKbnurrNpYjSwROA1WO5TNRHdaUsWdZnV4SQFDdd_bWDW"/>
+</div>
+<div class="p-space-md flex items-start justify-between gap-space-sm">
+<p class="text-body-md font-body-md text-text-primary line-clamp-2">Koordinasi lanjutan jadwal supervisi antar sekolah</p>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Ubah keterangan" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-status-active transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus foto" class="p-1.5 rounded-lg text-text-secondary hover:bg-error-container hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function handleFileSelect(event) {
+      const files = event.target.files;
+      const feedback = document.getElementById('upload-feedback');
+      if (files && files.length > 0) {
+        feedback.textContent = `${files.length} foto siap diunggah ke Google Drive.`;
+        feedback.classList.remove('hidden');
+      }
+    }
+  </script>
+  <script src="../../../assets/module-bridge.js"></script>
+</body></html>
