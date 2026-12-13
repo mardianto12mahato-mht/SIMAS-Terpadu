@@ -424,8 +424,8 @@
 </section>
 </main>
 </div>
-<!-- Visible Red Confirmation Modal Overlay -->
-<div aria-labelledby="delete-modal-title" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/40 backdrop-blur-[2px]" id="delete-modal" role="dialog">
+<!-- Hidden Red Confirmation Modal Overlay -->
+<div aria-labelledby="delete-modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/40 backdrop-blur-[2px]" id="delete-modal" role="dialog">
 <div class="bg-surface-card rounded-[14px] max-w-md w-full p-space-lg modal-shadow border-t-4 border-error">
 <div class="flex items-start gap-space-md">
 <div class="w-11 h-11 rounded-full bg-error-container flex items-center justify-center shrink-0 text-error">
@@ -442,13 +442,37 @@
 <button class="px-4 py-2 rounded-[10px] bg-surface-card border border-outline-variant/60 text-text-primary hover:bg-surface-container font-label-md text-label-md transition-colors" onclick="closeDeleteModal()" type="button">
           Batal
         </button>
-<button class="px-4 py-2 rounded-[10px] bg-error hover:bg-on-error-container text-on-error font-label-md text-label-md shadow-sm transition-colors" onclick="closeDeleteModal()" type="button">
+<button class="px-4 py-2 rounded-[10px] bg-error hover:bg-on-error-container text-on-error font-label-md text-label-md shadow-sm transition-colors" onclick="confirmDeleteRow()" type="button">
           Hapus
         </button>
 </div>
 </div>
 </div>
 <script>
+    let activeDataTab = 'Guru';
+    let pendingDeleteRow = null;
+
+    const TAB_DATASETS = {
+      'Sekolah': [
+        { nama: 'SDN 016 Tambusai Utara', col2: '10402916', sekolah: 'SDN 016 Tambusai Utara', badge: 'Negeri • Akreditasi B', hp: 'Desa Mahato' },
+        { nama: 'SDN 024 Tambusai Utara', col2: '10402924', sekolah: 'SDN 024 Tambusai Utara', badge: 'Negeri • Akreditasi B', hp: 'Desa Mahato' },
+        { nama: 'SDN 034 Tambusai Utara', col2: '10402934', sekolah: 'SDN 034 Tambusai Utara', badge: 'Negeri • Akreditasi B', hp: 'Desa Bangun Jaya' },
+        { nama: 'SDN 039 Tambusai Utara', col2: '10495762', sekolah: 'SDN 039 Tambusai Utara', badge: 'Negeri • Sekolah Inti', hp: 'Desa Mahato' },
+        { nama: 'SDS Muhammadiyah', col2: '10495811', sekolah: 'SDS Muhammadiyah', badge: 'Swasta • Akreditasi B', hp: 'Kec. Tambusai Utara' },
+        { nama: 'SDS IT Rhaudatussalam', col2: '10495822', sekolah: 'SDS IT Rhaudatussalam', badge: 'Swasta • Akreditasi A', hp: 'Kec. Tambusai Utara' }
+      ],
+      'Kepala Sekolah': [
+        { nama: 'Drs. H. Ahmad Fauzi, M.Pd.', col2: '196805141993031004', sekolah: 'SDN 039 Tambusai Utara', badge: 'Ketua KKKS Gugus', hp: '0812-7501-1001' },
+        { nama: 'H. Syamsul Bahri, S.Pd.', col2: '197004121995031002', sekolah: 'SDN 016 Tambusai Utara', badge: 'Kepala Sekolah', hp: '0813-7502-2002' },
+        { nama: 'Dra. Hj. Murniati, M.Pd.', col2: '196909201994122001', sekolah: 'SDN 024 Tambusai Utara', badge: 'Sekretaris KKKS', hp: '0812-7503-3003' },
+        { nama: 'Supriadi, S.Pd.SD', col2: '197408151999031005', sekolah: 'SDN 034 Tambusai Utara', badge: 'Bendahara KKKS', hp: '0852-7504-4004' },
+        { nama: 'Abdul Karim, S.Pd.I', col2: '-', sekolah: 'SDS Muhammadiyah', badge: 'Anggota KKKS', hp: '0821-7505-5005' },
+        { nama: 'Ust. Muhammad Ridwan, M.Pd.', col2: '-', sekolah: 'SDS IT Rhaudatussalam', badge: 'Anggota KKKS', hp: '0853-7506-6006' }
+      ]
+    };
+
+    const guruDefaultHtml = document.getElementById('data-table-body').innerHTML;
+
     function toggleSidebar() {
       const sidebar = document.getElementById('sidebar');
       const backdrop = document.getElementById('mobile-backdrop');
@@ -456,7 +480,44 @@
       backdrop.classList.toggle('hidden');
     }
 
+    function renderExtraTabRows(label) {
+      const tbody = document.getElementById('data-table-body');
+      const ths = document.querySelectorAll('table thead th');
+      if (label === 'Guru') {
+        if (ths.length >= 5) {
+          ths[0].textContent = 'Nama'; ths[1].textContent = 'NIP'; ths[2].textContent = 'Sekolah'; ths[3].textContent = 'Mapel/Kelas'; ths[4].textContent = 'No. HP';
+        }
+        tbody.innerHTML = guruDefaultHtml;
+      } else {
+        if (ths.length >= 5) {
+          if (label === 'Sekolah') {
+            ths[0].textContent = 'Nama Sekolah'; ths[1].textContent = 'NPSN'; ths[2].textContent = 'Satuan Pendidikan'; ths[3].textContent = 'Status / Akreditasi'; ths[4].textContent = 'Wilayah';
+          } else {
+            ths[0].textContent = 'Nama Kepala Sekolah'; ths[1].textContent = 'NIP'; ths[2].textContent = 'Sekolah Induk'; ths[3].textContent = 'Jabatan KKKS'; ths[4].textContent = 'No. HP';
+          }
+        }
+        const items = TAB_DATASETS[label] || [];
+        tbody.innerHTML = items.map((it) => `
+          <tr class="hover:bg-status-active/[0.04] transition-colors" data-name="${it.nama}" data-school="${it.sekolah}">
+            <td class="py-3.5 px-space-lg font-title-md text-title-md text-text-primary">${it.nama}</td>
+            <td class="py-3.5 px-space-md text-text-secondary">${it.col2}</td>
+            <td class="py-3.5 px-space-md">${it.sekolah}</td>
+            <td class="py-3.5 px-space-md"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">${it.badge}</span></td>
+            <td class="py-3.5 px-space-md text-text-secondary">${it.hp}</td>
+            <td class="py-3.5 px-space-lg">
+              <div class="flex items-center justify-end gap-1.5">
+                <button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
+                <button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
+                <button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('${it.nama.replace(/'/g, "\\'")}', this)" type="button">Hapus</button>
+              </div>
+            </td>
+          </tr>`).join('');
+      }
+      filterTable();
+    }
+
     function switchTab(button, label) {
+      activeDataTab = label;
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('bg-status-active', 'text-on-primary', 'shadow-sm');
         btn.classList.add('text-text-secondary');
@@ -466,6 +527,7 @@
       button.classList.remove('text-text-secondary');
       button.setAttribute('aria-selected', 'true');
       document.getElementById('table-title').textContent = 'Daftar ' + label;
+      renderExtraTabRows(label);
     }
 
     function filterTable() {
@@ -491,14 +553,27 @@
       document.getElementById('row-count').textContent = visibleCount + ' Data';
     }
 
-    function openDeleteModal(name) {
+    function openDeleteModal(name, btnEl) {
+      pendingDeleteRow = (btnEl && btnEl.closest('tr')) ||
+        Array.from(document.querySelectorAll('#data-table-body tr')).find((tr) => tr.getAttribute('data-name') === name) ||
+        null;
       document.getElementById('delete-target-name').textContent = name;
       document.getElementById('delete-modal').classList.remove('hidden');
     }
 
     function closeDeleteModal() {
+      pendingDeleteRow = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    function confirmDeleteRow() {
+      if (pendingDeleteRow) {
+        pendingDeleteRow.remove();
+        pendingDeleteRow = null;
+        filterTable();
+      }
       document.getElementById('delete-modal').classList.add('hidden');
     }
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-9"></script>
+  <script src="../../../assets/module-bridge.js?v=20261213-21"></script>
 </body></html>
