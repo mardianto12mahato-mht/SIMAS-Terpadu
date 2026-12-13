@@ -61,6 +61,7 @@
     pipelineModalTitle: document.getElementById('pipelineModalTitle'),
     pipelineTransferForm: document.getElementById('pipelineTransferForm'),
     pfFlow: document.getElementById('pfFlow'),
+    pfPresetSelect: document.getElementById('pfPresetSelect'),
     pfTitle: document.getElementById('pfTitle'),
     pfCode: document.getElementById('pfCode'),
     pfQty: document.getElementById('pfQty'),
@@ -1303,7 +1304,7 @@
     renderSubbar();
 
     el.iframeLoader.classList.add('visible');
-    const cacheBust = '20261213-11';
+    const cacheBust = '20261213-12';
     el.moduleFrame.src = scr.path + (scr.path.includes('?') ? '&' : '?') + 'v=' + cacheBust;
     if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
   }
@@ -1328,18 +1329,64 @@
     el.cloudModalBackdrop.classList.add('hidden');
   }
 
+  const PIPELINE_PRESETS = {
+    'amprah-to-bku': [
+      { title: 'Honorarium Guru Honorer Bulan Maret 2026', code: 'BPU01/SDN039TU/III/2026', qty: '1 Bulan', amount: 450000 },
+      { title: 'Belanja Alat Tulis Kantor (ATK) Triwulan I', code: 'BPU02/SDN039TU/III/2026', qty: '1 Paket', amount: 1250000 },
+      { title: 'Pemeliharaan Rutin Ruang Kelas & Sanitasi', code: 'BPU03/SDN039TU/III/2026', qty: '1 Paket', amount: 850000 },
+      { title: 'Transportasi Pengambilan & Pelaporan Dana BOS', code: 'BPU04/SDN039TU/III/2026', qty: '1 Kegiatan', amount: 300000 },
+      { title: 'Amprah Honorarium Tenaga Kependidikan & Ekstrakurikuler', code: 'AMP/01/III/2026', qty: '6 Penerima', amount: 6400000 }
+    ],
+    'pbd-to-erkas': [
+      { title: 'Pengadaan Buku Teks Literasi & Pojok Baca Kelas', code: '03.03.05 — Pengembangan Perpustakaan', qty: '1 Paket', amount: 18500000 },
+      { title: 'Workshop & IHT Peningkatan Kompetensi Numerasi Guru (KKG)', code: '04.06.01 — Peningkatan Kompetensi PTK', qty: '1 Kegiatan', amount: 7500000 },
+      { title: 'Pemeliharaan Ringan Ruang Kelas & Sanitasi Sekolah', code: '05.08.01 — Pemeliharaan Sarpras', qty: '6 Ruang', amount: 12000000 },
+      { title: 'Pengadaan Perangkat TIK & Chromebook Pembelajaran ANBK', code: '05.08.04 — Peralatan Multimedia', qty: '4 Unit', amount: 19800000 },
+      { title: 'Pelaksanaan Asesmen Nasional (ANBK) & Sumatif', code: '08.04.01 — Pelaksanaan Asesmen', qty: '1 Paket', amount: 4200000 }
+    ],
+    'belanja-to-sibas': [
+      { title: 'Laptop Acer Chromebook 14" (Belanja Modal TIK)', code: '5.2.02.10.01.0002 — SIPLah BOSP', qty: '2 Unit', amount: 9900000 },
+      { title: 'LCD Proyektor Epson EB-X51 3800 Lumens', code: '5.2.02.10.02.0003 — SIPLah BOSP', qty: '1 Unit', amount: 5900000 },
+      { title: 'Printer Multifungsi EcoTank Epson L3210', code: '5.2.02.10.02.0003 — SIPLah BOSP', qty: '2 Unit', amount: 5300000 },
+      { title: 'Meja & Kursi Belajar Siswa Set Kayu Standar SD', code: '5.2.02.05.02.0001 — SIPLah BOSP', qty: '20 Set', amount: 14000000 },
+      { title: 'Buku Teks Utama & Pengayaan Kurikulum Merdeka', code: '5.2.05.01.01.0001 — SIPLah BOSP', qty: '250 Eksemplar', amount: 11250000 },
+      { title: 'Lemari Arsip Besi 2 Pintu Ruang Kantor/TU', code: '5.2.02.05.01.0004 — SIPLah BOSP', qty: '2 Unit', amount: 4600000 }
+    ]
+  };
+
+  function applyPipelinePreset(flowId, idxStr) {
+    const flow = STORE.PIPELINE_FLOWS[flowId];
+    const presets = PIPELINE_PRESETS[flowId] || [];
+    if (idxStr === '__manual__') {
+      el.pfTitle.value = '';
+      el.pfCode.value = flow ? flow.defaultCode : '';
+      el.pfQty.value = '1 Paket';
+      el.pfAmount.value = '0';
+      el.pfTitle.focus();
+      return;
+    }
+    const item = presets[Number(idxStr) || 0];
+    if (item) {
+      el.pfTitle.value = item.title;
+      el.pfCode.value = item.code;
+      el.pfQty.value = item.qty;
+      el.pfAmount.value = String(item.amount);
+    }
+  }
+
   function openPipelineModal(flowId) {
     const flow = STORE.PIPELINE_FLOWS[flowId];
     if (!flow) return;
     el.pipelineModalTitle.textContent = flow.label;
     el.pfFlow.value = flow.id;
-    el.pfTitle.value = '';
     el.pfTitle.placeholder = flow.placeholderTitle;
-    el.pfCode.value = flow.defaultCode;
-    el.pfQty.value = '1 Paket';
-    el.pfAmount.value = '5000000';
+    const presets = PIPELINE_PRESETS[flowId] || [];
+    el.pfPresetSelect.innerHTML =
+      presets
+        .map((p, idx) => `<option value="${idx}">${escapeHtml(p.title)} (${STORE.formatRupiah(p.amount)})</option>`)
+        .join('') + `<option value="__manual__">+ Lainnya (Ketik Uraian Manual)</option>`;
+    applyPipelinePreset(flowId, '0');
     el.pipelineModalBackdrop.classList.remove('hidden');
-    setTimeout(() => el.pfTitle.focus(), 30);
   }
 
   function closePipelineModal() {
@@ -1578,6 +1625,7 @@
   });
 
   // Pipeline Modal
+  el.pfPresetSelect.addEventListener('change', () => applyPipelinePreset(el.pfFlow.value, el.pfPresetSelect.value));
   el.btnClosePipelineModal.addEventListener('click', closePipelineModal);
   el.btnCancelPipelineModal.addEventListener('click', closePipelineModal);
   el.pipelineModalBackdrop.addEventListener('click', (e) => { if (e.target === el.pipelineModalBackdrop) closePipelineModal(); });
