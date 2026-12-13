@@ -1534,48 +1534,32 @@
       }
     }
 
-    // 3. BUAT SURAT & PRATINJAU DRAF
+    // 3. BUAT SURAT & PRATINJAU DRAF (Template & Referensi ditangani langsung oleh skrip halaman; bridge tangani Simpan Draf & Pratinjau Cetak Resmi)
     if (currentScreenId === 'buat_surat_form_pratinjau_draf') {
-      if (txt === 'semua' || txt === 'kesiswaan' || txt === 'ptk' || txt === 'kurikulum' || txt === 'umum') {
-        const p = target.parentElement;
-        if (p) {
-          p.querySelectorAll('button').forEach((b) => {
-            const act = b === target;
-            b.style.background = act ? '#1d4ed8' : '';
-            b.style.color = act ? '#fff' : '';
-          });
-        }
-        showInlineToast(`Filter template: ${target.textContent.trim()}`);
+      if (target.closest('#suratTemplateSection, #suratFormSection') && target.id !== 'btnSimpanDrafSurat' && target.id !== 'btnLanjutPratinjauSurat') {
+        return false;
+      }
+      if (txt === 'simpan draf' || target.id === 'btnSimpanDrafSurat') {
+        showInlineToast('Draf surat berhasil disimpan! Siap dicetak lewat tombol Pratinjau & Cetak Resmi.');
         return true;
       }
-      if (txt.includes('surat keterangan') || txt.includes('surat tugas') || txt.includes('surat undangan')) {
-        const titleTxt = target.textContent.replace(/\s+/g, ' ').trim();
-        const prevTitle = document.querySelector('#previewJudul, .letter-title, h3');
-        if (prevTitle) prevTitle.textContent = titleTxt.replace(/\s*\(.*?\)\s*/, '').toUpperCase();
-        showInlineToast(`Template aktif: ${titleTxt}`);
-        return true;
-      }
-      if (txt === 'simpan draf') {
-        showInlineToast('Draf surat berhasil disimpan! Siap dilanjutkan ke Pratinjau / Cetak.');
-        return true;
-      }
-      if (txt.includes('lanjut ke pratinjau')) {
-        const nama = (document.getElementById('inputNama') && document.getElementById('inputNama').value) || 'Siswa / PTK Sekolah';
-        const tujuan = (document.getElementById('inputTujuan') && document.getElementById('inputTujuan').value) || 'Surat Keterangan Resmi Sekolah';
-        const nisn = (document.getElementById('inputNisn') && document.getElementById('inputNisn').value) || '-';
-        const kelas = (document.getElementById('inputKelas') && document.getElementById('inputKelas').value) || '-';
+      if (txt.includes('pratinjau') || target.id === 'btnLanjutPratinjauSurat') {
+        const judul = (document.getElementById('previewJudul') && document.getElementById('previewJudul').textContent.trim()) || 'SURAT RESMI SEKOLAH';
+        const nomor = (document.getElementById('previewNomor') && document.getElementById('previewNomor').textContent.trim()) || '-';
+        const pembuka = (document.getElementById('previewPembuka') && document.getElementById('previewPembuka').textContent.trim()) || '';
+        const isi = (document.getElementById('previewIsi') && document.getElementById('previewIsi').textContent.trim()) || '';
+        const penutup = (document.getElementById('previewPenutup') && document.getElementById('previewPenutup').textContent.trim()) || '';
+        const tblEl = document.querySelector('#suratLivePaper table');
+        const tblHtml = tblEl ? tblEl.outerHTML : '';
         const body = `
-          <div style="margin-top:14px;font-size:12.5px;line-height:1.7;font-family:'Times New Roman',Georgia,serif;">
-            <p>Yang bertanda tangan di bawah ini Kepala Sekolah menerangkan dengan sesungguhnya bahwa:</p>
-            <table style="width:100%;border:none;margin:10px 0 14px 16px;font-size:12.5px;">
-              <tr><td style="width:150px;padding:3px 0;">Nama Lengkap</td><td style="width:12px;">:</td><td><strong>${escapeHtml(nama)}</strong></td></tr>
-              <tr><td style="padding:3px 0;">NISN / NIP</td><td>:</td><td>${escapeHtml(nisn)}</td></tr>
-              <tr><td style="padding:3px 0;">Kelas / Jabatan</td><td>:</td><td>${escapeHtml(kelas)}</td></tr>
-              <tr><td style="padding:3px 0;">Keperluan / Tujuan</td><td>:</td><td>${escapeHtml(tujuan)}</td></tr>
-            </table>
-            <p style="text-align:justify;">Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+          <div style="margin-top:12px;font-size:12.5px;line-height:1.7;font-family:'Times New Roman',Georgia,serif;">
+            <div style="text-align:center;margin-bottom:14px;">Nomor: <strong>${escapeHtml(nomor)}</strong></div>
+            <p style="text-align:justify;margin:10px 0;">${escapeHtml(pembuka)}</p>
+            <div style="margin:10px 0 12px 16px;">${tblHtml}</div>
+            <p style="text-align:justify;margin:10px 0;">${escapeHtml(isi)}</p>
+            <p style="text-align:justify;margin:10px 0;">${escapeHtml(penutup)}</p>
           </div>`;
-        openOfficialPrintPreview('SURAT KETERANGAN RESMI SEKOLAH', body);
+        openOfficialPrintPreview(judul, body);
         return true;
       }
     }
