@@ -180,7 +180,7 @@
 <!-- Search bar on left -->
 <div class="relative hidden sm:block w-full max-w-xs">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
-<input class="w-full pl-9 pr-4 py-2 rounded-lg bg-canvas-cream text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant border-0 focus:ring-2 focus:ring-secondary" placeholder="Cari nomor amprah atau uraian..." type="text"/>
+<input id="amprahSearchInput" class="w-full pl-9 pr-4 py-2 rounded-lg bg-canvas-cream text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant border-0 focus:ring-2 focus:ring-secondary" placeholder="Cari nomor amprah atau uraian..." type="text"/>
 </div>
 </div>
 <div class="flex items-center gap-3">
@@ -222,8 +222,12 @@
 <div class="flex items-center gap-3">
 <label class="text-label-md font-label-md text-on-surface-variant whitespace-nowrap" for="filter-bulan">Bulan:</label>
 <select class="rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md text-on-surface py-1.5 pl-3 pr-8 focus:ring-2 focus:ring-secondary focus:border-secondary" id="filter-bulan">
-<option value="Semua">Semua Bulan</option>
-<option selected="" value="Oktober 2024">Oktober 2024</option>
+<option selected="" value="Semua">Semua Bulan</option>
+<option value="Januari 2026">Januari 2026</option>
+<option value="Februari 2026">Februari 2026</option>
+<option value="Maret 2026">Maret 2026</option>
+<option value="April 2026">April 2026</option>
+<option value="Oktober 2024">Oktober 2024</option>
 <option value="September 2024">September 2024</option>
 <option value="Agustus 2024">Agustus 2024</option>
 </select>
@@ -302,18 +306,57 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5" for="nomor-amprah">Nomor Amprah</label>
-<input class="w-full rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md text-on-surface px-3 py-2 focus:ring-2 focus:ring-secondary focus:border-secondary" id="nomor-amprah" type="text" value="AMP/2024/10/004"/>
+<input class="w-full rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md text-on-surface px-3 py-2 focus:ring-2 focus:ring-secondary focus:border-secondary" id="nomor-amprah" type="text" value="AMP/2026/03/004"/>
 </div>
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5" for="bulan-amprah">Bulan Pembayaran</label>
 <select class="w-full rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md text-on-surface px-3 py-2 focus:ring-2 focus:ring-secondary focus:border-secondary" id="bulan-amprah">
-<option selected="" value="Oktober 2024">Oktober 2024</option>
-<option value="November 2024">November 2024</option>
-<option value="Desember 2024">Desember 2024</option>
+<option value="Januari 2026">Januari 2026</option>
+<option value="Februari 2026">Februari 2026</option>
+<option selected="" value="Maret 2026">Maret 2026</option>
+<option value="April 2026">April 2026</option>
+<option value="Mei 2026">Mei 2026</option>
+<option value="Juni 2026">Juni 2026</option>
+<option value="Juli 2026">Juli 2026</option>
+<option value="Agustus 2026">Agustus 2026</option>
+<option value="September 2026">September 2026</option>
+<option value="Oktober 2026">Oktober 2026</option>
+<option value="November 2026">November 2026</option>
+<option value="Desember 2026">Desember 2026</option>
 </select>
 </div>
 <div>
-<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="uraian-amprah">Uraian Kegiatan</label>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="uraian-amprah-ref">Referensi Uraian Kegiatan (BOSP / e-RKAS)</label>
+<select class="w-full rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md text-on-surface px-3 py-2 focus:ring-2 focus:ring-secondary focus:border-secondary" id="uraian-amprah-ref">
+<optgroup label="Honorarium Rutin &amp; PTK">
+<option selected="" value="Honorarium Kegiatan Tambahan Pembelajaran">Honorarium Kegiatan Tambahan Pembelajaran</option>
+<option value="Honorarium Guru Honorer / Non-ASN Bulanan">Honorarium Guru Honorer / Non-ASN Bulanan</option>
+<option value="Honorarium Tenaga Administrasi &amp; Operator Dapodik">Honorarium Tenaga Administrasi &amp; Operator Dapodik</option>
+<option value="Honorarium Penjaga Sekolah &amp; Tenaga Kebersihan">Honorarium Penjaga Sekolah &amp; Tenaga Kebersihan</option>
+<option value="Honorarium Pengelola Perpustakaan Sekolah">Honorarium Pengelola Perpustakaan Sekolah</option>
+</optgroup>
+<optgroup label="Pembelajaran &amp; Ekstrakurikuler">
+<option value="Honorarium Pembina Ekstrakurikuler Pramuka &amp; Seni Tari">Honorarium Pembina Ekstrakurikuler Pramuka &amp; Seni Tari</option>
+<option value="Honorarium Pelatih Ekstrakurikuler Olahraga &amp; Keagamaan">Honorarium Pelatih Ekstrakurikuler Olahraga &amp; Keagamaan</option>
+<option value="Honorarium Narasumber / Pemateri Workshop &amp; IHT Guru">Honorarium Narasumber / Pemateri Workshop &amp; IHT Guru</option>
+</optgroup>
+<optgroup label="Evaluasi, Ujian &amp; Asesmen">
+<option value="Insentif Panitia &amp; Pengawas Penilaian Tengah Semester (PTS)">Insentif Panitia &amp; Pengawas Penilaian Tengah Semester (PTS)</option>
+<option value="Insentif Panitia &amp; Pengawas Penilaian Akhir Semester (PAS)">Insentif Panitia &amp; Pengawas Penilaian Akhir Semester (PAS)</option>
+<option value="Insentif Proktor, Teknisi &amp; Pengawas ANBK">Insentif Proktor, Teknisi &amp; Pengawas ANBK</option>
+<option value="Insentif Penyusunan Soal &amp; Koreksi Ujian Sekolah">Insentif Penyusunan Soal &amp; Koreksi Ujian Sekolah</option>
+</optgroup>
+<optgroup label="Transportasi &amp; Kegiatan Dinas">
+<option value="Transportasi Rapat Koordinasi Kepala Sekolah / KKKS">Transportasi Rapat Koordinasi Kepala Sekolah / KKKS</option>
+<option value="Transportasi Kegiatan KKG Gugus &amp; Kurikulum Merdeka">Transportasi Kegiatan KKG Gugus &amp; Kurikulum Merdeka</option>
+<option value="Transportasi Pelaporan &amp; Rekonsiliasi Dana BOSP">Transportasi Pelaporan &amp; Rekonsiliasi Dana BOSP</option>
+<option value="Transportasi Pendampingan Lomba Siswa (OSN/O2SN/FLS2N)">Transportasi Pendampingan Lomba Siswa (OSN/O2SN/FLS2N)</option>
+</optgroup>
+<option value="__manual__">-- Ketik Uraian Manual di Bawah --</option>
+</select>
+</div>
+<div class="md:col-span-3">
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="uraian-amprah">Uraian Kegiatan (Otomatis dari Referensi / Dapat Diedit)</label>
 <input class="w-full rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md text-on-surface px-3 py-2 focus:ring-2 focus:ring-secondary focus:border-secondary" id="uraian-amprah" type="text" value="Honorarium Kegiatan Tambahan Pembelajaran"/>
 </div>
 </div>
@@ -403,10 +446,10 @@
 </div>
 <!-- Form Actions -->
 <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
-<button class="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-outline text-label-lg font-label-lg text-on-surface hover:bg-canvas-cream transition-all duration-200 active:scale-[0.98]" type="button">
+<button id="btnSimpanDraftAmprah" class="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-outline text-label-lg font-label-lg text-on-surface hover:bg-canvas-cream transition-all duration-200 active:scale-[0.98]" type="button">
             Simpan sebagai Draft
           </button>
-<button class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
+<button id="btnAjukanAmprah" class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
             Ajukan Persetujuan
           </button>
 </div>
@@ -475,18 +518,89 @@
         input.addEventListener('input', recalculateTotals);
       });
 
-      // Status & Month Filter
+      // Referensi Uraian Kegiatan (termasuk data dari e-RKAS Kertas Kerja / SSH jika ada)
+      const uraianRefSelect = document.getElementById('uraian-amprah-ref');
+      const uraianInput = document.getElementById('uraian-amprah');
+      if (uraianRefSelect && uraianInput) {
+        try {
+          const erkasRows = JSON.parse(sessionStorage.getItem('simas_erkas_kk_rows_v1') || '[]');
+          const erkasCustom = JSON.parse(localStorage.getItem('simas_erkas_custom_ssh_v1') || '[]');
+          const extraNames = [];
+          erkasRows.forEach((r) => { if (r && r.kegiatan) extraNames.push(r.kegiatan + (r.uraian ? ' — ' + r.uraian : '')); });
+          erkasCustom.forEach((r) => { if (r && r.uraian) extraNames.push(r.uraian); });
+          if (extraNames.length) {
+            const grp = document.createElement('optgroup');
+            grp.label = 'Referensi dari e-RKAS Sekolah';
+            Array.from(new Set(extraNames)).forEach((nm) => {
+              const opt = document.createElement('option');
+              opt.value = nm;
+              opt.textContent = nm;
+              grp.appendChild(opt);
+            });
+            uraianRefSelect.insertBefore(grp, uraianRefSelect.firstChild);
+          }
+        } catch {}
+
+        uraianRefSelect.addEventListener('change', () => {
+          if (uraianRefSelect.value === '__manual__') {
+            uraianInput.value = '';
+            uraianInput.placeholder = 'Ketik uraian kegiatan amprah secara manual...';
+            uraianInput.focus();
+          } else {
+            uraianInput.value = uraianRefSelect.value;
+          }
+        });
+      }
+
+      // Status, Month & Search Filter (dinamis untuk baris baru)
       let activeStatus = 'Semua';
       const statusButtons = document.querySelectorAll('.status-filter-btn');
       const bulanSelect = document.getElementById('filter-bulan');
-      const listRows = document.querySelectorAll('#amprah-list-body tr');
+      const searchInput = document.getElementById('amprahSearchInput');
+      const listBody = document.getElementById('amprah-list-body');
+      const AMPRAH_STORE_KEY = 'simas_amprah_custom_v1';
+
+      function statusBadgeHtml(status) {
+        if (status === 'Kwitansi terbit') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-on-tertiary-container/20 text-tertiary-container">Kwitansi terbit</span>';
+        if (status === 'Disetujui') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary/15 text-secondary">Disetujui</span>';
+        return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-status-draft/15 text-status-draft">Draft</span>';
+      }
+
+      function renderAmprahRow(item) {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-canvas-cream/60 transition-colors';
+        tr.setAttribute('data-bulan', item.bulan || 'Maret 2026');
+        tr.setAttribute('data-status', item.status || 'Draft');
+        tr.innerHTML = `
+          <td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">${item.nomor}</td>
+          <td class="py-3.5 px-3 text-on-surface">${item.uraian}</td>
+          <td class="py-3.5 px-3 text-on-surface-variant">${item.bulan}</td>
+          <td class="py-3.5 px-3 text-right font-label-lg text-label-lg tabular-nums">${item.nominal}</td>
+          <td class="py-3.5 px-3">${statusBadgeHtml(item.status)}</td>
+          <td class="py-3.5 px-3 text-right">
+            <button class="inline-flex items-center justify-center p-1.5 rounded-lg text-primary-container hover:bg-surface-container transition-colors" title="Unduh PDF Amprah" type="button">
+              <span class="material-symbols-outlined text-xl">picture_as_pdf</span>
+            </button>
+          </td>`;
+        return tr;
+      }
+
+      // Muat amprah tersimpan dari localStorage
+      try {
+        const saved = JSON.parse(localStorage.getItem(AMPRAH_STORE_KEY) || '[]');
+        saved.forEach((it) => {
+          if (listBody) listBody.insertBefore(renderAmprahRow(it), listBody.firstChild);
+        });
+      } catch {}
 
       const applyFilters = () => {
-        const selectedBulan = bulanSelect.value;
-        listRows.forEach((row) => {
+        const selectedBulan = bulanSelect ? bulanSelect.value : 'Semua';
+        const q = ((searchInput && searchInput.value) || '').toLowerCase().trim();
+        document.querySelectorAll('#amprah-list-body tr').forEach((row) => {
           const matchStatus = activeStatus === 'Semua' || row.dataset.status === activeStatus;
           const matchBulan = selectedBulan === 'Semua' || row.dataset.bulan === selectedBulan;
-          row.style.display = matchStatus && matchBulan ? '' : 'none';
+          const matchQ = !q || row.textContent.toLowerCase().includes(q);
+          row.style.display = (matchStatus && matchBulan && matchQ) ? '' : 'none';
         });
       };
 
@@ -503,8 +617,49 @@
         });
       });
 
-      bulanSelect.addEventListener('change', applyFilters);
+      if (bulanSelect) bulanSelect.addEventListener('change', applyFilters);
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+
+      // Simpan Draft / Ajukan Persetujuan
+      function saveNewAmprah(statusLabel) {
+        const nomorEl = document.getElementById('nomor-amprah');
+        const bulanEl = document.getElementById('bulan-amprah');
+        const nomor = (nomorEl && nomorEl.value.trim()) || ('AMP/2026/03/' + String(Date.now()).slice(-3));
+        const bulan = (bulanEl && bulanEl.value) || 'Maret 2026';
+        const uraian = (uraianInput && uraianInput.value.trim()) || 'Honorarium Kegiatan Sekolah';
+        const nominal = (document.getElementById('total-diterima') && document.getElementById('total-diterima').textContent.trim()) || 'Rp 436.500';
+        const item = { nomor, bulan, uraian, nominal, status: statusLabel };
+        try {
+          const arr = JSON.parse(localStorage.getItem(AMPRAH_STORE_KEY) || '[]');
+          arr.unshift(item);
+          localStorage.setItem(AMPRAH_STORE_KEY, JSON.stringify(arr));
+        } catch {}
+        if (listBody) listBody.insertBefore(renderAmprahRow(item), listBody.firstChild);
+        if (bulanSelect) bulanSelect.value = 'Semua';
+        applyFilters();
+        if (nomorEl) {
+          const m = nomor.match(/^(.*\/)(\d+)$/);
+          if (m) nomorEl.value = m[1] + String(Number(m[2]) + 1).padStart(m[2].length, '0');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        alert(`Amprah ${nomor} ("${uraian}") berhasil disimpan dengan status: ${statusLabel}!`);
+      }
+
+      const btnDraft = document.getElementById('btnSimpanDraftAmprah');
+      const btnAjukan = document.getElementById('btnAjukanAmprah');
+      if (btnDraft) btnDraft.addEventListener('click', () => saveNewAmprah('Draft'));
+      if (btnAjukan) btnAjukan.addEventListener('click', () => saveNewAmprah('Disetujui'));
+
+      // Tombol Unduh PDF Amprah di tiap baris
+      if (listBody) {
+        listBody.addEventListener('click', (e) => {
+          const pdfBtn = e.target.closest('button[title="Unduh PDF Amprah"]');
+          if (pdfBtn) window.print();
+        });
+      }
+
+      applyFilters();
     })();
   </script>
-  <script src="../../../assets/module-bridge.js"></script>
+  <script src="../../../assets/module-bridge.js?v=20261213-16"></script>
 </body></html>

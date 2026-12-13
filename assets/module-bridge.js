@@ -2435,13 +2435,21 @@
     const isLink = el.tagName === 'A';
     const href = isLink ? (el.getAttribute('href') || '').trim() : '';
     if (isLink && href && !href.startsWith('#') && !href.startsWith('javascript')) return null;
+    // Jangan bajak anchor scroll internal halaman (mis. #form-amprah-baru)
+    if (isLink && href.length > 1 && href.startsWith('#') && document.querySelector(href)) return null;
 
     for (const r of routes) {
       for (const kw of r.match) {
         if (inNav) {
           if (text === kw || text.startsWith(kw) || text.includes(kw)) return r;
         } else {
-          if (el.classList.contains('tab-btn') || el.classList.contains('month-tab') || el.classList.contains('report-card') || el.classList.contains('filter-chip')) return null;
+          if (
+            el.classList.contains('tab-btn') ||
+            el.classList.contains('month-tab') ||
+            el.classList.contains('report-card') ||
+            el.classList.contains('filter-chip') ||
+            el.classList.contains('status-filter-btn')
+          ) return null;
           if (
             (text === kw || (kw.length >= 6 && text.includes(kw))) &&
             (r.screen !== currentScreenId || r.module || r.action)
