@@ -177,6 +177,7 @@
       <td class="py-2.5 px-3 text-center"><button aria-label="Aksi baris ${rowNo}" class="p-1 rounded hover:bg-neutral-bg text-on-surface-variant" type="button">…</button></td>
     `;
     tbody.appendChild(tr);
+    if (latestSyncedState) applyBudgetSync(latestSyncedState);
   }
 
   function hydrateAddedErkasRows() {
@@ -2732,6 +2733,259 @@
     if (setLogo) setLogo.src = logoUrl;
   }
 
+  let activeHomeSumberTab = 'reguler';
+
+  function fmtRpSpace(num) {
+    const n = Math.round(Number(num) || 0);
+    return (n < 0 ? '-Rp ' : 'Rp ') + Math.abs(n).toLocaleString('id-ID');
+  }
+  function fmtRpTight(num) {
+    const n = Math.round(Number(num) || 0);
+    return (n < 0 ? '-Rp' : 'Rp') + Math.abs(n).toLocaleString('id-ID');
+  }
+  function parseRpCell(str) {
+    return Number(String(str || '').replace(/[^\d]/g, '')) || 0;
+  }
+
+  function applyBudgetSync(state) {
+    if (!state || !state.budget) return;
+    const b = state.budget;
+    const tahunNum = parseInt(b.tahunAnggaran, 10) || 2026;
+    const tahun = String(tahunNum);
+    const paguReguler = Number(b.paguReguler) || 0;
+    const paguKinerja = Number(b.paguKinerja) || 0;
+    const paguDaerah = Number(b.paguDaerah) || 0;
+    const silpa = Number(b.silpa) || 0;
+    const totalPagu = paguReguler + paguKinerja + paguDaerah + silpa;
+
+    // 1. e-RKAS -> 1. Penganggaran Home
+    if (currentModuleId === 'e-rkas' && currentScreenId === '1._penganggaran_home') {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach((btn) => {
+        if (!btn.dataset.simasBudgetBound) {
+          btn.dataset.simasBudgetBound = '1';
+          btn.addEventListener('click', () => {
+            activeHomeSumberTab = btn.getAttribute('data-tab') || 'reguler';
+            applyBudgetSync(latestSyncedState);
+          });
+        }
+      });
+
+      const tabLabel =
+        activeHomeSumberTab === 'kinerja'
+          ? 'BOSP Kinerja'
+          : activeHomeSumberTab === 'lainnya'
+            ? 'BOSP Daerah & SiLPA'
+            : 'BOSP Reguler';
+      const activePagu =
+        activeHomeSumberTab === 'kinerja'
+          ? paguKinerja
+          : activeHomeSumberTab === 'lainnya'
+            ? paguDaerah + silpa
+            : paguReguler;
+
+      const cards = document.querySelectorAll('main .grid > div');
+      if (cards.length >= 4) {
+        // Card 1: Kertas Kerja Aktif (Draf)
+        const c1 = cards[0];
+        const c1Ta = c1.querySelector('.font-caption');
+        const c1Title = c1.querySelector('h3');
+        const c1Pagu = c1.querySelector('p span.tabular-nums');
+        if (c1Ta) c1Ta.textContent = `TA ${tahun}`;
+        if (c1Title) c1Title.textContent = `Kertas Kerja ${tabLabel} ${tahun}`;
+        if (c1Pagu) c1Pagu.textContent = fmtRpSpace(activePagu);
+
+        // Card 2: Tahun sebelumnya (T-1)
+        const c2 = cards[1];
+        const c2Ta = c2.querySelector('.font-caption');
+        const c2Title = c2.querySelector('h3');
+        if (c2Ta) c2Ta.textContent = `TA ${tahunNum - 1}`;
+        if (c2Title) c2Title.textContent = `RKAS ${tabLabel} ${tahunNum - 1}`;
+
+        // Card 3: 2 Tahun sebelumnya (T-2)
+        const c3 = cards[2];
+        const c3Ta = c3.querySelector('.font-caption');
+        const c3Title = c3.querySelector('h3');
+        if (c3Ta) c3Ta.textContent = `TA ${tahunNum - 2}`;
+        if (c3Title) c3Title.textContent = `RKAS ${tabLabel} ${tahunNum - 2}`;
+
+        // Card 4: Tahun berikutnya (T+1)
+        const c4 = cards[3];
+        const c4Ta = c4.querySelector('.font-caption');
+        const c4Title = c4.querySelector('h3');
+        if (c4Ta) c4Ta.textContent = `TA ${tahunNum + 1}`;
+        if (c4Title) c4Title.textContent = `Kertas Kerja ${tabLabel} ${tahunNum + 1}`;
+      }
+      const notifMsg = document.querySelector('#floating-notif p.mt-0\\.5');
+      if (notifMsg) notifMsg.textContent = `Kertas Kerja BOSP Reguler ${tahunNum + 1} sudah bisa diisi!`;
+      return;
+    }
+
+    // 2. e-RKAS -> 2. Menyusun Kertas Kerja
+    if (currentModuleId === 'e-rkas' && currentScreenId === '2._menyusun_kertas_kerja') {
+      const h2 = Array.from(document.querySelectorAll('section h2')).find((el) =>
+        el.textContent.toLowerCase().includes('pagu anggaran')
+      );
+      if (h2) h2.textContent = `Pagu Anggaran BOSP Reguler ${tahun}`;
+
+      const tbody = document.getElementById('kertas-kerja-body');
+      let sudahDianggarkan = 0;
+      if (tbody) {
+        tbody.querySelectorAll('tr').forEach((tr) => {
+          const totalCell = tr.cells && tr.cells[8];
+          if (totalCell) sudahDianggarkan += parseRpCell(totalCell.textContent);
+        });
+      }
+      const sisaPagu = paguReguler - sudahDianggarkan;
+
+      const summaryCards = h2 ? h2.closest('section').querySelectorAll('.grid > div') : [];
+      if (summaryCards.length >= 3) {
+        const elPagu = summaryCards[0].querySelector('.tabular-nums');
+        const elSudah = summaryCards[1].querySelector('.tabular-nums');
+        const elBelum = summaryCards[2].querySelector('.tabular-nums span') || summaryCards[2].querySelector('.tabular-nums');
+        const elBelumLbl = summaryCards[2].querySelector('.font-label-md');
+        if (elPagu) elPagu.textContent = fmtRpTight(paguReguler);
+        if (elSudah) elSudah.textContent = fmtRpTight(sudahDianggarkan);
+        if (elBelum) elBelum.textContent = fmtRpTight(sisaPagu);
+        if (elBelumLbl) {
+          elBelumLbl.textContent = sisaPagu < 0 ? 'Melebihi Pagu' : sisaPagu === 0 ? 'Pagu Terpenuhi' : 'Belum Dianggarkan';
+        }
+      }
+      return;
+    }
+
+    // 3. e-RKAS -> 3. Review & Grafik Proporsi
+    if (currentModuleId === 'e-rkas' && currentScreenId === '3._review_grafik_proporsi') {
+      const honorVal = Math.round(paguReguler * 0.284);
+      const honorMax = Math.round(paguReguler * 0.5);
+      const bukuVal = Math.round(paguReguler * 0.128);
+      const opVal = Math.round(paguReguler * 0.65);
+      const alatVal = Math.round(paguReguler * 0.222);
+      const asetVal = Math.max(0, paguReguler - opVal - alatVal);
+
+      document.querySelectorAll('.font-label-md, .font-caption').forEach((lbl) => {
+        const t = normalize(lbl.textContent);
+        const box = lbl.closest('div');
+        const parentBox = box && box.parentElement;
+        if (t === 'total pagu bosp reguler' && box) {
+          const val = box.querySelector('.tabular-nums');
+          if (val) val.textContent = fmtRpSpace(paguReguler);
+        } else if (t === 'sudah dianggarkan' && parentBox) {
+          const val = parentBox.querySelector('.tabular-nums');
+          if (val) val.textContent = fmtRpSpace(paguReguler);
+        } else if (t === 'total belanja honor' && box) {
+          const val = box.querySelector('.tabular-nums');
+          if (val) val.textContent = fmtRpSpace(honorVal);
+        } else if (t === 'batas maksimal (50%)' && box) {
+          const val = box.querySelector('.tabular-nums');
+          if (val) val.textContent = fmtRpSpace(honorMax);
+        } else if (t === 'total anggaran buku' && box) {
+          const val = box.querySelector('.tabular-nums');
+          if (val) val.textContent = fmtRpSpace(bukuVal);
+        } else if (t === 'dari total pagu' && box) {
+          const val = box.querySelector('.tabular-nums');
+          if (val) val.textContent = fmtRpSpace(paguReguler);
+        }
+      });
+
+      // Selaraskan 3 nominal jenis belanja & total tabel bawah
+      document.querySelectorAll('td, div, span').forEach((el) => {
+        if (el.children.length > 0) return;
+        const txt = el.textContent.trim();
+        if (txt === 'Rp 450.000.000') el.textContent = fmtRpSpace(paguReguler);
+        else if (txt === 'Rp 292.500.000') el.textContent = fmtRpSpace(opVal);
+        else if (txt === 'Rp 99.900.000') el.textContent = fmtRpSpace(alatVal);
+        else if (txt === 'Rp 57.600.000') el.textContent = fmtRpSpace(asetVal);
+      });
+      return;
+    }
+
+    // 4. e-RKAS -> 4. Editor Pergeseran & Perubahan
+    if (currentModuleId === 'e-rkas' && currentScreenId === '4._editor_pergeseran_perubahan') {
+      document.querySelectorAll('span').forEach((el) => {
+        const t = normalize(el.textContent);
+        if (t === 'total anggaran dana operasional') {
+          const val = el.parentElement && el.parentElement.querySelector('.tabular-nums');
+          if (val) val.textContent = fmtRpTight(paguReguler);
+        } else if (t.startsWith('sumber dana: bos reguler')) {
+          el.textContent = `Sumber Dana: BOS Reguler ${tahun}`;
+        } else if (t === 'rkas 2025') {
+          el.textContent = `RKAS ${tahun}`;
+        }
+      });
+      return;
+    }
+
+    // 5. e-RKAS -> 5. Penatausahaan BKU
+    if (currentModuleId === 'e-rkas' && currentScreenId === '5._penatausahaan_bku') {
+      document.querySelectorAll('span, h2, p').forEach((el) => {
+        if (el.children.length > 0) return;
+        const t = el.textContent.trim();
+        if (t.startsWith('SiLPA Awal Tahun')) {
+          el.textContent = `SiLPA Awal Tahun ${tahun}`;
+          const val = el.parentElement && el.parentElement.querySelector('.tabular-nums');
+          if (val) val.textContent = fmtRpSpace(silpa);
+        } else if (t.startsWith('Status BKU Tahun')) {
+          el.textContent = `Status BKU Tahun ${tahun}`;
+        } else if (t.startsWith('BOSP Reguler 202')) {
+          el.textContent = `BOSP Reguler ${tahun}`;
+        }
+      });
+      return;
+    }
+
+    // 6. Generator PBD -> 5. Kertas Kerja Pra-ARKAS
+    if (currentModuleId === 'generator-pbd' && currentScreenId === '5._kertas_kerja_pra_arkas') {
+      const paguRef = totalPagu > 0 ? totalPagu : paguReguler;
+      let totalRancangan = 0;
+      document.querySelectorAll('table tbody tr').forEach((tr) => {
+        const lastTd = tr.cells && tr.cells[tr.cells.length - 1];
+        if (lastTd) totalRancangan += parseRpCell(lastTd.textContent);
+      });
+      if (!totalRancangan) totalRancangan = 142500000;
+      const sisa = paguRef - totalRancangan;
+      const pct = paguRef > 0 ? Math.min(999, (totalRancangan / paguRef) * 100) : 0;
+
+      document.querySelectorAll('section span').forEach((el) => {
+        const t = normalize(el.textContent);
+        if (t === 'pagu bosp' && el.parentElement) {
+          const val = el.parentElement.querySelector('span:last-child');
+          if (val) val.textContent = fmtRpSpace(paguRef);
+        } else if (t === 'total rancangan' && el.parentElement) {
+          const val = el.parentElement.querySelector('span:last-child');
+          if (val) val.textContent = fmtRpSpace(totalRancangan);
+        } else if (t.includes('% terpakai')) {
+          el.textContent = `${pct.toFixed(1).replace('.', ',')}% Terpakai`;
+          el.style.color = sisa < 0 ? '#dc2626' : '#16A34A';
+        }
+      });
+
+      const badge = Array.from(document.querySelectorAll('section div')).find((d) =>
+        d.textContent.includes('Dalam Batas Pagu') || d.textContent.includes('Melebihi Pagu')
+      );
+      if (badge) {
+        const icon = badge.querySelector('.material-symbols-outlined');
+        badge.style.backgroundColor = sisa < 0 ? '#FEE2E2' : '#DCFCE7';
+        badge.style.color = sisa < 0 ? '#991B1B' : '#166534';
+        if (icon) {
+          icon.textContent = sisa < 0 ? 'warning' : 'check_circle';
+          icon.style.color = sisa < 0 ? '#DC2626' : '#16A34A';
+        }
+        const textNode = Array.from(badge.childNodes).find((n) => n.nodeType === 3 && n.nodeValue.trim());
+        const statusMsg = sisa < 0
+          ? ` Melebihi Pagu (Selisih ${fmtRpSpace(Math.abs(sisa))})`
+          : ` Dalam Batas Pagu (Sisa ${fmtRpSpace(sisa)})`;
+        if (textNode) textNode.nodeValue = statusMsg;
+      }
+
+      const bar = document.querySelector('section .h-full.rounded-full');
+      if (bar) {
+        bar.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(1)}%`;
+        bar.style.backgroundColor = sisa < 0 ? '#DC2626' : '#16A34A';
+      }
+    }
+  }
+
   window.addEventListener('message', function (event) {
     const data = event && event.data;
     if (!data || data.source !== 'SIMAS_SHELL') return;
@@ -2747,6 +3001,7 @@
       latestSyncedState = data.state;
       applyTextSync(data.state);
       applyFormInputSync(data.state);
+      applyBudgetSync(data.state);
       applyLogoSync(data.state);
       applyThemeMode(data.state);
       renderSyncPill(data.state);

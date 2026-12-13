@@ -358,6 +358,8 @@
             section: 'budget',
             patch: {
               tahunAnggaran: String(state.tahunAnggaran || '2026'),
+              jumlahSiswa: Number(state.jumlahSiswa) || 0,
+              satuanBiaya: Number(state.satuanBiaya) || 0,
               paguReguler: paguRegulerEfektif,
               paguKinerja: Number(state.paguKinerja) || 0,
               paguDaerah: Number(state.paguSumberTambahan) || 0,
@@ -1022,17 +1024,25 @@
         state.nipBendahara = st.officials.nipBendahara || state.nipBendahara;
         state.ketuaKomite = st.officials.ketuaKomite || state.ketuaKomite;
       }
-      if (st.budget && st.budget.tahunAnggaran) {
-        state.tahunAnggaran = st.budget.tahunAnggaran;
-        if (st.budget.paguKinerja != null) state.paguKinerja = st.budget.paguKinerja;
-        if (st.budget.silpa != null) state.silpaKinerjaFinal = st.budget.silpa;
-        if (st.budget.paguDaerah != null) state.paguSumberTambahan = st.budget.paguDaerah;
+      if (st.budget) {
+        if (st.budget.tahunAnggaran) state.tahunAnggaran = String(st.budget.tahunAnggaran);
+        if (Number(st.budget.jumlahSiswa) > 0) state.jumlahSiswa = Number(st.budget.jumlahSiswa);
+        if (Number(st.budget.satuanBiaya) > 0) state.satuanBiaya = Number(st.budget.satuanBiaya);
+        if (st.budget.paguReguler != null) {
+          const incomingReg = Number(st.budget.paguReguler) || 0;
+          const autoCalc = (Number(state.jumlahSiswa) || 0) * (Number(state.satuanBiaya) || 0);
+          state.timpaPagu = incomingReg === autoCalc ? 0 : incomingReg;
+        }
+        if (st.budget.paguKinerja != null) state.paguKinerja = Number(st.budget.paguKinerja) || 0;
+        if (st.budget.silpa != null) state.silpaKinerjaFinal = Number(st.budget.silpa) || 0;
+        if (st.budget.paguDaerah != null) state.paguSumberTambahan = Number(st.budget.paguDaerah) || 0;
+        try { localStorage.setItem(ERKAS_SET_KEY, JSON.stringify(state)); } catch {}
       }
       renderTab();
     });
 
     renderTab();
   </script>
-  <script src="../../../assets/module-bridge.js"></script>
+  <script src="../../../assets/module-bridge.js?v=20261213-17"></script>
 </body>
 </html>
