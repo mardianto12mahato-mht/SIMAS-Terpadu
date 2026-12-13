@@ -999,11 +999,70 @@
     }
 
     // Penatausahaan & Lembar BKU
+    if (currentScreenId === '5._penatausahaan_bku') {
+      if (txt === 'buka bku') {
+        if (target.disabled) return true;
+        const card = target.closest('article');
+        const month = (card && card.querySelector('h3') && card.querySelector('h3').textContent.trim()) || 'Juni';
+        const badgeEl = card && card.querySelector('.font-badge');
+        let statusText = 'BKU Aktif';
+        if (badgeEl) {
+          const clone = badgeEl.cloneNode(true);
+          clone.querySelectorAll('.material-symbols-outlined').forEach((n) => n.remove());
+          statusText = clone.textContent.replace(/\s+/g, ' ').trim() || 'BKU Aktif';
+        }
+        const saldoEl = card && card.querySelector('.tabular-nums');
+        const saldoText = (saldoEl && saldoEl.textContent.trim()) || '';
+        try {
+          sessionStorage.setItem('simas_bku_active_month_v1', JSON.stringify({ month, status: statusText, saldo: saldoText }));
+        } catch {}
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'e-rkas', screenId: '6._lembar_bku_bulanan' });
+        return true;
+      }
+      if (txt === 'konfirmasi penerimaan dana') {
+        const regPagu = (latestSyncedState && latestSyncedState.budget && Number(latestSyncedState.budget.paguReguler)) || 245000000;
+        const half = Math.round(regPagu / 2);
+        let modal = document.getElementById('simas-bku-modal');
+        if (modal) modal.remove();
+        modal = document.createElement('div');
+        modal.id = 'simas-bku-modal';
+        modal.style.cssText = 'position:fixed;inset:0;z-index:10002;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+        modal.innerHTML = `
+          <div style="width:min(480px,100%);background:#fff;border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(11,28,54,.3);">
+            <h3 style="margin:0 0 6px;font-size:16px;font-weight:800;color:#0f172a;">Konfirmasi Penerimaan Dana BOSP</h3>
+            <p style="margin:0 0 14px;font-size:12.5px;color:#475569;">Catat dana masuk dari RKUD ke Rekening Bank Sekolah (50% per tahap dari Pagu BOSP Reguler).</p>
+            <form id="simasTerimaDanaForm" style="display:grid;gap:10px;font-size:12.5px;">
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tahap Penyaluran</label><select name="tahap" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"><option>Tahap 1 (50%)</option><option>Tahap 2 (50%)</option></select></div>
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Nominal Dana Diterima (Rp)</label><input name="nominal" type="number" value="${half}" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tanggal Masuk Rekening</label><input name="tgl" type="date" value="${new Date().toISOString().slice(0, 10)}" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+                <button type="button" id="simasBkuModalClose" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Batal</button>
+                <button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Konfirmasi &amp; Catat</button>
+              </div>
+            </form>
+          </div>`;
+        document.body.appendChild(modal);
+        const closeM = () => modal.remove();
+        modal.querySelector('#simasBkuModalClose').addEventListener('click', closeM);
+        modal.addEventListener('click', (ev) => { if (ev.target === modal) closeM(); });
+        modal.querySelector('#simasTerimaDanaForm').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          closeM();
+          showInlineToast(`Penerimaan Dana BOSP ${fd.get('tahap')} sebesar ${formatRupiah(Number(fd.get('nominal')) || 0)} berhasil dikonfirmasi!`);
+        });
+        return true;
+      }
+    }
     if (txt === 'konfirmasi penerimaan dana') {
       showInlineToast('Penerimaan Dana BOSP Tahap aktif telah dikonfirmasi ke Buku Kas Umum.');
       return true;
     }
     if (currentScreenId === '6._lembar_bku_bulanan') {
+      if (txt.includes('tambah pembelanjaan')) {
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'e-rkas', screenId: '7._wizard_tambah_pembelanjaan' });
+        return true;
+      }
       if (txt === 'lapor pajak') {
         openBkuLaporPajakModal();
         return true;
@@ -2934,6 +2993,12 @@
       return;
     }
 
+    // 5b. e-RKAS -> 6. Lembar BKU Bulanan (tampilkan bulan yang dipilih dari Penatausahaan + Tahun aktif)
+    if (currentModuleId === 'e-rkas' && currentScreenId === '6._lembar_bku_bulanan') {
+      applyBkuActiveMonth(tahun);
+      return;
+    }
+
     // 6. Generator PBD -> 5. Kertas Kerja Pra-ARKAS
     if (currentModuleId === 'generator-pbd' && currentScreenId === '5._kertas_kerja_pra_arkas') {
       const paguRef = totalPagu > 0 ? totalPagu : paguReguler;
@@ -3010,8 +3075,46 @@
     }
   });
 
+  function applyBkuActiveMonth(tahunOverride) {
+    if (currentModuleId !== 'e-rkas' || currentScreenId !== '6._lembar_bku_bulanan') return;
+    const tahun =
+      tahunOverride ||
+      (latestSyncedState && latestSyncedState.budget && String(latestSyncedState.budget.tahunAnggaran)) ||
+      '2026';
+    let info = { month: 'Juni', status: 'BKU Aktif', saldo: '' };
+    try {
+      const raw = sessionStorage.getItem('simas_bku_active_month_v1');
+      if (raw) info = Object.assign(info, JSON.parse(raw));
+    } catch {}
+
+    const h1 = document.querySelector('main h1');
+    if (h1) h1.textContent = `Lembar BKU Bulanan — ${info.month} ${tahun}`;
+    const crumbMonth = document.querySelector('main .font-caption span.text-text.font-medium');
+    if (crumbMonth) crumbMonth.textContent = `${info.month} ${tahun}`;
+    const statusBadge = h1 && h1.parentElement && h1.parentElement.querySelector('.font-badge');
+    if (statusBadge && info.status) statusBadge.textContent = info.status;
+    document.querySelectorAll('span').forEach((sp) => {
+      if (sp.children.length === 0 && sp.textContent.trim().startsWith('BOSP Reguler 202')) {
+        sp.textContent = `BOSP Reguler ${tahun}`;
+      }
+    });
+    // Jadikan breadcrumb "Penatausahaan" bisa diklik untuk kembali ke daftar 12 bulan BKU
+    const crumbWrap = document.querySelector('main .font-caption');
+    if (crumbWrap && crumbWrap.firstElementChild && !crumbWrap.firstElementChild.dataset.bkuBackBound) {
+      const backEl = crumbWrap.firstElementChild;
+      backEl.dataset.bkuBackBound = '1';
+      backEl.style.cursor = 'pointer';
+      backEl.style.textDecoration = 'underline';
+      backEl.title = 'Kembali ke Daftar 12 Bulan BKU';
+      backEl.addEventListener('click', () => {
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'e-rkas', screenId: '5._penatausahaan_bku' });
+      });
+    }
+  }
+
   hydrateAddedErkasRows();
   applySavedBkuTaxes();
+  applyBkuActiveMonth();
   applyLogoSync(latestSyncedState);
   initDaftarBelanjaSuite();
 
