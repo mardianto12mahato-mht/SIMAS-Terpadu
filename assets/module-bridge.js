@@ -62,11 +62,10 @@
     ],
     'daftar-belanja': [
       { match: ['dashboard'], module: 'e-rkas', screen: '1._penganggaran_home' },
-      { match: ['daftar belanja', 'batal', 'kembali'], screen: 'daftar_belanja' },
+      { match: ['daftar belanja', 'batal', 'kembali', 'tutup'], screen: 'daftar_belanja' },
       { match: ['inventaris / kib', 'inventaris', 'kib'], module: 'sibas-aset', screen: 'data_inventaris_buku_induk' },
-      { match: ['tambah belanja', 'tambah data', 'edit'], screen: 'modal_tambah_edit_belanja' },
-      { match: ['pratinjau cetak', 'cetak f4', 'cetak'], screen: 'cetak_f4_preview' },
-      { match: ['hapus'], screen: 'konfirmasi_hapus' },
+      { match: ['+ tambah belanja', 'tambah belanja', 'tambah data'], screen: 'modal_tambah_edit_belanja' },
+      { match: ['pratinjau cetak', 'cetak f4 (folio)', 'cetak f4'], screen: 'cetak_f4_preview' },
       { match: ['pengaturan'], action: 'OPEN_GLOBAL_SETTINGS' }
     ],
     'e-rkas': [
@@ -1759,6 +1758,347 @@
     return false;
   }
 
+  // =========================================================================
+  // HANDLER INTERAKTIF LENGKAP UNTUK SEMUA 4 LAYAR MODUL DAFTAR BELANJA
+  // =========================================================================
+  const BELANJA_STORE_KEY = 'simas_daftar_belanja_custom_v1';
+  const BELANJA_DEL_KEY = 'simas_daftar_belanja_deleted_v1';
+  const BELANJA_EDIT_KEY = 'simas_belanja_editing_row_v1';
+  const BELANJA_DEL_TARGET_KEY = 'simas_belanja_deleting_row_v1';
+
+  function loadBelanjaCustom() {
+    try { return JSON.parse(localStorage.getItem(BELANJA_STORE_KEY) || '[]'); } catch { return []; }
+  }
+  function saveBelanjaCustom(arr) {
+    try { localStorage.setItem(BELANJA_STORE_KEY, JSON.stringify(arr)); } catch {}
+  }
+  function loadBelanjaDeleted() {
+    try { return JSON.parse(localStorage.getItem(BELANJA_DEL_KEY) || '[]'); } catch { return []; }
+  }
+  function saveBelanjaDeleted(arr) {
+    try { localStorage.setItem(BELANJA_DEL_KEY, JSON.stringify(arr)); } catch {}
+  }
+
+  function renderBelanjaTr(item) {
+    const kurang = Math.max(0, (Number(item.pesanan) || 0) - (Number(item.datang) || 0));
+    const nilai = (Number(item.pesanan) || 0) * (Number(item.harga) || 0);
+    const statusCls =
+      item.status === 'Lunas'
+        ? 'bg-status-lunas-bg text-status-lunas-text'
+        : item.status === 'Belum Bayar'
+          ? 'bg-status-belum-bg text-status-belum-text'
+          : 'bg-status-proses-bg text-status-proses-text';
+    const tr = document.createElement('tr');
+    tr.className = kurang > 0 ? 'bg-row-kurang-bg text-row-kurang-text transition-colors' : 'hover:bg-surface-container-low/60 transition-colors';
+    tr.setAttribute('data-status', item.status || 'Lunas');
+    tr.setAttribute('data-sumber', item.sumber || 'BOSP Reguler');
+    tr.setAttribute('data-kode', item.kode);
+    tr.innerHTML = `
+      <td class="sticky left-0 z-10 ${kurang > 0 ? 'bg-row-kurang-bg font-semibold' : 'bg-surface-card font-medium text-primary-container'} px-3 py-2 border-r border-border-default">${escapeHtml(item.kode)}</td>
+      <td class="px-3 py-2">${escapeHtml(item.sumber || 'BOSP Reguler')}</td>
+      <td class="px-3 py-2 text-center tabular-nums">${escapeHtml(item.tahun || '2026')}</td>
+      <td class="px-3 py-2 font-medium">${escapeHtml(item.barang)}</td>
+      <td class="px-3 py-2 text-right tabular-nums">${Number(item.pesanan) || 0}</td>
+      <td class="px-3 py-2 text-right tabular-nums">${Number(item.datang) || 0}</td>
+      <td class="px-3 py-2 text-right tabular-nums ${kurang > 0 ? 'font-bold' : ''}">${kurang}</td>
+      <td class="px-3 py-2 text-right tabular-nums">${Math.round(Number(item.harga) || 0).toLocaleString('id-ID')}</td>
+      <td class="px-3 py-2 text-right tabular-nums font-semibold">${Math.round(nilai).toLocaleString('id-ID')}</td>
+      <td class="px-3 py-2 tabular-nums">${escapeHtml(item.tglPesan || '-')}</td>
+      <td class="px-3 py-2 tabular-nums">${escapeHtml(item.noSiplah || '-')}</td>
+      <td class="px-3 py-2">${escapeHtml(item.penyedia || '-')}</td>
+      <td class="px-3 py-2"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusCls}">${escapeHtml(item.status || 'Lunas')}</span></td>
+      <td class="px-3 py-2 tabular-nums">${escapeHtml(item.tglBayar || '-')}</td>
+      <td class="px-3 py-2 text-on-surface-variant">${escapeHtml(item.keterangan || '-')}</td>
+      <td class="px-3 py-2"><div class="flex items-center justify-center gap-1.5">
+        <button class="p-1.5 rounded hover:bg-surface-container text-secondary-container" title="Edit" type="button">✎</button>
+        <button class="p-1.5 rounded hover:bg-error-container text-error" title="Hapus" type="button">🗑</button>
+      </div></td>`;
+    return tr;
+  }
+
+  function extractBelanjaRow(tr) {
+    if (!tr) return null;
+    const c = Array.from(tr.querySelectorAll('td')).map((td) => td.textContent.replace(/\s+/g, ' ').trim());
+    if (c.length < 15) return null;
+    return {
+      kode: c[0],
+      sumber: c[1],
+      tahun: c[2],
+      barang: c[3],
+      pesanan: Number(c[4].replace(/[^\d]/g, '')) || 0,
+      datang: Number(c[5].replace(/[^\d]/g, '')) || 0,
+      harga: Number(c[7].replace(/[^\d]/g, '')) || 0,
+      tglPesan: c[9],
+      noSiplah: c[10],
+      penyedia: c[11],
+      status: c[12],
+      tglBayar: c[13],
+      keterangan: c[14]
+    };
+  }
+
+  function initDaftarBelanjaSuite() {
+    if (currentModuleId !== 'daftar-belanja') return;
+
+    // 1. Layar utama daftar_belanja: sinkronkan baris tambah/edit/hapus
+    if (currentScreenId === 'daftar_belanja') {
+      const tbody = document.getElementById('tableBody');
+      if (tbody) {
+        const deleted = loadBelanjaDeleted();
+        Array.from(tbody.querySelectorAll('tr')).forEach((tr) => {
+          const kode = tr.cells[0] ? tr.cells[0].textContent.trim() : '';
+          tr.setAttribute('data-kode', kode);
+          if (deleted.includes(kode)) tr.remove();
+        });
+        const custom = loadBelanjaCustom();
+        custom.forEach((item) => {
+          if (deleted.includes(item.kode)) return;
+          const existing = tbody.querySelector(`tr[data-kode="${CSS.escape(item.kode)}"]`);
+          const newTr = renderBelanjaTr(item);
+          if (existing) existing.replaceWith(newTr);
+          else tbody.insertBefore(newTr, tbody.firstChild);
+        });
+      }
+      return;
+    }
+
+    // 2. Layar modal_tambah_edit_belanja: hitung otomatis Kurang & Jumlah Nilai + isi ulang saat mode Edit
+    if (currentScreenId === 'modal_tambah_edit_belanja') {
+      const elSumber = document.getElementById('sumber-dana');
+      const elTahun = document.getElementById('tahun');
+      const elBarang = document.getElementById('rincian-barang');
+      const elPesanan = document.getElementById('pesanan');
+      const elDatang = document.getElementById('datang');
+      const elKurang = document.getElementById('kurang');
+      const elHarga = document.getElementById('harga-satuan');
+      const elNilai = document.getElementById('jumlah-nilai');
+      const elTglPesan = document.getElementById('tgl-pesan');
+      const elSiplah = document.getElementById('nomor-siplah');
+      const elPenyedia = document.getElementById('penyedia');
+      const elStatus = document.getElementById('status-bayar');
+      const elTglBayar = document.getElementById('tgl-bayar');
+      const elKet = document.getElementById('keterangan');
+
+      function recalcBelanja() {
+        const p = Number(elPesanan && elPesanan.value) || 0;
+        const d = Number(elDatang && elDatang.value) || 0;
+        const h = Number(String((elHarga && elHarga.value) || '').replace(/[^\d]/g, '')) || 0;
+        if (elKurang) elKurang.value = String(Math.max(0, p - d));
+        if (elNilai) elNilai.value = 'Rp ' + Math.round(p * h).toLocaleString('id-ID');
+      }
+      [elPesanan, elDatang, elHarga].forEach((n) => n && n.addEventListener('input', recalcBelanja));
+
+      try {
+        const editRaw = sessionStorage.getItem(BELANJA_EDIT_KEY);
+        if (editRaw) {
+          const item = JSON.parse(editRaw);
+          if (elSumber) elSumber.value = item.sumber || 'BOSP Reguler';
+          if (elTahun) elTahun.value = item.tahun || '2026';
+          if (elBarang) elBarang.value = item.barang || '';
+          if (elPesanan) elPesanan.value = item.pesanan || 1;
+          if (elDatang) elDatang.value = item.datang || 0;
+          if (elHarga) elHarga.value = 'Rp ' + Math.round(Number(item.harga) || 0).toLocaleString('id-ID');
+          if (elTglPesan) elTglPesan.value = item.tglPesan || '';
+          if (elSiplah) elSiplah.value = item.noSiplah || '';
+          if (elPenyedia) elPenyedia.value = item.penyedia || '';
+          if (elStatus) elStatus.value = item.status || 'Lunas';
+          if (elTglBayar) elTglBayar.value = item.tglBayar || '';
+          if (elKet) elKet.value = item.keterangan || '';
+          const h2 = document.getElementById('modal-title');
+          if (h2) h2.textContent = 'Edit Belanja — ' + (item.kode || '');
+        }
+      } catch {}
+      recalcBelanja();
+      return;
+    }
+
+    // 3. Layar konfirmasi_hapus: tampilkan nama transaksi yang akan dihapus
+    if (currentScreenId === 'konfirmasi_hapus') {
+      try {
+        const delRaw = sessionStorage.getItem(BELANJA_DEL_TARGET_KEY);
+        if (delRaw) {
+          const d = JSON.parse(delRaw);
+          const desc = document.querySelector('[role="dialog"] p, .shadow-2xl p');
+          if (desc) {
+            desc.innerHTML = `Apakah Anda yakin ingin menghapus transaksi <strong>${escapeHtml(d.kode)} — ${escapeHtml(d.barang)}</strong>? Data yang dihapus akan dikeluarkan dari Daftar Belanja.`;
+          }
+        }
+      } catch {}
+    }
+  }
+
+  function handleBelanjaInteractiveAction(target, txt) {
+    if (currentModuleId !== 'daftar-belanja') return false;
+
+    // 1. Layar Daftar Belanja Utama
+    if (currentScreenId === 'daftar_belanja') {
+      if (txt === 'ekspor excel') {
+        const tbl = document.querySelector('table');
+        if (tbl) {
+          const rows = Array.from(tbl.querySelectorAll('tr')).filter((tr) => tr.style.display !== 'none').map((tr) => {
+            const cells = Array.from(tr.querySelectorAll('th, td')).slice(0, -1); // buang kolom Aksi
+            return cells.map((c) => '"' + c.textContent.replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"').join(';');
+          });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+          a.download = 'daftar-belanja-siplah-bosp.csv';
+          a.click();
+          showInlineToast('Daftar Belanja Excel (.csv) berhasil diekspor!');
+        }
+        return true;
+      }
+      if (txt === 'template excel') {
+        const tpl = 'Kode Transaksi;Sumber Dana;Tahun;Rincian Barang;Pesanan;Datang;Harga Satuan;Tgl Pesan;Nomor SIPLah;Penyedia;Status Bayar;Tgl Bayar;Keterangan\r\nTRX-2026-010;BOSP Reguler;2026;Kertas HVS F4 70gr (Rim);15;15;58000;10/03/2026;SIPL-2603-0101;CV Pustaka Mandiri;Lunas;12/03/2026;ATK Semester 1\r\n';
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\uFEFF' + tpl], { type: 'text/csv;charset=utf-8' }));
+        a.download = 'template-daftar-belanja-siplah.csv';
+        a.click();
+        showInlineToast('Template Excel (.csv) Daftar Belanja berhasil diunduh!');
+        return true;
+      }
+      if (txt === 'impor excel') {
+        const inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = '.csv,text/csv,text/plain';
+        inp.onchange = () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            const lines = String(r.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+            if (lines.length < 2) { showInlineToast('Berkas CSV kosong.', true); return; }
+            const sep = (lines[0].match(/;/g) || []).length >= (lines[0].match(/,/g) || []).length ? ';' : ',';
+            const custom = loadBelanjaCustom();
+            const tbody = document.getElementById('tableBody');
+            let count = 0;
+            lines.slice(1).forEach((ln, idx) => {
+              const p = ln.split(sep).map((s) => s.replace(/^"|"$/g, '').trim());
+              if (p.length < 4 || !p[3]) return;
+              const item = {
+                kode: p[0] || ('TRX-2026-' + String(Date.now()).slice(-3) + idx),
+                sumber: p[1] || 'BOSP Reguler',
+                tahun: p[2] || '2026',
+                barang: p[3],
+                pesanan: Number(String(p[4] || '1').replace(/[^\d]/g, '')) || 1,
+                datang: Number(String(p[5] || p[4] || '1').replace(/[^\d]/g, '')) || 1,
+                harga: Number(String(p[6] || '0').replace(/[^\d]/g, '')) || 0,
+                tglPesan: p[7] || '-',
+                noSiplah: p[8] || '-',
+                penyedia: p[9] || '-',
+                status: p[10] || 'Lunas',
+                tglBayar: p[11] || '-',
+                keterangan: p[12] || 'Hasil Impor CSV'
+              };
+              custom.unshift(item);
+              if (tbody) tbody.insertBefore(renderBelanjaTr(item), tbody.firstChild);
+              count++;
+            });
+            saveBelanjaCustom(custom);
+            showInlineToast(`Berhasil mengimpor ${count} transaksi belanja dari CSV!`);
+          };
+          r.readAsText(f, 'UTF-8');
+        };
+        inp.click();
+        return true;
+      }
+      if (txt === '+ tambah belanja' || txt === 'tambah belanja') {
+        try { sessionStorage.removeItem(BELANJA_EDIT_KEY); } catch {}
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'modal_tambah_edit_belanja' });
+        return true;
+      }
+      if (txt === 'edit') {
+        const rowData = extractBelanjaRow(target.closest('tr'));
+        if (rowData) {
+          try { sessionStorage.setItem(BELANJA_EDIT_KEY, JSON.stringify(rowData)); } catch {}
+        }
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'modal_tambah_edit_belanja' });
+        return true;
+      }
+      if (txt === 'hapus') {
+        const rowData = extractBelanjaRow(target.closest('tr'));
+        if (rowData) {
+          try { sessionStorage.setItem(BELANJA_DEL_TARGET_KEY, JSON.stringify(rowData)); } catch {}
+        }
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'konfirmasi_hapus' });
+        return true;
+      }
+    }
+
+    // 2. Layar Modal Tambah/Edit Belanja
+    if (currentScreenId === 'modal_tambah_edit_belanja') {
+      if (txt === 'simpan') {
+        let existingKode = '';
+        try {
+          const eRaw = sessionStorage.getItem(BELANJA_EDIT_KEY);
+          if (eRaw) existingKode = JSON.parse(eRaw).kode || '';
+        } catch {}
+        const item = {
+          kode: existingKode || ('TRX-2026-' + String(Date.now()).slice(-3)),
+          sumber: (document.getElementById('sumber-dana') && document.getElementById('sumber-dana').value) || 'BOSP Reguler',
+          tahun: (document.getElementById('tahun') && document.getElementById('tahun').value.trim()) || '2026',
+          barang: (document.getElementById('rincian-barang') && document.getElementById('rincian-barang').value.trim()) || 'Barang Belanja BOSP',
+          pesanan: Number(document.getElementById('pesanan') && document.getElementById('pesanan').value) || 1,
+          datang: Number(document.getElementById('datang') && document.getElementById('datang').value) || 0,
+          harga: Number(String((document.getElementById('harga-satuan') && document.getElementById('harga-satuan').value) || '').replace(/[^\d]/g, '')) || 0,
+          tglPesan: (document.getElementById('tgl-pesan') && document.getElementById('tgl-pesan').value.trim()) || '-',
+          noSiplah: (document.getElementById('nomor-siplah') && document.getElementById('nomor-siplah').value.trim()) || '-',
+          penyedia: (document.getElementById('penyedia') && document.getElementById('penyedia').value.trim()) || '-',
+          status: (document.getElementById('status-bayar') && document.getElementById('status-bayar').value) || 'Lunas',
+          tglBayar: (document.getElementById('tgl-bayar') && document.getElementById('tgl-bayar').value.trim()) || '-',
+          keterangan: (document.getElementById('keterangan') && document.getElementById('keterangan').value.trim()) || '-'
+        };
+        const list = loadBelanjaCustom().filter((x) => x.kode !== item.kode);
+        list.unshift(item);
+        saveBelanjaCustom(list);
+        try { sessionStorage.removeItem(BELANJA_EDIT_KEY); } catch {}
+        showInlineToast(`Transaksi "${item.barang}" (${item.kode}) berhasil disimpan!`);
+        setTimeout(() => postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'daftar_belanja' }), 450);
+        return true;
+      }
+      if (txt === 'batal' || txt === 'tutup') {
+        try { sessionStorage.removeItem(BELANJA_EDIT_KEY); } catch {}
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'daftar_belanja' });
+        return true;
+      }
+    }
+
+    // 3. Layar Konfirmasi Hapus
+    if (currentScreenId === 'konfirmasi_hapus') {
+      if (txt === 'hapus') {
+        try {
+          const dRaw = sessionStorage.getItem(BELANJA_DEL_TARGET_KEY);
+          if (dRaw) {
+            const d = JSON.parse(dRaw);
+            if (d.kode) {
+              const del = loadBelanjaDeleted();
+              if (!del.includes(d.kode)) del.push(d.kode);
+              saveBelanjaDeleted(del);
+              saveBelanjaCustom(loadBelanjaCustom().filter((x) => x.kode !== d.kode));
+            }
+            sessionStorage.removeItem(BELANJA_DEL_TARGET_KEY);
+          }
+        } catch {}
+        showInlineToast('Transaksi berhasil dihapus dari Daftar Belanja.');
+        setTimeout(() => postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'daftar_belanja' }), 450);
+        return true;
+      }
+      if (txt === 'batal') {
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'daftar_belanja' });
+        return true;
+      }
+    }
+
+    // 4. Layar Pratinjau Cetak F4
+    if (currentScreenId === 'cetak_f4_preview') {
+      if (txt === 'tutup') {
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'daftar_belanja' });
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   function findRoute(el) {
     const routes = MODULE_ROUTES[currentModuleId];
     if (!routes) return null;
@@ -1802,8 +2142,13 @@
 
       const txt = getCleanText(target);
 
-      // 1. Cek aksi interaktif e-RKAS, KKG/KKKS & Surat Menyurat terlebih dahulu
-      if (handleErkasInteractiveAction(target, txt) || handleKkgInteractiveAction(target, txt) || handleSuratInteractiveAction(target, txt)) {
+      // 1. Cek aksi interaktif e-RKAS, KKG/KKKS, Surat Menyurat & Daftar Belanja terlebih dahulu
+      if (
+        handleErkasInteractiveAction(target, txt) ||
+        handleKkgInteractiveAction(target, txt) ||
+        handleSuratInteractiveAction(target, txt) ||
+        handleBelanjaInteractiveAction(target, txt)
+      ) {
         e.preventDefault();
         e.stopPropagation();
         return;
@@ -2084,6 +2429,7 @@
   hydrateAddedErkasRows();
   applySavedBkuTaxes();
   applyLogoSync(latestSyncedState);
+  initDaftarBelanjaSuite();
 
   postToShell({
     type: 'SCREEN_READY',
