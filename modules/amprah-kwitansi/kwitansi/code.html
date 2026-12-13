@@ -120,16 +120,76 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+    /* Tata letak internal Kwitansi (dijamin tetap mendatar saat tampilan maupun cetak) */
+    .kw-kop-row {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 3px double #111d21;
+    }
+    .kw-field-row {
+      display: grid !important;
+      grid-template-columns: 118px 10px minmax(0, 1fr) !important;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .kw-amount-row {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 12px;
+      border-bottom: 1px solid #111d21;
+    }
+    .kw-sig-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px;
+      margin-top: 18px;
+      text-align: center;
+    }
+    .kw-sig-col {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 104px;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .kw-sig-space {
+      height: 46px;
+    }
+    .kw-sig-name {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-size: 11px;
+      word-break: break-word;
+    }
+    .kw-sig-nip {
+      font-size: 9.5px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    #kwitansi-print-duplicate {
+      display: none;
+    }
+
     @media print {
       @page {
         size: 330mm 215mm landscape;
-        margin: 12mm;
+        margin: 8mm;
       }
       html, body {
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
         display: block !important;
+        width: 314mm !important;
       }
       .no-print, aside, nav, #simas-bridge-sync-pill, #simas-bridge-toast {
         display: none !important;
@@ -138,7 +198,7 @@
         margin-left: 0 !important;
         padding-left: 0 !important;
       }
-      main, .grid, #kwitansi-preview-section {
+      main, #kwitansi-outer-grid, #kwitansi-preview-section {
         display: block !important;
         width: 100% !important;
         max-width: 100% !important;
@@ -147,12 +207,66 @@
         box-shadow: none !important;
         background: #ffffff !important;
       }
-      #kwitansi-paper {
-        border: 1.5px solid #111d21 !important;
+      /* Format Separuh F4 Landscape (330mm / 2 = 152mm area cetak di belahan kiri) */
+      #kwitansi-sheet-container {
+        display: grid !important;
+        grid-template-columns: 152mm 152mm !important;
+        column-gap: 8mm !important;
+        align-items: start !important;
+        width: 312mm !important;
+      }
+      .kw-paper-box {
+        width: 152mm !important;
+        min-width: 0 !important;
+        max-width: 152mm !important;
+        border: 1.4px solid #111d21 !important;
         box-shadow: none !important;
-        padding: 10mm 12mm !important;
-        width: 100% !important;
+        padding: 7mm 7mm 6mm !important;
         overflow: visible !important;
+        page-break-inside: avoid !important;
+        background: #ffffff !important;
+      }
+      .kw-paper-inner {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      .kw-kop-logo-box, .kw-kop-logo-box img {
+        width: 42px !important;
+        height: 42px !important;
+      }
+      .kw-kop-l1, .kw-kop-l2 { font-size: 9.5px !important; }
+      .kw-kop-l3 { font-size: 12px !important; }
+      .kw-box-title { font-size: 8.5px !important; }
+      .kw-box-no { font-size: 9px !important; }
+      .kw-field-row {
+        grid-template-columns: 92px 8px minmax(0, 1fr) !important;
+        font-size: 10px !important;
+      }
+      .kw-amount-row {
+        padding: 7px 0 9px !important;
+        font-size: 10px !important;
+      }
+      .kw-amount-badge {
+        padding: 4px 10px !important;
+        font-size: 12px !important;
+      }
+      .kw-sig-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin-top: 12px !important;
+      }
+      .kw-sig-col {
+        min-height: 92px !important;
+        font-size: 9.5px !important;
+      }
+      .kw-sig-space { height: 38px !important; }
+      .kw-sig-name { font-size: 9.5px !important; }
+      .kw-sig-nip { font-size: 8.5px !important; }
+
+      body.kw-mode-dual #kwitansi-print-duplicate {
+        display: block !important;
+        border-left: 1px dashed #94a3b8 !important;
       }
     }
   </style>
@@ -245,7 +359,7 @@
 </div>
 </div>
 <!-- Two-Column Layout -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start" id="kwitansi-outer-grid">
 <!-- Left Column: List of Receipts -->
 <section aria-label="Daftar Kwitansi" class="no-print lg:col-span-5 space-y-3">
 <!-- Receipt Card 1 (Active) -->
@@ -309,100 +423,113 @@
 </div>
 </button>
 </section>
-<!-- Right Column: Pratinjau Dokumen Cetak (F4 Landscape) -->
+<!-- Right Column: Pratinjau Dokumen Cetak (Separuh F4 Landscape = 1/2 dari 330x215mm) -->
 <section class="lg:col-span-7 bg-surface-warm rounded-xl p-4 md:p-6 ambient-shadow" id="kwitansi-preview-section">
 <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-outline-variant/40">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-primary-container" data-icon="description">description</span>
-<h2 class="text-title-md font-title-md text-on-surface">Pratinjau Dokumen Cetak (F4 Landscape)</h2>
+<div>
+<h2 class="text-title-md font-title-md text-on-surface leading-tight">Pratinjau Kwitansi (1/2 F4 Landscape)</h2>
+<p class="text-[11px] text-on-surface-variant">Ukuran separuh F4 Landscape (152 × 200 mm — setengah lebar kertas F4)</p>
 </div>
-<button class="inline-flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2 rounded-lg text-label-lg font-label-lg hover:bg-primary transition-colors active:scale-95" onclick="window.print()" type="button">
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<select class="text-xs font-semibold border border-outline-variant rounded-lg px-2.5 py-2 bg-white text-on-surface" id="kwPrintModeSelect" title="Pilih format cetak F4 Landscape">
+<option selected="" value="single">1/2 F4 (Separuh Kiri)</option>
+<option value="dual">2× 1/2 F4 (Kiri &amp; Kanan)</option>
+</select>
+<button class="inline-flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2 rounded-lg text-label-lg font-label-lg hover:bg-primary transition-colors active:scale-95" onclick="printKwitansiHalfF4()" type="button">
 <span class="material-symbols-outlined text-lg" data-icon="print">print</span>
 <span>Cetak PDF</span>
 </button>
 </div>
-<!-- Formal Black-and-White Official Paper Receipt Preview -->
-<div class="bg-surface-container-lowest text-on-surface border border-on-surface p-5 md:p-8 rounded-sm shadow-inner overflow-x-auto" id="kwitansi-paper">
-<div class="min-w-[540px]">
+</div>
+<!-- Kontainer Kertas F4 Landscape (dibagi 2 saat cetak: kiri 152mm, kanan opsional) -->
+<div id="kwitansi-sheet-container">
+<div class="kw-paper-box bg-surface-container-lowest text-on-surface border border-on-surface p-5 md:p-6 rounded-sm shadow-inner overflow-x-auto" id="kwitansi-paper">
+<div class="kw-paper-inner min-w-[480px]">
 <!-- Logo Kiri + 3-Line Header Tengah + KWITANSI Number Box Kanan -->
-<div class="flex items-center justify-between gap-3 pb-3 border-b-4 border-double border-on-surface">
-<div class="w-14 h-14 shrink-0 flex items-center justify-center" id="kwitansi-kop-logo-wrap">
+<div class="kw-kop-row">
+<div class="kw-kop-logo-box w-14 h-14 shrink-0 flex items-center justify-center" id="kwitansi-kop-logo-wrap">
 <img alt="Logo Sekolah" class="w-14 h-14 object-contain" id="kwitansi-kop-logo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='20' r='5' fill='%23deab54'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E"/>
 </div>
 <div class="text-center flex-1 leading-tight px-1">
-<div class="text-[12.5px] font-bold tracking-wide uppercase">PEMERINTAH KABUPATEN ROKAN HULU</div>
-<div class="text-[12.5px] font-bold tracking-wide uppercase">DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</div>
-<div class="text-[16px] font-extrabold tracking-wider uppercase mt-0.5">SDN 039 TAMBUSAI UTARA</div>
+<div class="kw-kop-l1 text-[11.5px] font-bold tracking-wide uppercase">PEMERINTAH KABUPATEN ROKAN HULU</div>
+<div class="kw-kop-l2 text-[11.5px] font-bold tracking-wide uppercase">DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</div>
+<div class="kw-kop-l3 text-[14.5px] font-extrabold tracking-wider uppercase mt-0.5">SDN 039 TAMBUSAI UTARA</div>
 </div>
-<div class="border-2 border-on-surface px-3 py-1.5 text-center shrink-0">
-<div class="text-[10.5px] font-bold tracking-widest uppercase border-b border-on-surface pb-0.5 mb-0.5 text-center">KWITANSI</div>
-<div class="text-[11px] font-semibold tabular-nums whitespace-nowrap text-center" id="preview-number">No: BPU01/SDN039TU/III/2026</div>
-</div>
-</div>
-<!-- Receipt Fields -->
-<div class="mt-6 space-y-4 text-body-md">
-<div class="grid grid-cols-12 gap-2 items-baseline">
-<div class="col-span-4 font-semibold">Sudah Terima Dari</div>
-<div class="col-span-8">: Bendahara BOS SDN 039 Tambusai Utara</div>
-</div>
-<div class="grid grid-cols-12 gap-2 items-center">
-<div class="col-span-4 font-semibold">Banyaknya Uang</div>
-<div class="col-span-8 flex items-center gap-2">
-<span>:</span>
-<div class="flex-1 border border-on-surface bg-surface-variant/20 px-3 py-1.5 italic font-semibold" id="preview-terbilang">
-                      Terbilang: Empat Ratus Lima Puluh Ribu Rupiah
-                    </div>
+<div class="border-2 border-on-surface px-2.5 py-1 text-center shrink-0">
+<div class="kw-box-title text-[10px] font-bold tracking-widest uppercase border-b border-on-surface pb-0.5 mb-0.5 text-center">KWITANSI</div>
+<div class="kw-box-no text-[10.5px] font-semibold tabular-nums whitespace-nowrap text-center" id="preview-number">No: BPU01/SDN039TU/III/2026</div>
 </div>
 </div>
-<div class="grid grid-cols-12 gap-2 items-baseline">
-<div class="col-span-4 font-semibold">Untuk Pembayaran</div>
-<div class="col-span-8" id="preview-purpose">: Honorarium Guru Honorer Bulan Maret 2026</div>
+<!-- Receipt Fields (Mendatar Presisi) -->
+<div class="mt-4 space-y-2.5">
+<div class="kw-field-row">
+<div class="font-semibold">Sudah Terima Dari</div>
+<div>:</div>
+<div>Bendahara BOS SDN 039 Tambusai Utara</div>
+</div>
+<div class="kw-field-row" style="align-items:center">
+<div class="font-semibold">Banyaknya Uang</div>
+<div>:</div>
+<div class="border border-on-surface bg-surface-variant/20 px-2.5 py-1 italic font-semibold" id="preview-terbilang">Terbilang: Empat Ratus Lima Puluh Ribu Rupiah</div>
+</div>
+<div class="kw-field-row">
+<div class="font-semibold">Untuk Pembayaran</div>
+<div>:</div>
+<div id="preview-purpose">Honorarium Guru Honorer Bulan Maret 2026</div>
 </div>
 <!-- Amount Box -->
-<div class="pt-3 flex items-center justify-between border-b border-on-surface pb-4">
-<div class="border-2 border-on-surface px-4 py-2 inline-flex items-center gap-3 font-bold text-title-md tabular-nums">
+<div class="kw-amount-row">
+<div class="kw-amount-badge border-2 border-on-surface px-3.5 py-1.5 inline-flex items-center gap-2.5 font-bold text-[15px] tabular-nums">
 <span>Jumlah</span>
 <span id="preview-amount">Rp 450.000</span>
 </div>
-<div class="text-body-sm text-right">
+<div class="text-[11.5px] text-right whitespace-nowrap">
                     Tambusai Utara, 24 Maret 2026
                   </div>
 </div>
 </div>
-<!-- 3 Signature Columns (Rata & Sejajar Presisi) -->
-<div class="mt-8 grid grid-cols-3 gap-3 text-center">
-<div class="flex flex-col items-center justify-between min-h-[124px] px-1">
-<div class="leading-snug text-[12px]">
+<!-- 3 Signature Columns (Mendatar 3 Kolom Sejajar di Layar & Cetak!) -->
+<div class="kw-sig-grid">
+<div class="kw-sig-col">
+<div>
 <div>Mengetahui,</div>
 <div class="font-semibold">Kepala Sekolah</div>
 </div>
-<div class="pt-12 leading-snug w-full">
-<div class="text-[12px] font-bold underline underline-offset-2 whitespace-nowrap">H. Sudirman, S.Pd</div>
-<div class="text-[11px] tabular-nums whitespace-nowrap mt-0.5">NIP. 19720514 199803 1 004</div>
+<div class="kw-sig-space"></div>
+<div>
+<div class="kw-sig-name">H. Sudirman, S.Pd</div>
+<div class="kw-sig-nip">NIP. 19720514 199803 1 004</div>
 </div>
 </div>
-<div class="flex flex-col items-center justify-between min-h-[124px] px-1">
-<div class="leading-snug text-[12px]">
+<div class="kw-sig-col">
+<div>
 <div>Lunas Dibayar,</div>
 <div class="font-semibold">Bendahara</div>
 </div>
-<div class="pt-12 leading-snug w-full">
-<div class="text-[12px] font-bold underline underline-offset-2 whitespace-nowrap">Siti Aminah, S.Pd</div>
-<div class="text-[11px] tabular-nums whitespace-nowrap mt-0.5">NIP. 19840812 201001 2 015</div>
+<div class="kw-sig-space"></div>
+<div>
+<div class="kw-sig-name">Siti Aminah, S.Pd</div>
+<div class="kw-sig-nip">NIP. 19840812 201001 2 015</div>
 </div>
 </div>
-<div class="flex flex-col items-center justify-between min-h-[124px] px-1">
-<div class="leading-snug text-[12px]">
+<div class="kw-sig-col">
+<div>
 <div>&nbsp;</div>
 <div class="font-semibold">Yang Menerima</div>
 </div>
-<div class="pt-12 leading-snug w-full">
-<div class="text-[12px] font-bold underline underline-offset-2 whitespace-nowrap" id="preview-recipient">Rina Marlina, S.Pd</div>
-<div class="text-[11px] whitespace-nowrap mt-0.5">Guru Honorer</div>
+<div class="kw-sig-space"></div>
+<div>
+<div class="kw-sig-name" id="preview-recipient">Rina Marlina, S.Pd</div>
+<div class="kw-sig-nip">Guru Honorer</div>
 </div>
 </div>
 </div>
 </div>
+</div>
+<div class="kw-paper-box" id="kwitansi-print-duplicate"></div>
 </div>
 </section>
 </div>
@@ -467,7 +594,7 @@
       const data = receipts[index];
       document.getElementById("preview-number").textContent = data.number;
       document.getElementById("preview-terbilang").textContent = data.terbilang;
-      document.getElementById("preview-purpose").textContent = data.purpose;
+      document.getElementById("preview-purpose").textContent = data.purpose.replace(/^:\s*/, "");
       document.getElementById("preview-amount").textContent = data.amount;
       document.getElementById("preview-recipient").textContent = data.recipient;
 
@@ -481,6 +608,17 @@
         }
       });
     }
+    function printKwitansiHalfF4() {
+      const modeSel = document.getElementById("kwPrintModeSelect");
+      const isDual = modeSel && modeSel.value === "dual";
+      document.body.classList.toggle("kw-mode-dual", isDual);
+      if (isDual) {
+        const src = document.getElementById("kwitansi-paper");
+        const dup = document.getElementById("kwitansi-print-duplicate");
+        if (src && dup) dup.innerHTML = src.innerHTML;
+      }
+      window.print();
+    }
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-7"></script>
+  <script src="../../../assets/module-bridge.js?v=20261213-8"></script>
 </body></html>
