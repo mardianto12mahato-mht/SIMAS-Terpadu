@@ -325,203 +325,222 @@
     }
   ];
 
+  function getMergedErkasCatalog() {
+    // Gabungkan Program/Kegiatan bawaan + hasil impor CSV
+    const kegiatanMap = {};
+    Object.keys(ERKAS_REF_KEGIATAN).forEach((k) => {
+      kegiatanMap[k] = ERKAS_REF_KEGIATAN[k].slice();
+    });
+    try {
+      const customKeg = JSON.parse(localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '[]');
+      customKeg.forEach((ck) => {
+        if (!ck.program || !ck.kegiatan) return;
+        if (!kegiatanMap[ck.program]) kegiatanMap[ck.program] = [];
+        if (!kegiatanMap[ck.program].includes(ck.kegiatan)) kegiatanMap[ck.program].push(ck.kegiatan);
+      });
+    } catch { /* ignore */ }
+
+    // Gabungkan Kode Rekening & SSH bawaan + hasil impor CSV (termasuk kode rekening baru!)
+    const rekList = ERKAS_REF_REKENING.map((r) => ({ kode: r.kode, ssh: r.ssh.slice() }));
+    try {
+      const customSsh = JSON.parse(localStorage.getItem('simas_erkas_custom_ssh_v1') || '[]');
+      customSsh.forEach((cs) => {
+        if (!cs.kode || !cs.uraian) return;
+        const prefix = String(cs.kode).split(' - ')[0].trim();
+        let target = rekList.find((r) => r.kode.split(' - ')[0].trim() === prefix);
+        if (!target) {
+          target = { kode: String(cs.kode).trim(), ssh: [] };
+          rekList.push(target);
+        }
+        target.ssh.push({ uraian: cs.uraian, satuan: cs.satuan || 'Unit', harga: Number(cs.harga) || 0 });
+      });
+    } catch { /* ignore */ }
+
+    return { kegiatanMap, rekList };
+  }
+
   function openErkasAddActivityModal(modeTitle) {
     let modal = document.getElementById('simas-erkas-add-modal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'simas-erkas-add-modal';
-      modal.style.cssText =
-        'position:fixed;inset:0;z-index:10001;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
-      const programOptions = Object.keys(ERKAS_REF_KEGIATAN)
-        .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
-        .join('');
-      const rekeningOptions = ERKAS_REF_REKENING.map(
-        (r, i) => `<option value="${i}">${escapeHtml(r.kode)}</option>`
-      ).join('');
+    if (modal) modal.remove(); // Bangun ulang agar selalu membaca hasil impor CSV Referensi terbaru!
+    const catalog = getMergedErkasCatalog();
+    modal = document.createElement('div');
+    modal.id = 'simas-erkas-add-modal';
+    modal.style.cssText =
+      'position:fixed;inset:0;z-index:10001;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+    const programOptions = Object.keys(catalog.kegiatanMap)
+      .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+      .join('');
+    const rekeningOptions = catalog.rekList
+      .map((r, i) => `<option value="${i}">${escapeHtml(r.kode)}</option>`)
+      .join('');
 
-      modal.innerHTML = `
-        <div style="width:min(580px,100%);max-height:92vh;overflow-y:auto;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(11,28,54,.3);border:1px solid #e2e8f0;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-            <div>
-              <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">e-RKAS Sekolah • Terhubung Data Referensi ARKAS / SSH</div>
-              <h3 id="simasErkasModalHeading" style="margin:2px 0 0;font-size:16px;font-weight:800;color:#0f172a;">Tambah Kegiatan Kertas Kerja</h3>
-            </div>
-            <button type="button" id="simasErkasCloseBtn" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+    modal.innerHTML = `
+      <div style="width:min(580px,100%);max-height:92vh;overflow-y:auto;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(11,28,54,.3);border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">e-RKAS Sekolah • Terhubung Data Referensi ARKAS &amp; Impor CSV</div>
+            <h3 id="simasErkasModalHeading" style="margin:2px 0 0;font-size:16px;font-weight:800;color:#0f172a;">${escapeHtml(modeTitle || 'Tambah Kegiatan Kertas Kerja')}</h3>
           </div>
-          <form id="simasErkasForm" style="display:flex;flex-direction:column;gap:11px;font-size:12.5px;">
-            <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;">
-              <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">1. Standar / Program (Referensi SNP)</label>
-                <select id="simasRefProgram" name="program" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
-                  ${programOptions}
-                </select>
-              </div>
-              <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Bulan Pelaksanaan</label>
-                <select name="bulan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
-                  <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
-                  <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
-                  <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
-                </select>
-              </div>
-            </div>
-
+          <button type="button" id="simasErkasCloseBtn" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+        </div>
+        <form id="simasErkasForm" style="display:flex;flex-direction:column;gap:11px;font-size:12.5px;">
+          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;">
             <div>
-              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">2. Nama Kegiatan (Dari Data Referensi BOSP)</label>
-              <select id="simasRefKegiatan" name="kegiatan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></select>
-            </div>
-
-            <div>
-              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">3. Kode Rekening Belanja (Dari Data Referensi ARKAS)</label>
-              <select id="simasRefRekening" name="rekeningIdx" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
-                ${rekeningOptions}
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">1. Standar / Program (Referensi SNP)</label>
+              <select id="simasRefProgram" name="program" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
+                ${programOptions}
               </select>
             </div>
-
             <div>
-              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">4. Uraian Barang / Jasa (Dari Referensi SSH — Satuan &amp; Harga Otomatis)</label>
-              <select id="simasRefUraian" name="uraianIdx" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></select>
-              <input id="simasRefUraianCustom" name="uraianCustom" placeholder="Ketik uraian barang/jasa khusus..." style="display:none;width:100%;margin-top:6px;padding:8px 10px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff;" />
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Bulan Pelaksanaan</label>
+              <select name="bulan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
+                <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+                <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+                <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+              </select>
             </div>
+          </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;">
-              <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Jumlah</label>
-                <input id="simasRefJumlah" name="jumlah" type="number" min="1" value="10" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
-              </div>
-              <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Satuan (SSH)</label>
-                <input id="simasRefSatuan" name="satuan" value="Rim" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;" />
-              </div>
-              <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Harga Satuan SSH (Rp)</label>
-                <input id="simasRefHarga" name="harga" type="number" min="100" step="100" value="55000" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
-              </div>
+          <div>
+            <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">2. Nama Kegiatan (Dari Data Referensi BOSP)</label>
+            <select id="simasRefKegiatan" name="kegiatan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></select>
+          </div>
+
+          <div>
+            <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">3. Kode Rekening Belanja (${catalog.rekList.length} Rekening Referensi)</label>
+            <select id="simasRefRekening" name="rekeningIdx" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
+              ${rekeningOptions}
+            </select>
+          </div>
+
+          <div>
+            <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">4. Uraian Barang / Jasa (Dari Referensi SSH — Satuan &amp; Harga Otomatis)</label>
+            <select id="simasRefUraian" name="uraianIdx" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></select>
+            <input id="simasRefUraianCustom" name="uraianCustom" placeholder="Ketik uraian barang/jasa khusus..." style="display:none;width:100%;margin-top:6px;padding:8px 10px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff;" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;">
+            <div>
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Jumlah</label>
+              <input id="simasRefJumlah" name="jumlah" type="number" min="1" value="10" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
             </div>
-
-            <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;display:flex;align-items:center;justify-content:space-between;">
-              <span style="font-weight:700;color:#1e40af;font-size:12px;">Estimasi Total Anggaran Baris Ini:</span>
-              <strong id="simasRefTotalPreview" style="font-size:15px;color:#0b1c36;">Rp550.000</strong>
+            <div>
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Satuan (SSH)</label>
+              <input id="simasRefSatuan" name="satuan" value="Rim" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;" />
             </div>
-
-            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
-              <button type="button" id="simasErkasCancelBtn" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Batal</button>
-              <button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan ke Kertas Kerja</button>
+            <div>
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Harga Satuan SSH (Rp)</label>
+              <input id="simasRefHarga" name="harga" type="number" min="100" step="100" value="55000" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
             </div>
-          </form>
-        </div>
-      `;
-      document.body.appendChild(modal);
+          </div>
 
-      const selProg = modal.querySelector('#simasRefProgram');
-      const selKeg = modal.querySelector('#simasRefKegiatan');
-      const selRek = modal.querySelector('#simasRefRekening');
-      const selUraian = modal.querySelector('#simasRefUraian');
-      const inpCustom = modal.querySelector('#simasRefUraianCustom');
-      const inpJumlah = modal.querySelector('#simasRefJumlah');
-      const inpSatuan = modal.querySelector('#simasRefSatuan');
-      const inpHarga = modal.querySelector('#simasRefHarga');
-      const lblTotal = modal.querySelector('#simasRefTotalPreview');
+          <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-weight:700;color:#1e40af;font-size:12px;">Estimasi Total Anggaran Baris Ini:</span>
+            <strong id="simasRefTotalPreview" style="font-size:15px;color:#0b1c36;">Rp550.000</strong>
+          </div>
 
-      function updateTotalPreview() {
-        const tot = (Number(inpJumlah.value) || 0) * (Number(inpHarga.value) || 0);
-        lblTotal.textContent = formatRupiah(tot);
-      }
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+            <button type="button" id="simasErkasCancelBtn" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Batal</button>
+            <button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan ke Kertas Kerja</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
 
-      function populateKegiatan() {
-        const list = ERKAS_REF_KEGIATAN[selProg.value] || [];
-        selKeg.innerHTML = list.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
-      }
+    const selProg = modal.querySelector('#simasRefProgram');
+    const selKeg = modal.querySelector('#simasRefKegiatan');
+    const selRek = modal.querySelector('#simasRefRekening');
+    const selUraian = modal.querySelector('#simasRefUraian');
+    const inpCustom = modal.querySelector('#simasRefUraianCustom');
+    const inpJumlah = modal.querySelector('#simasRefJumlah');
+    const inpSatuan = modal.querySelector('#simasRefSatuan');
+    const inpHarga = modal.querySelector('#simasRefHarga');
+    const lblTotal = modal.querySelector('#simasRefTotalPreview');
 
-      function getMergedSshForRekening(rek) {
-        let extra = [];
-        try {
-          const allCustom = JSON.parse(localStorage.getItem('simas_erkas_custom_ssh_v1') || '[]');
-          const prefix = rek.kode.split(' - ')[0].trim();
-          extra = allCustom.filter((c) => String(c.kode || '').startsWith(prefix));
-        } catch { /* ignore */ }
-        return rek.ssh.concat(extra);
-      }
-
-      function populateUraian() {
-        const rek = ERKAS_REF_REKENING[Number(selRek.value) || 0] || ERKAS_REF_REKENING[0];
-        const merged = getMergedSshForRekening(rek);
-        selUraian.innerHTML =
-          merged
-            .map(
-              (u, idx) =>
-                `<option value="${idx}">${escapeHtml(u.uraian)} — ${formatRupiah(u.harga)} / ${escapeHtml(u.satuan)}</option>`
-            )
-            .join('') + `<option value="__custom__">+ Lainnya (Input Uraian Khusus)</option>`;
-        applySelectedSsh();
-      }
-
-      function applySelectedSsh() {
-        if (selUraian.value === '__custom__') {
-          inpCustom.style.display = 'block';
-          inpCustom.required = true;
-          inpSatuan.style.background = '#fff';
-          inpCustom.focus();
-        } else {
-          inpCustom.style.display = 'none';
-          inpCustom.required = false;
-          const rek = ERKAS_REF_REKENING[Number(selRek.value) || 0] || ERKAS_REF_REKENING[0];
-          const merged = getMergedSshForRekening(rek);
-          const ssh = merged[Number(selUraian.value) || 0] || merged[0];
-          if (ssh) {
-            inpSatuan.value = ssh.satuan;
-            inpHarga.value = ssh.harga;
-            inpSatuan.style.background = '#f8fafc';
-          }
-        }
-        updateTotalPreview();
-      }
-
-      selProg.addEventListener('change', populateKegiatan);
-      selRek.addEventListener('change', populateUraian);
-      selUraian.addEventListener('change', applySelectedSsh);
-      inpJumlah.addEventListener('input', updateTotalPreview);
-      inpHarga.addEventListener('input', updateTotalPreview);
-
-      populateKegiatan();
-      populateUraian();
-
-      const closeModal = () => { modal.style.display = 'none'; };
-      modal.querySelector('#simasErkasCloseBtn').addEventListener('click', closeModal);
-      modal.querySelector('#simasErkasCancelBtn').addEventListener('click', closeModal);
-      modal.addEventListener('click', (ev) => { if (ev.target === modal) closeModal(); });
-      modal.querySelector('#simasErkasForm').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const fd = new FormData(ev.target);
-        const rek = ERKAS_REF_REKENING[Number(fd.get('rekeningIdx')) || 0] || ERKAS_REF_REKENING[0];
-        let uraianText = '';
-        if (selUraian.value === '__custom__') {
-          uraianText = String(inpCustom.value || '').trim();
-        } else {
-          const merged = getMergedSshForRekening(rek);
-          const ssh = merged[Number(selUraian.value) || 0];
-          uraianText = ssh ? ssh.uraian : '';
-        }
-        const item = {
-          program: String(fd.get('program') || '03. Standar Proses'),
-          bulan: String(fd.get('bulan') || 'Januari'),
-          kegiatan: String(fd.get('kegiatan') || '').trim(),
-          rekening: rek.kode,
-          uraian: uraianText,
-          jumlah: Number(fd.get('jumlah')) || 1,
-          satuan: String(fd.get('satuan') || 'Paket').trim(),
-          harga: Number(fd.get('harga')) || 0
-        };
-        appendErkasRowToDom(item);
-        const saved = loadAddedErkasRows();
-        saved.push(item);
-        saveAddedErkasRows(saved);
-        closeModal();
-        showInlineToast('Kegiatan & SSH referensi berhasil disimpan ke Kertas Kerja!');
-      });
+    function updateTotalPreview() {
+      const tot = (Number(inpJumlah.value) || 0) * (Number(inpHarga.value) || 0);
+      lblTotal.textContent = formatRupiah(tot);
     }
-    modal.querySelector('#simasErkasModalHeading').textContent = modeTitle || 'Tambah Kegiatan Kertas Kerja';
-    modal.style.display = 'grid';
+
+    function populateKegiatan() {
+      const list = catalog.kegiatanMap[selProg.value] || [];
+      selKeg.innerHTML = list.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+    }
+
+    function populateUraian() {
+      const rek = catalog.rekList[Number(selRek.value) || 0] || catalog.rekList[0];
+      selUraian.innerHTML =
+        rek.ssh
+          .map(
+            (u, idx) =>
+              `<option value="${idx}">${escapeHtml(u.uraian)} — ${formatRupiah(u.harga)} / ${escapeHtml(u.satuan)}</option>`
+          )
+          .join('') + `<option value="__custom__">+ Lainnya (Input Uraian Khusus)</option>`;
+      applySelectedSsh();
+    }
+
+    function applySelectedSsh() {
+      if (selUraian.value === '__custom__') {
+        inpCustom.style.display = 'block';
+        inpCustom.required = true;
+        inpSatuan.style.background = '#fff';
+        inpCustom.focus();
+      } else {
+        inpCustom.style.display = 'none';
+        inpCustom.required = false;
+        const rek = catalog.rekList[Number(selRek.value) || 0] || catalog.rekList[0];
+        const ssh = rek.ssh[Number(selUraian.value) || 0] || rek.ssh[0];
+        if (ssh) {
+          inpSatuan.value = ssh.satuan;
+          inpHarga.value = ssh.harga;
+          inpSatuan.style.background = '#f8fafc';
+        }
+      }
+      updateTotalPreview();
+    }
+
+    selProg.addEventListener('change', populateKegiatan);
+    selRek.addEventListener('change', populateUraian);
+    selUraian.addEventListener('change', applySelectedSsh);
+    inpJumlah.addEventListener('input', updateTotalPreview);
+    inpHarga.addEventListener('input', updateTotalPreview);
+
+    populateKegiatan();
+    populateUraian();
+
+    const closeModal = () => { modal.remove(); };
+    modal.querySelector('#simasErkasCloseBtn').addEventListener('click', closeModal);
+    modal.querySelector('#simasErkasCancelBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (ev) => { if (ev.target === modal) closeModal(); });
+    modal.querySelector('#simasErkasForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const rek = catalog.rekList[Number(fd.get('rekeningIdx')) || 0] || catalog.rekList[0];
+      let uraianText = '';
+      if (selUraian.value === '__custom__') {
+        uraianText = String(inpCustom.value || '').trim();
+      } else {
+        const ssh = rek.ssh[Number(selUraian.value) || 0];
+        uraianText = ssh ? ssh.uraian : '';
+      }
+      const item = {
+        program: String(fd.get('program') || '03. Standar Proses'),
+        bulan: String(fd.get('bulan') || 'Januari'),
+        kegiatan: String(fd.get('kegiatan') || '').trim(),
+        rekening: rek.kode,
+        uraian: uraianText,
+        jumlah: Number(fd.get('jumlah')) || 1,
+        satuan: String(fd.get('satuan') || 'Paket').trim(),
+        harga: Number(fd.get('harga')) || 0
+      };
+      appendErkasRowToDom(item);
+      const saved = loadAddedErkasRows();
+      saved.push(item);
+      saveAddedErkasRows(saved);
+      closeModal();
+      showInlineToast('Kegiatan & SSH referensi berhasil disimpan ke Kertas Kerja!');
+    });
   }
 
   // Simpan salinan terakhir state sinkronisasi dari Shell untuk kop cetak & tanda tangan
