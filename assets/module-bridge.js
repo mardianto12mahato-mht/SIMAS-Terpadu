@@ -1765,6 +1765,142 @@
   const BELANJA_DEL_KEY = 'simas_daftar_belanja_deleted_v1';
   const BELANJA_EDIT_KEY = 'simas_belanja_editing_row_v1';
   const BELANJA_DEL_TARGET_KEY = 'simas_belanja_deleting_row_v1';
+  const BELANJA_CAT_KEY = 'simas_belanja_active_cat_v1';
+
+  const BELANJA_CAT_LABELS = {
+    barang: '1. Belanja Barang (300rb s.d 999rb)',
+    modal: '2. Belanja Modal Peralatan & Mesin',
+    buku: '3. Belanja Aset Lainnya (Buku)'
+  };
+
+  const BELANJA_EXTRA_DEFAULTS = [
+    // Kategori 2: Belanja Modal Peralatan & Mesin
+    {
+      kode: 'TRX-2026-M01',
+      kategori: 'modal',
+      sumber: 'BOSP Reguler',
+      tahun: '2026',
+      barang: 'Laptop Operasional Guru & TU (Core i3 / 8GB / SSD 256GB)',
+      pesanan: 2,
+      datang: 2,
+      harga: 6750000,
+      tglPesan: '14/01/2026',
+      noSiplah: 'SIPL-2601-2104',
+      penyedia: 'PT Teknologi Edukasi Nusantara',
+      status: 'Lunas',
+      tglBayar: '19/01/2026',
+      keterangan: 'Dicatat ke KIB B Peralatan & Mesin'
+    },
+    {
+      kode: 'TRX-2026-M02',
+      kategori: 'modal',
+      sumber: 'BOSP Reguler',
+      tahun: '2026',
+      barang: 'Printer Inkjet Multifungsi Epson L3210',
+      pesanan: 3,
+      datang: 2,
+      harga: 2450000,
+      tglPesan: '04/02/2026',
+      noSiplah: 'SIPL-2602-2218',
+      penyedia: 'CV Mitra Edukasi Nusantara',
+      status: 'Proses Transfer',
+      tglBayar: '-',
+      keterangan: 'Pengiriman tahap 1, kurang 1 unit'
+    },
+    {
+      kode: 'TRX-2026-M03',
+      kategori: 'modal',
+      sumber: 'BOSP Kinerja',
+      tahun: '2026',
+      barang: 'Proyektor LCD Epson EB-E500 + Layar Tripod',
+      pesanan: 1,
+      datang: 1,
+      harga: 5850000,
+      tglPesan: '18/02/2026',
+      noSiplah: 'SIPL-2602-2390',
+      penyedia: 'CV Sarana Multimedia',
+      status: 'Lunas',
+      tglBayar: '21/02/2026',
+      keterangan: 'Untuk ruang kelas 5 & 6'
+    },
+    // Kategori 3: Belanja Aset Lainnya (Buku)
+    {
+      kode: 'TRX-2026-B01',
+      kategori: 'buku',
+      sumber: 'BOSP Reguler',
+      tahun: '2026',
+      barang: 'Buku Teks Utama Matematika SD Kelas 1–6 (Kurikulum Merdeka)',
+      pesanan: 120,
+      datang: 120,
+      harga: 28500,
+      tglPesan: '10/01/2026',
+      noSiplah: 'SIPL-2601-3101',
+      penyedia: 'PT Intan Pariwara Edukasi',
+      status: 'Lunas',
+      tglBayar: '16/01/2026',
+      keterangan: 'Lengkap sesuai BAST Perpustakaan'
+    },
+    {
+      kode: 'TRX-2026-B02',
+      kategori: 'buku',
+      sumber: 'BOSP Reguler',
+      tahun: '2026',
+      barang: 'Buku Teks Utama Bahasa Indonesia SD Kelas 1–6',
+      pesanan: 120,
+      datang: 110,
+      harga: 27000,
+      tglPesan: '15/01/2026',
+      noSiplah: 'SIPL-2601-3145',
+      penyedia: 'PT Penerbit Erlangga',
+      status: 'Proses Transfer',
+      tglBayar: '-',
+      keterangan: 'Kurang 10 eksemplar kelas 4, menyusul'
+    },
+    {
+      kode: 'TRX-2026-B03',
+      kategori: 'buku',
+      sumber: 'BOSP Reguler',
+      tahun: '2026',
+      barang: 'Buku Teks Utama IPAS SD Kelas 3–6 (Siswa & Panduan Guru)',
+      pesanan: 80,
+      datang: 80,
+      harga: 31000,
+      tglPesan: '27/01/2026',
+      noSiplah: 'SIPL-2601-3209',
+      penyedia: 'CV Pustaka Mandiri',
+      status: 'Lunas',
+      tglBayar: '30/01/2026',
+      keterangan: 'Sudah diberi label inventaris KIB E'
+    },
+    {
+      kode: 'TRX-2026-B04',
+      kategori: 'buku',
+      sumber: 'BOSP Kinerja',
+      tahun: '2026',
+      barang: 'Paket Buku Pengayaan Literasi & Numerasi Perpustakaan',
+      pesanan: 50,
+      datang: 50,
+      harga: 42000,
+      tglPesan: '11/02/2026',
+      noSiplah: 'SIPL-2602-3312',
+      penyedia: 'Toko Buku Pelita Ilmu',
+      status: 'Belum Bayar',
+      tglBayar: '-',
+      keterangan: 'Menunggu tanda tangan BAST Kepsek'
+    }
+  ];
+
+  function getActiveBelanjaCat() {
+    try {
+      const c = sessionStorage.getItem(BELANJA_CAT_KEY);
+      if (c && BELANJA_CAT_LABELS[c]) return c;
+    } catch {}
+    return 'barang';
+  }
+  function setActiveBelanjaCat(cat) {
+    if (!BELANJA_CAT_LABELS[cat]) return;
+    try { sessionStorage.setItem(BELANJA_CAT_KEY, cat); } catch {}
+  }
 
   function loadBelanjaCustom() {
     try { return JSON.parse(localStorage.getItem(BELANJA_STORE_KEY) || '[]'); } catch { return []; }
@@ -1782,6 +1918,7 @@
   function renderBelanjaTr(item) {
     const kurang = Math.max(0, (Number(item.pesanan) || 0) - (Number(item.datang) || 0));
     const nilai = (Number(item.pesanan) || 0) * (Number(item.harga) || 0);
+    const cat = BELANJA_CAT_LABELS[item.kategori] ? item.kategori : 'barang';
     const statusCls =
       item.status === 'Lunas'
         ? 'bg-status-lunas-bg text-status-lunas-text'
@@ -1793,6 +1930,7 @@
     tr.setAttribute('data-status', item.status || 'Lunas');
     tr.setAttribute('data-sumber', item.sumber || 'BOSP Reguler');
     tr.setAttribute('data-kode', item.kode);
+    tr.setAttribute('data-kategori', cat);
     tr.innerHTML = `
       <td class="sticky left-0 z-10 ${kurang > 0 ? 'bg-row-kurang-bg font-semibold' : 'bg-surface-card font-medium text-primary-container'} px-3 py-2 border-r border-border-default">${escapeHtml(item.kode)}</td>
       <td class="px-3 py-2">${escapeHtml(item.sumber || 'BOSP Reguler')}</td>
@@ -1800,7 +1938,7 @@
       <td class="px-3 py-2 font-medium">${escapeHtml(item.barang)}</td>
       <td class="px-3 py-2 text-right tabular-nums">${Number(item.pesanan) || 0}</td>
       <td class="px-3 py-2 text-right tabular-nums">${Number(item.datang) || 0}</td>
-      <td class="px-3 py-2 text-right tabular-nums ${kurang > 0 ? 'font-bold' : ''}">${kurang}</td>
+      <td class="px-3 py-2 text-right tabular-nums ${kurang > 0 ? 'font-bold' : ''}">${kurang > 0 ? '⚠ ' + kurang : 0}</td>
       <td class="px-3 py-2 text-right tabular-nums">${Math.round(Number(item.harga) || 0).toLocaleString('id-ID')}</td>
       <td class="px-3 py-2 text-right tabular-nums font-semibold">${Math.round(nilai).toLocaleString('id-ID')}</td>
       <td class="px-3 py-2 tabular-nums">${escapeHtml(item.tglPesan || '-')}</td>
@@ -1822,6 +1960,7 @@
     if (c.length < 15) return null;
     return {
       kode: c[0],
+      kategori: tr.getAttribute('data-kategori') || getActiveBelanjaCat(),
       sumber: c[1],
       tahun: c[2],
       barang: c[3],
@@ -1837,10 +1976,80 @@
     };
   }
 
+  function applyBelanjaTableState() {
+    const tbody = document.getElementById('tableBody');
+    if (!tbody) return;
+    const activeCat = getActiveBelanjaCat();
+
+    // Update styling tab aktif
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const counts = { barang: 0, modal: 0, buku: 0 };
+    const dataRows = Array.from(tbody.querySelectorAll('tr:not(#belanja-empty-row)'));
+    dataRows.forEach((tr) => {
+      const k = tr.getAttribute('data-kategori') || 'barang';
+      if (counts[k] != null) counts[k]++;
+    });
+
+    tabBtns.forEach((btn, idx) => {
+      const cat = btn.getAttribute('data-cat') || (idx === 0 ? 'barang' : idx === 1 ? 'modal' : 'buku');
+      const isActive = cat === activeCat;
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.classList.toggle('border-secondary-container', isActive);
+      btn.classList.toggle('text-primary-container', isActive);
+      btn.classList.toggle('font-semibold', isActive);
+      btn.classList.toggle('border-transparent', !isActive);
+      btn.classList.toggle('text-on-surface-variant', !isActive);
+      const badge = btn.querySelector('.tab-badge, span:last-child');
+      if (badge) {
+        badge.textContent = String(counts[cat] || 0);
+        badge.classList.toggle('bg-surface-container', isActive);
+        badge.classList.toggle('text-primary-container', isActive);
+        badge.classList.toggle('bg-surface-container-low', !isActive);
+        badge.classList.toggle('text-on-surface-variant', !isActive);
+      }
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const sumberFilter = document.getElementById('sumberDanaFilter');
+    const statusFilter = document.getElementById('statusBayarFilter');
+    const q = ((searchInput && searchInput.value) || '').toLowerCase().trim();
+    const sumber = (sumberFilter && sumberFilter.value) || '';
+    const status = (statusFilter && statusFilter.value) || '';
+
+    let visibleCount = 0;
+    dataRows.forEach((tr) => {
+      const rowCat = tr.getAttribute('data-kategori') || 'barang';
+      const rowSumber = tr.getAttribute('data-sumber') || '';
+      const rowStatus = tr.getAttribute('data-status') || '';
+      const text = tr.textContent.toLowerCase();
+      const show =
+        rowCat === activeCat &&
+        (!q || text.includes(q)) &&
+        (!sumber || rowSumber === sumber) &&
+        (!status || rowStatus === status);
+      tr.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    let emptyRow = document.getElementById('belanja-empty-row');
+    if (visibleCount === 0) {
+      if (!emptyRow) {
+        emptyRow = document.createElement('tr');
+        emptyRow.id = 'belanja-empty-row';
+        emptyRow.innerHTML = `<td colspan="16" class="px-4 py-8 text-center text-on-surface-variant">Belum ada transaksi belanja yang cocok pada kategori <strong>${escapeHtml(BELANJA_CAT_LABELS[activeCat] || '')}</strong>. Klik <strong>+ Tambah Belanja</strong> untuk mencatat.</td>`;
+        tbody.appendChild(emptyRow);
+      } else {
+        emptyRow.querySelector('strong').textContent = BELANJA_CAT_LABELS[activeCat] || '';
+      }
+    } else if (emptyRow) {
+      emptyRow.remove();
+    }
+  }
+
   function initDaftarBelanjaSuite() {
     if (currentModuleId !== 'daftar-belanja') return;
 
-    // 1. Layar utama daftar_belanja: sinkronkan baris tambah/edit/hapus
+    // 1. Layar utama daftar_belanja: sinkronkan baris default 3 kategori + custom + hapus + tab & filter
     if (currentScreenId === 'daftar_belanja') {
       const tbody = document.getElementById('tableBody');
       if (tbody) {
@@ -1848,8 +2057,19 @@
         Array.from(tbody.querySelectorAll('tr')).forEach((tr) => {
           const kode = tr.cells[0] ? tr.cells[0].textContent.trim() : '';
           tr.setAttribute('data-kode', kode);
+          if (!tr.getAttribute('data-kategori')) tr.setAttribute('data-kategori', 'barang');
           if (deleted.includes(kode)) tr.remove();
         });
+
+        // Tambahkan baris bawaan Kategori 2 (Modal) & Kategori 3 (Buku) bila belum dihapus
+        BELANJA_EXTRA_DEFAULTS.forEach((item) => {
+          if (deleted.includes(item.kode)) return;
+          if (!tbody.querySelector(`tr[data-kode="${CSS.escape(item.kode)}"]`)) {
+            tbody.appendChild(renderBelanjaTr(item));
+          }
+        });
+
+        // Tambahkan / timpa baris hasil Tambah / Edit / Impor pengguna
         const custom = loadBelanjaCustom();
         custom.forEach((item) => {
           if (deleted.includes(item.kode)) return;
@@ -1858,12 +2078,41 @@
           if (existing) existing.replaceWith(newTr);
           else tbody.insertBefore(newTr, tbody.firstChild);
         });
+
+        // Simpan snapshot seluruh item agar Cetak F4 ikut menampilkan data terbaru per kategori
+        try {
+          const allSnap = Array.from(tbody.querySelectorAll('tr:not(#belanja-empty-row)'))
+            .map(extractBelanjaRow)
+            .filter(Boolean);
+          sessionStorage.setItem('simas_belanja_snapshot_v1', JSON.stringify(allSnap));
+        } catch {}
       }
+
+      // Bind klik tab kategori
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        const cat = btn.getAttribute('data-cat') || (idx === 0 ? 'barang' : idx === 1 ? 'modal' : 'buku');
+        btn.setAttribute('data-cat', cat);
+        btn.addEventListener('click', () => {
+          setActiveBelanjaCat(cat);
+          applyBelanjaTableState();
+        });
+      });
+
+      // Bind pencarian & filter dinamis (mencakup baris baru & semua tab)
+      const searchInput = document.getElementById('searchInput');
+      const sumberFilter = document.getElementById('sumberDanaFilter');
+      const statusFilter = document.getElementById('statusBayarFilter');
+      if (searchInput) searchInput.addEventListener('input', applyBelanjaTableState);
+      if (sumberFilter) sumberFilter.addEventListener('change', applyBelanjaTableState);
+      if (statusFilter) statusFilter.addEventListener('change', applyBelanjaTableState);
+
+      applyBelanjaTableState();
       return;
     }
 
-    // 2. Layar modal_tambah_edit_belanja: hitung otomatis Kurang & Jumlah Nilai + isi ulang saat mode Edit
+    // 2. Layar modal_tambah_edit_belanja: hitung otomatis Kurang & Jumlah Nilai + kategori aktif / mode Edit
     if (currentScreenId === 'modal_tambah_edit_belanja') {
+      const elKategori = document.getElementById('kategori-belanja');
       const elSumber = document.getElementById('sumber-dana');
       const elTahun = document.getElementById('tahun');
       const elBarang = document.getElementById('rincian-barang');
@@ -1879,6 +2128,8 @@
       const elTglBayar = document.getElementById('tgl-bayar');
       const elKet = document.getElementById('keterangan');
 
+      if (elKategori) elKategori.value = getActiveBelanjaCat();
+
       function recalcBelanja() {
         const p = Number(elPesanan && elPesanan.value) || 0;
         const d = Number(elDatang && elDatang.value) || 0;
@@ -1892,6 +2143,7 @@
         const editRaw = sessionStorage.getItem(BELANJA_EDIT_KEY);
         if (editRaw) {
           const item = JSON.parse(editRaw);
+          if (elKategori) elKategori.value = item.kategori || getActiveBelanjaCat();
           if (elSumber) elSumber.value = item.sumber || 'BOSP Reguler';
           if (elTahun) elTahun.value = item.tahun || '2026';
           if (elBarang) elBarang.value = item.barang || '';
@@ -1924,6 +2176,66 @@
           }
         }
       } catch {}
+      return;
+    }
+
+    // 4. Layar cetak_f4_preview: sinkronkan judul kategori & tabel cetak sesuai tab aktif
+    if (currentScreenId === 'cetak_f4_preview') {
+      const activeCat = getActiveBelanjaCat();
+      const catLabel = BELANJA_CAT_LABELS[activeCat] || BELANJA_CAT_LABELS.barang;
+      document.querySelectorAll('p').forEach((p) => {
+        if (p.textContent.trim().startsWith('Kategori:')) {
+          p.textContent = 'Kategori: ' + catLabel;
+        }
+      });
+      try {
+        const snapRaw = sessionStorage.getItem('simas_belanja_snapshot_v1');
+        if (snapRaw) {
+          const rows = JSON.parse(snapRaw).filter((it) => (it.kategori || 'barang') === activeCat);
+          const tbody = document.querySelector('table tbody');
+          const tfoot = document.querySelector('table tfoot');
+          if (tbody && rows.length) {
+            let sumP = 0, sumD = 0, sumK = 0, sumN = 0;
+            tbody.innerHTML = rows
+              .map((it) => {
+                const p = Number(it.pesanan) || 0;
+                const d = Number(it.datang) || 0;
+                const k = Math.max(0, p - d);
+                const h = Number(it.harga) || 0;
+                const n = p * h;
+                sumP += p; sumD += d; sumK += k; sumN += n;
+                return `<tr>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">${escapeHtml(it.kode)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center">${escapeHtml(it.sumber)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">${escapeHtml(it.tahun)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">${escapeHtml(it.barang)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">${p}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">${d}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums ${k > 0 ? 'font-bold' : ''}">${k}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp ${Math.round(h).toLocaleString('id-ID')}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-right tabular-nums">Rp ${Math.round(n).toLocaleString('id-ID')}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">${escapeHtml(it.tglPesan)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption tabular-nums">${escapeHtml(it.noSiplah)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">${escapeHtml(it.penyedia)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center font-semibold">${escapeHtml(it.status)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center tabular-nums">${escapeHtml(it.tglBayar)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption">${escapeHtml(it.keterangan)}</td>
+                  <td class="border border-on-background px-1.5 py-1.5 font-caption text-caption text-center"></td>
+                </tr>`;
+              })
+              .join('');
+            if (tfoot) {
+              const cells = tfoot.querySelectorAll('td');
+              if (cells.length >= 6) {
+                cells[1].textContent = String(sumP);
+                cells[2].textContent = String(sumD);
+                cells[3].textContent = String(sumK);
+                cells[5].textContent = 'Rp ' + Math.round(sumN).toLocaleString('id-ID');
+              }
+            }
+          }
+        }
+      } catch {}
     }
   }
 
@@ -1935,15 +2247,17 @@
       if (txt === 'ekspor excel') {
         const tbl = document.querySelector('table');
         if (tbl) {
-          const rows = Array.from(tbl.querySelectorAll('tr')).filter((tr) => tr.style.display !== 'none').map((tr) => {
-            const cells = Array.from(tr.querySelectorAll('th, td')).slice(0, -1); // buang kolom Aksi
-            return cells.map((c) => '"' + c.textContent.replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"').join(';');
-          });
+          const rows = Array.from(tbl.querySelectorAll('tr'))
+            .filter((tr) => tr.style.display !== 'none' && tr.id !== 'belanja-empty-row')
+            .map((tr) => {
+              const cells = Array.from(tr.querySelectorAll('th, td')).slice(0, -1); // buang kolom Aksi
+              return cells.map((c) => '"' + c.textContent.replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"').join(';');
+            });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-          a.download = 'daftar-belanja-siplah-bosp.csv';
+          a.download = `daftar-belanja-${getActiveBelanjaCat()}.csv`;
           a.click();
-          showInlineToast('Daftar Belanja Excel (.csv) berhasil diekspor!');
+          showInlineToast(`Daftar Belanja kategori "${BELANJA_CAT_LABELS[getActiveBelanjaCat()]}" berhasil diekspor!`);
         }
         return true;
       }
@@ -1970,12 +2284,14 @@
             const sep = (lines[0].match(/;/g) || []).length >= (lines[0].match(/,/g) || []).length ? ';' : ',';
             const custom = loadBelanjaCustom();
             const tbody = document.getElementById('tableBody');
+            const activeCat = getActiveBelanjaCat();
             let count = 0;
             lines.slice(1).forEach((ln, idx) => {
               const p = ln.split(sep).map((s) => s.replace(/^"|"$/g, '').trim());
               if (p.length < 4 || !p[3]) return;
               const item = {
                 kode: p[0] || ('TRX-2026-' + String(Date.now()).slice(-3) + idx),
+                kategori: activeCat,
                 sumber: p[1] || 'BOSP Reguler',
                 tahun: p[2] || '2026',
                 barang: p[3],
@@ -1994,7 +2310,8 @@
               count++;
             });
             saveBelanjaCustom(custom);
-            showInlineToast(`Berhasil mengimpor ${count} transaksi belanja dari CSV!`);
+            applyBelanjaTableState();
+            showInlineToast(`Berhasil mengimpor ${count} transaksi ke kategori "${BELANJA_CAT_LABELS[activeCat]}"!`);
           };
           r.readAsText(f, 'UTF-8');
         };
@@ -2032,8 +2349,11 @@
           const eRaw = sessionStorage.getItem(BELANJA_EDIT_KEY);
           if (eRaw) existingKode = JSON.parse(eRaw).kode || '';
         } catch {}
+        const chosenCat = (document.getElementById('kategori-belanja') && document.getElementById('kategori-belanja').value) || getActiveBelanjaCat();
+        const catPrefix = chosenCat === 'modal' ? 'M' : chosenCat === 'buku' ? 'B' : '';
         const item = {
-          kode: existingKode || ('TRX-2026-' + String(Date.now()).slice(-3)),
+          kode: existingKode || (`TRX-2026-${catPrefix}` + String(Date.now()).slice(-3)),
+          kategori: chosenCat,
           sumber: (document.getElementById('sumber-dana') && document.getElementById('sumber-dana').value) || 'BOSP Reguler',
           tahun: (document.getElementById('tahun') && document.getElementById('tahun').value.trim()) || '2026',
           barang: (document.getElementById('rincian-barang') && document.getElementById('rincian-barang').value.trim()) || 'Barang Belanja BOSP',
@@ -2050,8 +2370,9 @@
         const list = loadBelanjaCustom().filter((x) => x.kode !== item.kode);
         list.unshift(item);
         saveBelanjaCustom(list);
+        setActiveBelanjaCat(chosenCat);
         try { sessionStorage.removeItem(BELANJA_EDIT_KEY); } catch {}
-        showInlineToast(`Transaksi "${item.barang}" (${item.kode}) berhasil disimpan!`);
+        showInlineToast(`Transaksi "${item.barang}" (${item.kode}) disimpan ke ${BELANJA_CAT_LABELS[chosenCat]}!`);
         setTimeout(() => postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'daftar-belanja', screenId: 'daftar_belanja' }), 450);
         return true;
       }

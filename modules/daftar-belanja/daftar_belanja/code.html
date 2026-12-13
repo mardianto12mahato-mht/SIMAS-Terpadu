@@ -192,17 +192,17 @@
 <main class="flex-1 p-margin flex flex-col gap-space-md max-w-full overflow-x-hidden">
 <!-- 1. Category Tabs -->
 <div aria-label="Kategori Belanja" class="flex items-center gap-6 border-b border-border-default overflow-x-auto no-scrollbar" role="tablist">
-<button aria-selected="true" class="tab-btn flex items-center gap-2 pb-3 border-b-2 border-secondary-container text-primary-container font-label-md text-label-md font-semibold whitespace-nowrap transition-colors" role="tab" type="button">
+<button aria-selected="true" class="tab-btn flex items-center gap-2 pb-3 border-b-2 border-secondary-container text-primary-container font-label-md text-label-md font-semibold whitespace-nowrap transition-colors" data-cat="barang" role="tab" type="button">
 <span>1. Belanja Barang (300rb s.d 999rb)</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container text-primary-container font-label-sm text-label-sm">3</span>
+<span class="tab-badge px-2 py-0.5 rounded-full bg-surface-container text-primary-container font-label-sm text-label-sm">5</span>
 </button>
-<button aria-selected="false" class="tab-btn flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" role="tab" type="button">
+<button aria-selected="false" class="tab-btn flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" data-cat="modal" role="tab" type="button">
 <span>2. Belanja Modal Peralatan &amp; Mesin</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">3</span>
+<span class="tab-badge px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">3</span>
 </button>
-<button aria-selected="false" class="tab-btn flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" role="tab" type="button">
+<button aria-selected="false" class="tab-btn flex items-center gap-2 pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" data-cat="buku" role="tab" type="button">
 <span>3. Belanja Aset Lainnya (Buku)</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">13</span>
+<span class="tab-badge px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">4</span>
 </button>
 </div>
 <!-- 2. Compact Toolbar inside White Card -->
@@ -437,55 +437,6 @@
 </div>
 <script>
     lucide.createIcons();
-
-    // Category Tabs interaction
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => {
-          b.setAttribute('aria-selected', 'false');
-          b.classList.remove('border-secondary-container', 'text-primary-container', 'font-semibold');
-          b.classList.add('border-transparent', 'text-on-surface-variant');
-          const badge = b.querySelector('span:last-child');
-          badge.classList.remove('bg-surface-container', 'text-primary-container');
-          badge.classList.add('bg-surface-container-low', 'text-on-surface-variant');
-        });
-        btn.setAttribute('aria-selected', 'true');
-        btn.classList.remove('border-transparent', 'text-on-surface-variant');
-        btn.classList.add('border-secondary-container', 'text-primary-container', 'font-semibold');
-        const activeBadge = btn.querySelector('span:last-child');
-        activeBadge.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
-        activeBadge.classList.add('bg-surface-container', 'text-primary-container');
-      });
-    });
-
-    // Search & Filter interaction
-    const searchInput = document.getElementById('searchInput');
-    const sumberFilter = document.getElementById('sumberDanaFilter');
-    const statusFilter = document.getElementById('statusBayarFilter');
-    const rows = document.querySelectorAll('#tableBody tr');
-
-    function filterTable() {
-      const q = searchInput.value.toLowerCase().trim();
-      const sumber = sumberFilter.value;
-      const status = statusFilter.value;
-
-      rows.forEach(row => {
-        const text = row.textContent.toLowerCase();
-        const rowSumber = row.getAttribute('data-sumber');
-        const rowStatus = row.getAttribute('data-status');
-
-        const matchesSearch = !q || text.includes(q);
-        const matchesSumber = !sumber || rowSumber === sumber;
-        const matchesStatus = !status || rowStatus === status;
-
-        row.style.display = (matchesSearch && matchesSumber && matchesStatus) ? '' : 'none';
-      });
-    }
-
-    searchInput.addEventListener('input', filterTable);
-    sumberFilter.addEventListener('change', filterTable);
-    statusFilter.addEventListener('change', filterTable);
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-13"></script>
+  <script src="../../../assets/module-bridge.js?v=20261213-14"></script>
 </body></html>
