@@ -120,6 +120,13 @@
     .ambient-shadow {
       box-shadow: 0 2px 12px rgba(30, 42, 46, 0.06);
     }
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      aside, header, nav, [role="group"], .no-print-actions { display: none !important; }
+      .lg\:pl-64 { padding-left: 0 !important; }
+      body { background: #fff !important; }
+      section.bg-surface-warm { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
   </style>
 </head>
 <body class="bg-canvas-cream text-on-background font-body-md antialiased min-h-screen">
@@ -176,11 +183,11 @@
 <span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary lg:hidden truncate">Amprah &amp; Kwitansi</span>
 <div class="relative hidden sm:block w-full max-w-md">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
-<input class="w-full pl-10 pr-4 py-2 bg-canvas-cream/70 border border-outline-variant/50 rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-secondary/40" placeholder="Cari no. amprah, kegiatan, atau status..." type="text"/>
+<input id="laporanSearchInput" class="w-full pl-10 pr-4 py-2 bg-canvas-cream/70 border border-outline-variant/50 rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-secondary/40" placeholder="Cari no. amprah, kegiatan, atau status..." type="text"/>
 </div>
 </div>
 <div class="flex items-center gap-3">
-<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-[0.98] transition-all duration-200" type="button">
+<button id="btnNotifLaporan" aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-[0.98] transition-all duration-200" type="button">
 <span class="material-symbols-outlined text-[22px]">notifications</span>
 <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-on-tertiary-container"></span>
 </button>
@@ -201,12 +208,12 @@
 <h1 class="font-headline-lg-mobile text-headline-lg-mobile sm:font-headline-lg sm:text-headline-lg text-on-background">Laporan Amprah &amp; Kwitansi</h1>
 <p class="text-body-md font-body-md text-on-surface-variant mt-1">Rekapitulasi realisasi pembayaran honorarium, transportasi, dan kegiatan sekolah.</p>
 </div>
-<div class="flex flex-wrap items-center gap-3">
-<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-outline text-label-lg font-label-lg text-on-surface bg-transparent hover:bg-surface-warm active:scale-[0.98] transition-all duration-200" type="button">
+<div class="flex flex-wrap items-center gap-3 no-print-actions">
+<button id="btnUnduhExcelLaporan" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-outline text-label-lg font-label-lg text-on-surface bg-transparent hover:bg-surface-warm active:scale-[0.98] transition-all duration-200" type="button">
 <span class="material-symbols-outlined text-[20px] text-secondary">table_view</span>
 <span>Unduh Excel</span>
 </button>
-<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-label-lg font-label-lg text-on-primary hover:bg-primary active:scale-[0.98] transition-all duration-200" type="button">
+<button id="btnUnduhPdfLaporan" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-label-lg font-label-lg text-on-primary hover:bg-primary active:scale-[0.98] transition-all duration-200" type="button">
 <span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
 <span>Unduh PDF</span>
 </button>
@@ -214,19 +221,19 @@
 </div>
 <!-- Filter Chips Bar -->
 <div aria-label="Filter Laporan" class="flex flex-wrap items-center gap-2" role="group">
-<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-all duration-200" type="button">
+<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-all duration-200" data-filter="bulan-ini" type="button">
           Bulan Ini
         </button>
-<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-warm text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" type="button">
+<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-warm text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" data-filter="triwulan-1" type="button">
           Triwulan I
         </button>
-<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-warm text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" type="button">
+<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-warm text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" data-filter="semua" type="button">
           Semua Status
         </button>
-<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-warm text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" type="button">
+<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-warm text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" data-filter="disetujui" type="button">
           Disetujui
         </button>
-<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-warm text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" type="button">
+<button class="filter-chip px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-warm text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" data-filter="kwitansi-terbit" type="button">
           Kwitansi Terbit
         </button>
 </div>
@@ -235,7 +242,7 @@
 <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-outline-variant/40">
 <div>
 <h2 class="text-title-md font-title-md text-on-surface">Ringkasan Rekapitulasi Amprah</h2>
-<p class="text-body-sm font-body-sm text-on-surface-variant">Periode Maret 2025 • 6 Dokumen Tercatat</p>
+<p id="laporanPeriodeSubtitle" class="text-body-sm font-body-sm text-on-surface-variant">Periode Maret 2025 • 6 Dokumen Tercatat</p>
 </div>
 <span class="text-label-sm font-label-sm text-on-surface-variant">Semua nominal dalam Rupiah (IDR)</span>
 </div>
@@ -253,8 +260,8 @@
 <th class="py-3.5 px-4 text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Status</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-outline-variant/30 text-body-md font-body-md">
-<tr class="hover:bg-canvas-cream/30 transition-colors">
+<tbody id="laporanTableBody" class="divide-y divide-outline-variant/30 text-body-md font-body-md">
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="bulan-ini" data-status="kwitansi-terbit" data-orang="6" data-bruto="3600000" data-pph="180000" data-neto="3420000">
 <td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/03/014</td>
 <td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">24 Mar 2025</td>
 <td class="py-4 px-4 text-on-surface font-medium">Honorarium Guru Ekstrakurikuler Pramuka &amp; Tari</td>
@@ -266,7 +273,7 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed/60 text-on-tertiary-fixed-variant">Kwitansi Terbit</span>
 </td>
 </tr>
-<tr class="hover:bg-canvas-cream/30 transition-colors">
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="bulan-ini" data-status="disetujui" data-orang="3" data-bruto="900000" data-pph="0" data-neto="900000">
 <td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/03/013</td>
 <td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">20 Mar 2025</td>
 <td class="py-4 px-4 text-on-surface font-medium">Transportasi Rapat Koordinasi Kepala Sekolah</td>
@@ -278,7 +285,7 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container/60 text-on-secondary-container">Disetujui</span>
 </td>
 </tr>
-<tr class="hover:bg-canvas-cream/30 transition-colors">
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="bulan-ini" data-status="kwitansi-terbit" data-orang="2" data-bruto="3000000" data-pph="150000" data-neto="2850000">
 <td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/03/012</td>
 <td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">15 Mar 2025</td>
 <td class="py-4 px-4 text-on-surface font-medium">Honorarium Tenaga Administrasi &amp; Operator Dapodik</td>
@@ -290,7 +297,7 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed/60 text-on-tertiary-fixed-variant">Kwitansi Terbit</span>
 </td>
 </tr>
-<tr class="hover:bg-canvas-cream/30 transition-colors">
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="bulan-ini" data-status="disetujui" data-orang="12" data-bruto="4800000" data-pph="240000" data-neto="4560000">
 <td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/03/011</td>
 <td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">11 Mar 2025</td>
 <td class="py-4 px-4 text-on-surface font-medium">Insentif Pengawas Penilaian Tengah Semester</td>
@@ -302,7 +309,7 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container/60 text-on-secondary-container">Disetujui</span>
 </td>
 </tr>
-<tr class="hover:bg-canvas-cream/30 transition-colors">
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="bulan-ini" data-status="menunggu" data-orang="5" data-bruto="1500000" data-pph="0" data-neto="1500000">
 <td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/03/010</td>
 <td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">06 Mar 2025</td>
 <td class="py-4 px-4 text-on-surface font-medium">Transportasi Pelatihan Kurikulum Merdeka Guru Kelas</td>
@@ -314,7 +321,7 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-status-purple/15 text-status-purple">Menunggu Persetujuan</span>
 </td>
 </tr>
-<tr class="hover:bg-canvas-cream/30 transition-colors">
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="bulan-ini" data-status="draft" data-orang="2" data-bruto="2200000" data-pph="0" data-neto="2200000">
 <td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/03/009</td>
 <td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">02 Mar 2025</td>
 <td class="py-4 px-4 text-on-surface font-medium">Honorarium Penjaga Sekolah &amp; Kebersihan Lingkungan</td>
@@ -326,14 +333,62 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-status-draft/15 text-status-draft">Draft</span>
 </td>
 </tr>
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="triwulan-1" data-status="kwitansi-terbit" data-orang="5" data-bruto="4500000" data-pph="225000" data-neto="4275000">
+<td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/02/008</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">26 Feb 2025</td>
+<td class="py-4 px-4 text-on-surface font-medium">Honorarium Guru Honorer &amp; Operator Bulan Februari</td>
+<td class="py-4 px-4 text-center tabular-nums">5 Orang</td>
+<td class="py-4 px-4 text-right tabular-nums">Rp 4.500.000</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface-variant">Rp 225.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-on-surface">Rp 4.275.000</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed/60 text-on-tertiary-fixed-variant">Kwitansi Terbit</span>
+</td>
+</tr>
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="triwulan-1" data-status="disetujui" data-orang="4" data-bruto="1200000" data-pph="0" data-neto="1200000">
+<td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/02/007</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">14 Feb 2025</td>
+<td class="py-4 px-4 text-on-surface font-medium">Transportasi KKG Gugus &amp; Pendampingan ANBK</td>
+<td class="py-4 px-4 text-center tabular-nums">4 Orang</td>
+<td class="py-4 px-4 text-right tabular-nums">Rp 1.200.000</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface-variant">Rp 0</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-on-surface">Rp 1.200.000</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container/60 text-on-secondary-container">Disetujui</span>
+</td>
+</tr>
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="triwulan-1" data-status="kwitansi-terbit" data-orang="5" data-bruto="4500000" data-pph="225000" data-neto="4275000">
+<td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/01/006</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">28 Jan 2025</td>
+<td class="py-4 px-4 text-on-surface font-medium">Honorarium Guru Honorer &amp; Penjaga Sekolah Bulan Januari</td>
+<td class="py-4 px-4 text-center tabular-nums">5 Orang</td>
+<td class="py-4 px-4 text-right tabular-nums">Rp 4.500.000</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface-variant">Rp 225.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-on-surface">Rp 4.275.000</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed/60 text-on-tertiary-fixed-variant">Kwitansi Terbit</span>
+</td>
+</tr>
+<tr class="hover:bg-canvas-cream/30 transition-colors" data-period="triwulan-1" data-status="kwitansi-terbit" data-orang="3" data-bruto="900000" data-pph="0" data-neto="900000">
+<td class="py-4 px-4 font-semibold text-primary whitespace-nowrap">AMP/2025/01/005</td>
+<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">17 Jan 2025</td>
+<td class="py-4 px-4 text-on-surface font-medium">Transportasi Penyusunan RKAS &amp; Pelaporan BOS Awal Tahun</td>
+<td class="py-4 px-4 text-center tabular-nums">3 Orang</td>
+<td class="py-4 px-4 text-right tabular-nums">Rp 900.000</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface-variant">Rp 0</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-on-surface">Rp 900.000</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed/60 text-on-tertiary-fixed-variant">Kwitansi Terbit</span>
+</td>
+</tr>
 </tbody>
 <tfoot>
 <tr class="bg-canvas-cream/80 border-t-2 border-outline-variant">
-<td class="py-4 px-4 text-label-lg font-label-lg text-on-surface" colspan="3">Total Keseluruhan (6 Amprah)</td>
-<td class="py-4 px-4 text-center text-label-lg font-label-lg text-on-surface tabular-nums">30 Orang</td>
-<td class="py-4 px-4 text-right text-label-lg font-label-lg text-on-surface tabular-nums">Rp 16.000.000</td>
-<td class="py-4 px-4 text-right text-label-lg font-label-lg text-on-surface-variant tabular-nums">Rp 570.000</td>
-<td class="py-4 px-4 text-right text-title-md font-title-md text-primary tabular-nums">Rp 15.430.000</td>
+<td id="footTotalLabel" class="py-4 px-4 text-label-lg font-label-lg text-on-surface" colspan="3">Total Keseluruhan (6 Amprah)</td>
+<td id="footTotalOrang" class="py-4 px-4 text-center text-label-lg font-label-lg text-on-surface tabular-nums">30 Orang</td>
+<td id="footTotalBruto" class="py-4 px-4 text-right text-label-lg font-label-lg text-on-surface tabular-nums">Rp 16.000.000</td>
+<td id="footTotalPph" class="py-4 px-4 text-right text-label-lg font-label-lg text-on-surface-variant tabular-nums">Rp 570.000</td>
+<td id="footTotalNeto" class="py-4 px-4 text-right text-title-md font-title-md text-primary tabular-nums">Rp 15.430.000</td>
 <td class="py-4 px-4"></td>
 </tr>
 </tfoot>
@@ -366,16 +421,122 @@
 </a>
 </nav>
 <script>
-    document.querySelectorAll('.filter-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('.filter-chip').forEach((c) => {
-          c.classList.remove('bg-primary-container', 'text-on-primary');
-          c.classList.add('bg-surface-warm', 'text-on-surface-variant');
+    (function () {
+      const FILTER_LABELS = {
+        'bulan-ini': 'Periode Bulan Ini (Maret 2025)',
+        'triwulan-1': 'Periode Triwulan I (Januari – Maret 2025)',
+        'semua': 'Semua Status (Januari – Maret 2025)',
+        'disetujui': 'Filter Status: Disetujui',
+        'kwitansi-terbit': 'Filter Status: Kwitansi Terbit'
+      };
+      let activeFilter = 'bulan-ini';
+      const tbody = document.getElementById('laporanTableBody');
+      const searchInp = document.getElementById('laporanSearchInput');
+      const subtitleEl = document.getElementById('laporanPeriodeSubtitle');
+      const fLabel = document.getElementById('footTotalLabel');
+      const fOrang = document.getElementById('footTotalOrang');
+      const fBruto = document.getElementById('footTotalBruto');
+      const fPph = document.getElementById('footTotalPph');
+      const fNeto = document.getElementById('footTotalNeto');
+
+      function fmtRp(n) {
+        return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+      }
+
+      function applyLaporanFilter() {
+        const q = ((searchInp && searchInp.value) || '').toLowerCase().trim();
+        const rows = Array.from(tbody.querySelectorAll('tr:not(#laporan-empty-row)'));
+        let count = 0, sumOrang = 0, sumBruto = 0, sumPph = 0, sumNeto = 0;
+
+        rows.forEach((tr) => {
+          const period = tr.getAttribute('data-period') || '';
+          const status = tr.getAttribute('data-status') || '';
+          let matchFilter = true;
+          if (activeFilter === 'bulan-ini') matchFilter = (period === 'bulan-ini');
+          else if (activeFilter === 'triwulan-1') matchFilter = (period === 'bulan-ini' || period === 'triwulan-1');
+          else if (activeFilter === 'semua') matchFilter = true;
+          else if (activeFilter === 'disetujui') matchFilter = (status === 'disetujui');
+          else if (activeFilter === 'kwitansi-terbit') matchFilter = (status === 'kwitansi-terbit');
+
+          const matchQuery = !q || tr.textContent.toLowerCase().includes(q);
+          const show = matchFilter && matchQuery;
+          tr.style.display = show ? '' : 'none';
+          if (show) {
+            count++;
+            sumOrang += Number(tr.getAttribute('data-orang')) || 0;
+            sumBruto += Number(tr.getAttribute('data-bruto')) || 0;
+            sumPph += Number(tr.getAttribute('data-pph')) || 0;
+            sumNeto += Number(tr.getAttribute('data-neto')) || 0;
+          }
         });
-        chip.classList.remove('bg-surface-warm', 'text-on-surface-variant');
-        chip.classList.add('bg-primary-container', 'text-on-primary');
+
+        let emptyRow = document.getElementById('laporan-empty-row');
+        if (count === 0) {
+          if (!emptyRow) {
+            emptyRow = document.createElement('tr');
+            emptyRow.id = 'laporan-empty-row';
+            emptyRow.innerHTML = '<td colspan="8" class="py-8 px-4 text-center text-on-surface-variant">Tidak ada data amprah yang cocok dengan filter atau kata kunci pencarian.</td>';
+            tbody.appendChild(emptyRow);
+          }
+        } else if (emptyRow) {
+          emptyRow.remove();
+        }
+
+        if (subtitleEl) subtitleEl.textContent = `${FILTER_LABELS[activeFilter] || 'Rekapitulasi'} • ${count} Dokumen Tercatat`;
+        if (fLabel) fLabel.textContent = `Total Keseluruhan (${count} Amprah)`;
+        if (fOrang) fOrang.textContent = `${sumOrang} Orang`;
+        if (fBruto) fBruto.textContent = fmtRp(sumBruto);
+        if (fPph) fPph.textContent = fmtRp(sumPph);
+        if (fNeto) fNeto.textContent = fmtRp(sumNeto);
+      }
+
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip').forEach((c) => {
+            c.classList.remove('bg-primary-container', 'text-on-primary');
+            c.classList.add('bg-surface-warm', 'text-on-surface-variant');
+          });
+          chip.classList.remove('bg-surface-warm', 'text-on-surface-variant');
+          chip.classList.add('bg-primary-container', 'text-on-primary');
+          activeFilter = chip.getAttribute('data-filter') || 'bulan-ini';
+          applyLaporanFilter();
+        });
       });
-    });
+
+      if (searchInp) searchInp.addEventListener('input', applyLaporanFilter);
+
+      const btnExcel = document.getElementById('btnUnduhExcelLaporan');
+      if (btnExcel) {
+        btnExcel.addEventListener('click', () => {
+          const table = tbody.closest('table');
+          const csvRows = [];
+          table.querySelectorAll('thead tr').forEach((tr) => {
+            csvRows.push(Array.from(tr.querySelectorAll('th')).map((c) => '"' + c.textContent.trim().replace(/"/g, '""') + '"').join(';'));
+          });
+          tbody.querySelectorAll('tr:not(#laporan-empty-row)').forEach((tr) => {
+            if (tr.style.display === 'none') return;
+            csvRows.push(Array.from(tr.querySelectorAll('td')).map((c) => '"' + c.textContent.replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"').join(';'));
+          });
+          csvRows.push(`"${fLabel.textContent}";"";"";"${fOrang.textContent}";"${fBruto.textContent}";"${fPph.textContent}";"${fNeto.textContent}";""`);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob(['\uFEFF' + csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+          a.download = `laporan-amprah-kwitansi-${activeFilter}.csv`;
+          a.click();
+        });
+      }
+
+      const btnPdf = document.getElementById('btnUnduhPdfLaporan');
+      if (btnPdf) btnPdf.addEventListener('click', () => window.print());
+
+      const btnNotif = document.getElementById('btnNotifLaporan');
+      if (btnNotif) {
+        btnNotif.addEventListener('click', () => {
+          alert('Info Amprah: Terdapat 1 dokumen Menunggu Persetujuan dan 1 Draft Amprah yang belum diterbitkan kwitansinya.');
+        });
+      }
+
+      applyLaporanFilter();
+    })();
   </script>
-  <script src="../../../assets/module-bridge.js"></script>
+  <script src="../../../assets/module-bridge.js?v=20261213-15"></script>
 </body></html>

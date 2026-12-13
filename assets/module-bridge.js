@@ -2441,7 +2441,7 @@
         if (inNav) {
           if (text === kw || text.startsWith(kw) || text.includes(kw)) return r;
         } else {
-          if (el.classList.contains('tab-btn') || el.classList.contains('month-tab') || el.classList.contains('report-card')) return null;
+          if (el.classList.contains('tab-btn') || el.classList.contains('month-tab') || el.classList.contains('report-card') || el.classList.contains('filter-chip')) return null;
           if (
             (text === kw || (kw.length >= 6 && text.includes(kw))) &&
             (r.screen !== currentScreenId || r.module || r.action)
