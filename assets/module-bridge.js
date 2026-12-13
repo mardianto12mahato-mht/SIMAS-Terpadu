@@ -72,7 +72,7 @@
     'e-rkas': [
       { match: ['kembali ke penganggaran', 'penganggaran'], screen: '1._penganggaran_home' },
       { match: ['aktivasi kertas kerja', 'edit kertas kerja', 'menyusun kertas kerja', 'kembali ke halaman menyusun', 'kertas kerja', 'aktifkan kertas kerja', 'buka kertas kerja', 'isi kertas kerja'], screen: '2._menyusun_kertas_kerja' },
-      { match: ['lihat rkas', 'grafik proporsi', 'review', 'pratinjau'], screen: '3._review_grafik_proporsi' },
+      { match: ['lihat rkas', 'grafik proporsi', 'review'], screen: '3._review_grafik_proporsi' },
       { match: ['pergeseran', 'perubahan'], screen: '4._editor_pergeseran_perubahan' },
       { match: ['penatausahaan'], screen: '5._penatausahaan_bku' },
       { match: ['buka bku', 'kelola bku', 'lembar bku', 'buku kas umum (bku)', 'buku kas umum'], screen: '6._lembar_bku_bulanan' },
@@ -511,13 +511,421 @@
     modal.style.display = 'grid';
   }
 
+  // Simpan salinan terakhir state sinkronisasi dari Shell untuk kop cetak & tanda tangan
+  let latestSyncedState = null;
+
+  function getPrintSchoolInfo() {
+    const s = (latestSyncedState && latestSyncedState.school) || {};
+    const o = (latestSyncedState && latestSyncedState.officials) || {};
+    const b = (latestSyncedState && latestSyncedState.budget) || {};
+    return {
+      kop1: s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU',
+      kop2: s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA',
+      namaSekolah: (s.namaSekolah || 'SDN 039 Tambusai Utara').toUpperCase(),
+      alamat: s.alamat || 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau',
+      npsn: s.npsn || '10495762',
+      kepsek: o.kepalaSekolah || 'Drs. H. Ahmad Fauzi, M.Pd.',
+      nipKepsek: o.nipKepsek || '19680514 199303 1 004',
+      bendahara: o.bendahara || 'Siti Rahmawati, S.Pd.',
+      nipBendahara: o.nipBendahara || '19841122 201001 2 015',
+      tahun: b.tahunAnggaran || '2026'
+    };
+  }
+
+  function ensureOfficialPrintStyle() {
+    if (document.getElementById('simas-official-print-css')) return;
+    const st = document.createElement('style');
+    st.id = 'simas-official-print-css';
+    st.textContent = `
+      @media print {
+        body.simas-printing-sheet > *:not(#simas-print-overlay) { display: none !important; }
+        body.simas-printing-sheet #simas-print-overlay {
+          position: static !important;
+          inset: auto !important;
+          background: #fff !important;
+          padding: 0 !important;
+          display: block !important;
+          overflow: visible !important;
+        }
+        body.simas-printing-sheet #simas-print-sheet {
+          box-shadow: none !important;
+          border: none !important;
+          margin: 0 !important;
+          max-width: 100% !important;
+          width: 100% !important;
+          padding: 8mm !important;
+        }
+        body.simas-printing-sheet .simas-no-print { display: none !important; }
+        aside, header, #simas-bridge-sync-pill, #simas-bridge-toast { display: none !important; }
+        .pl-64 { padding-left: 0 !important; }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  // Pratinjau Cetak Resmi (Kop Sekolah + Tabel Bersih Full-Width + Tanda Tangan Kepsek & Bendahara)
+  function openOfficialPrintPreview(docTitle, customBodyHtml) {
+    ensureOfficialPrintStyle();
+    const info = getPrintSchoolInfo();
+    const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+
+    let contentHtml = customBodyHtml || '';
+    if (!contentHtml) {
+      const tbl = document.querySelector('main table') || document.querySelector('table');
+      if (tbl) {
+        const cloned = tbl.cloneNode(true);
+        // Hapus kolom Aksi paling kanan agar dokumen cetak bersih
+        const ths = cloned.querySelectorAll('thead th');
+        const hasAksi = ths.length > 0 && normalize(ths[ths.length - 1].textContent).includes('aksi');
+        if (hasAksi) {
+          ths[ths.length - 1].remove();
+          cloned.querySelectorAll('tbody tr').forEach((tr) => {
+            if (tr.lastElementChild) tr.lastElementChild.remove();
+          });
+        }
+        cloned.style.cssText = 'width:100%;border-collapse:collapse;font-size:11px;margin-top:12px;';
+        cloned.querySelectorAll('th, td').forEach((c) => {
+          c.style.border = '1px solid #94a3b8';
+          c.style.padding = '6px 7px';
+        });
+        cloned.querySelectorAll('thead th').forEach((c) => {
+          c.style.background = '#f1f5f9';
+          c.style.fontWeight = '700';
+        });
+        contentHtml = cloned.outerHTML;
+      } else {
+        contentHtml = `<p style="font-size:12.5px;color:#334155;margin:16px 0;">Dokumen resmi <strong>${escapeHtml(docTitle)}</strong> — Tahun Anggaran ${escapeHtml(info.tahun)}, terverifikasi melalui e-RKAS Sekolah SIMAS Terpadu.</p>`;
+      }
+    }
+
+    let overlay = document.getElementById('simas-print-overlay');
+    if (overlay) overlay.remove();
+    overlay = document.createElement('div');
+    overlay.id = 'simas-print-overlay';
+    overlay.style.cssText =
+      'position:fixed;inset:0;z-index:10005;background:rgba(11,28,54,.65);overflow-y:auto;padding:20px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+    overlay.innerHTML = `
+      <div class="simas-no-print" style="max-width:960px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;background:#0b1c36;color:#fff;padding:10px 16px;border-radius:12px;">
+        <div style="font-size:13px;font-weight:700;">Pratinjau Cetak Resmi — ${escapeHtml(docTitle)}</div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="simasPrintNowBtn" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;">🖨 Cetak / Simpan PDF</button>
+          <button type="button" id="simasPrintCloseBtn" style="background:#fff;color:#0f172a;border:none;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;">Tutup</button>
+        </div>
+      </div>
+      <div id="simas-print-sheet" style="max-width:960px;margin:0 auto;background:#fff;color:#0f172a;padding:28px 32px;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.3);">
+        <div style="text-align:center;border-bottom:3px double #0f172a;padding-bottom:10px;font-family:'Times New Roman',Georgia,serif;">
+          <div style="font-size:13px;font-weight:700;">${escapeHtml(info.kop1)}</div>
+          <div style="font-size:14px;font-weight:700;">${escapeHtml(info.kop2)}</div>
+          <div style="font-size:17px;font-weight:800;letter-spacing:.02em;">${escapeHtml(info.namaSekolah)}</div>
+          <div style="font-size:11px;color:#334155;">${escapeHtml(info.alamat)} • NPSN: ${escapeHtml(info.npsn)}</div>
+        </div>
+        <div style="text-align:center;margin:14px 0 8px;">
+          <div style="font-size:15px;font-weight:800;text-transform:uppercase;">${escapeHtml(docTitle)}</div>
+          <div style="font-size:12px;color:#475569;">Tahun Anggaran ${escapeHtml(info.tahun)} • Dicetak tanggal ${escapeHtml(today)}</div>
+        </div>
+        ${contentHtml}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:34px;font-size:12px;page-break-inside:avoid;">
+          <div style="text-align:center;">
+            <div>Mengetahui,</div>
+            <div style="font-weight:700;">Kepala Sekolah</div>
+            <div style="height:56px;"></div>
+            <div style="font-weight:700;text-decoration:underline;">${escapeHtml(info.kepsek)}</div>
+            <div>NIP. ${escapeHtml(info.nipKepsek)}</div>
+          </div>
+          <div style="text-align:center;">
+            <div>Tambusai Utara, ${escapeHtml(today)}</div>
+            <div style="font-weight:700;">Bendahara BOSP</div>
+            <div style="height:56px;"></div>
+            <div style="font-weight:700;text-decoration:underline;">${escapeHtml(info.bendahara)}</div>
+            <div>NIP. ${escapeHtml(info.nipBendahara)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const closePrint = () => {
+      document.body.classList.remove('simas-printing-sheet');
+      overlay.remove();
+    };
+    overlay.querySelector('#simasPrintCloseBtn').addEventListener('click', closePrint);
+    overlay.addEventListener('click', (ev) => { if (ev.target === overlay) closePrint(); });
+    overlay.querySelector('#simasPrintNowBtn').addEventListener('click', () => {
+      document.body.classList.add('simas-printing-sheet');
+      window.print();
+      setTimeout(() => document.body.classList.remove('simas-printing-sheet'), 500);
+    });
+  }
+
+  // =========================================================================
+  // MODAL INTERAKTIF BKU: LAPOR PAJAK (NTPN), DETAIL TRANSAKSI, TARIK/SETOR & TUTUP BKU
+  // =========================================================================
+  const BKU_TAX_STORE_KEY = 'simas_bku_tax_ntpn_v1';
+
+  function loadBkuTaxMap() {
+    try { return JSON.parse(sessionStorage.getItem(BKU_TAX_STORE_KEY) || '{}'); } catch { return {}; }
+  }
+  function saveBkuTaxMap(m) {
+    try { sessionStorage.setItem(BKU_TAX_STORE_KEY, JSON.stringify(m)); } catch { /* ignore */ }
+  }
+
+  function applySavedBkuTaxes() {
+    if (currentModuleId !== 'e-rkas' || currentScreenId !== '6._lembar_bku_bulanan') return;
+    const map = loadBkuTaxMap();
+    document.querySelectorAll('table tbody tr').forEach((tr) => {
+      const cells = tr.querySelectorAll('td');
+      if (cells.length < 8) return;
+      const bukti = cells[0].textContent.trim();
+      const rec = map[bukti];
+      if (!rec) return;
+      const taxCell = cells[7];
+      const nominal = taxCell.textContent.replace(/[⚠✓]/g, '').split('(')[0].trim();
+      taxCell.classList.remove('text-danger');
+      taxCell.style.color = '#15803d';
+      taxCell.innerHTML = `<span title="Sudah dilaporkan • ${escapeHtml(rec.jenis)} • NTPN: ${escapeHtml(rec.ntpn)} (${escapeHtml(rec.tgl)})">✓ ${escapeHtml(nominal)}</span>`;
+    });
+  }
+
+  function getBkuRowsInfo() {
+    const rows = [];
+    document.querySelectorAll('table tbody tr').forEach((tr, idx) => {
+      const c = tr.querySelectorAll('td');
+      if (c.length < 8) return;
+      const pajakText = c[7].textContent.trim();
+      rows.push({
+        idx,
+        tr,
+        bukti: c[0].textContent.trim(),
+        tanggal: c[1].textContent.trim(),
+        kegiatan: c[2].textContent.trim(),
+        rekening: c[3].textContent.trim(),
+        jenis: c[4].textContent.trim(),
+        anggaran: c[5].textContent.trim(),
+        dibelanjakan: c[6].textContent.trim(),
+        pajak: pajakText,
+        pajakTitle: (c[7].querySelector('span') && c[7].querySelector('span').getAttribute('title')) || c[7].getAttribute('title') || '',
+        unpaidTax: pajakText.includes('⚠')
+      });
+    });
+    return rows;
+  }
+
+  function openBkuLaporPajakModal(preselectBukti) {
+    const unpaid = getBkuRowsInfo().filter((r) => r.unpaidTax);
+    let modal = document.getElementById('simas-bku-modal');
+    if (modal) modal.remove();
+    modal = document.createElement('div');
+    modal.id = 'simas-bku-modal';
+    modal.style.cssText =
+      'position:fixed;inset:0;z-index:10002;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+
+    if (unpaid.length === 0) {
+      modal.innerHTML = `
+        <div style="width:min(460px,100%);background:#fff;border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(11,28,54,.3);">
+          <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#15803d;">✓ Seluruh Pajak BKU Sudah Dilaporkan</h3>
+          <p style="margin:0 0 16px;font-size:13px;color:#475569;">Tidak ada transaksi dengan pajak wajib lapor yang belum memiliki NTPN pada Lembar BKU bulan ini.</p>
+          <div style="text-align:right;"><button type="button" id="simasBkuModalClose" style="background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Tutup</button></div>
+        </div>`;
+      document.body.appendChild(modal);
+      modal.querySelector('#simasBkuModalClose').addEventListener('click', () => modal.remove());
+      modal.addEventListener('click', (ev) => { if (ev.target === modal) modal.remove(); });
+      return;
+    }
+
+    const opts = unpaid
+      .map(
+        (r) =>
+          `<option value="${escapeHtml(r.bukti)}" ${r.bukti === preselectBukti ? 'selected' : ''}>${escapeHtml(r.bukti)} — ${escapeHtml(r.kegiatan)} (${escapeHtml(r.pajak)})</option>`
+      )
+      .join('');
+    const todayIso = new Date().toISOString().slice(0, 10);
+
+    modal.innerHTML = `
+      <div style="width:min(540px,100%);background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(11,28,54,.3);border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#dc2626;text-transform:uppercase;">Penatausahaan Pajak BOSP • ${unpaid.length} Belum Lapor</div>
+            <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;color:#0f172a;">Lapor Pajak &amp; Input NTPN</h3>
+          </div>
+          <button type="button" id="simasBkuModalClose" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+        </div>
+        <form id="simasTaxForm" style="display:flex;flex-direction:column;gap:11px;font-size:12.5px;">
+          <div>
+            <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Pilih Transaksi BKU Belum Lapor Pajak</label>
+            <select name="bukti" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">${opts}</select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Jenis Pajak</label>
+              <select name="jenis" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
+                <option>PPN 11%</option>
+                <option>PPh Pasal 21</option>
+                <option>PPh Pasal 22</option>
+                <option>PPh Pasal 23</option>
+                <option>Pajak Daerah / Restoran</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Tanggal Setor Pajak</label>
+              <input name="tgl" type="date" value="${todayIso}" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Nomor NTPN (16 Karakter Bukti Penerimaan Negara)</label>
+            <input name="ntpn" required minlength="8" placeholder="Contoh: 8F9A21C045B17E90" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-family:monospace;text-transform:uppercase;" />
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+            <button type="button" id="simasBkuModalCancel" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Batal</button>
+            <button type="submit" style="border:none;background:#16a34a;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan NTPN &amp; Tandai Lapor</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    const closeM = () => modal.remove();
+    modal.querySelector('#simasBkuModalClose').addEventListener('click', closeM);
+    modal.querySelector('#simasBkuModalCancel').addEventListener('click', closeM);
+    modal.addEventListener('click', (ev) => { if (ev.target === modal) closeM(); });
+    modal.querySelector('#simasTaxForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const bukti = String(fd.get('bukti') || '');
+      const map = loadBkuTaxMap();
+      map[bukti] = {
+        jenis: String(fd.get('jenis') || 'PPN 11%'),
+        tgl: String(fd.get('tgl') || todayIso),
+        ntpn: String(fd.get('ntpn') || '').trim().toUpperCase()
+      };
+      saveBkuTaxMap(map);
+      applySavedBkuTaxes();
+      closeM();
+      showInlineToast(`Pajak ${bukti} berhasil dilaporkan (NTPN: ${map[bukti].ntpn})!`);
+    });
+  }
+
+  function openBkuDetailModal(tr) {
+    const row = getBkuRowsInfo().find((r) => r.tr === tr);
+    if (!row) return;
+    let modal = document.getElementById('simas-bku-modal');
+    if (modal) modal.remove();
+    modal = document.createElement('div');
+    modal.id = 'simas-bku-modal';
+    modal.style.cssText =
+      'position:fixed;inset:0;z-index:10002;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+    modal.innerHTML = `
+      <div style="width:min(540px,100%);background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(11,28,54,.3);border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">Detail Transaksi BKU</div>
+            <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;color:#0f172a;">${escapeHtml(row.bukti)} — ${escapeHtml(row.tanggal)}</h3>
+          </div>
+          <button type="button" id="simasBkuModalClose" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
+        </div>
+        <div style="display:grid;gap:8px;font-size:12.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;">
+          <div><strong style="color:#64748b;display:block;font-size:11px;">KEGIATAN / URAIAN</strong>${escapeHtml(row.kegiatan)}</div>
+          <div><strong style="color:#64748b;display:block;font-size:11px;">KODE REKENING</strong>${escapeHtml(row.rekening)}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px;">
+            <div><strong style="color:#64748b;display:block;font-size:11px;">JENIS BAYAR</strong>${escapeHtml(row.jenis)}</div>
+            <div><strong style="color:#64748b;display:block;font-size:11px;">ANGGARAN</strong>${escapeHtml(row.anggaran)}</div>
+            <div><strong style="color:#64748b;display:block;font-size:11px;">DIBELANJAKAN</strong><strong>${escapeHtml(row.dibelanjakan)}</strong></div>
+          </div>
+          <div style="margin-top:4px;padding-top:8px;border-top:1px solid #e2e8f0;">
+            <strong style="color:#64748b;display:block;font-size:11px;">STATUS PAJAK WAJIB LAPOR</strong>
+            <span style="font-weight:700;color:${row.unpaidTax ? '#dc2626' : '#15803d'};">${escapeHtml(row.pajak)}</span>
+            ${row.pajakTitle ? `<div style="font-size:11.5px;color:#475569;margin-top:2px;">${escapeHtml(row.pajakTitle)}</div>` : ''}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap;">
+          ${row.unpaidTax ? '<button type="button" id="simasDetailLaporPajak" style="border:none;background:#dc2626;color:#fff;border-radius:8px;padding:8px 13px;font-weight:700;font-size:12px;cursor:pointer;">Lapor Pajak / Input NTPN</button>' : ''}
+          <button type="button" id="simasDetailPrintBpu" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 13px;font-weight:700;font-size:12px;cursor:pointer;">🖨 Cetak Bukti BPU</button>
+          <button type="button" id="simasBkuModalCancel" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 13px;font-weight:700;font-size:12px;cursor:pointer;">Tutup</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    const closeM = () => modal.remove();
+    modal.querySelector('#simasBkuModalClose').addEventListener('click', closeM);
+    modal.querySelector('#simasBkuModalCancel').addEventListener('click', closeM);
+    modal.addEventListener('click', (ev) => { if (ev.target === modal) closeM(); });
+    const btnTax = modal.querySelector('#simasDetailLaporPajak');
+    if (btnTax) {
+      btnTax.addEventListener('click', () => {
+        closeM();
+        openBkuLaporPajakModal(row.bukti);
+      });
+    }
+    modal.querySelector('#simasDetailPrintBpu').addEventListener('click', () => {
+      closeM();
+      const bpuHtml = `
+        <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:14px;">
+          <tr><td style="border:1px solid #94a3b8;padding:8px;width:30%;background:#f8fafc;font-weight:700;">Nomor Bukti (BPU)</td><td style="border:1px solid #94a3b8;padding:8px;font-weight:700;">${escapeHtml(row.bukti)}</td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px;background:#f8fafc;font-weight:700;">Tanggal Transaksi</td><td style="border:1px solid #94a3b8;padding:8px;">${escapeHtml(row.tanggal)}</td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px;background:#f8fafc;font-weight:700;">Kegiatan / Uraian</td><td style="border:1px solid #94a3b8;padding:8px;">${escapeHtml(row.kegiatan)}</td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px;background:#f8fafc;font-weight:700;">Kode Rekening Belanja</td><td style="border:1px solid #94a3b8;padding:8px;">${escapeHtml(row.rekening)}</td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px;background:#f8fafc;font-weight:700;">Metode Pembayaran</td><td style="border:1px solid #94a3b8;padding:8px;">${escapeHtml(row.jenis)}</td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px;background:#f8fafc;font-weight:700;">Jumlah Dibelanjakan</td><td style="border:1px solid #94a3b8;padding:8px;font-size:14px;font-weight:800;">${escapeHtml(row.dibelanjakan)}</td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px;background:#f8fafc;font-weight:700;">Pajak &amp; Status NTPN</td><td style="border:1px solid #94a3b8;padding:8px;">${escapeHtml(row.pajak)} ${row.pajakTitle ? '(' + escapeHtml(row.pajakTitle) + ')' : ''}</td></tr>
+        </table>`;
+      openOfficialPrintPreview('Bukti Pengeluaran Uang (BPU) — ' + row.bukti, bpuHtml);
+    });
+  }
+
+  function openBkuTutupModal() {
+    const unpaid = getBkuRowsInfo().filter((r) => r.unpaidTax);
+    let modal = document.getElementById('simas-bku-modal');
+    if (modal) modal.remove();
+    modal = document.createElement('div');
+    modal.id = 'simas-bku-modal';
+    modal.style.cssText =
+      'position:fixed;inset:0;z-index:10002;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+    modal.innerHTML = `
+      <div style="width:min(480px,100%);background:#fff;border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(11,28,54,.3);">
+        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:${unpaid.length ? '#b45309' : '#0f172a'};">${unpaid.length ? '⚠ Belum Dapat Menutup BKU' : 'Konfirmasi Tutup BKU Bulanan'}</h3>
+        <p style="margin:0 0 14px;font-size:13px;color:#475569;line-height:1.5;">
+          ${
+            unpaid.length
+              ? `Masih terdapat <strong>${unpaid.length} transaksi</strong> dengan pajak wajib lapor yang belum memiliki NTPN (${unpaid.map((u) => u.bukti).join(', ')}). Sesuai aturan BOSP/ARKAS, laporkan seluruh pajak terlebih dahulu sebelum menutup BKU.`
+              : 'Seluruh pajak pada bulan berjalan telah memiliki NTPN. Apakah Anda yakin menutup BKU bulan ini dan menerbitkan arsip PDF?'
+          }
+        </p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" id="simasBkuModalClose" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Batal</button>
+          ${
+            unpaid.length
+              ? '<button type="button" id="simasGoLaporPajak" style="border:none;background:#dc2626;color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Buka Lapor Pajak</button>'
+              : '<button type="button" id="simasConfirmTutupBku" style="border:none;background:#16a34a;color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">✓ Tutup BKU Sekarang</button>'
+          }
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    const closeM = () => modal.remove();
+    modal.querySelector('#simasBkuModalClose').addEventListener('click', closeM);
+    modal.addEventListener('click', (ev) => { if (ev.target === modal) closeM(); });
+    const goTax = modal.querySelector('#simasGoLaporPajak');
+    if (goTax) goTax.addEventListener('click', () => { closeM(); openBkuLaporPajakModal(); });
+    const okClose = modal.querySelector('#simasConfirmTutupBku');
+    if (okClose) {
+      okClose.addEventListener('click', () => {
+        closeM();
+        showInlineToast('BKU Bulanan berhasil ditutup & siap dicetak!');
+      });
+    }
+  }
+
   // Handler aksi khusus e-RKAS agar tidak ada tombol yang terasa mati
   function handleErkasInteractiveAction(target, txt) {
     if (currentModuleId !== 'e-rkas') return false;
 
-    // Tombol Cetak / Unduh PDF di layar e-RKAS
+    // Tombol Cetak / Unduh PDF -> Pratinjau Cetak Resmi (Kop + Tabel Bersih + Tanda Tangan)
     if (txt === 'cetak' || txt === 'cetak draf' || txt === 'cetak draft' || txt === 'cetak rkas' || txt === 'cetak bku' || txt === 'unduh pdf') {
-      window.print();
+      const h1 = document.querySelector('main h1') || document.querySelector('h1');
+      const docTitle =
+        currentScreenId === '9._arsip_dokumen'
+          ? (document.getElementById('modal-doc-name') && document.getElementById('modal-doc-name').textContent.trim()) ||
+            (target.closest('article, .rounded-xl') && target.closest('article, .rounded-xl').querySelector('h3') && target.closest('article, .rounded-xl').querySelector('h3').textContent.trim()) ||
+            'Arsip Dokumen e-RKAS'
+          : (h1 && h1.textContent.trim()) || 'Dokumen e-RKAS Sekolah';
+      openOfficialPrintPreview(docTitle);
       return true;
     }
 
@@ -529,7 +937,8 @@
 
     // Perbarui Data Referensi
     if (txt.includes('perbarui data referensi')) {
-      showInlineToast('Data referensi rekening & SSH BOSP berhasil diperbarui.');
+      const totalSsh = ERKAS_REF_REKENING.reduce((acc, r) => acc + r.ssh.length, 0);
+      showInlineToast(`Data Referensi diperbarui: 8 SNP, ${ERKAS_REF_REKENING.length} Kode Rekening, ${totalSsh} Item SSH aktif.`);
       return true;
     }
 
@@ -556,9 +965,46 @@
       showInlineToast('Penerimaan Dana BOSP Tahap aktif telah dikonfirmasi ke Buku Kas Umum.');
       return true;
     }
-    if (txt === 'tarik tunai' || txt === 'setor tunai' || txt === 'lapor pajak' || txt === 'tutup bku' || txt === 'detail') {
-      showInlineToast(`Aksi "${target.textContent.trim()}" tercatat pada Lembar BKU Bulanan.`);
-      return true;
+    if (currentScreenId === '6._lembar_bku_bulanan') {
+      if (txt === 'lapor pajak') {
+        openBkuLaporPajakModal();
+        return true;
+      }
+      if (txt === 'detail') {
+        openBkuDetailModal(target.closest('tr'));
+        return true;
+      }
+      if (txt === 'tutup bku') {
+        openBkuTutupModal();
+        return true;
+      }
+      if (txt === 'tarik tunai' || txt === 'setor tunai') {
+        const nom = prompt(`Masukkan nominal ${target.textContent.trim()} (Rp):`, '2500000');
+        if (nom && !isNaN(Number(nom.replace(/\D/g, '')))) {
+          const val = Number(nom.replace(/\D/g, ''));
+          const tbody = document.querySelector('table tbody');
+          if (tbody && val > 0) {
+            const tr = document.createElement('tr');
+            tr.className = 'bg-cash-row hover:bg-info-bg/60 transition-colors duration-150';
+            const isTarik = txt === 'tarik tunai';
+            const kode = (isTarik ? 'TT-' : 'ST-') + String(Date.now()).slice(-4);
+            const tgl = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+            tr.innerHTML = `
+              <td class="py-2.5 px-3 font-medium text-text whitespace-nowrap">${kode}</td>
+              <td class="py-2.5 px-3 text-on-surface-variant whitespace-nowrap">${tgl}</td>
+              <td class="py-2.5 px-3 font-medium text-info">${isTarik ? 'Tarik Tunai dari Rekening Bank Sekolah' : 'Setor Tunai ke Rekening Bank Sekolah'}</td>
+              <td class="py-2.5 px-3 text-on-surface-variant">-</td>
+              <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">${isTarik ? 'Tarik Tunai' : 'Setor Tunai'}</span></td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-on-surface-variant whitespace-nowrap">-</td>
+              <td class="py-2.5 px-3 text-right tabular-nums font-medium text-text whitespace-nowrap">${formatRupiah(val)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-text whitespace-nowrap">-</td>
+              <td class="py-2.5 px-3 text-center whitespace-nowrap"><button class="text-primary-container hover:underline font-medium" type="button">Detail</button></td>`;
+            tbody.insertBefore(tr, tbody.firstChild);
+            showInlineToast(`${isTarik ? 'Tarik Tunai' : 'Setor Tunai'} ${formatRupiah(val)} (${kode}) ditambahkan ke BKU!`);
+          }
+        }
+        return true;
+      }
     }
 
     // Wizard Tambah Pembelanjaan -> Batal / Lanjut
@@ -625,7 +1071,7 @@
     function (e) {
       const target = e.target.closest('a, button');
       if (!target) return;
-      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal')) return;
+      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-print-overlay')) return;
 
       const txt = getCleanText(target);
 
@@ -876,8 +1322,14 @@
     if (!data || data.source !== 'SIMAS_SHELL') return;
 
     if (data.type === 'PRINT_SCREEN') {
-      window.print();
+      if (currentModuleId === 'e-rkas') {
+        const h1 = document.querySelector('main h1') || document.querySelector('h1');
+        openOfficialPrintPreview((h1 && h1.textContent.trim()) || 'Dokumen e-RKAS Sekolah');
+      } else {
+        window.print();
+      }
     } else if (data.type === 'SYNC_STATE' && data.state) {
+      latestSyncedState = data.state;
       applyTextSync(data.state);
       applyFormInputSync(data.state);
       applyThemeMode(data.state);
@@ -888,6 +1340,7 @@
   });
 
   hydrateAddedErkasRows();
+  applySavedBkuTaxes();
 
   postToShell({
     type: 'SCREEN_READY',
