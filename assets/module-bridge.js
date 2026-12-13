@@ -185,6 +185,146 @@
     rows.forEach(appendErkasRowToDom);
   }
 
+  // =========================================================================
+  // DATA REFERENSI RESMI ARKAS / BOSP (Program -> Kegiatan -> Rekening -> SSH)
+  // =========================================================================
+  const ERKAS_REF_KEGIATAN = {
+    '01. Standar Kompetensi Lulusan': [
+      '01.01.01 - Pelaksanaan Lomba Akademik & Non-Akademik (OSN/FLS2N/O2SN)',
+      '01.01.02 - Pengayaan & Penguatan Literasi Numerasi Peserta Didik'
+    ],
+    '02. Standar Isi': [
+      '02.02.01 - Pengembangan Perpustakaan & Pojok Baca Kelas',
+      '02.03.01 - Penyusunan Kurikulum Operasional Satuan Pendidikan (KOSP)',
+      '02.03.02 - Pengadaan Buku Teks Utama & Buku Pendamping Kurikulum Merdeka'
+    ],
+    '03. Standar Proses': [
+      '03.03.01 - Pelaksanaan Kegiatan Pembelajaran dan Ekstrakurikuler',
+      '03.03.04 - Pengadaan Alat Tulis Kantor & Bahan Habis Pakai Pembelajaran',
+      '03.03.06 - Pelaksanaan Penerimaan Peserta Didik Baru (PPDB / SPMB)'
+    ],
+    '04. Standar PTK': [
+      '04.06.01 - Peningkatan Kompetensi Guru melalui KKG / Workshop / IHT',
+      '04.06.05 - Pengembangan Profesi Pendidik dan Tenaga Kependidikan'
+    ],
+    '05. Standar Sarpras': [
+      '05.08.01 - Pemeliharaan Sarana dan Prasarana Sekolah (Ringan/Sedang)',
+      '05.08.04 - Pengadaan Peralatan TIK & Multimedia Pembelajaran',
+      '05.08.07 - Pemeliharaan Alat Kantor, AC, Printer & Jaringan Sekolah'
+    ],
+    '06. Standar Pengelolaan': [
+      '06.05.01 - Pelaksanaan Administrasi Kegiatan Sekolah & Rapat Kerja',
+      '06.05.08 - Penyusunan Perencanaan Berbasis Data (PBD) & RKAS',
+      '06.07.01 - Pembayaran Langganan Daya dan Jasa (Listrik, Internet, Air)'
+    ],
+    '07. Standar Pembiayaan': [
+      '07.12.01 - Pembayaran Honorarium Guru Honorer (Non-ASN Terdaftar Dapodik)',
+      '07.12.02 - Pembayaran Honorarium Tenaga Kependidikan / Operator / Penjaga'
+    ],
+    '08. Standar Penilaian': [
+      '08.04.01 - Pelaksanaan Asesmen Nasional Berbasis Komputer (ANBK)',
+      '08.04.06 - Pelaksanaan Sumatif Tengah Semester (STS) & Akhir Semester (SAS)'
+    ]
+  };
+
+  const ERKAS_REF_REKENING = [
+    {
+      kode: '5.1.02.01.01.0024 - Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor',
+      ssh: [
+        { uraian: 'Kertas HVS A4 80gr (Sinar Dunia / setara)', satuan: 'Rim', harga: 55000 },
+        { uraian: 'Kertas HVS F4 / Folio 70gr', satuan: 'Rim', harga: 58000 },
+        { uraian: 'Spidol Whiteboard Snowman / setara (isi 12)', satuan: 'Kotak', harga: 96000 },
+        { uraian: 'Tinta Printer Original Epson 003 (Black/Cyan/Magenta/Yellow)', satuan: 'Botol', harga: 95000 },
+        { uraian: 'Map Snellhecter / Map Kertas Folio (isi 50)', satuan: 'Pak', harga: 45000 },
+        { uraian: 'Pulpen / Pena Gel Standar (isi 12)', satuan: 'Kotak', harga: 30000 }
+      ]
+    },
+    {
+      kode: '5.1.02.01.01.0026 - Belanja Alat/Bahan untuk Kegiatan Kantor-Bahan Cetak',
+      ssh: [
+        { uraian: 'Penggandaan / Fotokopi Naskah Soal Asesmen (STS/SAS)', satuan: 'Lembar', harga: 300 },
+        { uraian: 'Cetak Spanduk / Banner Kegiatan Sekolah (Flexi 280gr)', satuan: 'Meter', harga: 35000 },
+        { uraian: 'Cetak Sampul Rapor Kurikulum Merdeka (Map Hotprint)', satuan: 'Buah', harga: 45000 },
+        { uraian: 'Cetak Formulir & Buku Administrasi Sekolah', satuan: 'Eksemplar', harga: 25000 }
+      ]
+    },
+    {
+      kode: '5.1.02.01.01.0030 - Belanja Alat/Bahan untuk Kegiatan Kantor-Perabot & Kebersihan',
+      ssh: [
+        { uraian: 'Paket Alat Kebersihan Kelas (Sapu, Pel, Pengki, Tempat Sampah)', satuan: 'Paket', harga: 175000 },
+        { uraian: 'Cairan Pembersih Lantai & Disinfektan Sekolah (4 Liter)', satuan: 'Jerigen', harga: 65000 },
+        { uraian: 'Penghapus Papan Tulis Whiteboard Magnetik', satuan: 'Buah', harga: 15000 }
+      ]
+    },
+    {
+      kode: '5.1.02.01.01.0052 - Belanja Makanan dan Minuman Rapat',
+      ssh: [
+        { uraian: 'Snack / Kudapan Rapat Kerja, PBD, KKG & Komite Sekolah', satuan: 'Kotak', harga: 15000 },
+        { uraian: 'Nasi Kotak Kegiatan Workshop / IHT / ANBK', satuan: 'Kotak', harga: 35000 },
+        { uraian: 'Air Mineral Kemasan Gelas / Botol Rapat', satuan: 'Dus', harga: 38000 }
+      ]
+    },
+    {
+      kode: '5.1.02.02.01.0013 - Belanja Jasa Tenaga Pendidikan',
+      ssh: [
+        { uraian: 'Honorarium Guru Honorer Non-ASN (Terdaftar Dapodik)', satuan: 'Orang/Bulan', harga: 1500000 },
+        { uraian: 'Honorarium Tenaga Kependidikan / Operator Sekolah', satuan: 'Orang/Bulan', harga: 1200000 },
+        { uraian: 'Honorarium Pembina Ekstrakurikuler (Pramuka / Olahraga / Seni)', satuan: 'Pertemuan', harga: 100000 }
+      ]
+    },
+    {
+      kode: '5.1.02.02.01.0061 - Belanja Tagihan Listrik',
+      ssh: [
+        { uraian: 'Pembayaran Tagihan / Token Listrik PLN Sekolah (Bulanan)', satuan: 'Bulan', harga: 650000 }
+      ]
+    },
+    {
+      kode: '5.1.02.02.01.0063 - Belanja Kawat/Faksimili/Internet/TV Berlangganan',
+      ssh: [
+        { uraian: 'Langganan Internet Sekolah (IndiHome / Fiber 50–100 Mbps)', satuan: 'Bulan', harga: 450000 },
+        { uraian: 'Paket Data Internet Cadangan Pelaksanaan ANBK', satuan: 'Paket', harga: 150000 }
+      ]
+    },
+    {
+      kode: '5.1.02.03.02.0117 - Belanja Pemeliharaan Alat Kantor dan Rumah Tangga',
+      ssh: [
+        { uraian: 'Servis Rutin & Isi Ulang Freon AC Ruang Kelas / Kantor', satuan: 'Unit', harga: 250000 },
+        { uraian: 'Servis & Penggantian Suku Cadang Printer Sekolah', satuan: 'Unit', harga: 350000 },
+        { uraian: 'Pemeliharaan & Servis Laptop / Komputer Lab ANBK', satuan: 'Unit', harga: 300000 }
+      ]
+    },
+    {
+      kode: '5.1.02.03.03.0001 - Belanja Pemeliharaan Bangunan Gedung',
+      ssh: [
+        { uraian: 'Pengecatan Dinding Ruang Kelas & Selasar Sekolah (Bahan + Upah)', satuan: 'Ruang', harga: 1850000 },
+        { uraian: 'Perbaikan Ringan Atap Bocor, Plafon & Pintu Kelas', satuan: 'Paket', harga: 2250000 },
+        { uraian: 'Perbaikan Sanitasi & Saluran Air Toilet Siswa', satuan: 'Unit', harga: 950000 }
+      ]
+    },
+    {
+      kode: '5.2.02.10.01.0002 - Belanja Modal Personal Computer (Alat & Mesin)',
+      ssh: [
+        { uraian: 'Laptop Pembelajaran / Administrasi (Core i3 / RAM 8GB / SSD 256GB)', satuan: 'Unit', harga: 6850000 },
+        { uraian: 'Chromebook Pendidikan 11.6" / 14" (Standar Kemendikbud)', satuan: 'Unit', harga: 4950000 }
+      ]
+    },
+    {
+      kode: '5.2.02.10.02.0003 - Belanja Modal Peralatan Personal Computer',
+      ssh: [
+        { uraian: 'Printer Multifungsi EcoTank (Print/Scan/Copy) Epson L3210 / setara', satuan: 'Unit', harga: 2650000 },
+        { uraian: 'LCD Proyektor Ruang Kelas (3600 Lumens HDMI)', satuan: 'Unit', harga: 5900000 }
+      ]
+    },
+    {
+      kode: '5.2.05.01.01.0001 - Belanja Modal Buku Umum',
+      ssh: [
+        { uraian: 'Buku Teks Utama Kurikulum Merdeka Kelas 1–6 (SIPLah)', satuan: 'Eksemplar', harga: 32000 },
+        { uraian: 'Buku Teks Pendamping & Pengayaan Literasi Numerasi', satuan: 'Eksemplar', harga: 65000 },
+        { uraian: 'Buku Bacaan Fiksi & Non-Fiksi Perpustakaan Sekolah', satuan: 'Eksemplar', harga: 48000 }
+      ]
+    }
+  ];
+
   function openErkasAddActivityModal(modeTitle) {
     let modal = document.getElementById('simas-erkas-add-modal');
     if (!modal) {
@@ -192,63 +332,79 @@
       modal.id = 'simas-erkas-add-modal';
       modal.style.cssText =
         'position:fixed;inset:0;z-index:10001;background:rgba(11,28,54,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;font-family:"Plus Jakarta Sans",Inter,sans-serif;';
+      const programOptions = Object.keys(ERKAS_REF_KEGIATAN)
+        .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+        .join('');
+      const rekeningOptions = ERKAS_REF_REKENING.map(
+        (r, i) => `<option value="${i}">${escapeHtml(r.kode)}</option>`
+      ).join('');
+
       modal.innerHTML = `
-        <div style="width:min(540px,100%);background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(11,28,54,.3);border:1px solid #e2e8f0;">
+        <div style="width:min(580px,100%);max-height:92vh;overflow-y:auto;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(11,28,54,.3);border:1px solid #e2e8f0;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
             <div>
-              <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">e-RKAS Sekolah</div>
+              <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;">e-RKAS Sekolah • Terhubung Data Referensi ARKAS / SSH</div>
               <h3 id="simasErkasModalHeading" style="margin:2px 0 0;font-size:16px;font-weight:800;color:#0f172a;">Tambah Kegiatan Kertas Kerja</h3>
             </div>
             <button type="button" id="simasErkasCloseBtn" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
           </div>
-          <form id="simasErkasForm" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <form id="simasErkasForm" style="display:flex;flex-direction:column;gap:11px;font-size:12.5px;">
+            <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;">
               <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Standar / Program</label>
-                <select name="program" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
-                  <option>02. Standar Isi</option>
-                  <option>03. Standar Proses</option>
-                  <option>05. Sarpras</option>
-                  <option>06. Pengelolaan</option>
-                  <option>07. Pembiayaan</option>
+                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">1. Standar / Program (Referensi SNP)</label>
+                <select id="simasRefProgram" name="program" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
+                  ${programOptions}
                 </select>
               </div>
               <div>
                 <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Bulan Pelaksanaan</label>
-                <select name="bulan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+                <select name="bulan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
                   <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
                   <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
                   <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
                 </select>
               </div>
             </div>
+
             <div>
-              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Nama Kegiatan</label>
-              <input name="kegiatan" required placeholder="Contoh: Pengadaan Alat Tulis & Bahan Pembelajaran" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">2. Nama Kegiatan (Dari Data Referensi BOSP)</label>
+              <select id="simasRefKegiatan" name="kegiatan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></select>
             </div>
+
             <div>
-              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Kode Rekening Belanja</label>
-              <input name="rekening" required value="5.1.02.01.01.0024 - Belanja Alat/Bahan Kegiatan Kantor" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">3. Kode Rekening Belanja (Dari Data Referensi ARKAS)</label>
+              <select id="simasRefRekening" name="rekeningIdx" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
+                ${rekeningOptions}
+              </select>
             </div>
+
             <div>
-              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Uraian Barang / Jasa</label>
-              <input name="uraian" required placeholder="Contoh: Spidol Whiteboard & Penghapus Kelas 1–6" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+              <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">4. Uraian Barang / Jasa (Dari Referensi SSH — Satuan &amp; Harga Otomatis)</label>
+              <select id="simasRefUraian" name="uraianIdx" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></select>
+              <input id="simasRefUraianCustom" name="uraianCustom" placeholder="Ketik uraian barang/jasa khusus..." style="display:none;width:100%;margin-top:6px;padding:8px 10px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff;" />
             </div>
+
             <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;">
               <div>
                 <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Jumlah</label>
-                <input name="jumlah" type="number" min="1" value="10" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+                <input id="simasRefJumlah" name="jumlah" type="number" min="1" value="10" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
               </div>
               <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Satuan</label>
-                <input name="satuan" value="Kotak" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Satuan (SSH)</label>
+                <input id="simasRefSatuan" name="satuan" value="Rim" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;" />
               </div>
               <div>
-                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Harga Satuan (Rp)</label>
-                <input name="harga" type="number" min="1000" step="1000" value="85000" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
+                <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">Harga Satuan SSH (Rp)</label>
+                <input id="simasRefHarga" name="harga" type="number" min="100" step="100" value="55000" required style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" />
               </div>
             </div>
-            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+
+            <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-weight:700;color:#1e40af;font-size:12px;">Estimasi Total Anggaran Baris Ini:</span>
+              <strong id="simasRefTotalPreview" style="font-size:15px;color:#0b1c36;">Rp550.000</strong>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
               <button type="button" id="simasErkasCancelBtn" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Batal</button>
               <button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan ke Kertas Kerja</button>
             </div>
@@ -256,6 +412,68 @@
         </div>
       `;
       document.body.appendChild(modal);
+
+      const selProg = modal.querySelector('#simasRefProgram');
+      const selKeg = modal.querySelector('#simasRefKegiatan');
+      const selRek = modal.querySelector('#simasRefRekening');
+      const selUraian = modal.querySelector('#simasRefUraian');
+      const inpCustom = modal.querySelector('#simasRefUraianCustom');
+      const inpJumlah = modal.querySelector('#simasRefJumlah');
+      const inpSatuan = modal.querySelector('#simasRefSatuan');
+      const inpHarga = modal.querySelector('#simasRefHarga');
+      const lblTotal = modal.querySelector('#simasRefTotalPreview');
+
+      function updateTotalPreview() {
+        const tot = (Number(inpJumlah.value) || 0) * (Number(inpHarga.value) || 0);
+        lblTotal.textContent = formatRupiah(tot);
+      }
+
+      function populateKegiatan() {
+        const list = ERKAS_REF_KEGIATAN[selProg.value] || [];
+        selKeg.innerHTML = list.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      }
+
+      function populateUraian() {
+        const rek = ERKAS_REF_REKENING[Number(selRek.value) || 0] || ERKAS_REF_REKENING[0];
+        selUraian.innerHTML =
+          rek.ssh
+            .map(
+              (u, idx) =>
+                `<option value="${idx}">${escapeHtml(u.uraian)} — ${formatRupiah(u.harga)} / ${escapeHtml(u.satuan)}</option>`
+            )
+            .join('') + `<option value="__custom__">+ Lainnya (Input Uraian Khusus)</option>`;
+        applySelectedSsh();
+      }
+
+      function applySelectedSsh() {
+        if (selUraian.value === '__custom__') {
+          inpCustom.style.display = 'block';
+          inpCustom.required = true;
+          inpSatuan.style.background = '#fff';
+          inpCustom.focus();
+        } else {
+          inpCustom.style.display = 'none';
+          inpCustom.required = false;
+          const rek = ERKAS_REF_REKENING[Number(selRek.value) || 0] || ERKAS_REF_REKENING[0];
+          const ssh = rek.ssh[Number(selUraian.value) || 0] || rek.ssh[0];
+          if (ssh) {
+            inpSatuan.value = ssh.satuan;
+            inpHarga.value = ssh.harga;
+            inpSatuan.style.background = '#f8fafc';
+          }
+        }
+        updateTotalPreview();
+      }
+
+      selProg.addEventListener('change', populateKegiatan);
+      selRek.addEventListener('change', populateUraian);
+      selUraian.addEventListener('change', applySelectedSsh);
+      inpJumlah.addEventListener('input', updateTotalPreview);
+      inpHarga.addEventListener('input', updateTotalPreview);
+
+      populateKegiatan();
+      populateUraian();
+
       const closeModal = () => { modal.style.display = 'none'; };
       modal.querySelector('#simasErkasCloseBtn').addEventListener('click', closeModal);
       modal.querySelector('#simasErkasCancelBtn').addEventListener('click', closeModal);
@@ -263,12 +481,20 @@
       modal.querySelector('#simasErkasForm').addEventListener('submit', (ev) => {
         ev.preventDefault();
         const fd = new FormData(ev.target);
+        const rek = ERKAS_REF_REKENING[Number(fd.get('rekeningIdx')) || 0] || ERKAS_REF_REKENING[0];
+        let uraianText = '';
+        if (selUraian.value === '__custom__') {
+          uraianText = String(inpCustom.value || '').trim();
+        } else {
+          const ssh = rek.ssh[Number(selUraian.value) || 0];
+          uraianText = ssh ? ssh.uraian : '';
+        }
         const item = {
           program: String(fd.get('program') || '03. Standar Proses'),
           bulan: String(fd.get('bulan') || 'Januari'),
           kegiatan: String(fd.get('kegiatan') || '').trim(),
-          rekening: String(fd.get('rekening') || '').trim(),
-          uraian: String(fd.get('uraian') || '').trim(),
+          rekening: rek.kode,
+          uraian: uraianText,
           jumlah: Number(fd.get('jumlah')) || 1,
           satuan: String(fd.get('satuan') || 'Paket').trim(),
           harga: Number(fd.get('harga')) || 0
@@ -277,9 +503,8 @@
         const saved = loadAddedErkasRows();
         saved.push(item);
         saveAddedErkasRows(saved);
-        ev.target.reset();
         closeModal();
-        showInlineToast('Kegiatan berhasil ditambahkan ke Kertas Kerja!');
+        showInlineToast('Kegiatan & SSH referensi berhasil disimpan ke Kertas Kerja!');
       });
     }
     modal.querySelector('#simasErkasModalHeading').textContent = modeTitle || 'Tambah Kegiatan Kertas Kerja';
