@@ -358,7 +358,12 @@
 
     if (rawKeg) {
       try {
-        const customKeg = JSON.parse(rawKeg);
+        const parsedKeg = JSON.parse(rawKeg);
+        const customKeg = Array.isArray(parsedKeg)
+          ? parsedKeg
+          : (parsedKeg && parsedKeg.v === 2 && Array.isArray(parsedKeg.progs) && Array.isArray(parsedKeg.rows)
+              ? parsedKeg.rows.map((r) => ({ program: parsedKeg.progs[r[0]] || '', kegiatan: r[1] || '' }))
+              : []);
         for (let i = 0; i < customKeg.length; i++) {
           const ck = customKeg[i];
           if (!ck || !ck.program || !ck.kegiatan) continue;
@@ -431,11 +436,21 @@
     const csvBuckets = new Map();
     if (rawSsh) {
       try {
-        const customSsh = JSON.parse(rawSsh);
+        const parsedSsh = JSON.parse(rawSsh);
+        const customSsh = Array.isArray(parsedSsh)
+          ? parsedSsh
+          : (parsedSsh && parsedSsh.v === 2 && Array.isArray(parsedSsh.reks) && Array.isArray(parsedSsh.rows)
+              ? parsedSsh.rows.map((r) => ({
+                  kode: parsedSsh.reks[r[0]] || '0.0.00 - Referensi SSH CSV',
+                  uraian: r[1] || '',
+                  satuan: r[2] || 'Unit',
+                  harga: Number(r[3]) || 0
+                }))
+              : []);
         for (let i = 0; i < customSsh.length; i++) {
           const cs = customSsh[i];
-          if (!cs || !cs.kode || !cs.uraian) continue;
-          const kodeFull = String(cs.kode).trim();
+          if (!cs || !cs.uraian) continue;
+          const kodeFull = String(cs.kode || '0.0.00 - Referensi SSH CSV').trim();
           const uraian = String(cs.uraian).trim();
           if (!kodeFull || !uraian) continue;
           const prefix = kodeFull.split(' - ')[0].trim().toLowerCase();
@@ -449,26 +464,16 @@
             target.kode = kodeFull;
           }
           const uSet = rekUraianSets.get(prefix);
-          const uKey = uraian.toLowerCase();
+          const satuanStr = String(cs.satuan || 'Unit').trim() || 'Unit';
+          const hargaNum = Number(cs.harga) || 0;
+          const uKey = (uraian + '|' + satuanStr + '|' + hargaNum).toLowerCase();
           const itemObj = {
             uraian,
-            satuan: String(cs.satuan || 'Unit').trim() || 'Unit',
-            harga: Number(cs.harga) || 0,
+            satuan: satuanStr,
+            harga: hargaNum,
             fromCsv: true
           };
-          if (uSet.has(uKey)) {
-            // Timpa item bawaan dengan harga/satuan terbaru dari CSV
-            const idxExist = target.ssh.findIndex((x) => String(x.uraian || '').trim().toLowerCase() === uKey);
-            if (idxExist >= 0) {
-              const wasCsv = target.ssh[idxExist].fromCsv;
-              target.ssh[idxExist] = itemObj;
-              if (!wasCsv) {
-                target.hasCsv = true;
-                target.csvCount++;
-                csvSshCount++;
-              }
-            }
-          } else {
+          if (!uSet.has(uKey)) {
             uSet.add(uKey);
             if (!csvBuckets.has(prefix)) csvBuckets.set(prefix, []);
             csvBuckets.get(prefix).push(itemObj);

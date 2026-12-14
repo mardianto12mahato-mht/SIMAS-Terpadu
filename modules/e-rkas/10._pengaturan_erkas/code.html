@@ -312,8 +312,131 @@
       }
     }
 
+    const ERKAS_CUSTOM_KEG_KEY = 'simas_erkas_custom_kegiatan_v1';
+
+    function decodeCustomSsh(raw) {
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+        if (parsed && parsed.v === 2 && Array.isArray(parsed.reks) && Array.isArray(parsed.rows)) {
+          const reks = parsed.reks;
+          return parsed.rows.map((r) => ({
+            kode: reks[r[0]] || '',
+            uraian: r[1] || '',
+            satuan: r[2] || 'Unit',
+            harga: Number(r[3]) || 0
+          }));
+        }
+      } catch {}
+      return [];
+    }
+
+    function encodeCustomSsh(list) {
+      const reks = [];
+      const rekMap = new Map();
+      const rows = [];
+      for (let i = 0; i < list.length; i++) {
+        const it = list[i];
+        if (!it || !it.uraian) continue;
+        const k = String(it.kode || '0.0.00 - Referensi SSH CSV').trim();
+        let rIdx = rekMap.get(k);
+        if (rIdx == null) {
+          rIdx = reks.length;
+          rekMap.set(k, rIdx);
+          reks.push(k);
+        }
+        rows.push([rIdx, String(it.uraian).trim(), String(it.satuan || 'Unit').trim() || 'Unit', Number(it.harga) || 0]);
+      }
+      return { v: 2, reks, rows };
+    }
+
+    function saveCustomSshSmart(list) {
+      let limit = list.length;
+      while (limit > 0) {
+        const payload = encodeCustomSsh(list.slice(0, limit));
+        try {
+          localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(payload));
+          return { saved: limit, total: list.length, truncated: limit < list.length };
+        } catch {
+          limit = Math.floor(limit * 0.75);
+          if (limit < 100) break;
+        }
+      }
+      throw new Error('QUOTA_EXCEEDED');
+    }
+
     function loadCustomSsh() {
-      try { return JSON.parse(localStorage.getItem(ERKAS_CUSTOM_REF_KEY) || '[]'); } catch { return []; }
+      try { return decodeCustomSsh(localStorage.getItem(ERKAS_CUSTOM_REF_KEY) || ''); } catch { return []; }
+    }
+
+    function decodeCustomKeg(raw) {
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+        if (parsed && parsed.v === 2 && Array.isArray(parsed.progs) && Array.isArray(parsed.rows)) {
+          const progs = parsed.progs;
+          return parsed.rows.map((r) => ({
+            program: progs[r[0]] || '',
+            kegiatan: r[1] || ''
+          }));
+        }
+      } catch {}
+      return [];
+    }
+
+    function encodeCustomKeg(list) {
+      const progs = [];
+      const progMap = new Map();
+      const rows = [];
+      for (let i = 0; i < list.length; i++) {
+        const it = list[i];
+        if (!it || !it.program || !it.kegiatan) continue;
+        const p = String(it.program).trim();
+        let pIdx = progMap.get(p);
+        if (pIdx == null) {
+          pIdx = progs.length;
+          progMap.set(p, pIdx);
+          progs.push(p);
+        }
+        rows.push([pIdx, String(it.kegiatan).trim()]);
+      }
+      return { v: 2, progs, rows };
+    }
+
+    function saveCustomKegSmart(list) {
+      let limit = list.length;
+      while (limit > 0) {
+        const payload = encodeCustomKeg(list.slice(0, limit));
+        try {
+          localStorage.setItem(ERKAS_CUSTOM_KEG_KEY, JSON.stringify(payload));
+          return { saved: limit, total: list.length, truncated: limit < list.length };
+        } catch {
+          limit = Math.floor(limit * 0.75);
+          if (limit < 100) break;
+        }
+      }
+      throw new Error('QUOTA_EXCEEDED');
+    }
+
+    function loadCustomKeg() {
+      try { return decodeCustomKeg(localStorage.getItem(ERKAS_CUSTOM_KEG_KEY) || ''); } catch { return []; }
+    }
+
+    function parseCurrencySmart(v) {
+      let s = String(v == null ? '' : v).trim();
+      if (!s) return 0;
+      s = s.replace(/rp\.?|idr|\s+/gi, '');
+      if (/,\d{1,2}$/.test(s)) {
+        const cleaned = s.replace(/\./g, '').replace(',', '.');
+        return Math.round(parseFloat(cleaned) || 0);
+      }
+      if (/\.\d{1,2}$/.test(s) && (!/\.\d{3}/.test(s) || s.includes(','))) {
+        const cleaned = s.replace(/,/g, '');
+        return Math.round(parseFloat(cleaned) || 0);
+      }
+      return Number(s.replace(/[^\d]/g, '')) || 0;
     }
 
     let state = loadErkasState();
@@ -756,10 +879,9 @@
 
       if (activeTab === 'referensi') {
         const customSsh = loadCustomSsh();
-        let customKeg = [];
-        try { customKeg = JSON.parse(localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '[]'); } catch {}
+        const customKeg = loadCustomKeg();
         const sshSizeKb = Math.round((localStorage.getItem(ERKAS_CUSTOM_REF_KEY) || '').length / 1024);
-        const kegSizeKb = Math.round((localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '').length / 1024);
+        const kegSizeKb = Math.round((localStorage.getItem(ERKAS_CUSTOM_KEG_KEY) || '').length / 1024);
 
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border mb-5">
@@ -895,7 +1017,12 @@
             tbodyEl.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-on-surface-variant">Belum ada item SSH tambahan yang cocok (32 item referensi standar BOSP sudah aktif bawaan).</td></tr>';
             return;
           }
-          tbodyEl.innerHTML = slice.map(({ c, idx }) => `<tr><td class="p-2.5 text-on-surface-variant">${esc(String(c.kode || '').split(' - ')[0])}</td><td class="p-2.5 font-semibold">${esc(c.uraian)}</td><td class="p-2.5">${esc(c.satuan)}</td><td class="p-2.5 text-right font-semibold">${fmtRp(c.harga)}</td><td class="p-2.5 text-center"><button type="button" data-del-ssh="${idx}" class="text-danger hover:underline font-semibold">Hapus</button></td></tr>`).join('');
+          tbodyEl.innerHTML = slice.map(({ c, idx }) => {
+            const parts = String(c.kode || '').split(' - ');
+            const kd = parts[0] || '-';
+            const nm = parts.slice(1).join(' - ');
+            return `<tr><td class="p-2.5 text-on-surface-variant"><div class="font-semibold text-text">${esc(kd)}</div>${nm ? `<div class="text-[11px] text-on-surface-variant">${esc(nm)}</div>` : ''}</td><td class="p-2.5 font-semibold">${esc(c.uraian)}</td><td class="p-2.5">${esc(c.satuan)}</td><td class="p-2.5 text-right font-semibold">${fmtRp(c.harga)}</td><td class="p-2.5 text-center"><button type="button" data-del-ssh="${idx}" class="text-danger hover:underline font-semibold">Hapus</button></td></tr>`;
+          }).join('');
         }
 
         if (btnSubSsh) btnSubSsh.addEventListener('click', () => { refView = 'ssh'; refPage = 1; renderRefTable(); });
@@ -927,7 +1054,7 @@
             const btnSsh = e.target.closest('[data-del-ssh]');
             if (btnSsh) {
               refList.splice(Number(btnSsh.getAttribute('data-del-ssh')), 1);
-              try { localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(refList)); } catch {}
+              try { saveCustomSshSmart(refList); } catch {}
               renderRefTable();
               showToast('Item SSH tambahan dihapus.');
               return;
@@ -935,7 +1062,7 @@
             const btnKeg = e.target.closest('[data-del-keg]');
             if (btnKeg) {
               kegList.splice(Number(btnKeg.getAttribute('data-del-keg')), 1);
-              try { localStorage.setItem('simas_erkas_custom_kegiatan_v1', JSON.stringify(kegList)); } catch {}
+              try { saveCustomKegSmart(kegList); } catch {}
               renderRefTable();
               showToast('Referensi kegiatan tambahan dihapus.');
             }
@@ -974,7 +1101,7 @@
             satuan: String(fd.get('satuan') || 'Unit').trim(),
             harga: Number(fd.get('harga')) || 0
           });
-          try { localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(refList)); } catch {}
+          try { saveCustomSshSmart(refList); } catch {}
           pushLog('Menambah item Referensi SSH: ' + fd.get('uraian'));
           persistAndSyncGlobal('local');
           showToast('Item SSH ditambahkan & langsung tersedia di dropdown + Tambah Kegiatan!');
@@ -991,16 +1118,16 @@
       if (activeTab === 'impor') {
         box.innerHTML = `
           <div class="pb-4 border-b border-border mb-5">
-            <h2 class="text-base font-bold text-text">Impor Referensi CSV (Excel Indonesia / ARKAS — Deteksi Kolom Otomatis)</h2>
-            <p class="text-xs text-on-surface-variant mt-0.5">Mendukung pemisah koma (<code>,</code>), titik koma (<code>;</code>), maupun Tab, serta <strong>otomatis membaca nama kolom header</strong> (No, Program/SNP, Kegiatan, Kode Rekening, Nama Rekening, Uraian/Barang, Satuan, Harga) agar langsung terhubung ke <strong>+ Tambah Kegiatan</strong>.</p>
+            <h2 class="text-base font-bold text-text">Impor Referensi CSV (Excel Indonesia / ARKAS — Pemetaan Kolom Interaktif)</h2>
+            <p class="text-xs text-on-surface-variant mt-0.5">Mendukung sel multi-baris Excel, judul kop di atas tabel, sel <em>merge</em> Excel, pemisah <code>;</code> / <code>,</code> / <code>TAB</code> / <code>|</code>, pemetaan kolom manual/otomatis, dan kapasitas hingga <strong>25.000 baris</strong>.</p>
           </div>
           <div class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold mb-1.5">Jenis Data Referensi yang Diimpor</label>
                 <select id="inCsvKind" class="std-input">
-                  <option value="ssh">Referensi Kode Rekening &amp; Uraian SSH (otomatis deteksi kolom)</option>
-                  <option value="kegiatan">Referensi Program &amp; Kegiatan BOSP (program_snp, kegiatan)</option>
+                  <option value="ssh">Referensi Kode Rekening &amp; Uraian SSH</option>
+                  <option value="kegiatan">Referensi Program &amp; Kegiatan BOSP</option>
                   <option value="lengkap">Paket Lengkap ARKAS (Program + Kegiatan + Rekening + SSH sekaligus)</option>
                 </select>
               </div>
@@ -1008,18 +1135,56 @@
                 <label class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">
                   <span class="material-symbols-outlined" style="font-size:16px">upload_file</span>
                   <span>Pilih Berkas CSV</span>
-                  <input id="inCsvFile" type="file" accept=".csv,.tsv,text/csv,text/plain" class="hidden" />
+                  <input id="inCsvFile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" class="hidden" />
                 </label>
                 <button type="button" id="btnDlCsvTpl" class="px-3.5 py-2 rounded-lg border border-border bg-white hover:bg-neutral-bg text-xs font-semibold">Unduh Template CSV</button>
               </div>
             </div>
+
             <div id="csvPreviewWrap" class="hidden space-y-3">
               <div id="csvPreviewMeta" class="p-3 rounded-xl bg-info-bg border border-blue-200 text-xs text-info font-semibold flex items-center justify-between gap-2 flex-wrap"></div>
-              <div class="border border-border rounded-xl overflow-x-auto max-h-64 overflow-y-auto" id="csvPreviewTable"></div>
+
+              <div class="p-3.5 rounded-xl bg-neutral-bg border border-border space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border">
+                  <div class="font-bold text-text">Sesuaikan Pembacaan &amp; Pemetaan Kolom CSV Anda</div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label class="inline-flex items-center gap-1.5">
+                      <span class="text-on-surface-variant font-medium">Pemisah:</span>
+                      <select id="csvSepOverride" class="px-2 py-1 rounded-md border border-border bg-white text-xs font-semibold">
+                        <option value="auto">Otomatis</option>
+                        <option value=";">Titik Koma (;)</option>
+                        <option value=",">Koma (,)</option>
+                        <option value="&#9;">Tab (TSV)</option>
+                        <option value="|">Garis Tegak (|)</option>
+                      </select>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5">
+                      <span class="text-on-surface-variant font-medium">Baris Header:</span>
+                      <select id="csvHeaderRowSel" class="px-2 py-1 rounded-md border border-border bg-white text-xs font-semibold"></select>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" id="chkFillMergeCsv" checked class="rounded border-border" />
+                      <span>Isi sel merge kosong dari baris atas</span>
+                    </label>
+                  </div>
+                </div>
+                <div id="csvColMapGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+              </div>
+
               <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="inline-flex rounded-lg border border-border bg-neutral-bg p-0.5 text-xs">
+                  <button type="button" id="btnPrevMapped" class="px-3 py-1.5 rounded-md font-semibold bg-white text-primary-container shadow-sm">Hasil Pemetaan (Siap Impor)</button>
+                  <button type="button" id="btnPrevRaw" class="px-3 py-1.5 rounded-md font-semibold text-on-surface-variant hover:text-text">Data Asli CSV (Sesuai Kolom Upload)</button>
+                </div>
+                <div id="csvStatsLine" class="text-[11.5px] text-on-surface-variant font-medium"></div>
+              </div>
+
+              <div class="border border-border rounded-xl overflow-x-auto max-h-72 overflow-y-auto" id="csvPreviewTable"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <label class="inline-flex items-center gap-2 text-xs text-text cursor-pointer">
-                  <input type="checkbox" id="chkReplaceCsv" class="rounded border-border" />
-                  <span>Ganti seluruh data impor lama (disarankan bila impor ulang agar tidak menumpuk)</span>
+                  <input type="checkbox" id="chkReplaceCsv" checked class="rounded border-border" />
+                  <span>Ganti data impor lama (disarankan agar bersih &amp; tidak menumpuk)</span>
                 </label>
                 <div class="flex justify-end gap-2">
                   <button type="button" id="btnCancelCsv" class="px-3.5 py-2 rounded-lg border border-border bg-white text-xs font-semibold">Batal</button>
@@ -1030,32 +1195,103 @@
             <div id="csvResult" class="text-xs text-on-surface-variant"></div>
           </div>`;
 
-        function parseCsvLine(line, sep) {
-          const out = [];
-          let cur = '', inQ = false;
-          for (let i = 0; i < line.length; i++) {
-            const ch = line[i];
-            if (ch === '"') {
-              if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
-              else inQ = !inQ;
-            } else if (ch === sep && !inQ) {
-              out.push(cur.trim());
-              cur = '';
+        // Parser RFC-4180 penuh (aman untuk sel multi-baris di dalam tanda kutip Excel)
+        function parseCsvAll(text, sep) {
+          const rows = [];
+          let row = [];
+          let cur = '';
+          let inQ = false;
+          const s = String(text || '').replace(/^\uFEFF/, '');
+          for (let i = 0; i < s.length; i++) {
+            const ch = s[i];
+            if (inQ) {
+              if (ch === '"') {
+                if (s[i + 1] === '"') { cur += '"'; i++; }
+                else inQ = false;
+              } else if (ch === '\r') {
+                // abaikan CR di dalam kutip
+              } else if (ch === '\n') {
+                cur += ' ';
+              } else {
+                cur += ch;
+              }
             } else {
-              cur += ch;
+              if (ch === '"') {
+                inQ = true;
+              } else if (ch === sep) {
+                row.push(cur.replace(/\s+/g, ' ').trim());
+                cur = '';
+              } else if (ch === '\r' || ch === '\n') {
+                if (ch === '\r' && s[i + 1] === '\n') i++;
+                row.push(cur.replace(/\s+/g, ' ').trim());
+                if (row.some((c) => c.length > 0)) rows.push(row);
+                row = [];
+                cur = '';
+              } else {
+                cur += ch;
+              }
             }
           }
-          out.push(cur.trim());
-          return out;
+          row.push(cur.replace(/\s+/g, ' ').trim());
+          if (row.some((c) => c.length > 0)) rows.push(row);
+          return rows;
+        }
+
+        function detectDelimiter(text) {
+          const sample = String(text || '').replace(/^\uFEFF/, '').slice(0, 18000);
+          const candidates = [';', ',', '\t', '|'];
+          let bestSep = ';';
+          let bestScore = -1;
+          for (const sep of candidates) {
+            const parsed = parseCsvAll(sample, sep).slice(0, 30);
+            if (!parsed.length) continue;
+            const counts = parsed.map((r) => r.length).filter((c) => c > 1);
+            if (!counts.length) continue;
+            const freq = new Map();
+            counts.forEach((c) => freq.set(c, (freq.get(c) || 0) + 1));
+            let topCols = 0, topFreq = 0;
+            freq.forEach((f, c) => { if (f > topFreq || (f === topFreq && c > topCols)) { topFreq = f; topCols = c; } });
+            const score = topFreq * Math.min(topCols, 14);
+            if (score > bestScore) {
+              bestScore = score;
+              bestSep = sep;
+            }
+          }
+          return bestSep;
         }
 
         function normHdr(s) {
           return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
         }
 
-        function detectCsvHeaderMap(headers) {
+        function scoreHeaderRow(cells) {
+          let score = 0;
+          const kw = ['no', 'nomor', 'kode', 'rekening', 'rek', 'akun', 'uraian', 'barang', 'jasa', 'komponen', 'spesifikasi', 'spek', 'satuan', 'unit', 'harga', 'tarif', 'nominal', 'biaya', 'program', 'snp', 'standar', 'kegiatan', 'sub', 'nama', 'keterangan'];
+          for (let i = 0; i < cells.length; i++) {
+            const h = normHdr(cells[i]);
+            if (!h || /^\d+$/.test(h)) continue;
+            if (kw.some((k) => h === k || h.includes(k))) score += 2;
+            else if (h.length <= 28 && !/\d{4,}/.test(h)) score += 0.3;
+          }
+          return score;
+        }
+
+        function detectHeaderRowIndex(rows) {
+          let bestIdx = 0;
+          let bestScore = -1;
+          const scanMax = Math.min(rows.length, 15);
+          for (let i = 0; i < scanMax; i++) {
+            const sc = scoreHeaderRow(rows[i]);
+            if (sc > bestScore) {
+              bestScore = sc;
+              bestIdx = i;
+            }
+          }
+          return bestScore >= 2 ? bestIdx : -1;
+        }
+
+        function detectCsvHeaderMap(headers, sampleRows, kind) {
           const idx = {
-            no: -1,
             kodeProgram: -1,
             program: -1,
             kodeKegiatan: -1,
@@ -1063,23 +1299,100 @@
             kodeRek: -1,
             namaRek: -1,
             uraian: -1,
+            spesifikasi: -1,
             satuan: -1,
             harga: -1
           };
-          headers.forEach((raw, i) => {
-            const h = normHdr(raw);
+          const used = new Set();
+          const claim = (field, colIdx) => {
+            if (idx[field] < 0 && colIdx >= 0 && !used.has(colIdx)) {
+              idx[field] = colIdx;
+              used.add(colIdx);
+              return true;
+            }
+            return false;
+          };
+
+          const normHeaders = headers.map(normHdr);
+          // Pass 1: Pencocokan header spesifik
+          normHeaders.forEach((h, i) => {
             if (!h) return;
-            if (idx.no < 0 && (h === 'no' || h === 'nomor' || h === 'urut' || h === 'no_urut')) idx.no = i;
-            else if (idx.kodeProgram < 0 && (h === 'kode_program' || h === 'kd_program' || h === 'kode_snp')) idx.kodeProgram = i;
-            else if (idx.program < 0 && (h.includes('program') || h.includes('standar') || h === 'snp')) idx.program = i;
-            else if (idx.kodeKegiatan < 0 && (h === 'kode_kegiatan' || h === 'kd_kegiatan' || h === 'kode_giat')) idx.kodeKegiatan = i;
-            else if (idx.kegiatan < 0 && (h.includes('kegiatan') || h.includes('sub_giat') || h.includes('aktivitas'))) idx.kegiatan = i;
-            else if (idx.kodeRek < 0 && (h === 'kode' || h.includes('kode_rek') || h === 'koderekening' || h === 'rekening' || h === 'rekening_belanja' || h === 'akun' || h === 'kode_akun')) idx.kodeRek = i;
-            else if (idx.namaRek < 0 && (h.includes('nama_rek') || h.includes('uraian_rek') || h === 'rekening_nama' || h === 'nama_akun')) idx.namaRek = i;
-            else if (idx.uraian < 0 && (h.includes('uraian') || h.includes('barang') || h.includes('komponen') || h.includes('spesifikasi') || h.includes('nama_ssh') || h === 'item' || h === 'deskripsi' || h === 'nama_item')) idx.uraian = i;
-            else if (idx.satuan < 0 && (h.includes('satuan') || h === 'unit' || h === 'uom')) idx.satuan = i;
-            else if (idx.harga < 0 && (h.includes('harga') || h.includes('tarif') || h.includes('nominal') || h.includes('biaya') || h.includes('nilai') || h === 'ssh')) idx.harga = i;
+            if (h === 'no' || h === 'nomor' || h === 'urut' || h === 'no_urut') { used.add(i); return; }
+            if (h === 'kode_program' || h === 'kd_program' || h === 'kode_snp') claim('kodeProgram', i);
+            else if (h.includes('program') || h.includes('standar') || h === 'snp') claim('program', i);
+            else if (h === 'kode_kegiatan' || h === 'kd_kegiatan' || h === 'kode_giat' || h === 'kode_sub_kegiatan') claim('kodeKegiatan', i);
+            else if (h.includes('kegiatan') || h.includes('sub_giat') || h.includes('aktivitas')) claim('kegiatan', i);
+            else if (h.includes('kode_rek') || h === 'koderekening' || h === 'kd_rek' || h === 'kode_akun' || h === 'rekening_belanja' || h === 'rekening') claim('kodeRek', i);
+            else if (h.includes('nama_rek') || h.includes('uraian_rek') || h === 'rekening_nama' || h === 'nama_akun') claim('namaRek', i);
+            else if (h.includes('spesifikasi') || h === 'spek' || h === 'merk' || h === 'merk_tipe' || h === 'tipe' || h === 'ukuran') claim('spesifikasi', i);
+            else if (h.includes('uraian') || h.includes('nama_barang') || h.includes('barang') || h.includes('komponen') || h.includes('nama_ssh') || h === 'item' || h === 'nama_item' || h === 'deskripsi' || h === 'nama_jasa' || h === 'nama') claim('uraian', i);
+            else if (h.includes('satuan') || h === 'unit' || h === 'uom') claim('satuan', i);
+            else if (h.includes('harga') || h.includes('tarif') || h.includes('nominal') || h.includes('biaya') || h.includes('nilai') || h === 'ssh' || h === 'pagu') claim('harga', i);
           });
+
+          // Pass 2: Header generik "kode" atau "kode_barang" -> cek isi datanya
+          normHeaders.forEach((h, i) => {
+            if (used.has(i) || !h) return;
+            if (h === 'kode' || h.startsWith('kode_')) {
+              const vals = sampleRows.map((r) => String(r[i] || '').trim()).filter(Boolean).slice(0, 8);
+              const looksRek = vals.some((v) => /^5\.\d/.test(v));
+              const looksKeg = vals.some((v) => /^0?\d\.\d{2}/.test(v));
+              if (looksRek && idx.kodeRek < 0) claim('kodeRek', i);
+              else if (looksKeg && idx.kodeKegiatan < 0) claim('kodeKegiatan', i);
+              else if (kind !== 'kegiatan' && idx.kodeRek < 0) claim('kodeRek', i);
+              else if (kind === 'kegiatan' && idx.kodeKegiatan < 0) claim('kodeKegiatan', i);
+            }
+          });
+
+          // Pass 3: Heuristik isi kolom bila header tidak standar / tanpa header
+          const colCount = Math.max(headers.length, ...sampleRows.slice(0, 10).map((r) => r.length), 0);
+          const unitRx = /^(unit|buah|bh|rim|pak|pack|box|kotak|dus|lembar|lbr|set|paket|pkt|orang|org|oh|ob|oj|ok|bulan|bln|tahun|thn|hari|meter|m|m2|m3|kg|gram|liter|ltr|botol|btl|kaleng|klg|eksemplar|eks|exp|lusin|lsn|kodi|roll|rol|pasang|psg|batang|btg|zak|sak|kali|kegiatan|keg)$/i;
+          for (let c = 0; c < colCount; c++) {
+            if (used.has(c)) continue;
+            const vals = sampleRows.map((r) => String(r[c] || '').trim()).filter(Boolean).slice(0, 12);
+            if (!vals.length) continue;
+            if (idx.kodeRek < 0 && vals.filter((v) => /^5\.\d/.test(v)).length >= Math.ceil(vals.length * 0.4)) {
+              claim('kodeRek', c);
+              continue;
+            }
+            if (idx.satuan < 0 && vals.filter((v) => unitRx.test(v)).length >= Math.ceil(vals.length * 0.4)) {
+              claim('satuan', c);
+              continue;
+            }
+            if (idx.harga < 0 && vals.filter((v) => /^(rp\.?\s*)?\d[\d.,]*$/i.test(v) && parseCurrencySmart(v) >= 50).length >= Math.ceil(vals.length * 0.5)) {
+              const nums = vals.map(parseCurrencySmart);
+              const isSeq = nums.length >= 3 && nums[0] === 1 && nums[1] === 2 && nums[2] === 3;
+              if (!isSeq) {
+                claim('harga', c);
+                continue;
+              }
+            }
+          }
+
+          // Pass 4: Fallback posisi aman bila masih kosong
+          const freeCols = [];
+          for (let c = 0; c < colCount; c++) {
+            if (used.has(c)) continue;
+            const vals = sampleRows.map((r) => String(r[c] || '').trim()).filter(Boolean).slice(0, 8);
+            const isSeq = vals.length >= 3 && vals[0] === '1' && vals[1] === '2' && vals[2] === '3';
+            if (!isSeq) freeCols.push(c);
+          }
+          if (kind === 'kegiatan') {
+            if (idx.program < 0 && freeCols.length) claim('program', freeCols.shift());
+            if (idx.kegiatan < 0 && freeCols.length) claim('kegiatan', freeCols.shift());
+          } else if (kind === 'ssh') {
+            if (idx.kodeRek < 0 && freeCols.length >= 2) claim('kodeRek', freeCols.shift());
+            if (idx.uraian < 0 && freeCols.length) claim('uraian', freeCols.shift());
+            if (idx.satuan < 0 && freeCols.length) claim('satuan', freeCols.shift());
+            if (idx.harga < 0 && freeCols.length) claim('harga', freeCols.shift());
+          } else {
+            if (idx.program < 0 && freeCols.length) claim('program', freeCols.shift());
+            if (idx.kegiatan < 0 && freeCols.length) claim('kegiatan', freeCols.shift());
+            if (idx.kodeRek < 0 && freeCols.length) claim('kodeRek', freeCols.shift());
+            if (idx.uraian < 0 && freeCols.length) claim('uraian', freeCols.shift());
+            if (idx.satuan < 0 && freeCols.length) claim('satuan', freeCols.shift());
+            if (idx.harga < 0 && freeCols.length) claim('harga', freeCols.shift());
+          }
           return idx;
         }
 
@@ -1090,9 +1403,252 @@
           return n || c;
         }
 
+        let rawFileText = '';
+        let rawFileName = '';
+        let parsedRowsAll = [];
+        let activeSep = ';';
+        let activeHeaderIdx = 0;
+        let activeColMap = {};
+        let previewMode = 'mapped';
         let stagedSshRows = [];
         let stagedKegRows = [];
-        let stagedKind = 'ssh';
+        let skippedRowCount = 0;
+
+        const sepOverrideEl = document.getElementById('csvSepOverride');
+        const headerRowSelEl = document.getElementById('csvHeaderRowSel');
+        const fillMergeEl = document.getElementById('chkFillMergeCsv');
+        const colMapGridEl = document.getElementById('csvColMapGrid');
+        const btnPrevMapped = document.getElementById('btnPrevMapped');
+        const btnPrevRaw = document.getElementById('btnPrevRaw');
+
+        function getHeadersAndData() {
+          const maxCols = Math.max(1, ...parsedRowsAll.slice(0, 30).map((r) => r.length));
+          let headers = [];
+          let dataRows = [];
+          if (activeHeaderIdx >= 0 && parsedRowsAll[activeHeaderIdx]) {
+            headers = parsedRowsAll[activeHeaderIdx].slice();
+            dataRows = parsedRowsAll.slice(activeHeaderIdx + 1);
+          } else {
+            dataRows = parsedRowsAll.slice();
+          }
+          while (headers.length < maxCols) headers.push(`Kolom ${headers.length + 1}`);
+          headers = headers.map((h, i) => (h && h.trim()) ? h.trim() : `Kolom ${i + 1}`);
+          return { headers, dataRows };
+        }
+
+        function buildColMapControls() {
+          const kind = document.getElementById('inCsvKind').value;
+          const { headers, dataRows } = getHeadersAndData();
+          const firstRow = dataRows[0] || [];
+          const colOpts = ['<option value="-1">— Tidak dipakai —</option>'].concat(
+            headers.map((h, i) => {
+              const ex = firstRow[i] ? ` (cth: ${String(firstRow[i]).slice(0, 24)})` : '';
+              return `<option value="${i}">Kolom ${i + 1}: ${esc(h)}${esc(ex)}</option>`;
+            })
+          ).join('');
+
+          const fields = [];
+          if (kind === 'ssh' || kind === 'lengkap') {
+            fields.push(
+              { key: 'kodeRek', label: 'Kode Rekening Belanja' },
+              { key: 'namaRek', label: 'Nama Rekening (opsional, digabung)' },
+              { key: 'uraian', label: 'Uraian / Nama Barang SSH *' },
+              { key: 'spesifikasi', label: 'Spesifikasi / Ket. (opsional, digabung)' },
+              { key: 'satuan', label: 'Satuan' },
+              { key: 'harga', label: 'Harga Satuan (Rp)' }
+            );
+          }
+          if (kind === 'kegiatan' || kind === 'lengkap' || activeColMap.kegiatan >= 0) {
+            fields.push(
+              { key: 'kodeProgram', label: 'Kode Program (opsional)' },
+              { key: 'program', label: 'Standar / Program SNP' },
+              { key: 'kodeKegiatan', label: 'Kode Kegiatan (opsional)' },
+              { key: 'kegiatan', label: 'Nama Kegiatan BOSP' }
+            );
+          }
+
+          colMapGridEl.innerHTML = fields.map((f) => `
+            <div>
+              <label class="block text-[11px] font-semibold text-on-surface-variant mb-1">${f.label}</label>
+              <select data-csv-map="${f.key}" class="w-full px-2.5 py-1.5 rounded-lg border border-border bg-white text-xs font-medium">${colOpts}</select>
+            </div>`).join('');
+
+          fields.forEach((f) => {
+            const sel = colMapGridEl.querySelector(`[data-csv-map="${f.key}"]`);
+            if (sel) sel.value = String(activeColMap[f.key] != null ? activeColMap[f.key] : -1);
+          });
+        }
+
+        function extractRowsAndRenderPreview() {
+          const kind = document.getElementById('inCsvKind').value;
+          const fillMerge = Boolean(fillMergeEl && fillMergeEl.checked);
+          const { headers, dataRows } = getHeadersAndData();
+
+          stagedSshRows = [];
+          stagedKegRows = [];
+          skippedRowCount = 0;
+
+          const m = activeColMap;
+          const wantKeg = kind === 'kegiatan' || kind === 'lengkap' || m.kegiatan >= 0 || m.kodeKegiatan >= 0;
+          const wantSsh = kind === 'ssh' || kind === 'lengkap' || m.uraian >= 0;
+
+          let lastProg = '';
+          let lastKeg = '';
+          let lastRek = '';
+
+          for (let i = 0; i < dataRows.length; i++) {
+            const p = dataRows[i];
+            if (!p || !p.some((c) => c.length > 0)) continue;
+
+            let gotAny = false;
+
+            if (wantKeg && (m.kegiatan >= 0 || m.kodeKegiatan >= 0 || m.program >= 0)) {
+              let prog = joinCodeName(m.kodeProgram >= 0 ? p[m.kodeProgram] : '', m.program >= 0 ? p[m.program] : '');
+              let keg = joinCodeName(m.kodeKegiatan >= 0 ? p[m.kodeKegiatan] : '', m.kegiatan >= 0 ? p[m.kegiatan] : '');
+              if (fillMerge) {
+                if (prog) lastProg = prog; else prog = lastProg;
+                if (keg) lastKeg = keg; else if (wantSsh) keg = lastKeg;
+              }
+              if (!prog && keg) prog = '00. Referensi CSV Unggahan';
+              if (prog && keg) {
+                stagedKegRows.push({ program: prog, kegiatan: keg });
+                gotAny = true;
+              }
+            }
+
+            if (wantSsh && m.uraian >= 0) {
+              let kode = joinCodeName(m.kodeRek >= 0 ? p[m.kodeRek] : '', m.namaRek >= 0 ? p[m.namaRek] : '');
+              if (fillMerge) {
+                if (kode) lastRek = kode; else kode = lastRek;
+              }
+              const uraianBase = String(p[m.uraian] || '').trim();
+              const specVal = m.spesifikasi >= 0 ? String(p[m.spesifikasi] || '').trim() : '';
+              const uraian = uraianBase && specVal && !uraianBase.toLowerCase().includes(specVal.toLowerCase())
+                ? `${uraianBase} — ${specVal}`
+                : uraianBase;
+              const satuan = (m.satuan >= 0 ? String(p[m.satuan] || '').trim() : '') || 'Unit';
+              const harga = m.harga >= 0 ? parseCurrencySmart(p[m.harga]) : 0;
+
+              if (uraian) {
+                stagedSshRows.push({
+                  kode: kode || '0.0.00 - Referensi SSH CSV',
+                  uraian,
+                  satuan,
+                  harga
+                });
+                gotAny = true;
+              }
+            }
+
+            if (!gotAny) skippedRowCount++;
+          }
+
+          const wrap = document.getElementById('csvPreviewWrap');
+          wrap.classList.remove('hidden');
+          const sepLabel = activeSep === '\t' ? 'TAB' : activeSep;
+          const summaryParts = [];
+          if (stagedSshRows.length) summaryParts.push(`<strong>${fmtNum(stagedSshRows.length)} baris SSH/Rekening</strong>`);
+          if (stagedKegRows.length) summaryParts.push(`<strong>${fmtNum(stagedKegRows.length)} baris Program/Kegiatan</strong>`);
+          document.getElementById('csvPreviewMeta').innerHTML =
+            `<span>Berkas <code>${esc(rawFileName)}</code> (${headers.length} kolom, ${fmtNum(dataRows.length)} baris data, pemisah <code>${sepLabel}</code>) → Terbaca: ${summaryParts.length ? summaryParts.join(' + ') : '<strong class="text-danger">0 baris</strong>'}${skippedRowCount > 0 ? ` • Dilewati (kosong): ${fmtNum(skippedRowCount)}` : ''}</span>`;
+
+          const statsEl = document.getElementById('csvStatsLine');
+          if (statsEl) {
+            statsEl.textContent = previewMode === 'raw'
+              ? `Menampilkan 15 baris pertama dari ${fmtNum(dataRows.length)} baris asli (${headers.length} kolom)`
+              : `Pratinjau 15 baris pertama hasil pemetaan`;
+          }
+
+          if (btnPrevMapped) {
+            btnPrevMapped.className = previewMode === 'mapped'
+              ? 'px-3 py-1.5 rounded-md font-semibold bg-white text-primary-container shadow-sm'
+              : 'px-3 py-1.5 rounded-md font-semibold text-on-surface-variant hover:text-text';
+          }
+          if (btnPrevRaw) {
+            btnPrevRaw.className = previewMode === 'raw'
+              ? 'px-3 py-1.5 rounded-md font-semibold bg-white text-primary-container shadow-sm'
+              : 'px-3 py-1.5 rounded-md font-semibold text-on-surface-variant hover:text-text';
+          }
+
+          if (previewMode === 'raw') {
+            const rawHead = headers.map((h, i) => `<th class="p-2 whitespace-nowrap"><span class="text-[10px] text-primary-container block">Kolom ${i + 1}</span>${esc(h)}</th>`).join('');
+            const rawBody = dataRows.slice(0, 15).map((r, rIdx) => {
+              const cells = headers.map((_, ci) => `<td class="p-2 whitespace-nowrap max-w-[260px] truncate" title="${esc(r[ci] || '')}">${esc(r[ci] || '')}</td>`).join('');
+              return `<tr><td class="p-2 text-on-surface-variant text-center">${rIdx + 1}</td>${cells}</tr>`;
+            }).join('');
+            document.getElementById('csvPreviewTable').innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-neutral-bg"><tr><th class="p-2 text-center">#</th>${rawHead}</tr></thead><tbody class="divide-y divide-border">${rawBody}</tbody></table>`;
+            return;
+          }
+
+          let previewHtml = '';
+          if (stagedSshRows.length) {
+            const sshBody = stagedSshRows.slice(0, 15).map((row) =>
+              `<tr><td class="p-2 text-on-surface-variant">${esc(row.kode)}</td><td class="p-2 font-semibold">${esc(row.uraian)}</td><td class="p-2">${esc(row.satuan)}</td><td class="p-2 text-right font-semibold">${fmtRp(row.harga)}</td></tr>`
+            ).join('');
+            previewHtml += `<table class="w-full text-left text-xs"><thead class="bg-neutral-bg"><tr><th class="p-2">Kode Rekening</th><th class="p-2">Uraian SSH</th><th class="p-2">Satuan</th><th class="p-2 text-right">Harga</th></tr></thead><tbody class="divide-y divide-border">${sshBody}</tbody></table>`;
+          }
+          if (stagedKegRows.length) {
+            const kegBody = stagedKegRows.slice(0, 15).map((row) =>
+              `<tr><td class="p-2 font-semibold text-primary-container">${esc(row.program)}</td><td class="p-2">${esc(row.kegiatan)}</td></tr>`
+            ).join('');
+            previewHtml += `${stagedSshRows.length ? '<div class="px-2 py-1.5 bg-neutral-bg border-y border-border text-[11px] font-bold text-on-surface-variant">Pratinjau Program &amp; Kegiatan Terdeteksi:</div>' : ''}<table class="w-full text-left text-xs"><thead class="bg-neutral-bg"><tr><th class="p-2">Program / SNP</th><th class="p-2">Nama Kegiatan</th></tr></thead><tbody class="divide-y divide-border">${kegBody}</tbody></table>`;
+          }
+          if (!previewHtml) {
+            previewHtml = '<div class="p-4 text-center text-xs text-danger font-semibold">Belum ada baris yang terpetakan. Silakan cek tab "Data Asli CSV" lalu pilih kolom yang sesuai pada dropdown Pemetaan Kolom di atas.</div>';
+          }
+          document.getElementById('csvPreviewTable').innerHTML = previewHtml;
+          document.getElementById('csvResult').innerHTML = '';
+        }
+
+        function reparseRawText(keepHeaderOverride) {
+          if (!rawFileText) return;
+          const sepMode = sepOverrideEl ? sepOverrideEl.value : 'auto';
+          activeSep = sepMode === 'auto' ? detectDelimiter(rawFileText) : sepMode;
+          parsedRowsAll = parseCsvAll(rawFileText, activeSep);
+          if (!parsedRowsAll.length) {
+            document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Berkas CSV kosong atau tidak dapat dibaca.</span>';
+            return;
+          }
+          const maxScan = Math.min(parsedRowsAll.length, 10);
+          if (!keepHeaderOverride) {
+            activeHeaderIdx = detectHeaderRowIndex(parsedRowsAll);
+            if (headerRowSelEl) {
+              const opts = ['<option value="-1">Tanpa Header (Data mulai baris 1)</option>'];
+              for (let i = 0; i < maxScan; i++) {
+                const sample = parsedRowsAll[i].slice(0, 3).join(' | ').slice(0, 40);
+                opts.push(`<option value="${i}">Baris ${i + 1} (${esc(sample)}...)</option>`);
+              }
+              headerRowSelEl.innerHTML = opts.join('');
+              headerRowSelEl.value = String(activeHeaderIdx);
+            }
+          }
+          const { headers, dataRows } = getHeadersAndData();
+          activeColMap = detectCsvHeaderMap(headers, dataRows.slice(0, 15), document.getElementById('inCsvKind').value);
+          buildColMapControls();
+          extractRowsAndRenderPreview();
+        }
+
+        document.getElementById('inCsvKind').addEventListener('change', () => {
+          if (rawFileText) reparseRawText(true);
+        });
+        if (sepOverrideEl) sepOverrideEl.addEventListener('change', () => reparseRawText(false));
+        if (headerRowSelEl) {
+          headerRowSelEl.addEventListener('change', () => {
+            activeHeaderIdx = Number(headerRowSelEl.value);
+            reparseRawText(true);
+          });
+        }
+        if (fillMergeEl) fillMergeEl.addEventListener('change', extractRowsAndRenderPreview);
+        if (colMapGridEl) {
+          colMapGridEl.addEventListener('change', (ev) => {
+            const sel = ev.target.closest('[data-csv-map]');
+            if (!sel) return;
+            activeColMap[sel.getAttribute('data-csv-map')] = Number(sel.value);
+            extractRowsAndRenderPreview();
+          });
+        }
+        if (btnPrevMapped) btnPrevMapped.addEventListener('click', () => { previewMode = 'mapped'; extractRowsAndRenderPreview(); });
+        if (btnPrevRaw) btnPrevRaw.addEventListener('click', () => { previewMode = 'raw'; extractRowsAndRenderPreview(); });
 
         document.getElementById('btnDlCsvTpl').addEventListener('click', () => {
           const kind = document.getElementById('inCsvKind').value;
@@ -1116,123 +1672,21 @@
         document.getElementById('inCsvFile').addEventListener('change', (e) => {
           const f = e.target.files && e.target.files[0];
           if (!f) return;
-          stagedKind = document.getElementById('inCsvKind').value;
+          rawFileName = f.name;
+          if (sepOverrideEl) sepOverrideEl.value = 'auto';
+          previewMode = 'mapped';
           const r = new FileReader();
           r.onload = () => {
-            const rawLines = String(r.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim().length > 0);
-            if (!rawLines.length) {
-              document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Berkas CSV kosong.</span>';
-              return;
-            }
-            const first = rawLines[0];
-            const semiC = (first.match(/;/g) || []).length;
-            const commaC = (first.match(/,/g) || []).length;
-            const tabC = (first.match(/\t/g) || []).length;
-            const sep = tabC > semiC && tabC > commaC ? '\t' : (semiC >= commaC ? ';' : ',');
-
-            const firstCells = parseCsvLine(first, sep);
-            const colMap = detectCsvHeaderMap(firstCells);
-            const hasHeaderHit =
-              colMap.program >= 0 || colMap.kegiatan >= 0 || colMap.kodeRek >= 0 ||
-              colMap.uraian >= 0 || colMap.satuan >= 0 || colMap.harga >= 0 || colMap.no >= 0;
-            const dataLines = hasHeaderHit ? rawLines.slice(1) : rawLines;
-
-            if (!dataLines.length) {
-              document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Berkas CSV hanya berisi baris header tanpa data.</span>';
-              return;
-            }
-
-            stagedSshRows = [];
-            stagedKegRows = [];
-
-            const hasKegCols = colMap.kegiatan >= 0 || colMap.kodeKegiatan >= 0;
-            const hasSshCols = (colMap.kodeRek >= 0 || colMap.namaRek >= 0) && colMap.uraian >= 0;
-            const skipOffset = colMap.no === 0 ? 1 : 0;
-
-            dataLines.forEach((ln) => {
-              const p = parseCsvLine(ln, sep);
-              if (p.length < 2) return;
-
-              // Ekstrak Kegiatan (bila mode kegiatan / lengkap / atau kolom kegiatan terdeteksi otomatis)
-              if (stagedKind === 'kegiatan' || stagedKind === 'lengkap' || (hasHeaderHit && hasKegCols)) {
-                let prog = '';
-                let keg = '';
-                if (hasHeaderHit && hasKegCols) {
-                  prog = joinCodeName(colMap.kodeProgram >= 0 ? p[colMap.kodeProgram] : '', colMap.program >= 0 ? p[colMap.program] : '');
-                  keg = joinCodeName(colMap.kodeKegiatan >= 0 ? p[colMap.kodeKegiatan] : '', colMap.kegiatan >= 0 ? p[colMap.kegiatan] : '');
-                  if (!prog && keg) prog = '00. Referensi CSV Unggahan';
-                } else if (stagedKind === 'kegiatan') {
-                  prog = p[skipOffset] || '';
-                  keg = p[skipOffset + 1] || '';
-                } else if (stagedKind === 'lengkap' && p.length >= 6) {
-                  prog = p[skipOffset] || '';
-                  keg = p[skipOffset + 1] || '';
-                }
-                if (prog && keg) stagedKegRows.push({ program: prog, kegiatan: keg });
-              }
-
-              // Ekstrak SSH & Kode Rekening (bila mode ssh / lengkap / atau kolom SSH terdeteksi otomatis)
-              if (stagedKind === 'ssh' || stagedKind === 'lengkap' || (hasHeaderHit && hasSshCols)) {
-                let kode = '';
-                let uraian = '';
-                let satuan = 'Unit';
-                let harga = 0;
-                if (hasHeaderHit && hasSshCols) {
-                  kode = joinCodeName(colMap.kodeRek >= 0 ? p[colMap.kodeRek] : '', colMap.namaRek >= 0 ? p[colMap.namaRek] : '');
-                  uraian = colMap.uraian >= 0 ? (p[colMap.uraian] || '') : '';
-                  satuan = (colMap.satuan >= 0 ? p[colMap.satuan] : '') || 'Unit';
-                  harga = colMap.harga >= 0 ? parseNum(p[colMap.harga]) : 0;
-                } else if (stagedKind === 'lengkap' && p.length >= 6) {
-                  kode = p[skipOffset + 2] || '';
-                  uraian = p[skipOffset + 3] || '';
-                  satuan = p[skipOffset + 4] || 'Unit';
-                  harga = parseNum(p[skipOffset + 5]);
-                } else if (stagedKind === 'ssh' && p.length >= 2) {
-                  kode = p[skipOffset] || '';
-                  uraian = p[skipOffset + 1] || '';
-                  satuan = p[skipOffset + 2] || 'Unit';
-                  harga = p.length > skipOffset + 3 ? parseNum(p[skipOffset + 3]) : 0;
-                }
-                if (kode && uraian) {
-                  stagedSshRows.push({ kode, uraian, satuan: satuan || 'Unit', harga });
-                }
-              }
-            });
-
-            if (!stagedSshRows.length && !stagedKegRows.length) {
-              document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Tidak ada baris valid terbaca. Pastikan CSV memiliki minimal kolom Kode Rekening &amp; Uraian (untuk SSH) atau Program &amp; Kegiatan.</span>';
-              return;
-            }
-
-            const wrap = document.getElementById('csvPreviewWrap');
-            wrap.classList.remove('hidden');
-            const sepLabel = sep === '\t' ? 'TAB' : sep;
-            const summaryParts = [];
-            if (stagedSshRows.length) summaryParts.push(`<strong>${fmtNum(stagedSshRows.length)} baris SSH/Rekening</strong>`);
-            if (stagedKegRows.length) summaryParts.push(`<strong>${fmtNum(stagedKegRows.length)} baris Program/Kegiatan</strong>`);
-            document.getElementById('csvPreviewMeta').innerHTML =
-              `<span>Terdeteksi ${summaryParts.join(' + ')} (pemisah: <code>${sepLabel}</code>${hasHeaderHit ? ', kolom header terdeteksi otomatis' : ', mode urutan kolom'}) dari <code>${esc(f.name)}</code>. Pratinjau 10 baris pertama:</span>`;
-
-            let previewHtml = '';
-            if (stagedSshRows.length) {
-              const sshBody = stagedSshRows.slice(0, 10).map((row) =>
-                `<tr><td class="p-2 text-on-surface-variant">${esc(row.kode)}</td><td class="p-2 font-semibold">${esc(row.uraian)}</td><td class="p-2">${esc(row.satuan)}</td><td class="p-2 text-right font-semibold">${fmtRp(row.harga)}</td></tr>`
-              ).join('');
-              previewHtml += `<table class="w-full text-left text-xs"><thead class="bg-neutral-bg"><tr><th class="p-2">Kode Rekening</th><th class="p-2">Uraian SSH</th><th class="p-2">Satuan</th><th class="p-2 text-right">Harga</th></tr></thead><tbody class="divide-y divide-border">${sshBody}</tbody></table>`;
-            }
-            if (stagedKegRows.length) {
-              const kegBody = stagedKegRows.slice(0, 10).map((row) =>
-                `<tr><td class="p-2 font-semibold text-primary-container">${esc(row.program)}</td><td class="p-2">${esc(row.kegiatan)}</td></tr>`
-              ).join('');
-              previewHtml += `${stagedSshRows.length ? '<div class="px-2 py-1.5 bg-neutral-bg border-y border-border text-[11px] font-bold text-on-surface-variant">Pratinjau Program &amp; Kegiatan Terdeteksi:</div>' : ''}<table class="w-full text-left text-xs"><thead class="bg-neutral-bg"><tr><th class="p-2">Program / SNP</th><th class="p-2">Nama Kegiatan</th></tr></thead><tbody class="divide-y divide-border">${kegBody}</tbody></table>`;
-            }
-            document.getElementById('csvPreviewTable').innerHTML = previewHtml;
-            document.getElementById('csvResult').innerHTML = '';
+            rawFileText = String(r.result || '');
+            reparseRawText(false);
           };
           r.readAsText(f, 'UTF-8');
+          e.target.value = '';
         });
 
         document.getElementById('btnCancelCsv').addEventListener('click', () => {
+          rawFileText = '';
+          parsedRowsAll = [];
           stagedSshRows = [];
           stagedKegRows = [];
           document.getElementById('csvPreviewWrap').classList.add('hidden');
@@ -1241,44 +1695,51 @@
         document.getElementById('btnCommitCsv').addEventListener('click', () => {
           if (!stagedSshRows.length && !stagedKegRows.length) return;
           const replaceOld = Boolean(document.getElementById('chkReplaceCsv') && document.getElementById('chkReplaceCsv').checked);
-          const MAX_ROWS = 3000;
+          const MAX_ROWS = 25000;
           try {
             const savedInfo = [];
+            let truncatedNote = '';
             if (stagedKegRows.length) {
-              const cur = replaceOld ? [] : JSON.parse(localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '[]');
+              const cur = replaceOld ? [] : loadCustomKeg();
               const map = new Map();
               cur.concat(stagedKegRows).forEach((r) => {
                 if (!r || !r.program || !r.kegiatan) return;
                 const key = (String(r.program).trim() + '|' + String(r.kegiatan).trim()).toLowerCase();
-                if (!map.has(key)) map.set(key, { program: String(r.program).trim().slice(0, 140), kegiatan: String(r.kegiatan).trim().slice(0, 180) });
+                if (!map.has(key)) map.set(key, { program: String(r.program).trim().slice(0, 160), kegiatan: String(r.kegiatan).trim().slice(0, 220) });
               });
               const mergedKeg = Array.from(map.values()).slice(0, MAX_ROWS);
-              localStorage.setItem('simas_erkas_custom_kegiatan_v1', JSON.stringify(mergedKeg));
-              savedInfo.push(`${fmtNum(mergedKeg.length)} Kegiatan unik`);
+              const resK = saveCustomKegSmart(mergedKeg);
+              savedInfo.push(`${fmtNum(resK.saved)} Kegiatan unik`);
+              if (resK.truncated) truncatedNote = ` (disesuaikan kapasitas penyimpanan browser dari ${fmtNum(resK.total)} baris)`;
             }
             if (stagedSshRows.length) {
               const cur = replaceOld ? [] : loadCustomSsh();
               const map = new Map();
               cur.concat(stagedSshRows).forEach((r) => {
-                if (!r || !r.kode || !r.uraian) return;
-                const key = (String(r.kode).split(' - ')[0].trim() + '|' + String(r.uraian).trim()).toLowerCase();
+                if (!r || !r.uraian) return;
+                const kodeStr = String(r.kode || '0.0.00 - Referensi SSH CSV').trim();
+                const uraianStr = String(r.uraian).trim();
+                const satStr = String(r.satuan || 'Unit').trim() || 'Unit';
+                const hargaNum = Number(r.harga) || 0;
+                const key = (kodeStr.split(' - ')[0].trim() + '|' + uraianStr + '|' + satStr + '|' + hargaNum).toLowerCase();
                 map.set(key, {
-                  kode: String(r.kode).trim().slice(0, 140),
-                  uraian: String(r.uraian).trim().slice(0, 180),
-                  satuan: String(r.satuan || 'Unit').trim().slice(0, 30),
-                  harga: Number(r.harga) || 0
+                  kode: kodeStr.slice(0, 160),
+                  uraian: uraianStr.slice(0, 240),
+                  satuan: satStr.slice(0, 40),
+                  harga: hargaNum
                 });
               });
               const mergedSsh = Array.from(map.values()).slice(0, MAX_ROWS);
-              localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(mergedSsh));
-              savedInfo.push(`${fmtNum(mergedSsh.length)} Item SSH unik`);
+              const resS = saveCustomSshSmart(mergedSsh);
+              savedInfo.push(`${fmtNum(resS.saved)} Item SSH unik`);
+              if (resS.truncated) truncatedNote = ` (disesuaikan kapasitas penyimpanan browser dari ${fmtNum(resS.total)} baris)`;
             }
             pushLog(`Mengimpor Referensi CSV (${savedInfo.join(' & ')})`);
             persistAndSyncGlobal('local');
             document.getElementById('csvPreviewWrap').classList.add('hidden');
             document.getElementById('csvResult').innerHTML = `
               <div class="p-3 rounded-xl bg-success-bg border border-green-200 text-success font-semibold flex flex-wrap items-center justify-between gap-2">
-                <span>✓ Berhasil menerapkan ${savedInfo.join(' &amp; ')} ke Referensi e-RKAS. Langsung aktif di <strong>+ Tambah Kegiatan</strong>!</span>
+                <span>✓ Berhasil menerapkan ${savedInfo.join(' &amp; ')}${truncatedNote} ke Referensi e-RKAS. Langsung aktif di <strong>+ Tambah Kegiatan</strong>!</span>
                 <button type="button" id="btnJumpKkAfterCsv" class="px-3 py-1.5 rounded-lg bg-primary-container text-white text-xs font-semibold">→ Buka Kertas Kerja (+ Tambah Kegiatan)</button>
               </div>`;
             const jumpBtn = document.getElementById('btnJumpKkAfterCsv');
@@ -1293,7 +1754,7 @@
             }
             showToast(`Berhasil! ${savedInfo.join(' & ')} tersimpan & terhubung.`);
           } catch (err) {
-            document.getElementById('csvResult').innerHTML = `<span class="text-danger font-semibold">Penyimpanan browser penuh. Centang "Ganti seluruh data impor lama" atau kecilkan jumlah baris CSV (maks 3.000 baris).</span>`;
+            document.getElementById('csvResult').innerHTML = `<span class="text-danger font-semibold">Penyimpanan browser penuh. Centang "Ganti data impor lama" atau hapus sebagian data lama di tab Referensi terlebih dahulu.</span>`;
           }
           stagedSshRows = [];
           stagedKegRows = [];
@@ -1480,6 +1941,6 @@
 
     renderTab();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
+  <script src="../../../assets/module-bridge.js?v=20261215-1"></script>
 </body>
 </html>
