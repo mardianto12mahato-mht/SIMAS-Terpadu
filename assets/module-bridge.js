@@ -3011,6 +3011,10 @@
     // 6. Generator PBD -> 5. Kertas Kerja Pra-ARKAS
     if (currentModuleId === 'generator-pbd' && currentScreenId === '5._kertas_kerja_pra_arkas') {
       const paguRef = totalPagu > 0 ? totalPagu : paguReguler;
+      if (typeof window.__syncPraArkasPagu === 'function') {
+        window.__syncPraArkasPagu(paguRef);
+        return;
+      }
       let totalRancangan = 0;
       document.querySelectorAll('table tbody tr').forEach((tr) => {
         const lastTd = tr.cells && tr.cells[tr.cells.length - 1];
