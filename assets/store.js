@@ -424,7 +424,7 @@
         'simas_school_logo_fallback_v1'
       ];
       if (includeCsvRefs) {
-        keysToRemove.push('simas_erkas_custom_ssh_v1', 'simas_erkas_custom_kegiatan_v1');
+        keysToRemove.push('simas_erkas_custom_ssh_v1', 'simas_erkas_custom_kegiatan_v1', 'simas_erkas_custom_rekening_v1', 'simas_erkas_custom_pajak_v1');
       }
       keysToRemove.forEach((k) => {
         try { localStorage.removeItem(k); } catch { /* ignore */ }

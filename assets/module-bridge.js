@@ -342,34 +342,50 @@
 
   function getMergedErkasCatalog() {
     const rawKeg = (() => { try { return localStorage.getItem('simas_erkas_custom_kegiatan_v1') || ''; } catch { return ''; } })();
+    const rawRek = (() => { try { return localStorage.getItem('simas_erkas_custom_rekening_v1') || ''; } catch { return ''; } })();
     const rawSsh = (() => { try { return localStorage.getItem('simas_erkas_custom_ssh_v1') || ''; } catch { return ''; } })();
     const sig =
-      rawKeg.length + ':' + rawSsh.length + ':' +
-      rawKeg.slice(0, 32) + ':' + rawKeg.slice(-32) + ':' +
-      rawSsh.slice(0, 32) + ':' + rawSsh.slice(-32);
+      rawKeg.length + ':' + rawRek.length + ':' + rawSsh.length + ':' +
+      rawKeg.slice(0, 24) + ':' + rawKeg.slice(-24) + ':' +
+      rawRek.slice(0, 24) + ':' + rawRek.slice(-24) + ':' +
+      rawSsh.slice(0, 24) + ':' + rawSsh.slice(-24);
     if (__erkasCatalogCache && __erkasCatalogSig === sig) return __erkasCatalogCache;
 
-    // 1. Gabungkan Program/Kegiatan hasil impor CSV (diprioritaskan di atas) + bawaan (O(N))
+    // 1. Gabungkan Program/Kegiatan hasil impor CSV (v3 / v2 / array — hanya yang Berlaku) + bawaan
     const kegiatanMap = {};
     const kegSets = {};
     const csvKegSet = new Set();
     const csvProgSet = new Set();
+    const kegKomponenMap = new Map();
     let csvKegCount = 0;
 
     if (rawKeg) {
       try {
         const parsedKeg = JSON.parse(rawKeg);
-        const customKeg = Array.isArray(parsedKeg)
-          ? parsedKeg
-          : (parsedKeg && parsedKeg.v === 2 && Array.isArray(parsedKeg.progs) && Array.isArray(parsedKeg.rows)
-              ? parsedKeg.rows.map((r) => ({ program: parsedKeg.progs[r[0]] || '', kegiatan: r[1] || '' }))
-              : []);
+        let customKeg = [];
+        if (Array.isArray(parsedKeg)) {
+          customKeg = parsedKeg;
+        } else if (parsedKeg && parsedKeg.v === 3 && Array.isArray(parsedKeg.progs) && Array.isArray(parsedKeg.rows)) {
+          const progs = parsedKeg.progs;
+          const komps = Array.isArray(parsedKeg.komps) ? parsedKeg.komps : [];
+          customKeg = parsedKeg.rows.map((r) => ({
+            kode: r[0] || '',
+            kegiatan: r[1] || '',
+            program: progs[r[2]] || '',
+            komponen: komps[r[3]] || '',
+            status: r[4] === 0 ? 'Tidak Berlaku' : 'Berlaku'
+          }));
+        } else if (parsedKeg && parsedKeg.v === 2 && Array.isArray(parsedKeg.progs) && Array.isArray(parsedKeg.rows)) {
+          customKeg = parsedKeg.rows.map((r) => ({ program: parsedKeg.progs[r[0]] || '', kegiatan: r[1] || '', status: 'Berlaku' }));
+        }
         for (let i = 0; i < customKeg.length; i++) {
           const ck = customKeg[i];
-          if (!ck || !ck.program || !ck.kegiatan) continue;
-          const prog = String(ck.program).trim();
-          const keg = String(ck.kegiatan).trim();
-          if (!prog || !keg) continue;
+          if (!ck || ck.status === 'Tidak Berlaku') continue;
+          const prog = String(ck.program || '00. Referensi CSV').trim() || '00. Referensi CSV';
+          const kd = String(ck.kode || '').trim();
+          const nm = String(ck.kegiatan || '').trim();
+          const keg = kd && nm && !nm.toLowerCase().startsWith(kd.toLowerCase()) ? `${kd} - ${nm}` : (nm || kd);
+          if (!keg) continue;
           if (!kegiatanMap[prog]) {
             kegiatanMap[prog] = [];
             kegSets[prog] = new Set();
@@ -380,6 +396,7 @@
             kegiatanMap[prog].push(keg);
             csvKegSet.add(key);
             csvProgSet.add(prog);
+            if (ck.komponen) kegKomponenMap.set(key, String(ck.komponen).trim());
             csvKegCount++;
           }
         }
@@ -404,22 +421,26 @@
       const list = kegiatanMap[prog];
       for (let i = 0; i < list.length; i++) {
         const keg = list[i];
-        const fromCsv = csvKegSet.has((prog + '|' + keg).toLowerCase());
+        const key = (prog + '|' + keg).toLowerCase();
+        const fromCsv = csvKegSet.has(key);
+        const komp = kegKomponenMap.get(key) || '';
         allKegFlat.push({
           program: prog,
           kegiatan: keg,
+          komponen: komp,
           fromCsv,
-          searchText: (prog + ' ' + keg).toLowerCase()
+          searchText: (prog + ' ' + keg + ' ' + komp).toLowerCase()
         });
       }
     });
     allKegFlat.sort((a, b) => (b.fromCsv ? 1 : 0) - (a.fromCsv ? 1 : 0));
 
-    // 2. Gabungkan Kode Rekening & SSH hasil impor CSV (diprioritaskan di atas) + bawaan (O(N))
+    // 2. Gabungkan Kode Rekening bawaan + Tab Referensi Rekening CSV + Tab Referensi Barang/SSH CSV (O(N))
     const rekList = ERKAS_REF_REKENING.map((r) => ({
       kode: r.kode,
       ssh: r.ssh.map((u) => ({ uraian: u.uraian, satuan: u.satuan, harga: Number(u.harga) || 0, fromCsv: false })),
       hasCsv: false,
+      fromCsvRek: false,
       csvCount: 0
     }));
     const rekIndex = new Map();
@@ -432,6 +453,46 @@
       rekUraianSets.set(prefix, uSet);
     });
 
+    // 2a. Referensi Kode Rekening CSV (simas_erkas_custom_rekening_v1)
+    let csvRekCount = 0;
+    if (rawRek) {
+      try {
+        const parsedRek = JSON.parse(rawRek);
+        const customRek = Array.isArray(parsedRek)
+          ? parsedRek
+          : (parsedRek && parsedRek.v === 2 && Array.isArray(parsedRek.rows)
+              ? parsedRek.rows.map((r) => ({
+                  kode: r[0] || '',
+                  nama: r[1] || '',
+                  jenis: (parsedRek.jenisList && parsedRek.jenisList[r[2]]) || '',
+                  status: r[3] === 0 ? 'Tidak Berlaku' : 'Berlaku'
+                }))
+              : []);
+        for (let i = 0; i < customRek.length; i++) {
+          const cr = customRek[i];
+          if (!cr || cr.status === 'Tidak Berlaku') continue;
+          const kd = String(cr.kode || '').trim();
+          const nm = String(cr.nama || '').trim();
+          const kodeFull = kd && nm && !nm.toLowerCase().startsWith(kd.toLowerCase()) ? `${kd} - ${nm}` : (nm || kd);
+          if (!kodeFull) continue;
+          const prefix = kodeFull.split(' - ')[0].trim().toLowerCase();
+          let target = rekIndex.get(prefix);
+          if (!target) {
+            target = { kode: kodeFull, ssh: [], hasCsv: true, fromCsvRek: true, csvCount: 0 };
+            rekIndex.set(prefix, target);
+            rekUraianSets.set(prefix, new Set());
+            rekList.push(target);
+          } else {
+            if (kodeFull.length > target.kode.length) target.kode = kodeFull;
+            target.hasCsv = true;
+            target.fromCsvRek = true;
+          }
+          csvRekCount++;
+        }
+      } catch { /* ignore */ }
+    }
+
+    // 2b. Referensi Barang / SSH CSV (simas_erkas_custom_ssh_v1)
     let csvSshCount = 0;
     const csvBuckets = new Map();
     if (rawSsh) {
@@ -441,22 +502,23 @@
           ? parsedSsh
           : (parsedSsh && parsedSsh.v === 2 && Array.isArray(parsedSsh.reks) && Array.isArray(parsedSsh.rows)
               ? parsedSsh.rows.map((r) => ({
-                  kode: parsedSsh.reks[r[0]] || '0.0.00 - Referensi SSH CSV',
+                  kode: parsedSsh.reks[r[0]] || '0.0.00 - Referensi Barang SSH',
                   uraian: r[1] || '',
                   satuan: r[2] || 'Unit',
-                  harga: Number(r[3]) || 0
+                  harga: Number(r[3]) || 0,
+                  status: r[4] === 0 ? 'Tidak Berlaku' : 'Berlaku'
                 }))
               : []);
         for (let i = 0; i < customSsh.length; i++) {
           const cs = customSsh[i];
-          if (!cs || !cs.uraian) continue;
-          const kodeFull = String(cs.kode || '0.0.00 - Referensi SSH CSV').trim();
+          if (!cs || !cs.uraian || cs.status === 'Tidak Berlaku') continue;
+          const kodeFull = String(cs.kode || '0.0.00 - Referensi Barang SSH').trim();
           const uraian = String(cs.uraian).trim();
           if (!kodeFull || !uraian) continue;
           const prefix = kodeFull.split(' - ')[0].trim().toLowerCase();
           let target = rekIndex.get(prefix);
           if (!target) {
-            target = { kode: kodeFull, ssh: [], hasCsv: true, csvCount: 0 };
+            target = { kode: kodeFull, ssh: [], hasCsv: true, fromCsvRek: false, csvCount: 0 };
             rekIndex.set(prefix, target);
             rekUraianSets.set(prefix, new Set());
             rekList.push(target);
@@ -528,6 +590,7 @@
       allKegFlat,
       allSshFlat,
       csvKegCount,
+      csvRekCount,
       csvSshCount,
       totalKegCount: allKegFlat.length,
       totalSshCount: allSshFlat.length
@@ -542,7 +605,7 @@
     __erkasCatalogCache = null;
     __erkasCatalogSig = '';
     const catalog = getMergedErkasCatalog();
-    const hasCsvAny = catalog.csvSshCount > 0 || catalog.csvKegCount > 0;
+    const hasCsvAny = catalog.csvSshCount > 0 || catalog.csvKegCount > 0 || catalog.csvRekCount > 0;
     modal = document.createElement('div');
     modal.id = 'simas-erkas-add-modal';
     modal.style.cssText =
@@ -557,17 +620,17 @@
       .join('');
 
     const formatRekOption = (r, idx) => {
-      const badge = r.csvCount > 0 ? `[CSV: ${r.csvCount}] ` : '';
+      const badge = r.csvCount > 0 ? `[CSV: ${r.csvCount}] ` : (r.fromCsvRek ? '[CSV] ' : '');
       return `<option value="${idx}">${badge}${escapeHtml(r.kode)}</option>`;
     };
 
     const csvBannerHtml = hasCsvAny
       ? `<div style="padding:9px 12px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
            <div style="font-size:11.5px;color:#065f46;line-height:1.4;">
-             <strong>✓ Terkoneksi Referensi CSV Unggahan:</strong>
-             ${catalog.csvKegCount > 0 ? `<strong>${catalog.csvKegCount.toLocaleString('id-ID')}</strong> Kegiatan` : '0 Kegiatan'} &bull;
-             ${catalog.csvSshCount > 0 ? `<strong>${catalog.csvSshCount.toLocaleString('id-ID')}</strong> Item SSH` : '0 Item SSH'}
-             (total ${catalog.rekList.length.toLocaleString('id-ID')} Rekening aktif)
+             <strong>✓ Terkoneksi Referensi CSV:</strong>
+             <strong>${catalog.csvKegCount.toLocaleString('id-ID')}</strong> Kegiatan &bull;
+             <strong>${catalog.csvRekCount.toLocaleString('id-ID')}</strong> Rekening &bull;
+             <strong>${catalog.csvSshCount.toLocaleString('id-ID')}</strong> Barang/SSH
            </div>
            <button type="button" id="simasOpenCsvImportBtn" style="border:1px solid #059669;background:#fff;color:#047857;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;">Kelola CSV</button>
          </div>`
