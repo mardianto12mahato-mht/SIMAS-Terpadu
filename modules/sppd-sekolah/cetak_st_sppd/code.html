@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cetak Surat Tugas &amp; Lembar SPPD — SIMAS Terpadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../sppd.css?v=20261214-1" />
+  <style id="dynamicPageStyle">@page { size: 215mm 330mm portrait; margin: 12mm; }</style>
+</head>
+<body>
+  <div class="sppd-shell" id="appRoot"></div>
+  <script src="../sppd-core.js?v=20261214-1"></script>
+  <script>
+    (function () {
+      const C = window.SPPD_CORE;
+      let paperSize = 'f4';
+      let viewMode = 'all'; // 'all' | 'st' | 'sppd1' | 'sppd2'
+
+      function applyPageRule() {
+        const stEl = document.getElementById('dynamicPageStyle');
+        if (stEl) {
+          stEl.textContent = paperSize === 'a4'
+            ? '@page { size: A4 portrait; margin: 12mm; }'
+            : '@page { size: 215mm 330mm portrait; margin: 12mm; }';
+        }
+      }
+
+      function render() {
+        const g = C.getGlobal();
+        const st = C.loadSettings();
+        const all = C.loadRecords();
+        const rec = C.getActiveRecord();
+        applyPageRule();
+
+        const kota = st.kotaSurat || 'Tambusai Utara';
+        const paperCls = paperSize === 'f4' ? 'paper-f4' : '';
+        const pengikut = (rec && rec.pengikut) || [];
+        const allPeople = rec ? [rec.pegawai].concat(pengikut) : [];
+
+        const stSheet = rec ? `
+          <article class="doc-sheet ${paperCls}">
+            ${C.renderKopSuratHtml()}
+            <div class="doc-title">
+              <h3>SURAT TUGAS</h3>
+              <p>Nomor : ${C.escapeHtml(rec.nomorST)}</p>
+            </div>
+            <table style="width:100%;border-collapse:collapse;margin-bottom:10px;">
+              <tr>
+                <td style="width:90px;vertical-align:top;padding:4px 0;font-weight:700;">Dasar</td>
+                <td style="width:16px;vertical-align:top;padding:4px 0;">:</td>
+                <td style="padding:4px 0;text-align:justify;">${C.escapeHtml(rec.dasarSurat || 'Program Kerja Sekolah Tahun Anggaran ' + ((g.budget && g.budget.tahunAnggaran) || '2026'))}</td>
+              </tr>
+            </table>
+            <div style="text-align:center;font-weight:700;letter-spacing:1px;margin:10px 0;">MEMERINTAHKAN :</div>
+            <table style="width:100%;border-collapse:collapse;margin-bottom:10px;">
+              <tr>
+                <td style="width:90px;vertical-align:top;padding:4px 0;font-weight:700;">Kepada</td>
+                <td style="width:16px;vertical-align:top;padding:4px 0;">:</td>
+                <td style="padding:4px 0;">
+                  <table class="official-tbl" style="margin:0;">
+                    <thead><tr><th style="width:32px">No</th><th>Nama / NIP</th><th>Pangkat / Golongan</th><th>Jabatan</th></tr></thead>
+                    <tbody>
+                      ${allPeople.map((p, i) => `
+                        <tr>
+                          <td class="ctr">${i + 1}</td>
+                          <td><strong>${C.escapeHtml(p.nama)}</strong><br/>NIP. ${C.escapeHtml(p.nip || '-')}</td>
+                          <td>${C.escapeHtml(p.pangkatGol || '-')}</td>
+                          <td>${C.escapeHtml(p.jabatan || '-')}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align:top;padding:8px 0 4px;font-weight:700;">Untuk</td>
+                <td style="vertical-align:top;padding:8px 0 4px;">:</td>
+                <td style="padding:8px 0 4px;text-align:justify;">
+                  1. ${C.escapeHtml(rec.maksud)}<br/>
+                  2. Pelaksanaan pada hari/tanggal : <strong>${C.formatHariTglIndo(rec.tglBerangkat)}</strong>${rec.tglKembali && rec.tglKembali !== rec.tglBerangkat ? ' s.d. <strong>' + C.formatHariTglIndo(rec.tglKembali) + '</strong>' : ''} (${rec.lamaHari || 1} hari).<br/>
+                  3. Tempat Tujuan : <strong>${C.escapeHtml(rec.tempatTujuan)}</strong>.<br/>
+                  4. Melaporkan hasil pelaksanaan tugas secara tertulis kepada Kepala Sekolah setelah kembali.
+                </td>
+              </tr>
+            </table>
+            <p style="text-align:justify;margin-top:10px;">Demikian Surat Tugas ini dibuat untuk dapat dilaksanakan dengan penuh rasa tanggung jawab.</p>
+            <div class="sig-row-right">
+              <div class="sig-block">
+                <div>Dikeluarkan di : ${C.escapeHtml(kota)}</div>
+                <div>Pada tanggal : ${C.formatTglIndo(rec.tglSurat)}</div>
+                <div style="margin-top:6px;font-weight:700;">Kepala Sekolah,</div>
+                <div class="sig-space"></div>
+                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+              </div>
+            </div>
+          </article>` : '';
+
+        const sppd1Sheet = rec ? `
+          <article class="doc-sheet ${paperCls}">
+            ${C.renderKopSuratHtml()}
+            <div style="display:flex;justify-content:flex-end;font-size:10pt;margin-bottom:4px;">
+              <table>
+                <tr><td>Lembar ke</td><td>: I (Satu)</td></tr>
+                <tr><td>Kode No</td><td>: ${C.escapeHtml(rec.sumberDana || 'BOSP')}</td></tr>
+                <tr><td>Nomor</td><td>: <strong>${C.escapeHtml(rec.nomorSPPD)}</strong></td></tr>
+              </table>
+            </div>
+            <div class="doc-title" style="margin-top:2px;">
+              <h3>SURAT PERINTAH PERJALANAN DINAS (SPPD)</h3>
+            </div>
+            <table class="official-tbl">
+              <tr><td style="width:28px" class="ctr">1.</td><td style="width:40%">Pejabat berwenang yang memberi perintah</td><td>Kepala Sekolah ${C.escapeHtml(g.school.namaSekolah)}</td></tr>
+              <tr><td class="ctr">2.</td><td>Nama / NIP Pegawai yang diperintahkan</td><td><strong>${C.escapeHtml(rec.pegawai.nama)}</strong><br/>NIP. ${C.escapeHtml(rec.pegawai.nip || '-')}</td></tr>
+              <tr><td class="ctr">3.</td><td>a. Pangkat dan Golongan<br/>b. Jabatan / Instansi<br/>c. Tingkat Biaya Perjalanan Dinas</td><td>a. ${C.escapeHtml(rec.pegawai.pangkatGol || '-')}<br/>b. ${C.escapeHtml(rec.pegawai.jabatan || '-')} / ${C.escapeHtml(g.school.namaSekolah)}<br/>c. Sesuai Standar Biaya BOSP / Perbup</td></tr>
+              <tr><td class="ctr">4.</td><td>Maksud Perjalanan Dinas</td><td>${C.escapeHtml(rec.maksud)}</td></tr>
+              <tr><td class="ctr">5.</td><td>Alat Angkutan yang dipergunakan</td><td>${C.escapeHtml(rec.alatAngkut || '-')}</td></tr>
+              <tr><td class="ctr">6.</td><td>a. Tempat Berangkat<br/>b. Tempat Tujuan</td><td>a. ${C.escapeHtml(rec.tempatBerangkat)}<br/>b. ${C.escapeHtml(rec.tempatTujuan)}</td></tr>
+              <tr><td class="ctr">7.</td><td>a. Lamanya Perjalanan Dinas<br/>b. Tanggal Berangkat<br/>c. Tanggal harus kembali</td><td>a. ${rec.lamaHari || 1} (${C.terbilangRupiah(rec.lamaHari || 1).replace(' Rupiah', '')}) Hari<br/>b. ${C.formatTglIndo(rec.tglBerangkat)}<br/>c. ${C.formatTglIndo(rec.tglKembali)}</td></tr>
+              <tr><td class="ctr">8.</td><td>Pengikut : Nama / Jabatan</td><td>${pengikut.length ? pengikut.map((p, i) => `${i + 1}. ${C.escapeHtml(p.nama)} (${C.escapeHtml(p.jabatan || '-')})`).join('<br/>') : '- (Tidak ada pengikut)'}</td></tr>
+              <tr><td class="ctr">9.</td><td>Pembebanan Anggaran<br/>a. Instansi<br/>b. Akun / Mata Anggaran</td><td><br/>a. ${C.escapeHtml(g.school.namaSekolah)} (${C.escapeHtml(rec.sumberDana || 'BOSP Reguler')})<br/>b. ${C.escapeHtml(rec.kodeRekening || '5.1.02.04.01.0003')}</td></tr>
+              <tr><td class="ctr">10.</td><td>Keterangan lain-lain</td><td>Harap melaksanakan tugas sesuai ketentuan yang berlaku.</td></tr>
+            </table>
+            <div class="sig-row-right">
+              <div class="sig-block">
+                <div>Dikeluarkan di : ${C.escapeHtml(kota)}</div>
+                <div>Pada tanggal : ${C.formatTglIndo(rec.tglSurat)}</div>
+                <div style="margin-top:6px;font-weight:700;">Kepala Sekolah,</div>
+                <div class="sig-space"></div>
+                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+              </div>
+            </div>
+          </article>` : '';
+
+        const sppd2Sheet = rec ? `
+          <article class="doc-sheet ${paperCls}">
+            <div style="text-align:right;font-size:10pt;margin-bottom:6px;">Halaman Belakang SPPD No: <strong>${C.escapeHtml(rec.nomorSPPD)}</strong></div>
+            <table class="official-tbl" style="font-size:9.8pt;">
+              <tr>
+                <td style="width:50%"></td>
+                <td style="width:50%">
+                  <strong>I. Berangkat dari</strong> : ${C.escapeHtml(rec.tempatBerangkat)}<br/>
+                  (Tempat Kedudukan)<br/>
+                  Ke : ${C.escapeHtml(rec.tempatTujuan)}<br/>
+                  Pada tanggal : ${C.formatTglIndo(rec.tglBerangkat)}<br/>
+                  <strong>Kepala Sekolah,</strong>
+                  <div style="height:48px"></div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                  NIP. ${C.escapeHtml(g.officials.nipKepsek)}
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>II. Tiba di</strong> : ${C.escapeHtml(rec.tempatTujuan)}<br/>
+                  Pada tanggal : ${C.formatTglIndo(rec.tglBerangkat)}<br/>
+                  Kepala / Pejabat Setempat,
+                  <div style="height:50px"></div>
+                  (................................................)<br/>
+                  NIP. ..........................................
+                </td>
+                <td>
+                  <strong>Berangkat dari</strong> : ${C.escapeHtml(rec.tempatTujuan)}<br/>
+                  Ke : ${C.escapeHtml(rec.tempatBerangkat)}<br/>
+                  Pada tanggal : ${C.formatTglIndo(rec.tglKembali)}<br/>
+                  Kepala / Pejabat Setempat,
+                  <div style="height:50px"></div>
+                  (................................................)<br/>
+                  NIP. ..........................................
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>III. Tiba di</strong> : ....................................<br/>
+                  Pada tanggal : ....................................<br/>
+                  Kepala / Pejabat Setempat,
+                  <div style="height:48px"></div>
+                  (................................................)<br/>
+                  NIP. ..........................................
+                </td>
+                <td>
+                  <strong>Berangkat dari</strong> : ....................................<br/>
+                  Ke : ....................................<br/>
+                  Pada tanggal : ....................................<br/>
+                  Kepala / Pejabat Setempat,
+                  <div style="height:48px"></div>
+                  (................................................)<br/>
+                  NIP. ..........................................
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>IV. Tiba kembali di</strong> : ${C.escapeHtml(rec.tempatBerangkat)}<br/>
+                  Pada tanggal : ${C.formatTglIndo(rec.tglKembali)}<br/>
+                  <strong>Kepala Sekolah,</strong>
+                  <div style="height:48px"></div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                  NIP. ${C.escapeHtml(g.officials.nipKepsek)}
+                </td>
+                <td>
+                  Telah diperiksa dengan keterangan bahwa perjalanan tersebut atas perintahnya dan semata-mata untuk kepentingan jabatan dalam waktu yang sesingkat-singkatnya.<br/>
+                  <strong>Kepala Sekolah,</strong>
+                  <div style="height:36px"></div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                  NIP. ${C.escapeHtml(g.officials.nipKepsek)}
+                </td>
+              </tr>
+              <tr><td colspan="2"><strong>V. Catatan Lain-lain :</strong><br/>&nbsp;</td></tr>
+              <tr><td colspan="2"><strong>VI. PERHATIAN :</strong><br/>Pejabat yang menerbitkan SPD, pegawai yang melakukan perjalanan dinas, para pejabat yang mengesahkan tanggal berangkat/tiba, serta bendahara pengeluaran bertanggung jawab berdasarkan peraturan-peraturan Keuangan Negara apabila negara menderita rugi akibat kesalahan, kelalaian, dan kealpaannya.</td></tr>
+            </table>
+          </article>` : '';
+
+        const root = document.getElementById('appRoot');
+        root.innerHTML = `
+          ${C.renderSppdSidebar('cetak_st_sppd')}
+          <div class="sppd-main">
+            <header class="sppd-topbar no-print">
+              <div>
+                <h2>Cetak Surat Tugas (ST) &amp; Lembar SPPD Depan–Belakang</h2>
+                <p>Format cetak resmi F4 / A4 dengan Kop 2 Logo &amp; Pejabat tersinkron Pengaturan Terpusat.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="selRec" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;max-width:260px;">
+                  ${all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('')}
+                </select>
+                <select id="selPaper" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;">
+                  <option value="f4" ${paperSize === 'f4' ? 'selected' : ''}>Kertas F4 / Folio (215×330 mm)</option>
+                  <option value="a4" ${paperSize === 'a4' ? 'selected' : ''}>Kertas A4 (210×297 mm)</option>
+                </select>
+                <button class="btn btn-primary" id="btnPrintDoc" type="button">
+                  <span class="material-symbols-outlined" style="font-size:17px">print</span>
+                  <span>Cetak / Simpan PDF</span>
+                </button>
+              </div>
+            </header>
+
+            <main class="sppd-content">
+              <div class="tabs-bar no-print">
+                <button class="tab-pill ${viewMode === 'all' ? 'active' : ''}" data-view="all" type="button">Semua (3 Halaman)</button>
+                <button class="tab-pill ${viewMode === 'st' ? 'active' : ''}" data-view="st" type="button">Surat Tugas (ST)</button>
+                <button class="tab-pill ${viewMode === 'sppd1' ? 'active' : ''}" data-view="sppd1" type="button">SPPD Halaman Depan</button>
+                <button class="tab-pill ${viewMode === 'sppd2' ? 'active' : ''}" data-view="sppd2" type="button">SPPD Halaman Belakang (Visum)</button>
+              </div>
+
+              <div class="print-stage">
+                ${!rec ? '<div class="card">Belum ada data SPPD. Silakan buat SPPD terlebih dahulu.</div>' : ''}
+                ${(viewMode === 'all' || viewMode === 'st') ? stSheet : ''}
+                ${(viewMode === 'all' || viewMode === 'sppd1') ? sppd1Sheet : ''}
+                ${(viewMode === 'all' || viewMode === 'sppd2') ? sppd2Sheet : ''}
+              </div>
+            </main>
+          </div>`;
+
+        C.bindSidebarNav(root);
+        document.getElementById('selRec').addEventListener('change', (e) => { C.setActiveId(e.target.value); render(); });
+        document.getElementById('selPaper').addEventListener('change', (e) => { paperSize = e.target.value; render(); });
+        document.getElementById('btnPrintDoc').addEventListener('click', () => window.print());
+        root.querySelectorAll('[data-view]').forEach((b) => {
+          b.addEventListener('click', () => { viewMode = b.getAttribute('data-view'); render(); });
+        });
+      }
+
+      C.onGlobalSync(render);
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js?v=20261214-1"></script>
+</body>
+</html>

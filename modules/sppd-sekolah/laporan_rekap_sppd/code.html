@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Perjalanan Dinas &amp; Buku Rekap SPPD — SIMAS Terpadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../sppd.css?v=20261214-1" />
+  <style id="dynamicPageStyle">@page { size: 215mm 330mm portrait; margin: 12mm; }</style>
+</head>
+<body>
+  <div class="sppd-shell" id="appRoot"></div>
+  <script src="../sppd-core.js?v=20261214-1"></script>
+  <script>
+    (function () {
+      const C = window.SPPD_CORE;
+      let activeTab = 'laporan'; // 'laporan' | 'rekap'
+      let filterBulan = '';
+      let filterKat = '';
+
+      function applyPageRule() {
+        const stEl = document.getElementById('dynamicPageStyle');
+        if (stEl) {
+          stEl.textContent = activeTab === 'rekap'
+            ? '@page { size: 330mm 215mm landscape; margin: 10mm; }'
+            : '@page { size: 215mm 330mm portrait; margin: 12mm; }';
+        }
+      }
+
+      function render() {
+        const g = C.getGlobal();
+        const st = C.loadSettings();
+        const all = C.loadRecords();
+        const rec = C.getActiveRecord();
+        const kota = st.kotaSurat || 'Tambusai Utara';
+        applyPageRule();
+
+        const filteredRekap = all.filter((r) => {
+          const m = (r.tglBerangkat || '').split('-')[1] || '';
+          return (!filterBulan || m === filterBulan) && (!filterKat || r.kategoriTujuan === filterKat);
+        });
+
+        let sumHari = 0, sumHarian = 0, sumTrans = 0, sumInap = 0, sumTotal = 0;
+        filteredRekap.forEach((r) => {
+          const c = C.calcTotalBiaya(r);
+          sumHari += Number(r.lamaHari) || 1;
+          sumHarian += c.harian;
+          sumTrans += c.transport;
+          sumInap += c.penginapan + c.representasi;
+          sumTotal += c.total;
+        });
+
+        const lap = (rec && rec.laporan) || { hasil: '', tindakLanjut: '', pejabatTujuan: '' };
+
+        const laporanHtml = rec ? `
+          <section class="card no-print">
+            <h3 class="card-title">Editor Isi Laporan Hasil Perjalanan Dinas</h3>
+            <p class="card-sub">Ketik hasil kegiatan dan tindak lanjut di bawah — pratinjau cetak resmi otomatis diperbarui dan dapat disimpan.</p>
+            <div class="form-grid">
+              <div class="field col-span-2">
+                <label>Pejabat / Instansi yang Ditemui di Lokasi Tujuan</label>
+                <input id="inLapPejabat" value="${C.escapeHtml(lap.pejabatTujuan || '')}" placeholder="Contoh: Kabid Pembinaan SD Disdikpora / Panitia KKG" />
+              </div>
+              <div class="field col-span-2">
+                <label>Uraian Hasil Kegiatan / Pokok Pembahasan</label>
+                <textarea id="inLapHasil" rows="4" placeholder="Tuliskan poin-poin hasil rapat, bimtek, atau kegiatan perjalanan dinas...">${C.escapeHtml(lap.hasil || '')}</textarea>
+              </div>
+              <div class="field col-span-2">
+                <label>Kesimpulan &amp; Tindak Lanjut di Sekolah</label>
+                <textarea id="inLapTindak" rows="3" placeholder="Tuliskan rencana tindak lanjut di sekolah...">${C.escapeHtml(lap.tindakLanjut || '')}</textarea>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+              <button class="btn btn-primary" id="btnSaveLap" type="button">Simpan Laporan</button>
+            </div>
+          </section>
+
+          <div class="print-stage">
+            <article class="doc-sheet paper-f4">
+              ${C.renderKopSuratHtml()}
+              <div class="doc-title">
+                <h3>LAPORAN HASIL PERJALANAN DINAS</h3>
+                <p>Nomor SPPD : ${C.escapeHtml(rec.nomorSPPD)}</p>
+              </div>
+
+              <table style="width:100%;border-collapse:collapse;font-size:11pt;margin-bottom:12px;">
+                <tr><td style="width:190px;padding:3px 0;font-weight:700;">1. Dasar Pelaksanaan</td><td style="width:14px">:</td><td>Surat Tugas No. ${C.escapeHtml(rec.nomorST)} tanggal ${C.formatTglIndo(rec.tglSurat)}</td></tr>
+                <tr><td style="padding:3px 0;font-weight:700;">2. Pelaksana Tugas</td><td>:</td><td><strong>${C.escapeHtml(rec.pegawai.nama)}</strong> (NIP. ${C.escapeHtml(rec.pegawai.nip || '-')})${rec.pengikut && rec.pengikut.length ? ', bersama ' + rec.pengikut.map((p) => C.escapeHtml(p.nama)).join(', ') : ''}</td></tr>
+                <tr><td style="padding:3px 0;font-weight:700;">3. Maksud / Kegiatan</td><td>:</td><td>${C.escapeHtml(rec.maksud)}</td></tr>
+                <tr><td style="padding:3px 0;font-weight:700;">4. Waktu Pelaksanaan</td><td>:</td><td>${C.formatHariTglIndo(rec.tglBerangkat)}${rec.tglKembali && rec.tglKembali !== rec.tglBerangkat ? ' s.d. ' + C.formatHariTglIndo(rec.tglKembali) : ''} (${rec.lamaHari || 1} Hari)</td></tr>
+                <tr><td style="padding:3px 0;font-weight:700;">5. Tempat Tujuan</td><td>:</td><td>${C.escapeHtml(rec.tempatTujuan)}</td></tr>
+                <tr><td style="padding:3px 0;font-weight:700;">6. Pejabat / Pihak Ditemui</td><td>:</td><td id="pvLapPejabat">${C.escapeHtml(lap.pejabatTujuan || '-')}</td></tr>
+              </table>
+
+              <div style="margin:12px 0;">
+                <div style="font-weight:700;margin-bottom:4px;">7. Uraian Hasil Pelaksanaan Tugas :</div>
+                <div id="pvLapHasil" style="white-space:pre-line;text-align:justify;padding:8px 10px;border:1px solid #000;min-height:90px;">${C.escapeHtml(lap.hasil || 'Pelaksanaan perjalanan dinas berjalan lancar sesuai agenda yang ditetapkan.')}</div>
+              </div>
+
+              <div style="margin:12px 0;">
+                <div style="font-weight:700;margin-bottom:4px;">8. Kesimpulan &amp; Tindak Lanjut di Sekolah :</div>
+                <div id="pvLapTindak" style="white-space:pre-line;text-align:justify;padding:8px 10px;border:1px solid #000;min-height:70px;">${C.escapeHtml(lap.tindakLanjut || 'Hasil kegiatan akan disosialisasikan kepada dewan guru dan ditindaklanjuti dalam administrasi sekolah.')}</div>
+              </div>
+
+              <p style="text-align:justify;margin-top:10px;">Demikian laporan hasil perjalanan dinas ini dibuat untuk dipergunakan sebagai bahan pertanggungjawaban sebagaimana mestinya.</p>
+
+              <div class="sig-row-2" style="margin-top:22px;">
+                <div>
+                  <div>Mengetahui,</div>
+                  <div style="font-weight:700;">Kepala Sekolah</div>
+                  <div class="sig-space"></div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                </div>
+                <div>
+                  <div>${C.escapeHtml(kota)}, ${C.formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
+                  <div style="font-weight:700;">Pelaksana Perjalanan Dinas,</div>
+                  <div class="sig-space"></div>
+                  <div class="sig-name">${C.escapeHtml(rec.pegawai.nama)}</div>
+                  <div>NIP. ${C.escapeHtml(rec.pegawai.nip || '-')}</div>
+                </div>
+              </div>
+            </article>
+          </div>` : '<div class="card">Belum ada data SPPD.</div>';
+
+        const rekapHtml = `
+          <section class="card no-print">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+              <div>
+                <h3 class="card-title">Filter Buku Rekapitulasi SPPD</h3>
+                <p class="card-sub" style="margin-bottom:0">Periode TA ${C.escapeHtml((g.budget && g.budget.tahunAnggaran) || '2026')} • ${filteredRekap.length} Perjalanan Dinas • Total ${C.formatRupiah(sumTotal)}</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <select id="selRekapBulan" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;">
+                  <option value="">Semua Bulan</option>
+                  ${C.BULAN_ID.map((b, i) => {
+                    const val = String(i + 1).padStart(2, '0');
+                    return `<option value="${val}" ${filterBulan === val ? 'selected' : ''}>${b}</option>`;
+                  }).join('')}
+                </select>
+                <select id="selRekapKat" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;">
+                  <option value="">Semua Wilayah</option>
+                  <option value="dalam_kec" ${filterKat === 'dalam_kec' ? 'selected' : ''}>Dalam Kecamatan</option>
+                  <option value="dalam_kab" ${filterKat === 'dalam_kab' ? 'selected' : ''}>Dalam Kabupaten</option>
+                  <option value="luar_kab" ${filterKat === 'luar_kab' ? 'selected' : ''}>Luar Kabupaten</option>
+                  <option value="luar_prov" ${filterKat === 'luar_prov' ? 'selected' : ''}>Luar Provinsi</option>
+                </select>
+                <button class="btn btn-outline" id="btnRekapExcel" type="button">Unduh Excel (.csv)</button>
+                <button class="btn btn-primary" id="btnRekapPrint" type="button">Cetak Buku Rekap (F4 Landscape)</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="print-stage">
+            <article class="doc-sheet paper-f4-land">
+              ${C.renderKopSuratHtml()}
+              <div class="doc-title">
+                <h3>BUKU REKAPITULASI SURAT PERINTAH PERJALANAN DINAS (SPPD)</h3>
+                <p>Tahun Anggaran ${C.escapeHtml((g.budget && g.budget.tahunAnggaran) || '2026')} ${filterBulan ? '• Bulan ' + C.BULAN_ID[Number(filterBulan) - 1] : '• Seluruh Periode'}</p>
+              </div>
+              <table class="official-tbl" style="font-size:9.5pt;">
+                <thead>
+                  <tr>
+                    <th style="width:28px">No</th>
+                    <th>Nomor SPPD &amp; ST</th>
+                    <th>Nama Pelaksana &amp; Pengikut</th>
+                    <th>Maksud &amp; Tujuan</th>
+                    <th>Tanggal</th>
+                    <th>Hari</th>
+                    <th>Uang Harian</th>
+                    <th>Transport</th>
+                    <th>Inap / Lain</th>
+                    <th>Total Biaya</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredRekap.map((r, i) => {
+                    const c = C.calcTotalBiaya(r);
+                    const peng = (r.pengikut || []).map((p) => p.nama).join(', ');
+                    return `
+                      <tr>
+                        <td class="ctr">${i + 1}</td>
+                        <td><strong>${C.escapeHtml(r.nomorSPPD)}</strong><br/><span style="font-size:8.5pt;">${C.escapeHtml(r.nomorST)}</span></td>
+                        <td><strong>${C.escapeHtml(r.pegawai.nama)}</strong>${peng ? '<br/><span style="font-size:8.5pt;">+ ' + C.escapeHtml(peng) + '</span>' : ''}</td>
+                        <td>${C.escapeHtml(r.maksud)}<br/><span style="font-size:8.5pt;">Tujuan: ${C.escapeHtml(r.tempatTujuan)}</span></td>
+                        <td class="ctr">${C.formatTglIndo(r.tglBerangkat)}</td>
+                        <td class="ctr">${r.lamaHari || 1}</td>
+                        <td class="num">${C.formatRupiah(c.harian)}</td>
+                        <td class="num">${C.formatRupiah(c.transport)}</td>
+                        <td class="num">${C.formatRupiah(c.penginapan + c.representasi)}</td>
+                        <td class="num" style="font-weight:700;">${C.formatRupiah(c.total)}</td>
+                        <td class="ctr">${C.escapeHtml(r.status)}</td>
+                      </tr>`;
+                  }).join('')}
+                  <tr style="font-weight:700;background:#f1f5f9;">
+                    <td colspan="5" style="text-align:right;">TOTAL KESELURUHAN (${filteredRekap.length} SPPD)</td>
+                    <td class="ctr">${sumHari}</td>
+                    <td class="num">${C.formatRupiah(sumHarian)}</td>
+                    <td class="num">${C.formatRupiah(sumTrans)}</td>
+                    <td class="num">${C.formatRupiah(sumInap)}</td>
+                    <td class="num">${C.formatRupiah(sumTotal)}</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="sig-row-2" style="margin-top:20px;">
+                <div style="text-align:center;">
+                  <div>Mengetahui,</div>
+                  <div style="font-weight:700;">Kepala Sekolah</div>
+                  <div class="sig-space"></div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                </div>
+                <div style="text-align:center;">
+                  <div>${C.escapeHtml(kota)}, ${C.formatTglIndo(new Date().toISOString().slice(0, 10))}</div>
+                  <div style="font-weight:700;">Bendahara BOSP</div>
+                  <div class="sig-space"></div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.bendahara)}</div>
+                  <div>NIP. ${C.escapeHtml(g.officials.nipBendahara)}</div>
+                </div>
+              </div>
+            </article>
+          </div>`;
+
+        const root = document.getElementById('appRoot');
+        root.innerHTML = `
+          ${C.renderSppdSidebar('laporan_rekap_sppd')}
+          <div class="sppd-main">
+            <header class="sppd-topbar no-print">
+              <div>
+                <h2>Laporan Hasil Perjalanan Dinas &amp; Buku Rekap SPPD</h2>
+                <p>Cetak Laporan Resmi per SPPD atau Rekapitulasi Bulanan/Tahunan + Ekspor Excel.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                ${activeTab === 'laporan' ? `
+                  <select id="selRec" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;max-width:250px;">
+                    ${all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('')}
+                  </select>` : ''}
+                <button class="btn btn-primary" id="btnTopPrint" type="button">
+                  <span class="material-symbols-outlined" style="font-size:17px">print</span>
+                  <span>Cetak / PDF</span>
+                </button>
+              </div>
+            </header>
+
+            <main class="sppd-content">
+              <div class="tabs-bar no-print">
+                <button class="tab-pill ${activeTab === 'laporan' ? 'active' : ''}" data-tab="laporan" type="button">1. Laporan Hasil Perjalanan Dinas</button>
+                <button class="tab-pill ${activeTab === 'rekap' ? 'active' : ''}" data-tab="rekap" type="button">2. Buku Rekapitulasi &amp; Ekspor Excel</button>
+              </div>
+
+              ${activeTab === 'laporan' ? laporanHtml : rekapHtml}
+            </main>
+          </div>`;
+
+        C.bindSidebarNav(root);
+        document.getElementById('btnTopPrint').addEventListener('click', () => window.print());
+        root.querySelectorAll('[data-tab]').forEach((b) => {
+          b.addEventListener('click', () => { activeTab = b.getAttribute('data-tab'); render(); });
+        });
+
+        const selRec = document.getElementById('selRec');
+        if (selRec) selRec.addEventListener('change', (e) => { C.setActiveId(e.target.value); render(); });
+
+        if (activeTab === 'laporan' && rec) {
+          const inP = document.getElementById('inLapPejabat');
+          const inH = document.getElementById('inLapHasil');
+          const inT = document.getElementById('inLapTindak');
+          const syncLive = () => {
+            document.getElementById('pvLapPejabat').textContent = inP.value.trim() || '-';
+            document.getElementById('pvLapHasil').textContent = inH.value.trim() || '-';
+            document.getElementById('pvLapTindak').textContent = inT.value.trim() || '-';
+          };
+          [inP, inH, inT].forEach((el) => el.addEventListener('input', syncLive));
+          document.getElementById('btnSaveLap').addEventListener('click', () => {
+            const updated = all.map((x) => x.id === rec.id
+              ? Object.assign({}, x, { laporan: { pejabatTujuan: inP.value.trim(), hasil: inH.value.trim(), tindakLanjut: inT.value.trim() } })
+              : x
+            );
+            C.saveRecords(updated);
+            C.showToast('Laporan Hasil Perjalanan Dinas berhasil disimpan!');
+          });
+        }
+
+        if (activeTab === 'rekap') {
+          document.getElementById('selRekapBulan').addEventListener('change', (e) => { filterBulan = e.target.value; render(); });
+          document.getElementById('selRekapKat').addEventListener('change', (e) => { filterKat = e.target.value; render(); });
+          document.getElementById('btnRekapPrint').addEventListener('click', () => window.print());
+          document.getElementById('btnRekapExcel').addEventListener('click', () => {
+            const hdr = ['No', 'Nomor SPPD', 'Nomor ST', 'Pelaksana', 'Pengikut', 'Maksud', 'Tujuan', 'Tgl Berangkat', 'Hari', 'Uang Harian', 'Transport', 'Penginapan/Lain', 'Total Biaya', 'Status'];
+            const lines = [hdr.join(';')];
+            filteredRekap.forEach((r, i) => {
+              const c = C.calcTotalBiaya(r);
+              const peng = (r.pengikut || []).map((p) => p.nama).join(', ') || '-';
+              lines.push([i + 1, r.nomorSPPD, r.nomorST, r.pegawai.nama, peng, r.maksud, r.tempatTujuan, r.tglBerangkat, r.lamaHari || 1, c.harian, c.transport, c.penginapan + c.representasi, c.total, r.status]
+                .map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(';'));
+            });
+            lines.push(`"";"TOTAL KESELURUHAN";"";"";"";"";"";"";"${sumHari}";"${sumHarian}";"${sumTrans}";"${sumInap}";"${sumTotal}";""`);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+            a.download = `buku-rekap-sppd-${(g.budget && g.budget.tahunAnggaran) || '2026'}.csv`;
+            a.click();
+            C.showToast('Buku Rekap SPPD (.csv) berhasil diunduh!');
+          });
+        }
+      }
+
+      C.onGlobalSync(render);
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js?v=20261214-1"></script>
+</body>
+</html>

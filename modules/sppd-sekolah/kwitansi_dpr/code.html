@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kwitansi Pembayaran &amp; Daftar Pengeluaran Riil (DPR) — SIMAS Terpadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../sppd.css?v=20261214-1" />
+  <style id="dynamicPageStyle">@page { size: 215mm 330mm portrait; margin: 12mm; }</style>
+</head>
+<body>
+  <div class="sppd-shell" id="appRoot"></div>
+  <script src="../sppd-core.js?v=20261214-1"></script>
+  <script>
+    (function () {
+      const C = window.SPPD_CORE;
+      let paperSize = 'f4';
+      let viewMode = 'all'; // 'all' | 'kwitansi' | 'dpr'
+
+      function applyPageRule() {
+        const stEl = document.getElementById('dynamicPageStyle');
+        if (stEl) {
+          stEl.textContent = paperSize === 'a4'
+            ? '@page { size: A4 portrait; margin: 12mm; }'
+            : '@page { size: 215mm 330mm portrait; margin: 12mm; }';
+        }
+      }
+
+      function render() {
+        const g = C.getGlobal();
+        const st = C.loadSettings();
+        const all = C.loadRecords();
+        const rec = C.getActiveRecord();
+        applyPageRule();
+
+        const kota = st.kotaSurat || 'Tambusai Utara';
+        const paperCls = paperSize === 'f4' ? 'paper-f4' : '';
+        const calc = rec ? C.calcTotalBiaya(rec) : { harian: 0, transport: 0, penginapan: 0, representasi: 0, total: 0 };
+        const dprItems = (rec && rec.dprItems) || [];
+        const totalDpr = C.calcTotalDpr(rec);
+        const rowsBiaya = [];
+        if (rec) {
+          if (calc.harian > 0) {
+            rowsBiaya.push({
+              uraian: `Uang Harian Perjalanan Dinas (${rec.biaya.uangHarianQty || 1} OH × ${C.formatRupiah(rec.biaya.uangHarianTarif)})`,
+              jumlah: calc.harian,
+              ket: `${rec.lamaHari || 1} hari • ${1 + ((rec.pengikut && rec.pengikut.length) || 0)} orang`
+            });
+          }
+          if (calc.transport > 0) {
+            rowsBiaya.push({
+              uraian: `Biaya Transportasi / BBM / Tiket PP (${rec.alatAngkut || 'Transportasi'})`,
+              jumlah: calc.transport,
+              ket: 'Sesuai bukti / DPR'
+            });
+          }
+          if (calc.penginapan > 0) {
+            rowsBiaya.push({
+              uraian: `Biaya Penginapan / Akomodasi (${rec.biaya.penginapanMalam} malam × ${C.formatRupiah(rec.biaya.penginapanTarif)})`,
+              jumlah: calc.penginapan,
+              ket: 'Sesuai kuitansi hotel'
+            });
+          }
+          if (calc.representasi > 0) {
+            rowsBiaya.push({
+              uraian: 'Uang Representasi / Keperluan Dinas Lainnya',
+              jumlah: calc.representasi,
+              ket: 'Tambahan sesuai ketentuan'
+            });
+          }
+        }
+
+        const kwitansiSheet = rec ? `
+          <article class="doc-sheet ${paperCls}">
+            ${C.renderKopSuratHtml()}
+            <div class="doc-title">
+              <h3>RINCIAN BIAYA PERJALANAN DINAS &amp; KWITANSI</h3>
+              <p>Lampiran SPPD Nomor : ${C.escapeHtml(rec.nomorSPPD)} • Tanggal : ${C.formatTglIndo(rec.tglSurat)}</p>
+            </div>
+
+            <table style="width:100%;border-collapse:collapse;font-size:10.5pt;margin-bottom:8px;">
+              <tr><td style="width:155px;padding:2px 0;">Nama Pelaksana</td><td style="width:14px">:</td><td><strong>${C.escapeHtml(rec.pegawai.nama)}</strong> (NIP. ${C.escapeHtml(rec.pegawai.nip || '-')})</td></tr>
+              <tr><td style="padding:2px 0;">Maksud Tugas</td><td>:</td><td>${C.escapeHtml(rec.maksud)}</td></tr>
+              <tr><td style="padding:2px 0;">Tujuan &amp; Jadwal</td><td>:</td><td>${C.escapeHtml(rec.tempatTujuan)} (${C.formatTglIndo(rec.tglBerangkat)} s.d. ${C.formatTglIndo(rec.tglKembali)})</td></tr>
+              <tr><td style="padding:2px 0;">Sumber Dana / Akun</td><td>:</td><td>${C.escapeHtml(rec.sumberDana || 'BOSP Reguler')} — ${C.escapeHtml(rec.kodeRekening || '-')}</td></tr>
+            </table>
+
+            <table class="official-tbl">
+              <thead>
+                <tr>
+                  <th style="width:36px">No</th>
+                  <th>Perincian Biaya</th>
+                  <th style="width:145px">Jumlah (Rp)</th>
+                  <th style="width:160px">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsBiaya.map((rb, idx) => `
+                  <tr>
+                    <td class="ctr">${idx + 1}</td>
+                    <td>${C.escapeHtml(rb.uraian)}</td>
+                    <td class="num">${C.formatRupiah(rb.jumlah)}</td>
+                    <td>${C.escapeHtml(rb.ket)}</td>
+                  </tr>`).join('')}
+                <tr>
+                  <td colspan="2" style="font-weight:700;text-align:right;">JUMLAH TOTAL</td>
+                  <td class="num" style="font-weight:700;">${C.formatRupiah(calc.total)}</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td colspan="4" style="font-style:italic;font-weight:700;background:#f8fafc;">
+                    Terbilang : ${C.escapeHtml(C.terbilangRupiah(calc.total))}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="sig-row-2">
+              <div>
+                <div>Telah dibayar sejumlah :</div>
+                <div style="font-weight:700;margin-bottom:6px;">${C.formatRupiah(calc.total)}</div>
+                <div>Bendahara BOSP,</div>
+                <div class="sig-space"></div>
+                <div class="sig-name">${C.escapeHtml(g.officials.bendahara)}</div>
+                <div>NIP. ${C.escapeHtml(g.officials.nipBendahara)}</div>
+              </div>
+              <div>
+                <div>${C.escapeHtml(kota)}, ${C.formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
+                <div>Telah menerima jumlah uang sebesar : <strong>${C.formatRupiah(calc.total)}</strong></div>
+                <div>Yang Menerima,</div>
+                <div class="sig-space"></div>
+                <div class="sig-name">${C.escapeHtml(rec.pegawai.nama)}</div>
+                <div>NIP. ${C.escapeHtml(rec.pegawai.nip || '-')}</div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;padding-top:12px;border-top:2px solid #000;page-break-inside:avoid;">
+              <div style="text-align:center;font-weight:700;text-decoration:underline;margin-bottom:8px;">PERHITUNGAN SPPD RAMPUNG</div>
+              <table style="width:100%;max-width:440px;font-size:10.5pt;border-collapse:collapse;">
+                <tr><td style="padding:2px 0;">Ditetapkan sejumlah</td><td style="width:14px">:</td><td class="num" style="font-weight:700;">${C.formatRupiah(calc.total)}</td></tr>
+                <tr><td style="padding:2px 0;">Yang telah dibayar semula</td><td>:</td><td class="num">${C.formatRupiah(calc.total)}</td></tr>
+                <tr><td style="padding:2px 0;border-top:1px solid #000;font-weight:700;">Sisa kurang / lebih</td><td style="border-top:1px solid #000;">:</td><td class="num" style="border-top:1px solid #000;font-weight:700;">Rp 0</td></tr>
+              </table>
+              <div class="sig-row-right" style="margin-top:10px;">
+                <div class="sig-block">
+                  <div>Mengetahui / Menyetujui,</div>
+                  <div style="font-weight:700;">Kepala Sekolah</div>
+                  <div class="sig-space"></div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                </div>
+              </div>
+            </div>
+          </article>` : '';
+
+        const dprSheet = rec ? `
+          <article class="doc-sheet ${paperCls}">
+            ${C.renderKopSuratHtml()}
+            <div class="doc-title">
+              <h3>DAFTAR PENGELUARAN RIIL (DPR)</h3>
+              <p>Lampiran SPPD Nomor : ${C.escapeHtml(rec.nomorSPPD)}</p>
+            </div>
+            <p style="margin:6px 0 8px;">Yang bertanda tangan di bawah ini:</p>
+            <table style="width:100%;border-collapse:collapse;font-size:10.5pt;margin-bottom:10px;">
+              <tr><td style="width:130px;padding:2px 0;">Nama</td><td style="width:14px">:</td><td><strong>${C.escapeHtml(rec.pegawai.nama)}</strong></td></tr>
+              <tr><td style="padding:2px 0;">NIP</td><td>:</td><td>${C.escapeHtml(rec.pegawai.nip || '-')}</td></tr>
+              <tr><td style="padding:2px 0;">Jabatan</td><td>:</td><td>${C.escapeHtml(rec.pegawai.jabatan || '-')} — ${C.escapeHtml(g.school.namaSekolah)}</td></tr>
+            </table>
+            <p style="text-align:justify;margin-bottom:10px;">
+              Berdasarkan Surat Tugas Nomor <strong>${C.escapeHtml(rec.nomorST)}</strong> dan SPPD Nomor <strong>${C.escapeHtml(rec.nomorSPPD)}</strong> tanggal ${C.formatTglIndo(rec.tglSurat)}, dengan ini menyatakan bahwa pengeluaran operasional perjalanan dinas berikut ini tidak tersedia bukti cetak resminya namun benar-benar dikeluarkan untuk pelaksanaan tugas:
+            </p>
+            <table class="official-tbl">
+              <thead>
+                <tr>
+                  <th style="width:36px">No</th>
+                  <th>Uraian Pengeluaran Riil</th>
+                  <th style="width:145px">Jumlah (Rp)</th>
+                  <th style="width:170px">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${dprItems.length === 0 ? `
+                  <tr><td colspan="4" class="ctr" style="padding:14px;">Belum ada rincian pengeluaran riil — tambahkan di tombol Edit SPPD.</td></tr>
+                ` : dprItems.map((it, i) => `
+                  <tr>
+                    <td class="ctr">${i + 1}</td>
+                    <td>${C.escapeHtml(it.uraian)}</td>
+                    <td class="num">${C.formatRupiah(it.jumlah)}</td>
+                    <td>${C.escapeHtml(it.ket || '-')}</td>
+                  </tr>`).join('')}
+                <tr>
+                  <td colspan="2" style="font-weight:700;text-align:right;">JUMLAH PENGELUARAN RIIL</td>
+                  <td class="num" style="font-weight:700;">${C.formatRupiah(totalDpr)}</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td colspan="4" style="font-style:italic;font-weight:700;background:#f8fafc;">
+                    Terbilang : ${C.escapeHtml(C.terbilangRupiah(totalDpr))}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="text-align:justify;margin-top:10px;">
+              Pernyataan ini dibuat dengan sebenar-benarnya sebagai pertanggungjawaban biaya perjalanan dinas, dan apabila terdapat selisih di kemudian hari saya bersedia menyetorkannya kembali sesuai aturan sekolah.
+            </p>
+            <div class="sig-row-2" style="margin-top:22px;">
+              <div>
+                <div>Mengetahui / Menyetujui,</div>
+                <div style="font-weight:700;">Kepala Sekolah</div>
+                <div class="sig-space"></div>
+                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
+                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+              </div>
+              <div>
+                <div>${C.escapeHtml(kota)}, ${C.formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
+                <div style="font-weight:700;">Pelaksana Perjalanan Dinas,</div>
+                <div class="sig-space"></div>
+                <div class="sig-name">${C.escapeHtml(rec.pegawai.nama)}</div>
+                <div>NIP. ${C.escapeHtml(rec.pegawai.nip || '-')}</div>
+              </div>
+            </div>
+          </article>` : '';
+
+        const root = document.getElementById('appRoot');
+        root.innerHTML = `
+          ${C.renderSppdSidebar('kwitansi_dpr')}
+          <div class="sppd-main">
+            <header class="sppd-topbar no-print">
+              <div>
+                <h2>Kwitansi Pembayaran &amp; Daftar Pengeluaran Riil (DPR)</h2>
+                <p>Dokumen pertanggungjawaban keuangan BOSP + pengiriman langsung ke BKU e-RKAS.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="selRec" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;max-width:250px;">
+                  ${all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('')}
+                </select>
+                <select id="selPaper" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;">
+                  <option value="f4" ${paperSize === 'f4' ? 'selected' : ''}>Kertas F4 / Folio</option>
+                  <option value="a4" ${paperSize === 'a4' ? 'selected' : ''}>Kertas A4</option>
+                </select>
+                <button class="btn btn-navy" id="btnSendBku" type="button">→ Catat ke BKU e-RKAS</button>
+                <button class="btn btn-primary" id="btnPrintDoc" type="button">
+                  <span class="material-symbols-outlined" style="font-size:17px">print</span>
+                  <span>Cetak / PDF</span>
+                </button>
+              </div>
+            </header>
+
+            <main class="sppd-content">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;" class="no-print">
+                <div class="tabs-bar">
+                  <button class="tab-pill ${viewMode === 'all' ? 'active' : ''}" data-view="all" type="button">Semua (Kwitansi + DPR)</button>
+                  <button class="tab-pill ${viewMode === 'kwitansi' ? 'active' : ''}" data-view="kwitansi" type="button">Rincian Biaya &amp; Kwitansi</button>
+                  <button class="tab-pill ${viewMode === 'dpr' ? 'active' : ''}" data-view="dpr" type="button">Daftar Pengeluaran Riil (DPR)</button>
+                </div>
+                ${rec ? `<button class="btn btn-outline btn-sm" id="btnEditBiaya" type="button">Edit Rincian Biaya / DPR</button>` : ''}
+              </div>
+
+              <div class="print-stage">
+                ${!rec ? '<div class="card">Belum ada data SPPD.</div>' : ''}
+                ${(viewMode === 'all' || viewMode === 'kwitansi') ? kwitansiSheet : ''}
+                ${(viewMode === 'all' || viewMode === 'dpr') ? dprSheet : ''}
+              </div>
+            </main>
+          </div>`;
+
+        C.bindSidebarNav(root);
+        document.getElementById('selRec').addEventListener('change', (e) => { C.setActiveId(e.target.value); render(); });
+        document.getElementById('selPaper').addEventListener('change', (e) => { paperSize = e.target.value; render(); });
+        document.getElementById('btnPrintDoc').addEventListener('click', () => window.print());
+        document.getElementById('btnSendBku').addEventListener('click', () => {
+          if (rec) { C.kirimSppdKeBku(rec); render(); }
+        });
+        const btnEdit = document.getElementById('btnEditBiaya');
+        if (btnEdit && rec) {
+          btnEdit.addEventListener('click', () => {
+            C.setEditId(rec.id);
+            C.navigateScreen('buat_edit_sppd');
+          });
+        }
+        root.querySelectorAll('[data-view]').forEach((b) => {
+          b.addEventListener('click', () => { viewMode = b.getAttribute('data-view'); render(); });
+        });
+      }
+
+      C.onGlobalSync(render);
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js?v=20261214-1"></script>
+</body>
+</html>

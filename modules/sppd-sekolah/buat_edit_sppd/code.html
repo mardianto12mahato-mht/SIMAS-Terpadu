@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat / Edit SPPD Sekolah — SIMAS Terpadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../sppd.css?v=20261214-1" />
+</head>
+<body>
+  <div class="sppd-shell" id="appRoot"></div>
+  <script src="../sppd-core.js?v=20261214-1"></script>
+  <script>
+    (function () {
+      const C = window.SPPD_CORE;
+      const MAKSUD_PRESETS = [
+        'Menghadiri Rapat Koordinasi Kepala Sekolah / KKKS Tingkat Kecamatan',
+        'Menghadiri Rapat Koordinasi Pengelolaan & Pelaporan Dana BOSP di Dinas Pendidikan',
+        'Mengikuti Kegiatan KKG Gugus / Workshop Kurikulum Merdeka',
+        'Konsultasi & Verifikasi RKAS / BKU BOSP di Dinas Pendidikan',
+        'Bimbingan Teknis Operator Sekolah (Dapodik / ARKAS / Rapor Pendidikan)',
+        'Mendampingi Peserta Didik pada Lomba OSN / O2SN / FLS2N / Pramuka',
+        'Mengambil / Menyetorkan Laporan Administrasi Sekolah ke Korwil / Dinas'
+      ];
+
+      let editId = C.getEditId();
+      let pengikutList = [];
+      let dprList = [];
+      let initialized = false;
+
+      function getInitialModel() {
+        const g = C.getGlobal();
+        const st = C.loadSettings();
+        const all = C.loadRecords();
+        if (editId) {
+          const found = all.find((r) => r.id === editId);
+          if (found) return JSON.parse(JSON.stringify(found));
+        }
+        const today = new Date().toISOString().slice(0, 10);
+        const seq = all.length + 1;
+        const firstEmp = (g.employees && g.employees[0]) || { nama: g.officials.kepalaSekolah, nip: g.officials.nipKepsek, jabatan: 'Kepala Sekolah', status: 'PNS', golongan: 'IV/a' };
+        return {
+          id: 'sppd-' + Date.now(),
+          nomorST: C.formatPattern(st.polaST, seq, today),
+          nomorSPPD: C.formatPattern(st.polaSPPD, seq, today),
+          tglSurat: today,
+          dasarSurat: 'Surat Undangan / Program Kerja Sekolah TA ' + ((g.budget && g.budget.tahunAnggaran) || '2026'),
+          maksud: MAKSUD_PRESETS[0],
+          kategoriTujuan: 'dalam_kec',
+          tempatBerangkat: g.school.namaSekolah || 'SDN 039 Tambusai Utara',
+          tempatTujuan: '',
+          tglBerangkat: today,
+          tglKembali: today,
+          lamaHari: 1,
+          alatAngkut: 'Kendaraan Pribadi (Roda 2 / Roda 4)',
+          sumberDana: st.sumberDanaDefault || 'BOSP Reguler',
+          kodeRekening: st.kodeRekeningBosp || '5.1.02.04.01.0003 — Belanja Perjalanan Dinas Dalam Daerah',
+          pegawai: {
+            nama: firstEmp.nama,
+            nip: firstEmp.nip || '-',
+            pangkatGol: `${firstEmp.status || 'PNS'}${firstEmp.golongan && firstEmp.golongan !== '-' ? ' / ' + firstEmp.golongan : ''}`,
+            jabatan: firstEmp.jabatan || 'Guru'
+          },
+          pengikut: [],
+          biaya: {
+            uangHarianTarif: Number(st.tarifHarianDalamKec) || 100000,
+            uangHarianQty: 1,
+            transport: Number(st.tarifTransportLokal) || 75000,
+            penginapanMalam: 0,
+            penginapanTarif: 0,
+            representasi: 0
+          },
+          dprItems: [
+            { uraian: 'Transportasi Lokal / BBM PP (Tanpa Struk Resmi)', jumlah: Number(st.tarifTransportLokal) || 75000, ket: 'Pengeluaran riil lapangan' }
+          ],
+          status: 'Draf',
+          bkuSent: false,
+          laporan: { hasil: '', tindakLanjut: '', pejabatTujuan: '' }
+        };
+      }
+
+      let model = null;
+
+      function renderPengikut() {
+        const box = document.getElementById('pengikutWrap');
+        if (!box) return;
+        if (!pengikutList.length) {
+          box.innerHTML = '<div style="font-size:12px;color:#64748b;padding:8px 0;">Tidak ada pengikut (perjalanan dinas sendiri). Pilih dari Master SDM di atas untuk menambah pengikut.</div>';
+          return;
+        }
+        box.innerHTML = pengikutList.map((p, idx) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #dbe5e3;border-radius:9px;margin-top:6px;background:#f8fafc;">
+            <div>
+              <div style="font-weight:700;font-size:12.5px;">${idx + 1}. ${C.escapeHtml(p.nama)}</div>
+              <div style="font-size:11px;color:#64748b;">NIP: ${C.escapeHtml(p.nip || '-')} • ${C.escapeHtml(p.pangkatGol || '-')} • ${C.escapeHtml(p.jabatan || '-')}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-rm-pengikut="${idx}">Hapus</button>
+          </div>`).join('');
+        box.querySelectorAll('[data-rm-pengikut]').forEach((b) => {
+          b.addEventListener('click', () => {
+            pengikutList.splice(Number(b.getAttribute('data-rm-pengikut')), 1);
+            renderPengikut();
+            recalcSummary(true);
+          });
+        });
+      }
+
+      function renderDprRows() {
+        const tb = document.getElementById('dprBody');
+        if (!tb) return;
+        tb.innerHTML = dprList.map((it, idx) => `
+          <tr>
+            <td class="ctr">${idx + 1}</td>
+            <td><input type="text" value="${C.escapeHtml(it.uraian)}" data-dpr-u="${idx}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;" /></td>
+            <td><input type="number" value="${Number(it.jumlah) || 0}" data-dpr-j="${idx}" style="width:130px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;text-align:right;" /></td>
+            <td><input type="text" value="${C.escapeHtml(it.ket || '')}" data-dpr-k="${idx}" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;" /></td>
+            <td class="ctr"><button type="button" class="btn btn-danger btn-sm" data-rm-dpr="${idx}">×</button></td>
+          </tr>`).join('');
+        tb.querySelectorAll('[data-dpr-u]').forEach((el) => el.addEventListener('input', () => { dprList[Number(el.dataset.dprU)].uraian = el.value; }));
+        tb.querySelectorAll('[data-dpr-j]').forEach((el) => el.addEventListener('input', () => { dprList[Number(el.dataset.dprJ)].jumlah = Number(el.value) || 0; recalcDprTotal(); }));
+        tb.querySelectorAll('[data-dpr-k]').forEach((el) => el.addEventListener('input', () => { dprList[Number(el.dataset.dprK)].ket = el.value; }));
+        tb.querySelectorAll('[data-rm-dpr]').forEach((el) => el.addEventListener('click', () => { dprList.splice(Number(el.dataset.rmDpr), 1); renderDprRows(); recalcDprTotal(); }));
+        recalcDprTotal();
+      }
+
+      function recalcDprTotal() {
+        const sum = dprList.reduce((s, x) => s + (Number(x.jumlah) || 0), 0);
+        const el = document.getElementById('dprTotalText');
+        if (el) el.textContent = C.formatRupiah(sum);
+      }
+
+      function recalcSummary(autoUpdateQty) {
+        const t1 = document.getElementById('fTglBerangkat').value;
+        const t2 = document.getElementById('fTglKembali').value;
+        const hari = C.hitungLamaHari(t1, t2);
+        document.getElementById('fLamaHari').value = hari;
+        const jmlOrang = 1 + pengikutList.length;
+        const qtyEl = document.getElementById('fHarianQty');
+        if (autoUpdateQty && qtyEl) qtyEl.value = hari * jmlOrang;
+
+        const tarif = Number(document.getElementById('fHarianTarif').value) || 0;
+        const qty = Number(qtyEl.value) || 0;
+        const trans = Number(document.getElementById('fTransport').value) || 0;
+        const malam = Number(document.getElementById('fInapMalam').value) || 0;
+        const inapTarif = Number(document.getElementById('fInapTarif').value) || 0;
+        const rep = Number(document.getElementById('fRep').value) || 0;
+        const total = (tarif * qty) + trans + (malam * inapTarif) + rep;
+
+        document.getElementById('lblTotalBiaya').textContent = C.formatRupiah(total);
+        document.getElementById('lblTerbilang').textContent = 'Terbilang: ' + C.terbilangRupiah(total);
+      }
+
+      function collectAndSave(nextScreen) {
+        const rec = {
+          id: model.id,
+          nomorST: document.getElementById('fNoST').value.trim(),
+          nomorSPPD: document.getElementById('fNoSPPD').value.trim(),
+          tglSurat: document.getElementById('fTglSurat').value,
+          dasarSurat: document.getElementById('fDasar').value.trim(),
+          maksud: document.getElementById('fMaksud').value.trim() || 'Perjalanan Dinas Sekolah',
+          kategoriTujuan: document.getElementById('fKatTujuan').value,
+          tempatBerangkat: document.getElementById('fTempatBerangkat').value.trim(),
+          tempatTujuan: document.getElementById('fTempatTujuan').value.trim() || 'Dinas Pendidikan',
+          tglBerangkat: document.getElementById('fTglBerangkat').value,
+          tglKembali: document.getElementById('fTglKembali').value,
+          lamaHari: Number(document.getElementById('fLamaHari').value) || 1,
+          alatAngkut: document.getElementById('fAlatAngkut').value.trim(),
+          sumberDana: document.getElementById('fSumberDana').value,
+          kodeRekening: document.getElementById('fKodeRek').value.trim(),
+          pegawai: {
+            nama: document.getElementById('fPegNama').value.trim(),
+            nip: document.getElementById('fPegNip').value.trim() || '-',
+            pangkatGol: document.getElementById('fPegGol').value.trim() || '-',
+            jabatan: document.getElementById('fPegJab').value.trim() || '-'
+          },
+          pengikut: pengikutList.slice(),
+          biaya: {
+            uangHarianTarif: Number(document.getElementById('fHarianTarif').value) || 0,
+            uangHarianQty: Number(document.getElementById('fHarianQty').value) || 1,
+            transport: Number(document.getElementById('fTransport').value) || 0,
+            penginapanMalam: Number(document.getElementById('fInapMalam').value) || 0,
+            penginapanTarif: Number(document.getElementById('fInapTarif').value) || 0,
+            representasi: Number(document.getElementById('fRep').value) || 0
+          },
+          dprItems: dprList.filter((d) => d.uraian && d.uraian.trim()),
+          status: document.getElementById('fStatus').value,
+          bkuSent: !!model.bkuSent,
+          laporan: model.laporan || { hasil: '', tindakLanjut: '', pejabatTujuan: '' }
+        };
+
+        const all = C.loadRecords().filter((x) => x.id !== rec.id);
+        all.unshift(rec);
+        C.saveRecords(all);
+        C.setActiveId(rec.id);
+        C.setEditId('');
+        C.showToast(`SPPD ${rec.nomorSPPD} berhasil disimpan!`);
+        setTimeout(() => C.navigateScreen(nextScreen || 'dashboard_sppd'), 350);
+      }
+
+      function render() {
+        const g = C.getGlobal();
+        const st = C.loadSettings();
+        if (!initialized) {
+          model = getInitialModel();
+          pengikutList = JSON.parse(JSON.stringify(model.pengikut || []));
+          dprList = JSON.parse(JSON.stringify(model.dprItems || []));
+          initialized = true;
+        }
+        const emps = g.employees || [];
+        const root = document.getElementById('appRoot');
+        root.innerHTML = `
+          ${C.renderSppdSidebar('buat_edit_sppd')}
+          <div class="sppd-main">
+            <header class="sppd-topbar">
+              <div>
+                <h2>${editId ? 'Edit Data SPPD' : 'Buat SPPD & Surat Tugas Baru'}</h2>
+                <p>Pegawai &amp; Pengikut otomatis ditarik dari Master SDM Pengaturan Terpusat SIMAS.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-outline" id="btnBackList" type="button">Kembali</button>
+                <button class="btn btn-primary" id="btnSaveTop" type="button">Simpan SPPD</button>
+              </div>
+            </header>
+
+            <main class="sppd-content">
+              <section class="card">
+                <h3 class="card-title">1. Data Surat Tugas &amp; Perjalanan Dinas</h3>
+                <p class="card-sub">Nomor surat otomatis mengikuti pola di Pengaturan Tarif &amp; Pola SPPD.</p>
+                <div class="form-grid-3">
+                  <div class="field"><label>Nomor Surat Tugas (ST)</label><input id="fNoST" value="${C.escapeHtml(model.nomorST)}" /></div>
+                  <div class="field"><label>Nomor SPPD</label><input id="fNoSPPD" value="${C.escapeHtml(model.nomorSPPD)}" /></div>
+                  <div class="field"><label>Tanggal Surat</label><input id="fTglSurat" type="date" value="${C.escapeHtml(model.tglSurat)}" /></div>
+                  <div class="field col-span-3"><label>Dasar Surat / Undangan</label><input id="fDasar" value="${C.escapeHtml(model.dasarSurat)}" /></div>
+                  <div class="field col-span-3">
+                    <label>Referensi Maksud Perjalanan Dinas (Pilih Cepat)</label>
+                    <select id="fMaksudPreset">
+                      <option value="">-- Pilih referensi kegiatan sekolah (atau ketik manual di bawah) --</option>
+                      ${MAKSUD_PRESETS.map((p) => `<option value="${C.escapeHtml(p)}">${C.escapeHtml(p)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="field col-span-3"><label>Maksud Perjalanan Dinas</label><input id="fMaksud" value="${C.escapeHtml(model.maksud)}" /></div>
+                  <div class="field">
+                    <label>Kategori Tujuan (Otomatis Isi Tarif SBU)</label>
+                    <select id="fKatTujuan">
+                      <option value="dalam_kec" ${model.kategoriTujuan === 'dalam_kec' ? 'selected' : ''}>Dalam Kecamatan (${C.formatRupiah(st.tarifHarianDalamKec)}/hari)</option>
+                      <option value="dalam_kab" ${model.kategoriTujuan === 'dalam_kab' ? 'selected' : ''}>Dalam Kabupaten (${C.formatRupiah(st.tarifHarianDalamKab)}/hari)</option>
+                      <option value="luar_kab" ${model.kategoriTujuan === 'luar_kab' ? 'selected' : ''}>Luar Kabupaten (${C.formatRupiah(st.tarifHarianLuarKab)}/hari)</option>
+                      <option value="luar_prov" ${model.kategoriTujuan === 'luar_prov' ? 'selected' : ''}>Luar Provinsi (${C.formatRupiah(st.tarifHarianLuarProv)}/hari)</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Tempat Berangkat</label><input id="fTempatBerangkat" value="${C.escapeHtml(model.tempatBerangkat)}" /></div>
+                  <div class="field"><label>Tempat Tujuan</label><input id="fTempatTujuan" value="${C.escapeHtml(model.tempatTujuan)}" placeholder="Contoh: Kantor Disdikpora Kab. Rokan Hulu" /></div>
+                  <div class="field"><label>Tanggal Berangkat</label><input id="fTglBerangkat" type="date" value="${C.escapeHtml(model.tglBerangkat)}" /></div>
+                  <div class="field"><label>Tanggal Harus Kembali</label><input id="fTglKembali" type="date" value="${C.escapeHtml(model.tglKembali)}" /></div>
+                  <div class="field"><label>Lama Perjalanan (Hari — Otomatis)</label><input id="fLamaHari" type="number" readonly value="${model.lamaHari || 1}" /></div>
+                  <div class="field"><label>Alat Angkutan</label><input id="fAlatAngkut" value="${C.escapeHtml(model.alatAngkut)}" /></div>
+                  <div class="field">
+                    <label>Sumber Dana</label>
+                    <select id="fSumberDana">
+                      <option value="BOSP Reguler" ${model.sumberDana === 'BOSP Reguler' ? 'selected' : ''}>BOSP Reguler</option>
+                      <option value="BOSP Kinerja" ${model.sumberDana === 'BOSP Kinerja' ? 'selected' : ''}>BOSP Kinerja</option>
+                      <option value="BOSDA / Daerah" ${model.sumberDana === 'BOSDA / Daerah' ? 'selected' : ''}>BOSDA / Daerah</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Status SPPD</label>
+                    <select id="fStatus">
+                      <option value="Draf" ${model.status === 'Draf' ? 'selected' : ''}>Draf</option>
+                      <option value="Berjalan" ${model.status === 'Berjalan' ? 'selected' : ''}>Berjalan</option>
+                      <option value="Selesai / Lunas" ${model.status === 'Selesai / Lunas' ? 'selected' : ''}>Selesai / Lunas</option>
+                    </select>
+                  </div>
+                  <div class="field col-span-3"><label>Mata Anggaran / Kode Rekening BOSP</label><input id="fKodeRek" value="${C.escapeHtml(model.kodeRekening)}" /></div>
+                </div>
+              </section>
+
+              <section class="card">
+                <h3 class="card-title">2. Pelaksana &amp; Pengikut (Sinkron Master SDM)</h3>
+                <p class="card-sub">Pilih pegawai utama dan pengikut langsung dari Master SDM sekolah, atau ubah manual bila perlu.</p>
+                <div class="form-grid">
+                  <div class="field col-span-2">
+                    <label>Pilih Pegawai Utama dari Master SDM</label>
+                    <select id="selPegawaiSdm">
+                      <option value="">-- Pilih Pegawai Utama (otomatis mengisi Nama, NIP, Golongan &amp; Jabatan) --</option>
+                      ${emps.map((e, i) => `<option value="${i}">${C.escapeHtml(e.nama)} — ${C.escapeHtml(e.jabatan)} (${C.escapeHtml(e.status || '')}${e.golongan && e.golongan !== '-' ? ' ' + C.escapeHtml(e.golongan) : ''})</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="field"><label>Nama Pegawai Utama</label><input id="fPegNama" value="${C.escapeHtml(model.pegawai.nama)}" /></div>
+                  <div class="field"><label>NIP</label><input id="fPegNip" value="${C.escapeHtml(model.pegawai.nip)}" /></div>
+                  <div class="field"><label>Pangkat / Golongan</label><input id="fPegGol" value="${C.escapeHtml(model.pegawai.pangkatGol)}" /></div>
+                  <div class="field"><label>Jabatan</label><input id="fPegJab" value="${C.escapeHtml(model.pegawai.jabatan)}" /></div>
+                </div>
+
+                <div style="margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0;">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;">
+                    <div class="field" style="flex:1;min-width:240px;">
+                      <label>Tambah Pengikut dari Master SDM</label>
+                      <select id="selPengikutSdm">
+                        <option value="">-- Pilih Pengikut (Opsional) --</option>
+                        ${emps.map((e, i) => `<option value="${i}">${C.escapeHtml(e.nama)} — ${C.escapeHtml(e.jabatan)}</option>`).join('')}
+                      </select>
+                    </div>
+                    <button type="button" class="btn btn-outline" id="btnAddPengikutSdm">+ Tambah Pengikut</button>
+                  </div>
+                  <div id="pengikutWrap" style="margin-top:8px;"></div>
+                </div>
+              </section>
+
+              <section class="card">
+                <h3 class="card-title">3. Rincian Biaya Perjalanan Dinas &amp; Daftar Pengeluaran Riil (DPR)</h3>
+                <p class="card-sub">Perhitungan total biaya dan terbilang otomatis sesuai jumlah hari, orang, dan tarif SBU.</p>
+                <div class="form-grid-3">
+                  <div class="field"><label>Tarif Uang Harian (Rp / Orang-Hari)</label><input id="fHarianTarif" type="number" value="${model.biaya.uangHarianTarif || 0}" /></div>
+                  <div class="field"><label>Jumlah Orang × Hari (OH)</label><input id="fHarianQty" type="number" value="${model.biaya.uangHarianQty || 1}" /></div>
+                  <div class="field"><label>Biaya Transportasi / BBM / Tiket PP (Rp)</label><input id="fTransport" type="number" value="${model.biaya.transport || 0}" /></div>
+                  <div class="field"><label>Jumlah Malam Penginapan</label><input id="fInapMalam" type="number" value="${model.biaya.penginapanMalam || 0}" /></div>
+                  <div class="field"><label>Tarif Penginapan / Malam (Rp)</label><input id="fInapTarif" type="number" value="${model.biaya.penginapanTarif || 0}" /></div>
+                  <div class="field"><label>Uang Representasi / Lainnya (Rp)</label><input id="fRep" type="number" value="${model.biaya.representasi || 0}" /></div>
+                </div>
+
+                <div style="margin-top:14px;padding:14px 16px;border-radius:11px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                  <div>
+                    <div style="font-size:11px;font-weight:700;color:#0f766e;text-transform:uppercase;">Total Biaya Perjalanan Dinas</div>
+                    <div id="lblTotalBiaya" style="font-size:24px;font-weight:800;color:#0b1c36;">Rp 0</div>
+                  </div>
+                  <div id="lblTerbilang" style="font-size:12.5px;font-style:italic;font-weight:600;color:#115e59;"></div>
+                </div>
+
+                <div style="margin-top:18px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <div>
+                      <strong style="font-size:13px;">Rincian Daftar Pengeluaran Riil (DPR — Tanpa Bukti Struk Resmi)</strong>
+                      <div style="font-size:11.5px;color:#64748b;">Misalnya: BBM eceran, ojek lokal, parkir, atau retribusi yang tidak memiliki kuitansi cetak.</div>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnAddDpr">+ Tambah Baris DPR</button>
+                  </div>
+                  <div class="tbl-wrap">
+                    <table class="data-tbl">
+                      <thead><tr><th class="ctr" style="width:42px">No</th><th>Uraian Pengeluaran Riil</th><th class="num" style="width:150px">Jumlah (Rp)</th><th>Keterangan</th><th class="ctr" style="width:48px">Hapus</th></tr></thead>
+                      <tbody id="dprBody"></tbody>
+                      <tfoot><tr><td colspan="2" style="font-weight:800;text-align:right;padding:9px 12px;">Total Daftar Pengeluaran Riil (DPR)</td><td id="dprTotalText" class="num" style="font-weight:800;color:#0f766e;padding:9px 12px;">Rp 0</td><td colspan="2"></td></tr></tfoot>
+                    </table>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;">
+                  <button type="button" class="btn btn-outline" id="btnSaveOnly">Simpan &amp; Kembali ke Daftar</button>
+                  <button type="button" class="btn btn-navy" id="btnSavePrintSt">Simpan &amp; Cetak ST / SPPD</button>
+                  <button type="button" class="btn btn-primary" id="btnSaveKwitansi">Simpan &amp; Buka Kwitansi / DPR</button>
+                </div>
+              </section>
+            </main>
+          </div>`;
+
+        C.bindSidebarNav(root);
+        renderPengikut();
+        renderDprRows();
+        recalcSummary(false);
+
+        document.getElementById('fMaksudPreset').addEventListener('change', (e) => {
+          if (e.target.value) document.getElementById('fMaksud').value = e.target.value;
+        });
+        document.getElementById('fKatTujuan').addEventListener('change', (e) => {
+          const v = e.target.value;
+          const map = {
+            dalam_kec: st.tarifHarianDalamKec,
+            dalam_kab: st.tarifHarianDalamKab,
+            luar_kab: st.tarifHarianLuarKab,
+            luar_prov: st.tarifHarianLuarProv
+          };
+          document.getElementById('fHarianTarif').value = Number(map[v]) || 100000;
+          recalcSummary(false);
+        });
+        document.getElementById('selPegawaiSdm').addEventListener('change', (e) => {
+          const emp = emps[Number(e.target.value)];
+          if (!emp) return;
+          document.getElementById('fPegNama').value = emp.nama || '';
+          document.getElementById('fPegNip').value = emp.nip || '-';
+          document.getElementById('fPegGol').value = `${emp.status || 'PNS'}${emp.golongan && emp.golongan !== '-' ? ' / ' + emp.golongan : ''}`;
+          document.getElementById('fPegJab').value = emp.jabatan || '';
+        });
+        document.getElementById('btnAddPengikutSdm').addEventListener('click', () => {
+          const idx = document.getElementById('selPengikutSdm').value;
+          if (idx === '') {
+            const nama = prompt('Masukkan nama pengikut secara manual:');
+            if (!nama || !nama.trim()) return;
+            pengikutList.push({ nama: nama.trim(), nip: '-', pangkatGol: '-', jabatan: 'Guru / Staf' });
+          } else {
+            const emp = emps[Number(idx)];
+            if (emp) {
+              pengikutList.push({
+                nama: emp.nama,
+                nip: emp.nip || '-',
+                pangkatGol: `${emp.status || 'PNS'}${emp.golongan && emp.golongan !== '-' ? ' / ' + emp.golongan : ''}`,
+                jabatan: emp.jabatan || '-'
+              });
+            }
+          }
+          renderPengikut();
+          recalcSummary(true);
+        });
+
+        document.getElementById('btnAddDpr').addEventListener('click', () => {
+          dprList.push({ uraian: '', jumlah: 0, ket: 'Tanpa bukti struk cetak' });
+          renderDprRows();
+        });
+
+        ['fTglBerangkat', 'fTglKembali'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', () => recalcSummary(true));
+        });
+        ['fHarianTarif', 'fHarianQty', 'fTransport', 'fInapMalam', 'fInapTarif', 'fRep'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', () => recalcSummary(false));
+        });
+
+        document.getElementById('btnBackList').addEventListener('click', () => C.navigateScreen('dashboard_sppd'));
+        document.getElementById('btnSaveTop').addEventListener('click', () => collectAndSave('dashboard_sppd'));
+        document.getElementById('btnSaveOnly').addEventListener('click', () => collectAndSave('dashboard_sppd'));
+        document.getElementById('btnSavePrintSt').addEventListener('click', () => collectAndSave('cetak_st_sppd'));
+        document.getElementById('btnSaveKwitansi').addEventListener('click', () => collectAndSave('kwitansi_dpr'));
+      }
+
+      C.onGlobalSync(() => {
+        if (!initialized) render();
+      });
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js?v=20261214-1"></script>
+</body>
+</html>

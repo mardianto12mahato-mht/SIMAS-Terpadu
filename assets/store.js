@@ -108,6 +108,10 @@
       bkuMonthlyDue: true,
       rkasVerificationAlert: true,
       sibasAuditReminder: false
+    },
+    sppd: {
+      records: [],
+      settings: null
     }
   };
 
@@ -120,7 +124,7 @@
       scope: 'Internal Sekolah + Gugus',
       canEditGlobalSettings: true,
       canManageUsers: true,
-      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'surat-sekolah', 'kkg-kkks']
+      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'surat-sekolah', 'kkg-kkks', 'sppd-sekolah']
     },
     {
       id: 'kepsek',
@@ -130,7 +134,7 @@
       scope: 'Internal Sekolah + Gugus',
       canEditGlobalSettings: true,
       canManageUsers: true,
-      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'surat-sekolah', 'kkg-kkks']
+      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'surat-sekolah', 'kkg-kkks', 'sppd-sekolah']
     },
     {
       id: 'bendahara',
@@ -140,7 +144,7 @@
       scope: 'Internal Keuangan & Aset',
       canEditGlobalSettings: true,
       canManageUsers: false,
-      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset']
+      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'sppd-sekolah']
     },
     {
       id: 'pengurus-barang',
@@ -160,7 +164,7 @@
       scope: 'Tata Usaha & Gugus',
       canEditGlobalSettings: false,
       canManageUsers: false,
-      allowedModules: ['surat-sekolah', 'sibas-aset', 'kkg-kkks']
+      allowedModules: ['surat-sekolah', 'sibas-aset', 'kkg-kkks', 'sppd-sekolah']
     },
     {
       id: 'verifikator',
@@ -217,6 +221,17 @@
       actionLabel: 'Catat ke BKU e-RKAS',
       defaultCode: 'BPU/Amprah Realisasi',
       placeholderTitle: 'Uraian amprah / kwitansi pembayaran...'
+    },
+    'sppd-to-bku': {
+      id: 'sppd-to-bku',
+      label: 'SPPD Sekolah → BKU e-RKAS',
+      sourceModule: 'sppd-sekolah',
+      sourceScreens: ['dashboard_sppd', 'kwitansi_dpr', 'laporan_rekap_sppd'],
+      targetModule: 'e-rkas',
+      targetScreens: ['6._lembar_bku_bulanan', '5._penatausahaan_bku'],
+      actionLabel: 'Catat SPPD ke BKU',
+      defaultCode: '5.1.02.04.01.0003 — Perjalanan Dinas',
+      placeholderTitle: 'Uraian realisasi perjalanan dinas / SPPD...'
     }
   };
 
@@ -342,13 +357,17 @@
     getActiveRole() {
       if (window.SIMAS_API && window.SIMAS_API.isCloudMode() && serverUser) {
         const base = ROLES.find((r) => r.id === serverUser.role) || ROLES[ROLES.length - 1];
+        const srvAllowed = Array.isArray(serverUser.allowedModules) ? serverUser.allowedModules.slice() : base.allowedModules.slice();
+        if (serverUser.role !== 'anggota-gugus' && serverUser.role !== 'verifikator' && serverUser.role !== 'pengurus-barang' && !srvAllowed.includes('sppd-sekolah')) {
+          srvAllowed.push('sppd-sekolah');
+        }
         return Object.assign({}, base, {
           id: serverUser.role,
           name: serverUser.roleName || base.name,
           userName: serverUser.nama || serverUser.username,
           canEditGlobalSettings: !!serverUser.canEditGlobalSettings,
           canManageUsers: !!serverUser.canManageUsers,
-          allowedModules: serverUser.allowedModules || base.allowedModules
+          allowedModules: srvAllowed
         });
       }
       return ROLES.find((r) => r.id === currentState.auth.activeRoleId) || ROLES[0];

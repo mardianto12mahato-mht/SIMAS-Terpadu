@@ -115,6 +115,15 @@
       { match: ['kir per ruangan'], screen: 'kir_per_ruangan' },
       { match: ['cetak kir'], screen: 'cetak_kir' },
       { match: ['pengaturan'], action: 'OPEN_GLOBAL_SETTINGS' }
+    ],
+    'sppd-sekolah': [
+      { match: ['daftar sppd', 'beranda'], screen: 'dashboard_sppd' },
+      { match: ['buat sppd', 'edit sppd'], screen: 'buat_edit_sppd' },
+      { match: ['cetak st', 'lembar sppd'], screen: 'cetak_st_sppd' },
+      { match: ['kwitansi', 'pengeluaran riil', 'dpr'], screen: 'kwitansi_dpr' },
+      { match: ['laporan', 'buku rekap'], screen: 'laporan_rekap_sppd' },
+      { match: ['tarif sbu', 'pengaturan tarif'], screen: 'pengaturan_tarif_sppd' },
+      { match: ['pengaturan pusat'], action: 'OPEN_GLOBAL_SETTINGS' }
     ]
   };
 

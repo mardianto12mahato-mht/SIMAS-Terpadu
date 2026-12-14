@@ -1310,7 +1310,7 @@
     renderSubbar();
 
     el.iframeLoader.classList.add('visible');
-    const cacheBust = '20261213-21';
+    const cacheBust = '20261214-1';
     el.moduleFrame.src = scr.path + (scr.path.includes('?') ? '&' : '?') + 'v=' + cacheBust;
     if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
   }
@@ -1357,6 +1357,11 @@
       { title: 'Meja & Kursi Belajar Siswa Set Kayu Standar SD', code: '5.2.02.05.02.0001 — SIPLah BOSP', qty: '20 Set', amount: 14000000 },
       { title: 'Buku Teks Utama & Pengayaan Kurikulum Merdeka', code: '5.2.05.01.01.0001 — SIPLah BOSP', qty: '250 Eksemplar', amount: 11250000 },
       { title: 'Lemari Arsip Besi 2 Pintu Ruang Kantor/TU', code: '5.2.02.05.01.0004 — SIPLah BOSP', qty: '2 Unit', amount: 4600000 }
+    ],
+    'sppd-to-bku': [
+      { title: 'SPPD Rapat Koordinasi Pengelolaan Dana BOSP (2 Orang / 2 Hari)', code: '5.1.02.04.01.0003 — Perjalanan Dinas Dalam Daerah', qty: '2 Hari • 2 Orang', amount: 900000 },
+      { title: 'SPPD Workshop KKG Gugus & Kurikulum Merdeka', code: '5.1.02.04.01.0003 — Perjalanan Dinas Dalam Daerah', qty: '1 Hari • 2 Orang', amount: 350000 },
+      { title: 'SPPD Bimtek Operator Sekolah (Dapodik & ARKAS)', code: '5.1.02.04.01.0001 — Perjalanan Dinas Biasa', qty: '3 Hari • 1 Orang', amount: 2350000 }
     ]
   };
 
@@ -1672,9 +1677,28 @@
     else if (data.type === 'SAVE_GLOBAL_SECTION' && data.section && data.patch) {
       try {
         await STORE.updateSection(data.section, data.patch);
-        showToast('Pengaturan e-RKAS tersinkronisasi ke Pengaturan Terpusat & Google Sheets!');
+        showToast(
+          data.section === 'sppd'
+            ? 'Data SPPD tersinkronisasi ke Google Sheets!'
+            : 'Pengaturan tersinkronisasi ke Pengaturan Terpusat & Google Sheets!'
+        );
       } catch (err) {
-        showToast('Tersimpan lokal e-RKAS (' + ((err && err.message) || 'akses baca saja') + ')');
+        if (data.section !== 'sppd') {
+          showToast('Tersimpan lokal (' + ((err && err.message) || 'akses baca saja') + ')');
+        }
+      }
+    } else if (data.type === 'SEND_PIPELINE_ITEM' && data.flow) {
+      try {
+        const created = await STORE.addTransfer({
+          flow: data.flow,
+          title: data.title,
+          code: data.code,
+          qty: data.qty,
+          amount: Number(data.amount) || 0
+        });
+        if (created) showToast(`Terkirim ke antrean BKU e-RKAS (${STORE.formatRupiah(created.amount)})!`);
+      } catch (err) {
+        showToast('Gagal kirim ke antrean BKU: ' + (err && err.message));
       }
     } else if (data.type === 'REQUEST_CLOUD_USERS') {
       if (API.isCloudMode() && STORE.getActiveRole().canManageUsers) {

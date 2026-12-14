@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan Tarif SBU &amp; Pola Nomor SPPD — SIMAS Terpadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../sppd.css?v=20261214-1" />
+</head>
+<body>
+  <div class="sppd-shell" id="appRoot"></div>
+  <script src="../sppd-core.js?v=20261214-1"></script>
+  <script>
+    (function () {
+      const C = window.SPPD_CORE;
+
+      function render() {
+        const g = C.getGlobal();
+        const st = C.loadSettings();
+
+        const root = document.getElementById('appRoot');
+        root.innerHTML = `
+          ${C.renderSppdSidebar('pengaturan_tarif_sppd')}
+          <div class="sppd-main">
+            <header class="sppd-topbar">
+              <div>
+                <h2>Pengaturan Tarif SBU/Perbup &amp; Pola Penomoran SPPD</h2>
+                <p>Fleksibel untuk sekolah mana pun (SD/SMP/SMA). Identitas Kop &amp; Pejabat otomatis mengikuti Pengaturan Terpusat.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-outline" id="btnOpenGlobal" type="button">Edit Kop &amp; Pejabat di Pusat</button>
+                <button class="btn btn-primary" id="btnSaveSppdSet" type="button">Simpan Tarif &amp; Pola</button>
+              </div>
+            </header>
+
+            <main class="sppd-content">
+              <section class="card">
+                <h3 class="card-title">1. Standar Biaya Umum (SBU / Perbup Daerah)</h3>
+                <p class="card-sub">Nilai ini menjadi tarif default otomatis saat membuat SPPD baru (tetap bisa diubah manual per transaksi).</p>
+                <div class="form-grid-3">
+                  <div class="field"><label>Uang Harian — Dalam Kecamatan (Rp)</label><input id="sKec" type="number" value="${st.tarifHarianDalamKec}" /></div>
+                  <div class="field"><label>Uang Harian — Dalam Kabupaten (Rp)</label><input id="sKab" type="number" value="${st.tarifHarianDalamKab}" /></div>
+                  <div class="field"><label>Uang Harian — Luar Kabupaten (Rp)</label><input id="sLuarKab" type="number" value="${st.tarifHarianLuarKab}" /></div>
+                  <div class="field"><label>Uang Harian — Luar Provinsi (Rp)</label><input id="sLuarProv" type="number" value="${st.tarifHarianLuarProv}" /></div>
+                  <div class="field"><label>Transportasi Lokal Default (Rp)</label><input id="sTrans" type="number" value="${st.tarifTransportLokal}" /></div>
+                  <div class="field"><label>Tarif Penginapan Default / Malam (Rp)</label><input id="sInap" type="number" value="${st.tarifPenginapanDefault}" /></div>
+                </div>
+              </section>
+
+              <section class="card">
+                <h3 class="card-title">2. Pola Nomor Surat Tugas, SPPD, Akun BOSP &amp; Logo Kanan Kop</h3>
+                <p class="card-sub">Token tersedia: <code>{NO}</code>, <code>{SINGKATAN}</code>, <code>{BLN_RM}</code>, <code>{THN}</code>.</p>
+                <div class="form-grid">
+                  <div class="field"><label>Kota / Kecamatan Penandatanganan</label><input id="sKota" value="${C.escapeHtml(st.kotaSurat)}" /></div>
+                  <div class="field"><label>Sumber Dana Default</label><input id="sSumber" value="${C.escapeHtml(st.sumberDanaDefault)}" /></div>
+                  <div class="field"><label>Pola Nomor Surat Tugas (ST)</label><input id="sPolaST" value="${C.escapeHtml(st.polaST)}" /></div>
+                  <div class="field"><label>Pola Nomor SPPD</label><input id="sPolaSPPD" value="${C.escapeHtml(st.polaSPPD)}" /></div>
+                  <div class="field col-span-2"><label>Kode Rekening Perjalanan Dinas BOSP Default</label><input id="sKodeRek" value="${C.escapeHtml(st.kodeRekeningBosp)}" /></div>
+                  <div class="field col-span-2">
+                    <label>Logo Kanan Kop SPPD (Tut Wuri Handayani / Logo Sekolah — Opsional)</label>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                      <input id="sLogoKananFile" type="file" accept="image/*" style="max-width:300px;" />
+                      <button class="btn btn-outline btn-sm" id="btnResetLogoKanan" type="button">Pakai Default</button>
+                      <span style="font-size:11.5px;color:#64748b;">Logo kiri Kop otomatis diambil dari Logo Sekolah di Pengaturan Terpusat.</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card">
+                <h3 class="card-title">3. Pratinjau Kop Resmi &amp; Cadangan Data SPPD</h3>
+                <p class="card-sub">Data sekolah aktif: <strong>${C.escapeHtml(g.school.namaSekolah)}</strong> • Kepsek: <strong>${C.escapeHtml(g.officials.kepalaSekolah)}</strong> • Bendahara: <strong>${C.escapeHtml(g.officials.bendahara)}</strong></p>
+                <div style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;margin-bottom:14px;">
+                  ${C.renderKopSuratHtml()}
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-outline" id="btnBackupSppd" type="button">Unduh Cadangan SPPD (.json)</button>
+                  <button class="btn btn-outline" id="btnRestoreSppd" type="button">Pulihkan Cadangan SPPD (.json)</button>
+                </div>
+              </section>
+            </main>
+          </div>`;
+
+        C.bindSidebarNav(root);
+        let pendingLogoKanan = st.logoKananDataUrl || '';
+
+        document.getElementById('sLogoKananFile').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            pendingLogoKanan = String(r.result || '');
+            C.showToast('Logo kanan kop siap disimpan — klik "Simpan Tarif & Pola".');
+          };
+          r.readAsDataURL(f);
+        });
+        document.getElementById('btnResetLogoKanan').addEventListener('click', () => {
+          pendingLogoKanan = '';
+          C.showToast('Logo kanan dikembalikan ke default — klik Simpan.');
+        });
+        document.getElementById('btnOpenGlobal').addEventListener('click', () => {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'OPEN_GLOBAL_SETTINGS', tab: 'school' }, '*');
+          }
+        });
+        document.getElementById('btnSaveSppdSet').addEventListener('click', () => {
+          const next = {
+            kotaSurat: document.getElementById('sKota').value.trim() || 'Tambusai Utara',
+            sumberDanaDefault: document.getElementById('sSumber').value.trim() || 'BOSP Reguler',
+            polaST: document.getElementById('sPolaST').value.trim() || C.DEFAULT_SETTINGS.polaST,
+            polaSPPD: document.getElementById('sPolaSPPD').value.trim() || C.DEFAULT_SETTINGS.polaSPPD,
+            kodeRekeningBosp: document.getElementById('sKodeRek').value.trim(),
+            tarifHarianDalamKec: Number(document.getElementById('sKec').value) || 0,
+            tarifHarianDalamKab: Number(document.getElementById('sKab').value) || 0,
+            tarifHarianLuarKab: Number(document.getElementById('sLuarKab').value) || 0,
+            tarifHarianLuarProv: Number(document.getElementById('sLuarProv').value) || 0,
+            tarifTransportLokal: Number(document.getElementById('sTrans').value) || 0,
+            tarifPenginapanDefault: Number(document.getElementById('sInap').value) || 0,
+            logoKananDataUrl: pendingLogoKanan
+          };
+          C.saveSettings(next);
+          C.showToast('Tarif SBU & Pola Nomor SPPD berhasil disimpan!');
+          render();
+        });
+
+        document.getElementById('btnBackupSppd').addEventListener('click', () => {
+          const payload = { exportedAt: new Date().toISOString(), settings: C.loadSettings(), records: C.loadRecords() };
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+          a.download = `cadangan-sppd-simas-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          C.showToast('Cadangan JSON SPPD berhasil diunduh!');
+        });
+
+        document.getElementById('btnRestoreSppd').addEventListener('click', () => {
+          const inp = document.createElement('input');
+          inp.type = 'file';
+          inp.accept = '.json,application/json';
+          inp.onchange = () => {
+            const f = inp.files && inp.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = () => {
+              try {
+                const parsed = JSON.parse(String(r.result || '{}'));
+                if (Array.isArray(parsed.records)) C.saveRecords(parsed.records);
+                if (parsed.settings) C.saveSettings(parsed.settings);
+                C.showToast('Data SPPD berhasil dipulihkan!');
+                render();
+              } catch (err) {
+                C.showToast('Format JSON tidak valid: ' + err.message);
+              }
+            };
+            r.readAsText(f, 'UTF-8');
+          };
+          inp.click();
+        });
+      }
+
+      C.onGlobalSync(render);
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js?v=20261214-1"></script>
+</body>
+</html>

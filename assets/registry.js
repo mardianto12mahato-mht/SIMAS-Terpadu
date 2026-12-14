@@ -167,6 +167,28 @@ window.SIMAS_REGISTRY = {
         { id: 'laporan_kkg_kkks', label: 'Laporan', icon: 'assessment', path: 'modules/kkg-kkks/laporan_kkg_kkks/code.html' },
         { id: 'pengaturan_kkg_kkks', label: 'Pengaturan', icon: 'settings', path: 'modules/kkg-kkks/pengaturan_kkg_kkks/code.html', isSettings: true }
       ]
+    },
+    {
+      id: 'sppd-sekolah',
+      shortTitle: 'SPPD Sekolah',
+      title: 'SPPD Sekolah — Perjalanan Dinas & DPR',
+      category: 'Keuangan & BOSP',
+      icon: 'luggage',
+      accent: '#0f766e',
+      accentBg: '#f0fdfa',
+      designName: 'SPPD Sekolah Terpadu',
+      description: 'Pengelolaan Surat Tugas, Lembar SPPD Depan–Belakang (Visum), Rincian Biaya SBU/Perbup, Kwitansi & Daftar Pengeluaran Riil (DPR), Laporan Hasil, serta Buku Rekap Excel.',
+      defaultScreen: 'dashboard_sppd',
+      hasOwnSettings: true,
+      settingsNote: 'Identitas Sekolah, Kop 2 Logo, Pejabat (Kepsek & Bendahara), dan Master SDM otomatis ditarik dari Pengaturan Terpusat. Tarif SBU/Perbup & pola nomor diatur di Pengaturan Tarif SPPD.',
+      screens: [
+        { id: 'dashboard_sppd', label: 'Daftar SPPD', icon: 'dashboard', path: 'modules/sppd-sekolah/dashboard_sppd/code.html' },
+        { id: 'buat_edit_sppd', label: 'Buat / Edit SPPD', icon: 'post_add', path: 'modules/sppd-sekolah/buat_edit_sppd/code.html' },
+        { id: 'cetak_st_sppd', label: 'Cetak ST & SPPD', icon: 'print', path: 'modules/sppd-sekolah/cetak_st_sppd/code.html' },
+        { id: 'kwitansi_dpr', label: 'Kwitansi & DPR', icon: 'receipt_long', path: 'modules/sppd-sekolah/kwitansi_dpr/code.html' },
+        { id: 'laporan_rekap_sppd', label: 'Laporan & Rekap', icon: 'summarize', path: 'modules/sppd-sekolah/laporan_rekap_sppd/code.html' },
+        { id: 'pengaturan_tarif_sppd', label: 'Tarif SBU & Pola', icon: 'tune', path: 'modules/sppd-sekolah/pengaturan_tarif_sppd/code.html', isSettings: true }
+      ]
     }
   ],
 
