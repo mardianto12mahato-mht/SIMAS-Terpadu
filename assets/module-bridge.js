@@ -107,7 +107,8 @@
       { match: ['catat surat masuk', 'surat masuk'], screen: 'arsip_surat_masuk_catat_surat_masuk' },
       { match: ['surat keluar', 'lihat semua'], screen: 'arsip_surat_keluar' },
       { match: ['grafik statistik', 'buku agenda'], screen: 'grafik_statistik_buku_agenda' },
-      { match: ['kelola template', 'pengaturan'], screen: 'pengaturan_sekolah_pratinjau_kop' },
+      { match: ['kelola template'], screen: 'kelola_template' },
+      { match: ['pengaturan'], screen: 'pengaturan_sekolah_pratinjau_kop' },
       { match: ['pengguna', 'data referensi'], action: 'OPEN_GLOBAL_SETTINGS' }
     ],
     'sibas-aset': [
@@ -2287,7 +2288,11 @@
 
     // 8. PENGATURAN SEKOLAH & PRATINJAU KOP
     if (currentScreenId === 'pengaturan_sekolah_pratinjau_kop') {
-      if (txt.includes('format nomor') || txt.includes('kelola template') || txt.includes('migrasi data')) {
+      if (txt.includes('kelola template')) {
+        postToShell({ type: 'NAVIGATE_SCREEN', moduleId: 'surat-sekolah', screenId: 'kelola_template' });
+        return true;
+      }
+      if (txt.includes('format nomor') || txt.includes('migrasi data')) {
         openKkgSimpleModal(target.textContent.trim(), 'Pengaturan Surat Sekolah v2.0', `
           <div style="font-size:12.5px;color:#334155;line-height:1.6;">
             <p style="margin:0 0 10px;">Pengaturan <strong>${escapeHtml(target.textContent.trim())}</strong> terintegrasi dengan Pengaturan Terpusat SIMAS (Tab 4 Penomoran &amp; QR).</p>

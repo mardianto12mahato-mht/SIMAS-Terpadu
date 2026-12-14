@@ -248,9 +248,13 @@
                 Terpilih: Surat Keterangan Siswa Aktif (400.3.5)
               </span>
 </div>
-<div class="relative w-full md:w-72">
+<div class="flex items-center gap-2 flex-wrap w-full md:w-auto justify-end">
+<div class="relative flex-1 md:w-64">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
 <input class="w-full pl-9 pr-3 py-1.5 bg-surface-canvas border border-surface-border rounded-lg text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="tplSearchInput" placeholder="Cari template surat..." type="text"/>
+</div>
+<button class="px-3 py-1.5 rounded-lg border border-primary-fixed bg-surface-container-low text-primary text-xs font-semibold hover:bg-primary-container hover:text-white transition-colors whitespace-nowrap" id="btnEditCurrentTpl" title="Edit template surat yang sedang dipilih" type="button">✎ Edit Template</button>
+<button class="px-3 py-1.5 rounded-lg bg-on-tertiary-fixed text-white text-xs font-semibold hover:bg-primary transition-colors whitespace-nowrap" id="btnManageAllTpl" title="Buka halaman Kelola Template Surat" type="button">⚙ Kelola Template</button>
 </div>
 </div>
 <!-- Filter Chips + Dropdown Gulir Template -->
@@ -260,6 +264,7 @@
 <button class="tpl-cat-btn px-3.5 py-1.5 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" data-cat="PTK" type="button">PTK</button>
 <button class="tpl-cat-btn px-3.5 py-1.5 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" data-cat="Kurikulum" type="button">Kurikulum</button>
 <button class="tpl-cat-btn px-3.5 py-1.5 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" data-cat="Umum" type="button">Umum</button>
+<button class="tpl-cat-btn px-3.5 py-1.5 rounded-full bg-surface-canvas text-on-surface-variant border border-surface-border text-label-md font-label-md hover:bg-surface-container-low transition-colors" data-cat="Keuangan" type="button">Keuangan</button>
 <span class="mx-1 text-outline-variant hidden sm:inline">|</span>
 <select class="flex-1 min-w-[240px] max-w-md px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-primary-container text-body-md font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-fixed" id="templateDropdown" title="Pilih template surat dari daftar"></select>
 </div>
@@ -366,7 +371,7 @@
 <!-- Body Text -->
 <div class="space-y-4 text-body-md font-body-md leading-relaxed">
 <p id="previewPembuka">Yang bertanda tangan di bawah ini, Kepala Satuan Pendidikan, menerangkan dengan sesungguhnya bahwa:</p>
-<table class="w-full text-body-md font-body-md">
+<table class="w-full text-body-md font-body-md" id="previewTableWrap">
 <tbody>
 <tr>
 <td class="py-1 w-44 text-on-surface-variant" id="pvLblNama">Nama Lengkap</td>
@@ -395,17 +400,17 @@
 </tr>
 </tbody>
 </table>
-<p id="previewIsi">
+<p class="whitespace-pre-line" id="previewIsi">
                   Adalah benar peserta didik aktif pada <span class="pv-school-inline">Satuan Pendidikan</span>. Surat ini dibuat untuk keperluan <span class="font-medium" id="previewTujuan">-</span>.
                 </p>
-<p id="previewPenutup">Demikian surat ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+<p class="whitespace-pre-line" id="previewPenutup">Demikian surat ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
 </div>
 <!-- Principal Signature Block -->
 <div class="flex justify-end pt-4">
 <div class="w-64 text-left space-y-14">
 <div>
 <div class="text-body-md font-body-md" id="previewTanggal">-</div>
-<div class="text-body-md font-body-md">Kepala Sekolah,</div>
+<div class="text-body-md font-body-md" id="previewPenandatangan">Kepala Sekolah,</div>
 </div>
 <div>
 <div class="text-body-md font-body-md font-bold underline underline-offset-2" id="suratKepsekName">( Nama Kepala Sekolah )</div>
@@ -419,20 +424,11 @@
 </main>
 </div>
 </div>
+<script src="../surat-templates.js?v=20261215-3"></script>
 <script>
   (function () {
-    const SURAT_TEMPLATES = [
-      { id: 'sk-siswa', cat: 'Kesiswaan', code: '400.3.5', mode: 'siswa', name: 'Surat Keterangan Siswa Aktif', judul: 'SURAT KETERANGAN SISWA AKTIF', pembuka: 'Yang bertanda tangan di bawah ini, Kepala {SEKOLAH}, menerangkan dengan sesungguhnya bahwa:', isi: 'Adalah benar peserta didik aktif terdaftar pada {SEKOLAH}. Surat keterangan ini diberikan untuk keperluan {TUJUAN}.', penutup: 'Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.' },
-      { id: 'sk-pindah', cat: 'Kesiswaan', code: '400.3.5.4', mode: 'siswa', name: 'Surat Keterangan Pindah Sekolah (Mutasi)', judul: 'SURAT KETERANGAN PINDAH SEKOLAH', pembuka: 'Yang bertanda tangan di bawah ini, Kepala {SEKOLAH}, menerangkan permohonan mutasi peserta didik:', isi: 'Telah mengajukan pindah sekolah dari {SEKOLAH} dengan keterangan/tujuan: {TUJUAN}. Data Dapodik telah disiapkan untuk proses mutasi.', penutup: 'Demikian surat keterangan pindah sekolah ini dibuat agar dapat dipergunakan sebagaimana mestinya.' },
-      { id: 'dispensasi', cat: 'Kesiswaan', code: '400.3.5.1', mode: 'siswa', name: 'Surat Izin Dispensasi Kegiatan Siswa', judul: 'SURAT IZIN DISPENSASI', pembuka: 'Kepala {SEKOLAH} dengan ini memberikan izin dispensasi kepada peserta didik:', isi: 'Untuk mengikuti kegiatan sesuai keperluan: {TUJUAN}. Dimohon kepada Bapak/Ibu guru mata pelajaran untuk memberikan izin dispensasi.', penutup: 'Demikian surat izin dispensasi ini dibuat untuk dapat dilaksanakan dengan penuh tanggung jawab.' },
-      { id: 'panggilan-ortu', cat: 'Kesiswaan', code: '400.3.5.2', mode: 'siswa', name: 'Surat Panggilan Orang Tua / Wali Murid', judul: 'SURAT PANGGILAN ORANG TUA / WALI', pembuka: 'Dengan hormat, kami mengharap kehadiran Orang Tua/Wali dari peserta didik {SEKOLAH} berikut ini:', isi: 'Untuk hadir ke sekolah guna membahas hal terkait: {TUJUAN}. Kehadiran Bapak/Ibu sangat kami harapkan demi kemajuan putra-putri kita.', penutup: 'Atas perhatian dan kerja sama Bapak/Ibu Orang Tua/Wali murid, kami ucapkan terima kasih.' },
-      { id: 'surat-tugas', cat: 'PTK', code: '800.1.11', mode: 'guru', name: 'Surat Tugas Guru / PTK', judul: 'SURAT TUGAS', pembuka: 'Kepala {SEKOLAH} dengan ini menugaskan kepada Pendidik / Tenaga Kependidikan di bawah ini:', isi: 'Untuk melaksanakan tugas kedinasan dengan agenda/tujuan: {TUJUAN}. Setelah melaksanakan tugas agar menyampaikan laporan hasil kegiatan kepada Kepala Sekolah.', penutup: 'Demikian surat tugas ini dibuat untuk dilaksanakan dengan sebaik-baiknya dan penuh tanggung jawab.' },
-      { id: 'skmt', cat: 'PTK', code: '800.1.3', mode: 'guru', name: 'Surat Keterangan Aktif Mengajar (SKMT)', judul: 'SURAT KETERANGAN MELAKSANAKAN TUGAS', pembuka: 'Yang bertanda tangan di bawah ini, Kepala {SEKOLAH}, menerangkan bahwa Pendidik / PTK berikut:', isi: 'Benar-benar aktif melaksanakan tugas mengajar dan administrasi pembelajaran di {SEKOLAH} untuk keperluan: {TUJUAN}.', penutup: 'Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.' },
-      { id: 'rekom-guru', cat: 'PTK', code: '800.1.4', mode: 'guru', name: 'Surat Rekomendasi Guru / PPG / KKG', judul: 'SURAT REKOMENDASI', pembuka: 'Kepala {SEKOLAH} dengan ini memberikan rekomendasi kepada Pendidik / Tenaga Kependidikan:', isi: 'Yang bersangkutan berkelakuan baik, berdedikasi tinggi, dan direkomendasikan untuk keperluan: {TUJUAN}.', penutup: 'Demikian surat rekomendasi ini diberikan untuk dapat dipergunakan sebagaimana mestinya.' },
-      { id: 'sk-pembagian', cat: 'Kurikulum', code: '400.3.7', mode: 'guru', name: 'SK Pembagian Tugas Mengajar & Wali Kelas', judul: 'SURAT KEPUTUSAN PEMBAGIAN TUGAS', pembuka: 'Kepala {SEKOLAH} menetapkan penugasan pelaksanaan pembelajaran & wali kelas kepada:', isi: 'Ditetapkan melaksanakan tugas pokok mengajar dan bimbingan sesuai ketentuan kurikulum untuk keperluan: {TUJUAN}.', penutup: 'Keputusan ini berlaku sejak tanggal ditetapkan dan apabila terdapat kekeliruan akan diperbaiki sebagaimana mestinya.' },
-      { id: 'undangan-rapat', cat: 'Umum', code: '005', mode: 'guru', name: 'Surat Undangan Rapat Sekolah / Komite', judul: 'SURAT UNDANGAN RAPAT', pembuka: 'Dengan hormat, kami mengundang Bapak/Ibu untuk menghadiri rapat di {SEKOLAH} dengan koordinator/penanggung jawab:', isi: 'Adapun agenda rapat yang akan dibahas adalah: {TUJUAN}. Mengingat pentingnya acara ini, dimohon hadir tepat pada waktunya.', penutup: 'Demikian undangan ini kami sampaikan. Atas kehadiran Bapak/Ibu kami ucapkan terima kasih.' },
-      { id: 'pemberitahuan', cat: 'Umum', code: '400.3.1', mode: 'guru', name: 'Surat Pemberitahuan / Permohonan Dinas', judul: 'SURAT PEMBERITAHUAN', pembuka: 'Dengan hormat, melalui surat ini {SEKOLAH} menyampaikan pemberitahuan resmi dengan penanggung jawab:', isi: 'Sehubungan dengan kegiatan sekolah terkait: {TUJUAN}, bersama ini kami sampaikan informasi resmi untuk menjadi perhatian bersama.', penutup: 'Demikian pemberitahuan ini disampaikan. Atas perhatian dan kerja samanya kami ucapkan terima kasih.' }
-    ];
+    const TPL = window.SIMAS_SURAT_TEMPLATES;
+    let SURAT_TEMPLATES = TPL ? TPL.loadActive() : [];
 
     const DEFAULT_SISWA = [];
     const DEFAULT_GURU = [];
@@ -550,17 +546,42 @@
       const tujuan = document.getElementById('inputTujuan').value || '-';
       const tgl = document.getElementById('inputTanggal').value || '-';
 
+      const vars = {
+        sekolah: schoolMeta.nama,
+        nama,
+        nisn,
+        kelas,
+        ttl,
+        ortu,
+        tujuan,
+        tanggal: tgl,
+        kepsek: schoolMeta.kepsek,
+        tahun: schoolMeta.tahun
+      };
+
       document.getElementById('previewJudul').textContent = currentTpl.judul;
-      document.getElementById('previewNomor').textContent = `${currentTpl.code}/001/${schoolMeta.singkatan}/XII/${schoolMeta.tahun}`;
-      document.getElementById('previewPembuka').textContent = currentTpl.pembuka.replace(/\{SEKOLAH\}/g, schoolMeta.nama);
+      document.getElementById('previewNomor').textContent = TPL
+        ? TPL.formatNomor(currentTpl, schoolMeta, '001')
+        : `${currentTpl.code}/001/${schoolMeta.singkatan}/XII/${schoolMeta.tahun}`;
+      document.getElementById('previewPembuka').textContent = TPL
+        ? TPL.interpolate(currentTpl.pembuka, vars)
+        : currentTpl.pembuka.replace(/\{SEKOLAH\}/g, schoolMeta.nama);
+      const tblWrap = document.getElementById('previewTableWrap');
+      if (tblWrap) tblWrap.style.display = currentTpl.tampilTabel === false ? 'none' : '';
       document.getElementById('previewNama').textContent = nama;
       document.getElementById('previewNisn').textContent = nisn;
       document.getElementById('previewKelas').textContent = kelas;
       document.getElementById('previewTtl').textContent = ttl;
       document.getElementById('previewOrtu').textContent = ortu;
-      document.getElementById('previewIsi').textContent = currentTpl.isi.replace(/\{SEKOLAH\}/g, schoolMeta.nama).replace(/\{TUJUAN\}/g, tujuan);
-      document.getElementById('previewPenutup').textContent = currentTpl.penutup;
+      document.getElementById('previewIsi').textContent = TPL
+        ? TPL.interpolate(currentTpl.isi, vars)
+        : currentTpl.isi.replace(/\{SEKOLAH\}/g, schoolMeta.nama).replace(/\{TUJUAN\}/g, tujuan);
+      document.getElementById('previewPenutup').textContent = TPL
+        ? TPL.interpolate(currentTpl.penutup, vars)
+        : currentTpl.penutup;
       document.getElementById('previewTanggal').textContent = tgl;
+      const pvSign = document.getElementById('previewPenandatangan');
+      if (pvSign) pvSign.textContent = (currentTpl.penandatangan || 'Kepala Sekolah') + ',';
     }
 
     // Event bindings
@@ -650,8 +671,32 @@
       refreshLivePreview();
     });
 
-    // Cek apakah dibuka dari kartu cepat Dashboard
+    // Tombol pintas Edit Template & Kelola Template
+    const goKelolaTpl = () => {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'NAVIGATE_SCREEN', moduleId: 'surat-sekolah', screenId: 'kelola_template' }, '*');
+      } else {
+        window.location.href = '../kelola_template/code.html';
+      }
+    };
+    const btnEditCurTpl = document.getElementById('btnEditCurrentTpl');
+    if (btnEditCurTpl) {
+      btnEditCurTpl.addEventListener('click', () => {
+        try { sessionStorage.setItem('simas_surat_edit_tpl_id', currentTpl.id); } catch {}
+        goKelolaTpl();
+      });
+    }
+    const btnManageAllTpl = document.getElementById('btnManageAllTpl');
+    if (btnManageAllTpl) btnManageAllTpl.addEventListener('click', goKelolaTpl);
+
+    // Cek apakah dibuka dari Kelola Template (by ID) atau kartu cepat Dashboard (by nama)
     try {
+      const pickedId = sessionStorage.getItem('simas_surat_selected_tpl_id');
+      if (pickedId) {
+        sessionStorage.removeItem('simas_surat_selected_tpl_id');
+        const mId = SURAT_TEMPLATES.find((t) => t.id === pickedId);
+        if (mId) currentTpl = mId;
+      }
       const picked = sessionStorage.getItem('simas_surat_selected_tpl');
       if (picked) {
         sessionStorage.removeItem('simas_surat_selected_tpl');
@@ -663,5 +708,5 @@
     selectTemplateById(currentTpl.id);
   })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
+  <script src="../../../assets/module-bridge.js?v=20261215-3"></script>
 </body></html>

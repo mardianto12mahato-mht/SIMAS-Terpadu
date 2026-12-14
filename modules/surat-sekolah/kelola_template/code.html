@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Kelola Template Surat - Surat Sekolah v2.0</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0047b0',
+            'primary-container': '#1f5fd6',
+            'on-primary': '#ffffff',
+            'primary-fixed': '#dae2ff',
+            'on-tertiary-fixed': '#0c193e',
+            'tertiary-container': '#59658d',
+            'surface-canvas': '#F4F6FB',
+            'surface-container-lowest': '#ffffff',
+            'surface-container-low': '#f0f3ff',
+            'surface-container': '#e7eefe',
+            'surface-border': '#E6EAF2',
+            'on-surface': '#151c27',
+            'on-surface-variant': '#424654',
+            'outline': '#737785',
+            'sidebar-text': '#A7B1CC',
+            'dark-canvas': '#0F172A',
+            'dark-card': '#1E293B',
+            'dark-border': '#334155',
+            'terbit-success': '#22B07D',
+            'penting-dibatalkan': '#F05A3C'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Poppins', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F4F6FB; color: #151c27; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+    .std-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid #d5dce9;
+      background: #ffffff;
+      font-size: 13px;
+      color: #151c27;
+      outline: none;
+    }
+    .std-input:focus {
+      border-color: #1f5fd6;
+      box-shadow: 0 0 0 3px rgba(31, 95, 214, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface antialiased">
+  <div class="flex min-h-screen">
+    <!-- SideNavBar seragam Surat Sekolah v2.0 -->
+    <aside class="hidden lg:flex flex-col w-64 h-screen sticky top-0 px-4 py-6 bg-on-tertiary-fixed border-r border-surface-border shadow-sm shrink-0 z-30">
+      <div class="flex items-center gap-3 px-2 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-white font-bold text-sm shrink-0">SS</div>
+        <div>
+          <div class="text-base font-semibold text-white leading-tight font-display">Surat Sekolah</div>
+          <div class="text-[11px] text-sidebar-text">v2.0 Admin</div>
+        </div>
+      </div>
+      <nav class="flex-1 overflow-y-auto space-y-1 pr-1 text-sm font-medium">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:bg-tertiary-container hover:text-white transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:bg-tertiary-container hover:text-white transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]">edit_document</span><span>Buat Surat</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:bg-tertiary-container hover:text-white transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]">print</span><span>Cetak Surat</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:bg-tertiary-container hover:text-white transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]">inbox</span><span>Surat Masuk</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:bg-tertiary-container hover:text-white transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]">outbox</span><span>Surat Keluar</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:bg-tertiary-container hover:text-white transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Grafik Statistik</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:bg-tertiary-container hover:text-white transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]">menu_book</span><span>Buku Agenda</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-white font-bold transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">description</span><span>Kelola Template</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:bg-tertiary-container hover:text-white transition-colors" href="#">
+          <span class="material-symbols-outlined text-[20px]">settings</span><span>Pengaturan</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- TopNavBar -->
+      <header class="sticky top-0 z-20 flex justify-between items-center w-full px-6 py-3 bg-white border-b border-surface-border shadow-sm">
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-on-surface font-display leading-tight">Kelola Template Surat</h1>
+          <p class="text-xs text-on-surface-variant">Tambah, ubah, duplikasi, atau atur status template surat resmi — otomatis tersinkron ke halaman <strong>Buat Surat</strong>.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btnGoBuatSuratTop" type="button" class="px-3.5 py-2 rounded-lg border border-surface-border bg-white hover:bg-surface-container-low text-xs font-semibold text-primary inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[17px]">edit_document</span>
+            <span>Buka Buat Surat</span>
+          </button>
+          <button id="btnNewTemplate" type="button" class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
+            <span class="material-symbols-outlined text-[17px]">add</span>
+            <span>Tambah Template</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 space-y-5 max-w-[1440px] w-full mx-auto">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm">
+            <div class="text-xs text-on-surface-variant font-medium">Total Template</div>
+            <div id="kpiTotalTpl" class="text-2xl font-bold text-on-surface mt-1">0</div>
+          </div>
+          <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm">
+            <div class="text-xs text-on-surface-variant font-medium">Template Aktif</div>
+            <div id="kpiAktifTpl" class="text-2xl font-bold text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm">
+            <div class="text-xs text-on-surface-variant font-medium">Nonaktif</div>
+            <div id="kpiNonaktifTpl" class="text-2xl font-bold text-slate-500 mt-1">0</div>
+          </div>
+          <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm">
+            <div class="text-xs text-on-surface-variant font-medium">Kategori Tersedia</div>
+            <div id="kpiCatTpl" class="text-2xl font-bold text-primary mt-1">5</div>
+          </div>
+        </div>
+
+        <!-- Toolbar Filter + Pencarian + Impor/Ekspor -->
+        <section class="bg-white border border-surface-border rounded-xl p-4 shadow-sm space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="catTabBar" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-surface-canvas border border-surface-border">
+              <button type="button" data-cat="Semua" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">Semua</button>
+              <button type="button" data-cat="Kesiswaan" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">Kesiswaan</button>
+              <button type="button" data-cat="PTK" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">PTK</button>
+              <button type="button" data-cat="Kurikulum" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">Kurikulum</button>
+              <button type="button" data-cat="Umum" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">Umum</button>
+              <button type="button" data-cat="Keuangan" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold">Keuangan</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 flex-1 justify-end min-w-[260px]">
+              <div class="relative flex-1 max-w-xs">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+                <input id="tplSearch" type="text" class="std-input pl-9" placeholder="Cari kode, nama, atau isi..." />
+              </div>
+              <select id="tplStatusFilter" class="std-input w-auto text-xs font-semibold">
+                <option value="Semua">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-surface-border text-xs">
+            <span id="tplListSummary" class="text-on-surface-variant font-medium">Menampilkan 0 template</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3 py-1.5 rounded-lg border border-surface-border bg-white hover:bg-surface-canvas font-semibold cursor-pointer inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">upload_file</span>
+                <span>Impor JSON</span>
+                <input id="inputImportTplJson" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <button id="btnExportTplJson" type="button" class="px-3 py-1.5 rounded-lg border border-surface-border bg-white hover:bg-surface-canvas font-semibold inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">download</span>
+                <span>Ekspor JSON</span>
+              </button>
+              <button id="btnResetTplDefaults" type="button" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 font-semibold">
+                Kembalikan Bawaan (12)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabel Daftar Template -->
+        <section class="bg-white border border-surface-border rounded-xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-surface-canvas border-b border-surface-border text-on-surface font-semibold">
+                <tr>
+                  <th class="py-3 px-4 w-28">Kode</th>
+                  <th class="py-3 px-4">Nama Template &amp; Judul Surat</th>
+                  <th class="py-3 px-4 w-36">Kategori &amp; Mode</th>
+                  <th class="py-3 px-4 w-28">Status</th>
+                  <th class="py-3 px-4 text-right w-72">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tplTableBody" class="divide-y divide-surface-border"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Split-View: Editor Template + Pratinjau Langsung -->
+  <div id="tplEditorModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border border-surface-border shadow-2xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-surface-border bg-surface-canvas">
+        <div>
+          <div class="text-[11px] font-bold text-primary uppercase">Editor Template Surat Resmi</div>
+          <h2 id="editorModalTitle" class="text-base font-bold text-on-surface font-display">Tambah Template Surat</h2>
+        </div>
+        <button id="btnCloseEditor" type="button" class="px-3 py-1.5 rounded-lg border border-surface-border bg-white hover:bg-slate-100 text-xs font-semibold">Tutup</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-surface-border">
+        <!-- Kolom Kiri: Form Editor -->
+        <form id="tplEditorForm" class="lg:col-span-6 p-5 space-y-3.5 text-xs">
+          <input type="hidden" name="id" id="edId" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Kode Klasifikasi *</label>
+              <input name="code" id="edCode" required class="std-input font-mono" placeholder="400.3.5" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Kategori *</label>
+              <select name="cat" id="edCat" class="std-input">
+                <option value="Kesiswaan">Kesiswaan</option>
+                <option value="PTK">PTK</option>
+                <option value="Kurikulum">Kurikulum</option>
+                <option value="Umum">Umum</option>
+                <option value="Keuangan">Keuangan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Target Referensi</label>
+              <select name="mode" id="edMode" class="std-input">
+                <option value="siswa">Data Siswa</option>
+                <option value="guru">Data Guru / PTK</option>
+                <option value="umum">Umum (Tanpa Referensi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Nama Template (tampil di daftar pilih) *</label>
+            <input name="name" id="edName" required class="std-input" placeholder="Contoh: Surat Keterangan Lulus" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Judul pada Kertas Surat *</label>
+              <input name="judul" id="edJudul" required class="std-input uppercase font-semibold" placeholder="SURAT KETERANGAN LULUS" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Pola Nomor Surat</label>
+              <input name="formatNomor" id="edFormatNomor" class="std-input font-mono" value="{KODE}/{NO}/{SINGKATAN}/{BLN_RM}/{THN}" />
+            </div>
+          </div>
+
+          <!-- Tombol Sisipkan Variabel 1-Klik -->
+          <div class="p-3 rounded-xl bg-surface-container-low border border-primary-fixed space-y-1.5">
+            <div class="text-[11px] font-bold text-primary">Klik variabel untuk menyisipkan ke kolom teks aktif:</div>
+            <div id="varChipBar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Paragraf Pembuka *</label>
+            <textarea name="pembuka" id="edPembuka" rows="2" required class="std-input" placeholder="Yang bertanda tangan di bawah ini, Kepala {SEKOLAH}, menerangkan bahwa:"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-canvas border border-surface-border">
+            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-on-surface">
+              <input type="checkbox" id="edTampilTabel" name="tampilTabel" checked class="rounded border-slate-300 text-primary-container" />
+              <span>Tampilkan tabel identitas (Nama, NISN/NIP, Kelas/Jabatan, TTL, Ortu/Gol.)</span>
+            </label>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Paragraf Isi Utama *</label>
+            <textarea name="isi" id="edIsi" rows="3" required class="std-input" placeholder="Isi pokok surat... gunakan {TUJUAN} untuk keperluan otomatis."></textarea>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Paragraf Penutup *</label>
+            <textarea name="penutup" id="edPenutup" rows="2" required class="std-input" placeholder="Demikian surat ini dibuat untuk dapat dipergunakan sebagaimana mestinya."></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Jabatan Penanda Tangan</label>
+              <input name="penandatangan" id="edPenandatangan" class="std-input" value="Kepala Sekolah" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Status Template</label>
+              <select name="status" id="edStatus" class="std-input">
+                <option value="Aktif">Aktif (Tampil di Buat Surat)</option>
+                <option value="Nonaktif">Nonaktif (Disembunyikan)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-3 border-t border-surface-border">
+            <button id="btnCancelEditor" type="button" class="px-4 py-2 rounded-lg border border-surface-border bg-white text-xs font-semibold">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-primary-container hover:bg-primary text-white text-xs font-semibold shadow-sm">✓ Simpan Template</button>
+          </div>
+        </form>
+
+        <!-- Kolom Kanan: Live Preview Kertas Surat -->
+        <div class="lg:col-span-6 p-5 bg-slate-100/80 overflow-y-auto">
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-2.5 flex items-center justify-between">
+            <span>Pratinjau Kertas Surat Langsung</span>
+            <span class="text-primary font-semibold">Kop Arial Resmi (Sinkron Global)</span>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 space-y-4 text-[12.5px] leading-relaxed text-black">
+            <!-- Kop Surat Arial Resmi -->
+            <div class="flex items-center gap-3 border-b-4 border-double border-black pb-2.5" style="font-family: Arial, Helvetica, sans-serif; color: #000; line-height: 1.25;">
+              <img id="pvLogo" alt="Logo" class="w-12 h-12 object-contain shrink-0" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E" />
+              <div class="text-center flex-1">
+                <div id="pvKop1" data-simas-kop="l1" style="font-size: 11pt; font-weight: 400;">PEMERINTAH KABUPATEN / KOTA</div>
+                <div id="pvKop2" data-simas-kop="l2" style="font-size: 11pt; font-weight: 400;">DINAS PENDIDIKAN</div>
+                <div id="pvKop3" data-simas-kop="l3" style="font-size: 13pt; font-weight: 700;">NAMA SATUAN PENDIDIKAN</div>
+                <div id="pvKop4" data-simas-kop="l4" style="font-size: 8pt; font-weight: 400;">Alamat Satuan Pendidikan • NPSN: -</div>
+              </div>
+            </div>
+
+            <div class="text-center space-y-0.5">
+              <div id="pvJudul" class="text-sm font-bold underline underline-offset-4 uppercase">SURAT KETERANGAN</div>
+              <div class="text-xs">Nomor: <span id="pvNomor" class="font-semibold text-primary">400.3.5/001/SEKOLAH/XII/2026</span></div>
+            </div>
+
+            <p id="pvPembuka" class="text-justify"></p>
+
+            <table id="pvTableWrap" class="w-full text-xs">
+              <tbody>
+                <tr><td class="py-0.5 w-36 text-slate-600">Nama Lengkap</td><td class="py-0.5 w-3">:</td><td class="py-0.5 font-semibold">[Nama Siswa / Guru]</td></tr>
+                <tr><td class="py-0.5 text-slate-600" id="pvLblId">NISN</td><td class="py-0.5">:</td><td class="py-0.5">[NISN / NIP]</td></tr>
+                <tr><td class="py-0.5 text-slate-600" id="pvLblSub">Kelas</td><td class="py-0.5">:</td><td class="py-0.5">[Kelas / Jabatan]</td></tr>
+                <tr><td class="py-0.5 text-slate-600">Tempat, Tgl Lahir</td><td class="py-0.5">:</td><td class="py-0.5">[Tempat, Tanggal Lahir]</td></tr>
+                <tr><td class="py-0.5 text-slate-600" id="pvLblExtra">Nama Orang Tua</td><td class="py-0.5">:</td><td class="py-0.5">[Orang Tua / Golongan]</td></tr>
+              </tbody>
+            </table>
+
+            <p id="pvIsi" class="text-justify whitespace-pre-line"></p>
+            <p id="pvPenutup" class="text-justify whitespace-pre-line"></p>
+
+            <div class="flex justify-end pt-3">
+              <div class="w-56 text-left space-y-12 text-xs">
+                <div>
+                  <div>[Kota, Tanggal Surat]</div>
+                  <div id="pvPenandatangan">Kepala Sekolah,</div>
+                </div>
+                <div>
+                  <div id="pvKepsek" class="font-bold underline">( Nama Kepala Sekolah )</div>
+                  <div id="pvNipKepsek" class="text-[11px] text-slate-600">NIP. -</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="tplToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script src="../surat-templates.js?v=20261215-3"></script>
+  <script>
+    (function () {
+      const TPL = window.SIMAS_SURAT_TEMPLATES;
+      let activeCat = 'Semua';
+      let lastFocusedInput = null;
+      let schoolMeta = {
+        nama: 'Nama Satuan Pendidikan',
+        singkatan: 'SEKOLAH',
+        kop1: 'PEMERINTAH KABUPATEN / KOTA',
+        kop2: 'DINAS PENDIDIKAN',
+        alamat: 'Alamat Satuan Pendidikan',
+        npsn: '-',
+        kepsek: '( Nama Kepala Sekolah )',
+        nipKepsek: '-',
+        tahun: String(new Date().getFullYear())
+      };
+
+      const elBody = document.getElementById('tplTableBody');
+      const elSearch = document.getElementById('tplSearch');
+      const elStatus = document.getElementById('tplStatusFilter');
+      const elSummary = document.getElementById('tplListSummary');
+      const elModal = document.getElementById('tplEditorModal');
+      const elForm = document.getElementById('tplEditorForm');
+      const catBtns = Array.from(document.querySelectorAll('#catTabBar [data-cat]'));
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('tplToast');
+        t.textContent = msg;
+        t.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2800);
+      }
+
+      function navigateScreen(screenId) {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'NAVIGATE_SCREEN', moduleId: 'surat-sekolah', screenId }, '*');
+        } else {
+          window.location.href = '../' + screenId + '/code.html';
+        }
+      }
+
+      function renderCatTabs(allList) {
+        const counts = { Semua: allList.length };
+        TPL.CATEGORIES.forEach((c) => { counts[c] = 0; });
+        allList.forEach((t) => { counts[t.cat] = (counts[t.cat] || 0) + 1; });
+
+        catBtns.forEach((b) => {
+          const cat = b.getAttribute('data-cat');
+          const act = cat === activeCat;
+          b.className = act
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-on-surface hover:bg-white transition-all';
+          b.textContent = `${cat} (${counts[cat] || 0})`;
+        });
+      }
+
+      function renderTable() {
+        const all = TPL.loadAll();
+        const aktifCount = all.filter((t) => t.status !== 'Nonaktif').length;
+        document.getElementById('kpiTotalTpl').textContent = String(all.length);
+        document.getElementById('kpiAktifTpl').textContent = String(aktifCount);
+        document.getElementById('kpiNonaktifTpl').textContent = String(all.length - aktifCount);
+        document.getElementById('kpiCatTpl').textContent = String(new Set(all.map((t) => t.cat)).size);
+
+        renderCatTabs(all);
+
+        const q = (elSearch.value || '').trim().toLowerCase();
+        const stF = elStatus.value || 'Semua';
+        const list = all.filter((t) => {
+          if (activeCat !== 'Semua' && t.cat !== activeCat) return false;
+          if (stF !== 'Semua' && t.status !== stF) return false;
+          if (q && !(t.code + ' ' + t.name + ' ' + t.judul + ' ' + t.cat + ' ' + t.isi).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        elSummary.textContent = `Menampilkan ${list.length} dari ${all.length} template surat`;
+
+        if (!list.length) {
+          elBody.innerHTML = '<tr><td colspan="5" class="py-10 px-4 text-center text-on-surface-variant">Tidak ada template surat yang cocok. Klik <strong>+ Tambah Template</strong> untuk membuat template baru.</td></tr>';
+          return;
+        }
+
+        const modeLabel = { siswa: 'Referensi Siswa', guru: 'Referensi Guru/PTK', umum: 'Umum' };
+        elBody.innerHTML = list.map((t) => {
+          const isAktif = t.status !== 'Nonaktif';
+          return `
+            <tr class="hover:bg-surface-canvas/70 transition-colors">
+              <td class="py-3.5 px-4 font-mono font-semibold text-primary whitespace-nowrap">${esc(t.code)}</td>
+              <td class="py-3.5 px-4">
+                <div class="font-semibold text-on-surface">${esc(t.name)}</div>
+                <div class="text-[11px] text-on-surface-variant mt-0.5">${esc(t.judul)} • Pola: <code class="text-[10.5px]">${esc(t.formatNomor)}</code></div>
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-surface-container-low text-primary font-semibold text-[11px]">${esc(t.cat)}</span>
+                <div class="text-[11px] text-on-surface-variant mt-0.5">${esc(modeLabel[t.mode] || 'Umum')}</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <button type="button" data-toggle-id="${esc(t.id)}" title="Klik untuk ubah status" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isAktif ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">
+                  ${isAktif ? 'Aktif' : 'Nonaktif'}
+                </button>
+              </td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
+                <button type="button" data-use-id="${esc(t.id)}" class="px-2.5 py-1 rounded-lg bg-primary-container hover:bg-primary text-white font-semibold">Gunakan</button>
+                <button type="button" data-edit-id="${esc(t.id)}" class="px-2.5 py-1 rounded-lg border border-surface-border bg-white hover:bg-surface-container-low text-on-surface font-semibold">Edit</button>
+                <button type="button" data-dup-id="${esc(t.id)}" class="px-2 py-1 rounded-lg border border-surface-border bg-white hover:bg-surface-container-low text-on-surface-variant font-semibold" title="Duplikat">Salin</button>
+                <button type="button" data-del-id="${esc(t.id)}" class="px-2 py-1 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 font-semibold" title="Hapus">Hapus</button>
+              </td>
+            </tr>`;
+        }).join('');
+      }
+
+      // Render chip variabel 1-klik
+      const varBar = document.getElementById('varChipBar');
+      varBar.innerHTML = TPL.VARIABLES.map((v) =>
+        `<button type="button" data-insert-var="${esc(v.token)}" title="${esc(v.label)}" class="px-2 py-1 rounded-md bg-white border border-primary-fixed hover:bg-primary-container hover:text-white text-[11px] font-mono font-semibold text-primary transition-colors">${esc(v.token)}</button>`
+      ).join('');
+
+      ['edPembuka', 'edIsi', 'edPenutup', 'edJudul', 'edFormatNomor'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('focus', () => { lastFocusedInput = el; });
+      });
+
+      varBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-insert-var]');
+        if (!btn) return;
+        const tok = btn.getAttribute('data-insert-var');
+        const target = lastFocusedInput || document.getElementById('edIsi');
+        const start = target.selectionStart != null ? target.selectionStart : target.value.length;
+        const end = target.selectionEnd != null ? target.selectionEnd : target.value.length;
+        target.value = target.value.slice(0, start) + tok + target.value.slice(end);
+        target.focus();
+        target.setSelectionRange(start + tok.length, start + tok.length);
+        updateEditorPreview();
+      });
+
+      function updateEditorPreview() {
+        const draft = {
+          code: document.getElementById('edCode').value.trim() || '400.3',
+          mode: document.getElementById('edMode').value,
+          judul: document.getElementById('edJudul').value.trim() || 'SURAT RESMI SEKOLAH',
+          formatNomor: document.getElementById('edFormatNomor').value.trim() || '{KODE}/{NO}/{SINGKATAN}/{BLN_RM}/{THN}',
+          tampilTabel: document.getElementById('edTampilTabel').checked,
+          pembuka: document.getElementById('edPembuka').value,
+          isi: document.getElementById('edIsi').value,
+          penutup: document.getElementById('edPenutup').value,
+          penandatangan: document.getElementById('edPenandatangan').value.trim() || 'Kepala Sekolah'
+        };
+        const vars = {
+          sekolah: schoolMeta.nama,
+          nama: '[Nama Siswa / Guru]',
+          nisn: '[NISN / NIP]',
+          kelas: '[Kelas / Jabatan]',
+          ttl: '[Tempat, Tanggal Lahir]',
+          ortu: '[Orang Tua / Golongan]',
+          tujuan: '[Keperluan / Tujuan Surat]',
+          tanggal: '[Kota, Tanggal Surat]',
+          kepsek: schoolMeta.kepsek,
+          tahun: schoolMeta.tahun
+        };
+        document.getElementById('pvJudul').textContent = draft.judul;
+        document.getElementById('pvNomor').textContent = TPL.formatNomor(draft, schoolMeta, '001');
+        document.getElementById('pvPembuka').textContent = TPL.interpolate(draft.pembuka, vars);
+        document.getElementById('pvIsi').textContent = TPL.interpolate(draft.isi, vars);
+        document.getElementById('pvPenutup').textContent = TPL.interpolate(draft.penutup, vars);
+        document.getElementById('pvPenandatangan').textContent = draft.penandatangan + ',';
+        document.getElementById('pvTableWrap').style.display = draft.tampilTabel ? '' : 'none';
+        const isGuru = draft.mode === 'guru';
+        document.getElementById('pvLblId').textContent = isGuru ? 'NIP / NUPTK' : 'NISN';
+        document.getElementById('pvLblSub').textContent = isGuru ? 'Jabatan' : 'Kelas';
+        document.getElementById('pvLblExtra').textContent = isGuru ? 'Status / Golongan' : 'Nama Orang Tua';
+      }
+
+      function openEditor(tplItem) {
+        const isEdit = Boolean(tplItem);
+        document.getElementById('editorModalTitle').textContent = isEdit ? `Edit Template: ${tplItem.name}` : 'Buat Template Surat Baru';
+        document.getElementById('edId').value = isEdit ? tplItem.id : '';
+        document.getElementById('edCode').value = isEdit ? tplItem.code : '400.3.5';
+        document.getElementById('edCat').value = isEdit ? tplItem.cat : (activeCat !== 'Semua' ? activeCat : 'Umum');
+        document.getElementById('edMode').value = isEdit ? tplItem.mode : 'siswa';
+        document.getElementById('edName').value = isEdit ? tplItem.name : '';
+        document.getElementById('edJudul').value = isEdit ? tplItem.judul : '';
+        document.getElementById('edFormatNomor').value = isEdit ? tplItem.formatNomor : '{KODE}/{NO}/{SINGKATAN}/{BLN_RM}/{THN}';
+        document.getElementById('edTampilTabel').checked = isEdit ? Boolean(tplItem.tampilTabel) : true;
+        document.getElementById('edPembuka').value = isEdit ? tplItem.pembuka : 'Yang bertanda tangan di bawah ini, Kepala {SEKOLAH}, menerangkan dengan sesungguhnya bahwa:';
+        document.getElementById('edIsi').value = isEdit ? tplItem.isi : 'Surat ini dibuat untuk keperluan {TUJUAN}.';
+        document.getElementById('edPenutup').value = isEdit ? tplItem.penutup : 'Demikian surat ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.';
+        document.getElementById('edPenandatangan').value = isEdit ? tplItem.penandatangan : 'Kepala Sekolah';
+        document.getElementById('edStatus').value = isEdit ? tplItem.status : 'Aktif';
+        lastFocusedInput = document.getElementById('edIsi');
+        updateEditorPreview();
+        elModal.classList.remove('hidden');
+      }
+
+      function closeEditor() {
+        elModal.classList.add('hidden');
+      }
+
+      // Bindings
+      catBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          activeCat = b.getAttribute('data-cat');
+          renderTable();
+        });
+      });
+      elSearch.addEventListener('input', renderTable);
+      elStatus.addEventListener('change', renderTable);
+
+      document.getElementById('btnNewTemplate').addEventListener('click', () => openEditor(null));
+      document.getElementById('btnGoBuatSuratTop').addEventListener('click', () => navigateScreen('buat_surat_form_pratinjau_draf'));
+      document.getElementById('btnCloseEditor').addEventListener('click', closeEditor);
+      document.getElementById('btnCancelEditor').addEventListener('click', closeEditor);
+      elModal.addEventListener('click', (e) => { if (e.target === elModal) closeEditor(); });
+
+      elForm.addEventListener('input', updateEditorPreview);
+      elForm.addEventListener('change', updateEditorPreview);
+      document.getElementById('edName').addEventListener('input', (e) => {
+        const edId = document.getElementById('edId').value;
+        const edJudul = document.getElementById('edJudul');
+        if (!edId && !edJudul.dataset.manual) {
+          edJudul.value = e.target.value.toUpperCase();
+          updateEditorPreview();
+        }
+      });
+      document.getElementById('edJudul').addEventListener('input', (e) => { e.target.dataset.manual = '1'; });
+
+      elForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const item = {
+          id: document.getElementById('edId').value || ('tpl-' + Date.now()),
+          code: document.getElementById('edCode').value.trim(),
+          cat: document.getElementById('edCat').value,
+          mode: document.getElementById('edMode').value,
+          name: document.getElementById('edName').value.trim(),
+          judul: document.getElementById('edJudul').value.trim().toUpperCase(),
+          formatNomor: document.getElementById('edFormatNomor').value.trim() || '{KODE}/{NO}/{SINGKATAN}/{BLN_RM}/{THN}',
+          tampilTabel: document.getElementById('edTampilTabel').checked,
+          pembuka: document.getElementById('edPembuka').value.trim(),
+          isi: document.getElementById('edIsi').value.trim(),
+          penutup: document.getElementById('edPenutup').value.trim(),
+          penandatangan: document.getElementById('edPenandatangan').value.trim() || 'Kepala Sekolah',
+          status: document.getElementById('edStatus').value
+        };
+        TPL.upsert(item);
+        closeEditor();
+        renderTable();
+        showToast(`Template "${item.name}" berhasil disimpan & langsung aktif di Buat Surat!`);
+      });
+
+      elBody.addEventListener('click', (e) => {
+        const useBtn = e.target.closest('[data-use-id]');
+        if (useBtn) {
+          try { sessionStorage.setItem('simas_surat_selected_tpl_id', useBtn.getAttribute('data-use-id')); } catch {}
+          navigateScreen('buat_surat_form_pratinjau_draf');
+          return;
+        }
+        const editBtn = e.target.closest('[data-edit-id]');
+        if (editBtn) {
+          const item = TPL.loadAll().find((x) => x.id === editBtn.getAttribute('data-edit-id'));
+          if (item) openEditor(item);
+          return;
+        }
+        const dupBtn = e.target.closest('[data-dup-id]');
+        if (dupBtn) {
+          const copy = TPL.duplicate(dupBtn.getAttribute('data-dup-id'));
+          if (copy) {
+            renderTable();
+            showToast(`Salinan "${copy.name}" berhasil dibuat!`);
+          }
+          return;
+        }
+        const togBtn = e.target.closest('[data-toggle-id]');
+        if (togBtn) {
+          const updated = TPL.toggleStatus(togBtn.getAttribute('data-toggle-id'));
+          if (updated) {
+            renderTable();
+            showToast(`Status "${updated.name}" diubah menjadi ${updated.status}.`);
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-id]');
+        if (delBtn) {
+          const all = TPL.loadAll();
+          const target = all.find((x) => x.id === delBtn.getAttribute('data-del-id'));
+          if (!target) return;
+          if (!confirm(`Yakin hapus template "${target.name}"?`)) return;
+          TPL.remove(target.id);
+          renderTable();
+          showToast(`Template "${target.name}" dihapus.`);
+        }
+      });
+
+      document.getElementById('btnExportTplJson').addEventListener('click', () => {
+        const all = TPL.loadAll();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(all, null, 2)], { type: 'application/json;charset=utf-8' }));
+        a.download = 'template-surat-sekolah.json';
+        a.click();
+        showToast(`${all.length} template berhasil diekspor ke JSON.`);
+      });
+
+      document.getElementById('inputImportTplJson').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const parsed = JSON.parse(String(r.result || '[]'));
+            if (!Array.isArray(parsed) || !parsed.length) throw new Error('Format bukan array template');
+            const cur = TPL.loadAll();
+            const map = new Map(cur.map((x) => [x.id, x]));
+            parsed.forEach((x) => { if (x && x.name) map.set(x.id || ('tpl-' + Date.now() + Math.random()), x); });
+            TPL.saveAll(Array.from(map.values()));
+            renderTable();
+            showToast(`Berhasil mengimpor ${parsed.length} template surat!`);
+          } catch {
+            showToast('Gagal impor: pastikan berkas JSON template valid.');
+          }
+        };
+        r.readAsText(f, 'UTF-8');
+        e.target.value = '';
+      });
+
+      document.getElementById('btnResetTplDefaults').addEventListener('click', () => {
+        if (!confirm('Kembalikan daftar template ke 12 template resmi bawaan SIMAS? (Template tambahan akan dihapus)')) return;
+        TPL.resetDefaults();
+        activeCat = 'Semua';
+        renderTable();
+        showToast('Daftar template dikembalikan ke 12 template resmi bawaan.');
+      });
+
+      // Sinkronisasi profil sekolah dari SIMAS Shell untuk pratinjau kop
+      window.addEventListener('message', (ev) => {
+        const d = ev && ev.data;
+        if (!d || d.source !== 'SIMAS_SHELL' || d.type !== 'SYNC_STATE' || !d.state) return;
+        const st = d.state;
+        if (st.school) {
+          schoolMeta.nama = st.school.namaSekolah || schoolMeta.nama;
+          schoolMeta.singkatan = st.school.singkatan || schoolMeta.singkatan;
+          schoolMeta.kop1 = st.school.kopBaris1 || schoolMeta.kop1;
+          schoolMeta.kop2 = st.school.kopBaris2 || schoolMeta.kop2;
+          schoolMeta.alamat = st.school.alamat || schoolMeta.alamat;
+          schoolMeta.npsn = st.school.npsn || schoolMeta.npsn;
+          document.getElementById('pvKop1').textContent = schoolMeta.kop1.toUpperCase();
+          document.getElementById('pvKop2').textContent = schoolMeta.kop2.toUpperCase();
+          document.getElementById('pvKop3').textContent = schoolMeta.nama.toUpperCase();
+          document.getElementById('pvKop4').textContent = `${schoolMeta.alamat} • NPSN: ${schoolMeta.npsn}`;
+          if (st.school.logoDataUrl) document.getElementById('pvLogo').src = st.school.logoDataUrl;
+        }
+        if (st.officials) {
+          schoolMeta.kepsek = st.officials.kepalaSekolah || schoolMeta.kepsek;
+          schoolMeta.nipKepsek = st.officials.nipKepsek || schoolMeta.nipKepsek;
+          document.getElementById('pvKepsek').textContent = schoolMeta.kepsek;
+          document.getElementById('pvNipKepsek').textContent = 'NIP. ' + schoolMeta.nipKepsek;
+        }
+        if (st.budget && st.budget.tahunAnggaran) schoolMeta.tahun = st.budget.tahunAnggaran;
+        if (!elModal.classList.contains('hidden')) updateEditorPreview();
+      });
+
+      renderTable();
+
+      // Jika dibuka dengan permintaan langsung mengedit 1 template tertentu dari halaman Buat Surat
+      try {
+        const editId = sessionStorage.getItem('simas_surat_edit_tpl_id');
+        if (editId) {
+          sessionStorage.removeItem('simas_surat_edit_tpl_id');
+          const found = TPL.loadAll().find((x) => x.id === editId);
+          if (found) openEditor(found);
+        }
+      } catch {}
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js?v=20261215-3"></script>
+</body>
+</html>

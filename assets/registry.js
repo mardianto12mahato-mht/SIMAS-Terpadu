@@ -142,6 +142,7 @@ window.SIMAS_REGISTRY = {
         { id: 'arsip_surat_masuk_catat_surat_masuk', label: 'Surat Masuk', icon: 'move_to_inbox', path: 'modules/surat-sekolah/arsip_surat_masuk_catat_surat_masuk/code.html' },
         { id: 'arsip_surat_keluar', label: 'Surat Keluar', icon: 'outbox', path: 'modules/surat-sekolah/arsip_surat_keluar/code.html' },
         { id: 'grafik_statistik_buku_agenda', label: 'Statistik & Agenda', icon: 'bar_chart', path: 'modules/surat-sekolah/grafik_statistik_buku_agenda/code.html' },
+        { id: 'kelola_template', label: 'Kelola Template', icon: 'description', path: 'modules/surat-sekolah/kelola_template/code.html' },
         { id: 'pengaturan_sekolah_pratinjau_kop', label: 'Pengaturan & Kop', icon: 'settings', path: 'modules/surat-sekolah/pengaturan_sekolah_pratinjau_kop/code.html', isSettings: true }
       ]
     },
