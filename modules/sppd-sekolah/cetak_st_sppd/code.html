@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-2"></script>
+  <script src="../sppd-core.js?v=20261214-13"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -40,7 +40,7 @@
         const rec = C.getActiveRecord();
         applyPageRule();
 
-        const kota = st.kotaSurat || 'Tambusai Utara';
+        const kota = st.kotaSurat || '........................';
         const paperCls = paperSize === 'f4' ? 'paper-f4' : '';
         const pengikut = (rec && rec.pengikut) || [];
         const allPeople = rec ? [rec.pegawai].concat(pengikut) : [];
@@ -97,8 +97,8 @@
                 <div>Pada tanggal : ${C.formatTglIndo(rec.tglSurat)}</div>
                 <div style="margin-top:6px;font-weight:700;">Kepala Sekolah,</div>
                 <div class="sig-space"></div>
-                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}</div>
               </div>
             </div>
           </article>` : '';
@@ -117,15 +117,15 @@
               <h3>SURAT PERINTAH PERJALANAN DINAS (SPPD)</h3>
             </div>
             <table class="official-tbl">
-              <tr><td style="width:28px" class="ctr">1.</td><td style="width:40%">Pejabat berwenang yang memberi perintah</td><td>Kepala Sekolah ${C.escapeHtml(g.school.namaSekolah)}</td></tr>
+              <tr><td style="width:28px" class="ctr">1.</td><td style="width:40%">Pejabat berwenang yang memberi perintah</td><td>Kepala Sekolah ${C.escapeHtml(g.school.namaSekolah || 'Nama Sekolah')}</td></tr>
               <tr><td class="ctr">2.</td><td>Nama / NIP Pegawai yang diperintahkan</td><td><strong>${C.escapeHtml(rec.pegawai.nama)}</strong><br/>NIP. ${C.escapeHtml(rec.pegawai.nip || '-')}</td></tr>
-              <tr><td class="ctr">3.</td><td>a. Pangkat dan Golongan<br/>b. Jabatan / Instansi<br/>c. Tingkat Biaya Perjalanan Dinas</td><td>a. ${C.escapeHtml(rec.pegawai.pangkatGol || '-')}<br/>b. ${C.escapeHtml(rec.pegawai.jabatan || '-')} / ${C.escapeHtml(g.school.namaSekolah)}<br/>c. Sesuai Standar Biaya BOSP / Perbup</td></tr>
+              <tr><td class="ctr">3.</td><td>a. Pangkat dan Golongan<br/>b. Jabatan / Instansi<br/>c. Tingkat Biaya Perjalanan Dinas</td><td>a. ${C.escapeHtml(rec.pegawai.pangkatGol || '-')}<br/>b. ${C.escapeHtml(rec.pegawai.jabatan || '-')} / ${C.escapeHtml(g.school.namaSekolah || 'Nama Sekolah')}<br/>c. Sesuai Standar Biaya BOSP / Perbup</td></tr>
               <tr><td class="ctr">4.</td><td>Maksud Perjalanan Dinas</td><td>${C.escapeHtml(rec.maksud)}</td></tr>
               <tr><td class="ctr">5.</td><td>Alat Angkutan yang dipergunakan</td><td>${C.escapeHtml(rec.alatAngkut || '-')}</td></tr>
               <tr><td class="ctr">6.</td><td>a. Tempat Berangkat<br/>b. Tempat Tujuan</td><td>a. ${C.escapeHtml(rec.tempatBerangkat)}<br/>b. ${C.escapeHtml(rec.tempatTujuan)}</td></tr>
               <tr><td class="ctr">7.</td><td>a. Lamanya Perjalanan Dinas<br/>b. Tanggal Berangkat<br/>c. Tanggal harus kembali</td><td>a. ${rec.lamaHari || 1} (${C.terbilangRupiah(rec.lamaHari || 1).replace(' Rupiah', '')}) Hari<br/>b. ${C.formatTglIndo(rec.tglBerangkat)}<br/>c. ${C.formatTglIndo(rec.tglKembali)}</td></tr>
               <tr><td class="ctr">8.</td><td>Pengikut : Nama / Jabatan</td><td>${pengikut.length ? pengikut.map((p, i) => `${i + 1}. ${C.escapeHtml(p.nama)} (${C.escapeHtml(p.jabatan || '-')})`).join('<br/>') : '- (Tidak ada pengikut)'}</td></tr>
-              <tr><td class="ctr">9.</td><td>Pembebanan Anggaran<br/>a. Instansi<br/>b. Akun / Mata Anggaran</td><td><br/>a. ${C.escapeHtml(g.school.namaSekolah)} (${C.escapeHtml(rec.sumberDana || 'BOSP Reguler')})<br/>b. ${C.escapeHtml(rec.kodeRekening || '5.1.02.04.01.0003')}</td></tr>
+              <tr><td class="ctr">9.</td><td>Pembebanan Anggaran<br/>a. Instansi<br/>b. Akun / Mata Anggaran</td><td><br/>a. ${C.escapeHtml(g.school.namaSekolah || 'Nama Sekolah')} (${C.escapeHtml(rec.sumberDana || 'BOSP Reguler')})<br/>b. ${C.escapeHtml(rec.kodeRekening || '5.1.02.04.01.0003')}</td></tr>
               <tr><td class="ctr">10.</td><td>Keterangan lain-lain</td><td>Harap melaksanakan tugas sesuai ketentuan yang berlaku.</td></tr>
             </table>
             <div class="sig-row-right">
@@ -134,8 +134,8 @@
                 <div>Pada tanggal : ${C.formatTglIndo(rec.tglSurat)}</div>
                 <div style="margin-top:6px;font-weight:700;">Kepala Sekolah,</div>
                 <div class="sig-space"></div>
-                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}</div>
               </div>
             </div>
           </article>` : '';
@@ -153,8 +153,8 @@
                   Pada tanggal : ${C.formatTglIndo(rec.tglBerangkat)}<br/>
                   <strong>Kepala Sekolah,</strong>
                   <div style="height:48px"></div>
-                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                  NIP. ${C.escapeHtml(g.officials.nipKepsek)}
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                  NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}
                 </td>
               </tr>
               <tr>
@@ -201,15 +201,15 @@
                   Pada tanggal : ${C.formatTglIndo(rec.tglKembali)}<br/>
                   <strong>Kepala Sekolah,</strong>
                   <div style="height:48px"></div>
-                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                  NIP. ${C.escapeHtml(g.officials.nipKepsek)}
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                  NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}
                 </td>
                 <td>
                   Telah diperiksa dengan keterangan bahwa perjalanan tersebut atas perintahnya dan semata-mata untuk kepentingan jabatan dalam waktu yang sesingkat-singkatnya.<br/>
                   <strong>Kepala Sekolah,</strong>
                   <div style="height:36px"></div>
-                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                  NIP. ${C.escapeHtml(g.officials.nipKepsek)}
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                  NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}
                 </td>
               </tr>
               <tr><td colspan="2"><strong>V. Catatan Lain-lain :</strong><br/>&nbsp;</td></tr>
@@ -228,7 +228,7 @@
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <select id="selRec" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;max-width:260px;">
-                  ${all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('')}
+                  ${all.length ? all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('') : '<option value="">-- Belum ada data SPPD --</option>'}
                 </select>
                 <select id="selPaper" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;">
                   <option value="f4" ${paperSize === 'f4' ? 'selected' : ''}>Kertas F4 / Folio (215×330 mm)</option>
@@ -276,6 +276,6 @@
       C.onGlobalSync(render);
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-4"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body>
 </html>

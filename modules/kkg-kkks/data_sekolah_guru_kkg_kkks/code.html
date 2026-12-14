@@ -244,12 +244,6 @@
 <label class="sr-only" for="school-filter">Filter Sekolah</label>
 <select class="w-full rounded-[10px] bg-surface-card border border-outline-variant/60 text-text-primary font-body-md text-body-md py-2.5 pl-3.5 pr-10 focus:border-status-active focus:ring-2 focus:ring-status-active/20 transition-all" id="school-filter" onchange="filterTable()">
 <option value="Semua Sekolah">Semua Sekolah</option>
-<option value="SDN 016 Tambusai Utara">SDN 016 Tambusai Utara</option>
-<option value="SDN 024 Tambusai Utara">SDN 024 Tambusai Utara</option>
-<option value="SDN 034 Tambusai Utara">SDN 034 Tambusai Utara</option>
-<option value="SDN 039 Tambusai Utara">SDN 039 Tambusai Utara</option>
-<option value="SDS Muhammadiyah">SDS Muhammadiyah</option>
-<option value="SDS IT Rhaudatussalam">SDS IT Rhaudatussalam</option>
 </select>
 </div>
 <!-- Name Search Input -->
@@ -269,9 +263,9 @@
 <div class="px-space-lg py-space-md flex items-center justify-between border-b border-surface-container">
 <div class="flex items-center gap-space-sm">
 <span class="font-title-lg text-title-lg text-text-primary" id="table-title">Daftar Guru</span>
-<span class="px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md" id="row-count">6 Data</span>
+<span class="px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md" id="row-count">0 Data</span>
 </div>
-<span class="font-body-sm text-body-sm text-text-secondary hidden sm:inline">Gugus KKG &amp; KKKS Tambusai Utara</span>
+<span class="font-body-sm text-body-sm text-text-secondary hidden sm:inline">Gugus KKG &amp; KKKS</span>
 </div>
 <div class="overflow-x-auto">
 <table class="w-full text-left border-collapse">
@@ -286,138 +280,7 @@
 </tr>
 </thead>
 <tbody class="divide-y divide-surface-container font-body-md text-body-md text-text-primary" id="data-table-body">
-<!-- Row 1 -->
-<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Siti Rahmawati, S.Pd" data-school="SDN 016 Tambusai Utara">
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center gap-3">
-<img alt="Foto Siti Rahmawati" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a friendly Indonesian female elementary school teacher wearing a neat navy hijab and light blue blouse, natural warm lighting, clean white-gray studio backdrop, modern corporate portrait photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSSo7RQjFCe3NmvurYBlWAFsEyao9EK4OAldBozShd3opZYLquuJmx3TGL5WgHrnLCjvE63Wzi0OW5CtaVkjtNOcrCZxq8sPRieIHZauFs4UJpngfvYGFVuJfjre3sJ6Jo6CQwiLKwX1zW5trI9cZ9MbM3Teiud0PUoQX7HRw2wQB19b8TWRnIlLVeJ5ojGPOxupGr7OJeoZkAHaMAnXEFwq052o8JgrpXNSI2gm-E"/>
-<span class="font-title-md text-title-md text-text-primary">Siti Rahmawati, S.Pd</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">198504122010012014</td>
-<td class="py-3.5 px-space-md">SDN 016 Tambusai Utara</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">Guru Kelas V</span>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">0812-7654-3210</td>
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center justify-end gap-1.5">
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Siti Rahmawati, S.Pd')" type="button">Hapus</button>
-</div>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Ahmad Fauzi, S.Pd.SD" data-school="SDN 024 Tambusai Utara">
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center gap-3">
-<img alt="Foto Ahmad Fauzi" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a professional Indonesian male elementary teacher in his 30s wearing a crisp batik shirt, approachable smile, soft daylight studio lighting, clean neutral light-blue background, corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTFYF05KRtIORWbRjCbqm8a0SguujuRkgLF64FbTOolZlfJV0JI5rqxJ0UXD62Eov2Ur2FPvpMz76yHujVxTlegsRcdZb3uBMbRCSFRntf12DULIiIKfAb6oxCRylOrOQeiRd4u8iLV1B5ddfrmnFuobaX5doGyVIbvcIAIIKTKoUqtr0gZwBJkBxii_N4z2AisPqzAxY1695G_KHZQVLx4eisHas6vNScmh6NM2s"/>
-<span class="font-title-md text-title-md text-text-primary">Ahmad Fauzi, S.Pd.SD</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">198811032014021005</td>
-<td class="py-3.5 px-space-md">SDN 024 Tambusai Utara</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">Matematika / VI</span>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">0813-6543-2198</td>
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center justify-end gap-1.5">
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Ahmad Fauzi, S.Pd.SD')" type="button">Hapus</button>
-</div>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Dewi Sartika, S.Pd" data-school="SDN 034 Tambusai Utara">
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center gap-3">
-<img alt="Foto Dewi Sartika" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a cheerful Indonesian female teacher wearing a soft cream hijab and dark navy blazer, bright studio lighting, clean light-gray background, modern institutional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaVntwrLoJ6sCHAu1AFJXeLvEXop21ViK_uPGun64X_V538GFiE6oSw0rfuMYaQvfWVa3P1TPZX5HY8F9okmjaPOC2Eglx9KGJdrAi7qqZL9RikcfHhQk4C74smSBUZ5OKwkXXUygygs56IDWJp9I6WqGOx65nZj-4LXN7LpQUmTeeZzszZ7cbqbrzBC-RqumDCEFH6gH5cKpmnqTeV2u6ofSb0IZl_AD9Jhb9huLU"/>
-<span class="font-title-md text-title-md text-text-primary">Dewi Sartika, S.Pd</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">199002182019032009</td>
-<td class="py-3.5 px-space-md">SDN 034 Tambusai Utara</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">Bahasa Indonesia</span>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">0852-7123-8890</td>
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center justify-end gap-1.5">
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Dewi Sartika, S.Pd')" type="button">Hapus</button>
-</div>
-</td>
-</tr>
-<!-- Row 4 -->
-<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Budi Santoso, S.Pd" data-school="SDN 039 Tambusai Utara">
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center gap-3">
-<img alt="Foto Budi Santoso" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a seasoned Indonesian male teacher with glasses and a neat white-and-blue collared shirt, calm trustworthy expression, soft studio lighting, clean light-slate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkm7MgpnMxWm-iOOoaUOdFpNMTH-2EL1ctxCLcv6pz25n-kNlmrfdIKtMqf9-TyBJ0QT35olLRIMApiTQDorzaoY15SoOVZeN4RZ21oOBzwOsQlenz0b6uPcov8_KsSXlt3MKpHe5JIiWGRC0qT9UeR0XoBYJSmtXhNnecOzvxpaHx397IxahVwSn4mPDPvsdC49oq-yKlIjd6u-yQYTFYTY3uWdD03jjrIuLYw0Zr"/>
-<span class="font-title-md text-title-md text-text-primary">Budi Santoso, S.Pd</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">198307252008011004</td>
-<td class="py-3.5 px-space-md">SDN 039 Tambusai Utara</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">PJOK / I-VI</span>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">0821-7098-4412</td>
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center justify-end gap-1.5">
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Budi Santoso, S.Pd')" type="button">Hapus</button>
-</div>
-</td>
-</tr>
-<!-- Row 5 -->
-<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Nurul Hidayah, S.Pd.I" data-school="SDS Muhammadiyah">
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center gap-3">
-<img alt="Foto Nurul Hidayah" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a warm Indonesian female educator wearing a pastel blue hijab and formal white blouse, gentle smile, even studio lighting, clean minimalist light-gray backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBM8nNb_PIMj1R0CgqY_YHAjNh79vspZYlMwWx5oWpdIhnLK6q-44xgsgvM9w_iSWfasGGPBf9ujPTuGTAJcvidrcxu9ctwa3jbsdZlBp06RItar-67q9ZIE6IHG7m2HKr-Mpb0wA5s_eQsc_N68HGRPAKHCXSz_RoFo6h1PiPOLcCpzprZ1sUsg3m5HQAs3T5Dql-pHcyRAOSSTy1nYMa3R0DzApb_lrrqg4KzrT8"/>
-<span class="font-title-md text-title-md text-text-primary">Nurul Hidayah, S.Pd.I</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">199209142020122011</td>
-<td class="py-3.5 px-space-md">SDS Muhammadiyah</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">PAI / IV-VI</span>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">0853-6211-9034</td>
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center justify-end gap-1.5">
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Nurul Hidayah, S.Pd.I')" type="button">Hapus</button>
-</div>
-</td>
-</tr>
-<!-- Row 6 -->
-<tr class="hover:bg-status-active/[0.04] transition-colors" data-name="Rizki Pratama, S.Pd" data-school="SDS IT Rhaudatussalam">
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center gap-3">
-<img alt="Foto Rizki Pratama" class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-surface-variant" data-alt="Portrait of a young Indonesian male teacher wearing a neat navy-blue collared shirt, confident friendly expression, bright natural studio lighting, clean light-gray background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJLwVoTsQGXMUpNEJQD9LJK9jDYhEAuvGhOfEtXrxcekMsU31oLsEpcbHFfR5LunYAekBz4fQHDFP9FMSbSF9oYQJ-H81SdIDsRrktXQ3buSGMxN2VU9jShu7NVgR9ipxRJyDzRy35WQOWQ8PJiYiM4xXHV718K_TJDpAopNRFANXsdEWAib0kAm4K-E0H3i1LfORQeLwnirndFIG7bpK3DZV14-Klai5xNZV6L2bO"/>
-<span class="font-title-md text-title-md text-text-primary">Rizki Pratama, S.Pd</span>
-</div>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">199405202022031007</td>
-<td class="py-3.5 px-space-md">SDS IT Rhaudatussalam</td>
-<td class="py-3.5 px-space-md">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">IPAS / IV</span>
-</td>
-<td class="py-3.5 px-space-md text-text-secondary">0812-8877-5543</td>
-<td class="py-3.5 px-space-lg">
-<div class="flex items-center justify-end gap-1.5">
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
-<button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('Rizki Pratama, S.Pd')" type="button">Hapus</button>
-</div>
-</td>
-</tr>
+<tr data-simas-empty="1"><td class="py-10 text-center text-slate-400" colspan="6">Belum ada data guru. Klik <strong>+ Tambah Data</strong> untuk menambahkan.</td></tr>
 </tbody>
 </table>
 </div>
@@ -434,7 +297,7 @@
 <div class="flex flex-col gap-space-xs flex-1">
 <h3 class="font-headline-sm text-headline-sm text-error" id="delete-modal-title">Konfirmasi Hapus Data</h3>
 <p class="font-body-md text-body-md text-text-secondary">
-            Apakah Anda yakin ingin menghapus data <strong class="text-text-primary font-semibold" id="delete-target-name">Siti Rahmawati, S.Pd</strong>? Tindakan ini tidak dapat dibatalkan.
+            Apakah Anda yakin ingin menghapus data <strong class="text-text-primary font-semibold" id="delete-target-name">data terpilih</strong>? Tindakan ini tidak dapat dibatalkan.
           </p>
 </div>
 </div>
@@ -453,22 +316,8 @@
     let pendingDeleteRow = null;
 
     const TAB_DATASETS = {
-      'Sekolah': [
-        { nama: 'SDN 016 Tambusai Utara', col2: '10402916', sekolah: 'SDN 016 Tambusai Utara', badge: 'Negeri • Akreditasi B', hp: 'Desa Mahato' },
-        { nama: 'SDN 024 Tambusai Utara', col2: '10402924', sekolah: 'SDN 024 Tambusai Utara', badge: 'Negeri • Akreditasi B', hp: 'Desa Mahato' },
-        { nama: 'SDN 034 Tambusai Utara', col2: '10402934', sekolah: 'SDN 034 Tambusai Utara', badge: 'Negeri • Akreditasi B', hp: 'Desa Bangun Jaya' },
-        { nama: 'SDN 039 Tambusai Utara', col2: '10495762', sekolah: 'SDN 039 Tambusai Utara', badge: 'Negeri • Sekolah Inti', hp: 'Desa Mahato' },
-        { nama: 'SDS Muhammadiyah', col2: '10495811', sekolah: 'SDS Muhammadiyah', badge: 'Swasta • Akreditasi B', hp: 'Kec. Tambusai Utara' },
-        { nama: 'SDS IT Rhaudatussalam', col2: '10495822', sekolah: 'SDS IT Rhaudatussalam', badge: 'Swasta • Akreditasi A', hp: 'Kec. Tambusai Utara' }
-      ],
-      'Kepala Sekolah': [
-        { nama: 'Drs. H. Ahmad Fauzi, M.Pd.', col2: '196805141993031004', sekolah: 'SDN 039 Tambusai Utara', badge: 'Ketua KKKS Gugus', hp: '0812-7501-1001' },
-        { nama: 'H. Syamsul Bahri, S.Pd.', col2: '197004121995031002', sekolah: 'SDN 016 Tambusai Utara', badge: 'Kepala Sekolah', hp: '0813-7502-2002' },
-        { nama: 'Dra. Hj. Murniati, M.Pd.', col2: '196909201994122001', sekolah: 'SDN 024 Tambusai Utara', badge: 'Sekretaris KKKS', hp: '0812-7503-3003' },
-        { nama: 'Supriadi, S.Pd.SD', col2: '197408151999031005', sekolah: 'SDN 034 Tambusai Utara', badge: 'Bendahara KKKS', hp: '0852-7504-4004' },
-        { nama: 'Abdul Karim, S.Pd.I', col2: '-', sekolah: 'SDS Muhammadiyah', badge: 'Anggota KKKS', hp: '0821-7505-5005' },
-        { nama: 'Ust. Muhammad Ridwan, M.Pd.', col2: '-', sekolah: 'SDS IT Rhaudatussalam', badge: 'Anggota KKKS', hp: '0853-7506-6006' }
-      ]
+      'Sekolah': [],
+      'Kepala Sekolah': []
     };
 
     const guruDefaultHtml = document.getElementById('data-table-body').innerHTML;
@@ -497,21 +346,25 @@
           }
         }
         const items = TAB_DATASETS[label] || [];
-        tbody.innerHTML = items.map((it) => `
-          <tr class="hover:bg-status-active/[0.04] transition-colors" data-name="${it.nama}" data-school="${it.sekolah}">
-            <td class="py-3.5 px-space-lg font-title-md text-title-md text-text-primary">${it.nama}</td>
-            <td class="py-3.5 px-space-md text-text-secondary">${it.col2}</td>
-            <td class="py-3.5 px-space-md">${it.sekolah}</td>
-            <td class="py-3.5 px-space-md"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">${it.badge}</span></td>
-            <td class="py-3.5 px-space-md text-text-secondary">${it.hp}</td>
-            <td class="py-3.5 px-space-lg">
-              <div class="flex items-center justify-end gap-1.5">
-                <button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
-                <button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
-                <button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('${it.nama.replace(/'/g, "\\'")}', this)" type="button">Hapus</button>
-              </div>
-            </td>
-          </tr>`).join('');
+        if (!items.length) {
+          tbody.innerHTML = `<tr data-simas-empty="1"><td class="py-10 text-center text-slate-400" colspan="6">Belum ada data ${label.toLowerCase()}. Klik <strong>+ Tambah Data</strong> untuk menambahkan.</td></tr>`;
+        } else {
+          tbody.innerHTML = items.map((it) => `
+            <tr class="hover:bg-status-active/[0.04] transition-colors" data-name="${it.nama}" data-school="${it.sekolah}">
+              <td class="py-3.5 px-space-lg font-title-md text-title-md text-text-primary">${it.nama}</td>
+              <td class="py-3.5 px-space-md text-text-secondary">${it.col2}</td>
+              <td class="py-3.5 px-space-md">${it.sekolah}</td>
+              <td class="py-3.5 px-space-md"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-active/10 text-status-active font-label-md text-label-md">${it.badge}</span></td>
+              <td class="py-3.5 px-space-md text-text-secondary">${it.hp}</td>
+              <td class="py-3.5 px-space-lg">
+                <div class="flex items-center justify-end gap-1.5">
+                  <button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-completed hover:bg-status-completed/10 font-label-md text-label-md transition-colors" type="button">Simpan</button>
+                  <button class="px-2.5 py-1.5 rounded-[10px] border border-surface-variant text-status-active hover:bg-status-active/10 font-label-md text-label-md transition-colors" type="button">Ubah</button>
+                  <button class="px-2.5 py-1.5 rounded-[10px] border border-error/30 text-error hover:bg-error/10 font-label-md text-label-md transition-colors" onclick="openDeleteModal('${it.nama.replace(/'/g, "\\'")}', this)" type="button">Hapus</button>
+                </div>
+              </td>
+            </tr>`).join('');
+        }
       }
       filterTable();
     }
@@ -533,11 +386,11 @@
     function filterTable() {
       const school = document.getElementById('school-filter').value;
       const query = document.getElementById('name-search').value.toLowerCase();
-      const rows = document.querySelectorAll('#data-table-body tr');
+      const rows = document.querySelectorAll('#data-table-body tr:not([data-simas-empty="1"])');
       let visibleCount = 0;
 
       rows.forEach(row => {
-        const rowSchool = row.getAttribute('data-school');
+        const rowSchool = row.getAttribute('data-school') || '';
         const rowText = row.textContent.toLowerCase();
         const matchesSchool = school === 'Semua Sekolah' || rowSchool === school;
         const matchesQuery = rowText.includes(query);
@@ -550,6 +403,8 @@
         }
       });
 
+      const emptyRow = document.querySelector('#data-table-body tr[data-simas-empty="1"]');
+      if (emptyRow) emptyRow.classList.toggle('hidden', rows.length > 0);
       document.getElementById('row-count').textContent = visibleCount + ' Data';
     }
 
@@ -570,10 +425,24 @@
       if (pendingDeleteRow) {
         pendingDeleteRow.remove();
         pendingDeleteRow = null;
+        const tbody = document.getElementById('data-table-body');
+        if (!tbody.querySelector('tr:not([data-simas-empty="1"])') && !tbody.querySelector('tr[data-simas-empty="1"]')) {
+          tbody.innerHTML = `<tr data-simas-empty="1"><td class="py-10 text-center text-slate-400" colspan="6">Belum ada data ${activeDataTab.toLowerCase()}. Klik <strong>+ Tambah Data</strong> untuk menambahkan.</td></tr>`;
+        }
         filterTable();
       }
       document.getElementById('delete-modal').classList.add('hidden');
     }
+
+    const _dataTbody = document.getElementById('data-table-body');
+    if (_dataTbody && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => {
+        const dataRows = _dataTbody.querySelectorAll('tr:not([data-simas-empty="1"])');
+        const emptyRow = _dataTbody.querySelector('tr[data-simas-empty="1"]');
+        if (dataRows.length > 0 && emptyRow) emptyRow.remove();
+        document.getElementById('row-count').textContent = dataRows.length + ' Data';
+      }).observe(_dataTbody, { childList: true });
+    }
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-21"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body></html>

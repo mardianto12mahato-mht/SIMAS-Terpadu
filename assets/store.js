@@ -6,41 +6,36 @@
  */
 (function () {
   const LOCAL_DEMO_KEY = 'simas_unified_state_v2';
+  const DEMO_PURGE_FLAG = 'simas_demo_purged_v20261214';
 
   const DEFAULT_STATE = {
     school: {
-      namaSekolah: 'SDN 039 Tambusai Utara',
-      singkatan: 'SDN039TU',
-      npsn: '10495762',
-      dinas: 'Dinas Pendidikan Pemuda dan Olahraga Kab. Rokan Hulu',
-      kopBaris1: 'PEMERINTAH KABUPATEN ROKAN HULU',
-      kopBaris2: 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA',
-      alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau 28558',
-      telepon: '(0762) 91234',
-      email: 'sdn039tambusaiutara@sekolah.id',
+      namaSekolah: '',
+      singkatan: 'SEKOLAH',
+      npsn: '',
+      dinas: '',
+      kopBaris1: 'PEMERINTAH KABUPATEN / KOTA',
+      kopBaris2: 'DINAS PENDIDIKAN',
+      alamat: '',
+      telepon: '',
+      email: '',
       logoDataUrl: ''
     },
     officials: {
-      kepalaSekolah: 'Drs. H. Ahmad Fauzi, M.Pd.',
-      nipKepsek: '19680514 199303 1 004',
-      bendahara: 'Siti Rahmawati, S.Pd.',
-      nipBendahara: '19841122 201001 2 015',
-      pengurusBarang: 'Budi Santoso, S.Pd.',
-      nipPengurusBarang: '19860410 201407 1 002',
-      ketuaKomite: 'H. Syamsul Bahri',
-      operatorTu: 'Aqmar Pratama, S.Kom.'
+      kepalaSekolah: '',
+      nipKepsek: '',
+      bendahara: '',
+      nipBendahara: '',
+      pengurusBarang: '',
+      nipPengurusBarang: '',
+      ketuaKomite: '',
+      operatorTu: ''
     },
-    employees: [
-      { id: 'emp-1', nama: 'Drs. H. Ahmad Fauzi, M.Pd.', nip: '19680514 199303 1 004', jabatan: 'Kepala Sekolah', status: 'PNS', golongan: 'IV/a', peranGugus: 'Ketua KKKS Gugus III' },
-      { id: 'emp-2', nama: 'Siti Rahmawati, S.Pd.', nip: '19841122 201001 2 015', jabatan: 'Bendahara BOSP / Guru Kelas VI', status: 'PNS', golongan: 'III/d', peranGugus: 'Bendahara KKG' },
-      { id: 'emp-3', nama: 'Budi Santoso, S.Pd.', nip: '19860410 201407 1 002', jabatan: 'Pengurus Barang / Guru Kelas V', status: 'PNS', golongan: 'III/c', peranGugus: 'Anggota KKG' },
-      { id: 'emp-4', nama: 'Rina Marlina, S.Pd.SD', nip: '19890715 201903 2 008', jabatan: 'Guru Kelas IV', status: 'PPPK', golongan: 'IX', peranGugus: 'Sekretaris KKG' },
-      { id: 'emp-5', nama: 'Aqmar Pratama, S.Kom.', nip: '-', jabatan: 'Operator Sekolah / Tata Usaha', status: 'Honorer', golongan: '-', peranGugus: 'Admin IT Gugus' }
-    ],
+    employees: [],
     budget: {
       tahunAnggaran: '2026',
       semesterAktif: 'Tahap 1 (Jan–Jun)',
-      paguReguler: 245000000,
+      paguReguler: 0,
       paguKinerja: 0,
       paguDaerah: 0,
       silpa: 0
@@ -50,51 +45,11 @@
       polaKwitansi: 'BPU{NO}/{SINGKATAN}/{BLN_RM}/{THN}',
       polaInventaris: 'INV/{SINGKATAN}/{RUANG}/{THN}/{NO}',
       polaArsipRkas: 'RKAS/{SINGKATAN}/{THN}/{NO}',
-      urlQrVerifikasi: 'https://sdn039.sekolah.id/verifikasi'
+      urlQrVerifikasi: ''
     },
     pipeline: {
       enabled: true,
-      transfers: [
-        {
-          id: 'tr-init-1',
-          flow: 'pbd-to-erkas',
-          fromModule: 'generator-pbd',
-          toModule: 'e-rkas',
-          toScreen: '2._menyusun_kertas_kerja',
-          title: 'Pengadaan Buku Teks Literasi & Pojok Baca Kelas',
-          code: '03.03.05 — Pengembangan Perpustakaan',
-          amount: 18500000,
-          qty: '1 Paket',
-          status: 'siap_impor',
-          createdAt: '2026-03-10 09:15'
-        },
-        {
-          id: 'tr-init-2',
-          flow: 'belanja-to-sibas',
-          fromModule: 'daftar-belanja',
-          toModule: 'sibas-aset',
-          toScreen: 'data_inventaris_buku_induk',
-          title: 'Laptop Acer Chromebook 14" & Proyektor Epson EB-X51',
-          code: 'Belanja Modal Peralatan & Mesin (SIPLah)',
-          amount: 14250000,
-          qty: '2 Unit',
-          status: 'siap_impor',
-          createdAt: '2026-03-12 14:20'
-        },
-        {
-          id: 'tr-init-3',
-          flow: 'amprah-to-bku',
-          fromModule: 'amprah-kwitansi',
-          toModule: 'e-rkas',
-          toScreen: '6._lembar_bku_bulanan',
-          title: 'Amprah Honorarium Tenaga Kependidikan & Ekstrakurikuler (Maret)',
-          code: 'BPU01/SDN039TU/III/2026',
-          amount: 6400000,
-          qty: '6 Penerima',
-          status: 'siap_impor',
-          createdAt: '2026-03-15 11:05'
-        }
-      ]
+      transfers: []
     },
     appearance: {
       themeMode: 'module',
@@ -120,7 +75,7 @@
       id: 'admin',
       name: 'Admin / Operator Sekolah',
       badge: 'Akses Penuh',
-      userName: 'Aqmar Pratama, S.Kom.',
+      userName: 'Admin / Operator Sekolah',
       scope: 'Internal Sekolah + Gugus',
       canEditGlobalSettings: true,
       canManageUsers: true,
@@ -130,7 +85,7 @@
       id: 'kepsek',
       name: 'Kepala Sekolah',
       badge: 'Pimpinan',
-      userName: 'Drs. H. Ahmad Fauzi, M.Pd.',
+      userName: 'Kepala Sekolah',
       scope: 'Internal Sekolah + Gugus',
       canEditGlobalSettings: true,
       canManageUsers: true,
@@ -140,7 +95,7 @@
       id: 'bendahara',
       name: 'Bendahara BOSP',
       badge: 'Keuangan',
-      userName: 'Siti Rahmawati, S.Pd.',
+      userName: 'Bendahara BOSP',
       scope: 'Internal Keuangan & Aset',
       canEditGlobalSettings: true,
       canManageUsers: false,
@@ -150,7 +105,7 @@
       id: 'pengurus-barang',
       name: 'Pengurus Barang / Aset',
       badge: 'Sarpras',
-      userName: 'Budi Santoso, S.Pd.',
+      userName: 'Pengurus Barang / Aset',
       scope: 'Internal Aset & Belanja',
       canEditGlobalSettings: false,
       canManageUsers: false,
@@ -170,7 +125,7 @@
       id: 'verifikator',
       name: 'Verifikator Dinas',
       badge: 'Pengawas',
-      userName: 'Tim Verifikator Disdikpora',
+      userName: 'Tim Verifikator Dinas',
       scope: 'Verifikasi PBD & e-RKAS',
       canEditGlobalSettings: false,
       canManageUsers: false,
@@ -180,7 +135,7 @@
       id: 'anggota-gugus',
       name: 'Anggota Gugus KKG/KKKS (Sekolah Lain)',
       badge: 'Terisolasi',
-      userName: 'Guru SDN 016 Tambusai Utara',
+      userName: 'Anggota Gugus KKG/KKKS',
       scope: 'Hanya Portal Gugus KKG/KKKS',
       canEditGlobalSettings: false,
       canManageUsers: false,
@@ -259,7 +214,50 @@
     return out;
   }
 
+  function stripLegacyDemoSeedsOnce() {
+    try {
+      if (localStorage.getItem(DEMO_PURGE_FLAG) === '1') return;
+      const raw = localStorage.getItem(LOCAL_DEMO_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.school && parsed.school.npsn === '10495762' && /SDN\s*039/i.test(parsed.school.namaSekolah || '')) {
+          parsed.school = deepClone(DEFAULT_STATE.school);
+          parsed.officials = deepClone(DEFAULT_STATE.officials);
+          parsed.budget = deepClone(DEFAULT_STATE.budget);
+        }
+        if (parsed && Array.isArray(parsed.employees)) {
+          const demoEmpIds = new Set(['emp-1', 'emp-2', 'emp-3', 'emp-4', 'emp-5']);
+          const demoNames = new Set([
+            'Drs. H. Ahmad Fauzi, M.Pd.',
+            'Siti Rahmawati, S.Pd.',
+            'Budi Santoso, S.Pd.',
+            'Rina Marlina, S.Pd.SD',
+            'Aqmar Pratama, S.Kom.'
+          ]);
+          parsed.employees = parsed.employees.filter((e) => !(e && demoEmpIds.has(e.id) && demoNames.has(e.nama)));
+        }
+        if (parsed && parsed.pipeline && Array.isArray(parsed.pipeline.transfers)) {
+          const demoTrIds = new Set(['tr-init-1', 'tr-init-2', 'tr-init-3']);
+          parsed.pipeline.transfers = parsed.pipeline.transfers.filter((t) => !(t && demoTrIds.has(t.id)));
+        }
+        localStorage.setItem(LOCAL_DEMO_KEY, JSON.stringify(parsed));
+      }
+      // Bersihkan sisa record demo bawaan di modul SPPD & PBD (tanpa menghapus data asli pengguna)
+      const rawSppd = localStorage.getItem('simas_sppd_records_v1');
+      if (rawSppd) {
+        const arr = JSON.parse(rawSppd);
+        if (Array.isArray(arr)) {
+          const demoSppdIds = new Set(['sppd-2026-001', 'sppd-2026-002', 'sppd-2026-003']);
+          const cleaned = arr.filter((r) => !(r && demoSppdIds.has(r.id)));
+          localStorage.setItem('simas_sppd_records_v1', JSON.stringify(cleaned));
+        }
+      }
+      localStorage.setItem(DEMO_PURGE_FLAG, '1');
+    } catch { /* ignore */ }
+  }
+
   function loadLocalDemo() {
+    stripLegacyDemoSeedsOnce();
     try {
       const raw = localStorage.getItem(LOCAL_DEMO_KEY);
       return raw ? deepMerge(DEFAULT_STATE, JSON.parse(raw)) : deepClone(DEFAULT_STATE);
@@ -302,7 +300,7 @@
     const map = Object.assign(
       {
         '{NO}': '001',
-        '{SINGKATAN}': s.singkatan || 'SDN039TU',
+        '{SINGKATAN}': s.singkatan || 'SEKOLAH',
         '{KLAS}': '421.2',
         '{RUANG}': 'KLS-6A',
         '{BLN}': String(now.getMonth() + 1).padStart(2, '0'),
@@ -404,6 +402,37 @@
     },
 
     resetDefaults() {
+      currentState = deepClone(DEFAULT_STATE);
+      persistLocalIfDemo();
+      notify();
+    },
+
+    purgeAllLocalSampleData(includeCsvRefs) {
+      const keysToRemove = [
+        LOCAL_DEMO_KEY,
+        'simas_erkas_settings_v1',
+        'simas_erkas_bku_rows_v1',
+        'simas_amprah_custom_v1',
+        'simas_amprah_docs_v1',
+        'simas_amprah_doc_target_v1',
+        'simas_amprah_active_month_v1',
+        'simas_sppd_records_v1',
+        'simas_sppd_settings_v1',
+        'simas_sppd_active_id_v1',
+        'simas_sppd_edit_id_v1',
+        'simas_pbd_pra_arkas_v1',
+        'simas_school_logo_fallback_v1'
+      ];
+      if (includeCsvRefs) {
+        keysToRemove.push('simas_erkas_custom_ssh_v1', 'simas_erkas_custom_kegiatan_v1');
+      }
+      keysToRemove.forEach((k) => {
+        try { localStorage.removeItem(k); } catch { /* ignore */ }
+      });
+      try {
+        sessionStorage.removeItem('simas_erkas_kk_rows_v1');
+        sessionStorage.removeItem('simas_bku_active_month_v1');
+      } catch { /* ignore */ }
       currentState = deepClone(DEFAULT_STATE);
       persistLocalIfDemo();
       notify();

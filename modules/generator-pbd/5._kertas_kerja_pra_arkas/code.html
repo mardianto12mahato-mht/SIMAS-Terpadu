@@ -120,7 +120,7 @@
 </div>
 <div class="flex items-center gap-3">
 <span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-label-sm font-label-sm text-on-surface-variant">
-            TA 2025 • SD Negeri 01 Harapan
+            <span data-simas-kop="l3">Satuan Pendidikan</span> • Pra-ARKAS
           </span>
 </div>
 </div>
@@ -159,7 +159,7 @@
         </p>
 </div>
 <div class="flex items-center gap-3">
-<button class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-2" type="button">
+<button id="btnHeaderAddPraArkas" class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-2" type="button">
 <span class="material-symbols-outlined text-lg" data-icon="add">add</span>
           Tambah Baris
         </button>
@@ -178,25 +178,25 @@
 </div>
 <div id="praArkasStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-md text-label-md" style="background-color: #DCFCE7; color: #166534;">
 <span id="praArkasStatusIcon" class="material-symbols-outlined text-base" data-icon="check_circle" style="color: #16A34A;">check_circle</span>
-<span id="praArkasStatusText">Dalam Batas Pagu (Sisa Rp 42.500.000)</span>
+<span id="praArkasStatusText">Dalam Batas Pagu (Sisa Rp 0)</span>
 </div>
 </div>
 <div class="flex flex-wrap items-baseline justify-between gap-4 pt-1">
 <div class="flex flex-wrap items-baseline gap-6">
 <div>
 <span class="font-label-sm text-label-sm text-on-surface-variant block">Total Rancangan</span>
-<span id="praArkasTotalTop" class="font-headline-md text-headline-md text-on-surface">Rp 142.500.000</span>
+<span id="praArkasTotalTop" class="font-headline-md text-headline-md text-on-surface">Rp 0</span>
 </div>
 <span class="text-on-surface-variant font-body-md text-body-md">vs</span>
 <div>
 <span class="font-label-sm text-label-sm text-on-surface-variant block">Pagu BOSP</span>
-<span id="praArkasPaguVal" class="font-headline-md text-headline-md text-on-surface-variant">Rp 185.000.000</span>
+<span id="praArkasPaguVal" class="font-headline-md text-headline-md text-on-surface-variant">Rp 0</span>
 </div>
 </div>
-<span id="praArkasPctText" class="font-label-lg text-label-lg" style="color: #16A34A;">77,0% Terpakai</span>
+<span id="praArkasPctText" class="font-label-lg text-label-lg" style="color: #16A34A;">0,0% Terpakai</span>
 </div>
 <div class="w-full h-3 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
-<div id="praArkasBar" class="h-full rounded-full transition-all duration-300" style="width: 77%; background-color: #16A34A;"></div>
+<div id="praArkasBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: #16A34A;"></div>
 </div>
 </section>
 <!-- Pra-ARKAS Mapping Table Card -->
@@ -208,7 +208,7 @@
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <span id="praArkasCountBadge" class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm border border-outline-variant">
-          4 Kegiatan Terpetakan
+          0 Kegiatan Terpetakan
         </span>
 <button id="btnAddPraArkas" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors">
 <span class="material-symbols-outlined text-base">add</span>
@@ -218,7 +218,7 @@
 <span class="material-symbols-outlined text-base">table_view</span>
 <span>Excel</span>
 </button>
-<button id="btnResetPraArkas" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm transition-colors" title="Kembalikan ke daftar bawaan">
+<button id="btnResetPraArkas" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm transition-colors" title="Kosongkan daftar kegiatan">
 <span>Reset</span>
 </button>
 </div>
@@ -242,7 +242,7 @@
                 Total Rancangan Anggaran
               </td>
 <td id="praArkasGrandTotal" class="py-4 px-4 font-headline-sm text-headline-sm text-primary-container text-right whitespace-nowrap">
-                Rp 142.500.000
+                Rp 0
               </td>
 <td></td>
 </tr>
@@ -322,12 +322,15 @@
 <script>
     (function () {
       const STORE_KEY = 'simas_pbd_pra_arkas_v1';
-      const DEFAULT_ROWS = [
-        { id: 'pra-1', kegiatan: 'Pengadaan Buku Bacaan Pengayaan & Referensi Siswa', kode: '5.2.05.01.01.0001', komponen: 'Pengembangan Perpustakaan', volume: '250 Eksemplar', total: 32500000 },
-        { id: 'pra-2', kegiatan: 'Workshop Implementasi Kurikulum Merdeka & Asesmen Diagnostik', kode: '5.1.02.02.01.0003', komponen: 'Peningkatan Kompetensi Guru', volume: '18 Orang / 2 Hari', total: 24000000 },
-        { id: 'pra-3', kegiatan: 'Pengadaan Alat Peraga IPA & Matematika Berbasis Proyek', kode: '5.1.02.01.01.0024', komponen: 'Kegiatan Pembelajaran', volume: '12 Paket Kelas', total: 48000000 },
-        { id: 'pra-4', kegiatan: 'Langganan Aplikasi Perpustakaan Digital & Katalog Daring', kode: '5.1.02.02.01.0063', komponen: 'Pengembangan Perpustakaan', volume: '12 Bulan', total: 38000000 }
-      ];
+      const CLEAN_FLAG = 'simas_pbd_pra_arkas_demo_cleaned_v1';
+      const LEGACY_DEMO_IDS = new Set(['pra-1', 'pra-2', 'pra-3', 'pra-4', 'pra-5']);
+      const LEGACY_DEMO_TITLES = new Set([
+        'Pengadaan Buku Bacaan Pengayaan & Referensi Siswa',
+        'Workshop Implementasi Kurikulum Merdeka & Asesmen Diagnostik',
+        'Pengadaan Alat Peraga IPA & Matematika Berbasis Proyek',
+        'Langganan Aplikasi Perpustakaan Digital & Katalog Daring'
+      ]);
+      const DEFAULT_ROWS = [];
 
       const KOMP_STYLE = {
         'Pengembangan Perpustakaan': 'background-color:#DBEAFE;color:#1E40AF;',
@@ -339,7 +342,7 @@
         'Pembayaran Honor': 'background-color:#FFEDD5;color:#9A3412;'
       };
 
-      let paguAktif = 245000000;
+      let paguAktif = 0;
       let editingId = null;
 
       function fmtRp(n) {
@@ -352,8 +355,20 @@
         try {
           const raw = localStorage.getItem(STORE_KEY);
           if (raw) {
-            const arr = JSON.parse(raw);
-            if (Array.isArray(arr)) return arr;
+            let arr = JSON.parse(raw);
+            if (Array.isArray(arr)) {
+              if (!localStorage.getItem(CLEAN_FLAG)) {
+                const cleaned = arr.filter((r) => !(r && LEGACY_DEMO_IDS.has(r.id) && LEGACY_DEMO_TITLES.has(r.kegiatan)));
+                if (cleaned.length !== arr.length) {
+                  arr = cleaned;
+                  localStorage.setItem(STORE_KEY, JSON.stringify(arr));
+                }
+                localStorage.setItem(CLEAN_FLAG, '1');
+              }
+              return arr;
+            }
+          } else {
+            localStorage.setItem(CLEAN_FLAG, '1');
           }
         } catch {}
         return JSON.parse(JSON.stringify(DEFAULT_ROWS));
@@ -403,7 +418,7 @@
       function renderTable() {
         const tbody = document.getElementById('praArkasTbody');
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="py-8 px-6 text-center text-on-surface-variant">Belum ada kegiatan Pra-ARKAS. Klik <strong>Tambah Kegiatan Manual</strong> untuk menambahkan.</td></tr>';
+          tbody.innerHTML = '<tr data-simas-empty="1"><td colspan="6" class="py-10 px-6 text-center text-slate-400">Belum ada kegiatan Pra-ARKAS. Klik <strong>Tambah Kegiatan Manual</strong> untuk menambahkan.</td></tr>';
           updateMeters();
           return;
         }
@@ -495,6 +510,8 @@
       document.getElementById('inPraHarga').addEventListener('input', syncCalcModal);
 
       document.getElementById('btnAddPraArkas').addEventListener('click', () => openModal(null));
+      const btnHeaderAdd = document.getElementById('btnHeaderAddPraArkas');
+      if (btnHeaderAdd) btnHeaderAdd.addEventListener('click', () => openModal(null));
       document.getElementById('btnClosePraModal').addEventListener('click', closeModal);
       document.getElementById('btnCancelPraModal').addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
@@ -520,8 +537,8 @@
       });
 
       document.getElementById('btnResetPraArkas').addEventListener('click', () => {
-        if (confirm('Kembalikan rincian Pra-ARKAS ke 4 kegiatan contoh bawaan?')) {
-          rows = JSON.parse(JSON.stringify(DEFAULT_ROWS));
+        if (confirm('Kosongkan seluruh rincian kegiatan Pra-ARKAS?')) {
+          rows = [];
           saveRows(rows);
           renderTable();
         }
@@ -551,5 +568,5 @@
       renderTable();
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-3"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body></html>

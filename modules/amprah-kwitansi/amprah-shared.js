@@ -1,7 +1,7 @@
 /**
  * SIMAS Terpadu — Helper Bersama Modul Amprah, Kwitansi & Ruang Dokumentasi
  * - Menyeragamkan penomoran Amprah & Kwitansi sesuai No. Bukti (BPU01) pembelanjaan e-RKAS:
- *   Format resmi: No. BPU01 / SDN.039-TU / XII / 2026
+ *   Format resmi: No. BPU01 / SEKOLAH / XII / 2026
  * - Menyediakan penyimpanan & kompresi foto Dokumentasi per No. BPU / Uraian Kegiatan
  *   sehingga langsung tersinkron antara Amprah, Kwitansi, dan Ruang Dokumentasi.
  */
@@ -56,9 +56,7 @@
 
   function formatSchoolCode(rawCode) {
     const code = String(rawCode || '').trim();
-    if (!code || code.toUpperCase() === 'SDN039TU' || code.toUpperCase() === 'SDN.039-TU') {
-      return 'SDN.039-TU';
-    }
+    if (!code) return 'SEKOLAH';
     return code.toUpperCase();
   }
 
@@ -145,95 +143,16 @@
         });
       }
     } catch {}
-    // Bawaan referensi BPU01..BPU12 selaras dengan contoh pembelanjaan BKU e-RKAS
-    const defaults = [
-      { bpu: 'BPU01', uraian: 'Honorarium Guru Ekstrakurikuler Pramuka & Seni', bulan: 'Maret 2026', nominal: 1850000 },
-      { bpu: 'BPU02', uraian: 'Transport Pengawas Ujian Tengah Semester', bulan: 'Maret 2026', nominal: 900000 },
-      { bpu: 'BPU03', uraian: 'Honorarium Tenaga Kebersihan & Penjaga Sekolah', bulan: 'Februari 2026', nominal: 450000 },
-      { bpu: 'BPU04', uraian: 'Transport Rapat Koordinasi KKG & Awal Semester', bulan: 'Januari 2026', nominal: 1250000 },
-      { bpu: 'BPU05', uraian: 'Honorarium Guru Honorer / Non-ASN Bulanan', bulan: 'Maret 2026', nominal: 1500000 },
-      { bpu: 'BPU06', uraian: 'Belanja Alat Tulis Kantor (ATK) & Bahan Pembelajaran', bulan: 'Maret 2026', nominal: 1250000 }
-    ];
-    defaults.forEach((d) => pushItem(d.bpu, d.uraian, d.bulan, d.nominal));
-    for (let i = 7; i <= 20; i++) {
+    // Slot referensi kosong BPU01..BPU20 (tanpa uraian/nominal dummy)
+    for (let i = 1; i <= 20; i++) {
       pushItem('BPU' + String(i).padStart(2, '0'), '', '', 0);
     }
     return list;
   }
 
-  // Data bawaan Amprah & Kwitansi seragam (nomor BPU sama persis!)
+  // Data bawaan Amprah & Kwitansi kosong (bersih dari data dummy)
   function getDefaultAmprahItems(schoolCode, tahun) {
-    const sc = formatSchoolCode(schoolCode);
-    const yr = String(tahun || '2026');
-    return [
-      {
-        id: 'def-bpu01',
-        bpu: 'BPU01',
-        nomor: formatBpuNumber('BPU01', sc, 'Maret', yr, true),
-        uraian: 'Honorarium Guru Ekstrakurikuler Pramuka & Seni',
-        bulan: `Maret ${yr}`,
-        nominal: 'Rp 1.850.000',
-        nominalNum: 1850000,
-        status: 'Kwitansi terbit',
-        penerimaUtama: 'Siti Rahmawati, S.Pd.',
-        jabatanPenerima: 'Koordinator Ekstrakurikuler',
-        rows: [
-          { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 8, tarif: 75000, total: 600000, pph: 30000, diterima: 570000 },
-          { nama: 'Budi Santoso, S.Pd.SD', gol: 'Penata / IIIc', vol: 8, tarif: 75000, total: 600000, pph: 30000, diterima: 570000 },
-          { nama: 'Rina Marlina, S.Pd.SD', gol: 'Honorer', vol: 10, tarif: 71000, total: 710000, pph: 0, diterima: 710000 }
-        ]
-      },
-      {
-        id: 'def-bpu02',
-        bpu: 'BPU02',
-        nomor: formatBpuNumber('BPU02', sc, 'Maret', yr, true),
-        uraian: 'Transport Pengawas Ujian Tengah Semester',
-        bulan: `Maret ${yr}`,
-        nominal: 'Rp 900.000',
-        nominalNum: 900000,
-        status: 'Kwitansi terbit',
-        penerimaUtama: 'Budi Santoso, S.Pd.SD',
-        jabatanPenerima: 'Ketua Panitia PTS',
-        rows: [
-          { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 },
-          { nama: 'Budi Santoso, S.Pd.SD', gol: 'Penata / IIIc', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 },
-          { nama: 'Rina Marlina, S.Pd.SD', gol: 'Pengatur / IIc', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 }
-        ]
-      },
-      {
-        id: 'def-bpu03',
-        bpu: 'BPU03',
-        nomor: formatBpuNumber('BPU03', sc, 'Februari', yr, true),
-        uraian: 'Honorarium Tenaga Kebersihan & Penjaga Sekolah',
-        bulan: `Februari ${yr}`,
-        nominal: 'Rp 450.000',
-        nominalNum: 450000,
-        status: 'Draft',
-        penerimaUtama: 'Ahmad Fauzi',
-        jabatanPenerima: 'Tenaga Kebersihan',
-        rows: [
-          { nama: 'Ahmad Fauzi', gol: 'Tenaga Kebersihan', vol: 1, tarif: 250000, total: 250000, pph: 0, diterima: 250000 },
-          { nama: 'Hendra Wijaya', gol: 'Penjaga Sekolah', vol: 1, tarif: 200000, total: 200000, pph: 0, diterima: 200000 }
-        ]
-      },
-      {
-        id: 'def-bpu04',
-        bpu: 'BPU04',
-        nomor: formatBpuNumber('BPU04', sc, 'Januari', yr, true),
-        uraian: 'Transport Rapat Koordinasi KKG & Awal Semester',
-        bulan: `Januari ${yr}`,
-        nominal: 'Rp 1.250.000',
-        nominalNum: 1250000,
-        status: 'Kwitansi terbit',
-        penerimaUtama: 'Drs. H. Ahmad Fauzi, M.Pd.',
-        jabatanPenerima: 'Kepala Sekolah',
-        rows: [
-          { nama: 'Drs. H. Ahmad Fauzi, M.Pd.', gol: 'Pembina / IVa', vol: 2, tarif: 150000, total: 300000, pph: 0, diterima: 300000 },
-          { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 3, tarif: 150000, total: 450000, pph: 0, diterima: 450000 },
-          { nama: 'Budi Santoso, S.Pd.SD', gol: 'Penata / IIIc', vol: 4, tarif: 125000, total: 500000, pph: 0, diterima: 500000 }
-        ]
-      }
-    ];
+    return [];
   }
 
   function loadCustomAmprahItems(schoolCode, tahun) {
@@ -416,19 +335,19 @@
   function renderLampiranDokumentasiHtml(item, schoolInfo, docsOverride) {
     const docs = Array.isArray(docsOverride) ? docsOverride : getDocsForNomor(item.nomor || item.bpu);
     const s = schoolInfo || {};
-    const kop1 = (s.kop1 || s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU').toUpperCase();
-    const kop2 = (s.kop2 || s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA').toUpperCase();
-    const sekolah = (s.namaSekolah || 'SDN 039 TAMBUSAI UTARA').toUpperCase();
-    const addrParts = [s.alamat || 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau'];
+    const kop1 = (s.kop1 || s.kopBaris1 || 'PEMERINTAH KABUPATEN / KOTA').toUpperCase();
+    const kop2 = (s.kop2 || s.kopBaris2 || 'DINAS PENDIDIKAN').toUpperCase();
+    const sekolah = (s.namaSekolah || 'NAMA SEKOLAH').toUpperCase();
+    const addrParts = [s.alamat || 'Alamat Sekolah'];
     if (s.npsn) addrParts.push('NPSN: ' + s.npsn);
     if (s.email) addrParts.push('Email: ' + s.email);
     const logoSrc = s.logoDataUrl || DEFAULT_LOGO_SVG;
-    const kota = s.kecamatan || 'Tambusai Utara';
+    const kota = s.kecamatan || '........................';
     const tglIndo = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-    const kepsek = s.kepsek || 'Drs. H. Ahmad Fauzi, M.Pd.';
-    const nipKepsek = s.nipKepsek || '19680514 199303 1 004';
-    const bendahara = s.bendahara || 'Siti Rahmawati, S.Pd.';
-    const nipBendahara = s.nipBendahara || '19841122 201001 2 015';
+    const kepsek = s.kepsek || '........................';
+    const nipKepsek = s.nipKepsek || '-';
+    const bendahara = s.bendahara || '........................';
+    const nipBendahara = s.nipBendahara || '-';
 
     const chunks = [];
     if (!docs.length) {

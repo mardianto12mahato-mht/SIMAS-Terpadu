@@ -255,24 +255,24 @@
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5">No. Agenda</label>
 <div class="relative">
-<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-low text-body-md font-body-md font-semibold text-primary focus:outline-none" readonly="" type="text" value="042/SM/2026"/>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-low text-body-md font-body-md font-semibold text-primary focus:outline-none" readonly="" type="text" value="001/SM/2026"/>
 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-primary-container/10 text-primary-container text-label-sm font-label-sm">Otomatis</span>
 </div>
 </div>
 <!-- Tanggal Terima -->
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5" for="tanggal-terima">Tanggal Terima</label>
-<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="tanggal-terima" required="" type="date" value="2026-04-15"/>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="tanggal-terima" required="" type="date" value=""/>
 </div>
 <!-- Nomor Surat Asal -->
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5" for="nomor-surat">Nomor Surat Asal</label>
-<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="nomor-surat" placeholder="Contoh: 421.3/108/Disdik/2026" required="" type="text"/>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="nomor-surat" placeholder="Masukkan nomor surat asal" required="" type="text"/>
 </div>
 <!-- Tanggal Surat -->
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-1.5" for="tanggal-surat">Tanggal Surat</label>
-<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="tanggal-surat" required="" type="date" value="2026-04-14"/>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-surface-border bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="tanggal-surat" required="" type="date" value=""/>
 </div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -381,129 +381,17 @@
 </tr>
 </thead>
 <tbody class="divide-y divide-surface-border text-body-md font-body-md" id="surat-table-body">
-<!-- Row 1 -->
-<tr class="hover:bg-surface-container-low/40 transition-colors duration-150" data-bulan="04" data-sifat="Segera">
-<td class="py-4 px-6 font-semibold text-primary whitespace-nowrap">041/SM/2026</td>
-<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">15 Apr 2026</td>
-<td class="py-4 px-4 font-medium text-on-surface">Dinas Pendidikan Provinsi</td>
-<td class="py-4 px-4 text-on-surface">Undangan Rapat Koordinasi Persiapan Ujian Sekolah 2026</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<span class="inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-penting-dibatalkan/15 text-penting-dibatalkan">Segera</span>
-</td>
-<td class="py-4 px-4 text-center whitespace-nowrap">
-<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-penting-dibatalkan/10 text-penting-dibatalkan hover:bg-penting-dibatalkan/20 transition-colors duration-150" title="Unduh PDF" type="button">
-<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
-</button>
-</td>
-<td class="py-4 px-6 text-right whitespace-nowrap">
-<div class="inline-flex items-center gap-1.5">
-<button class="p-2 rounded-lg text-primary-container hover:bg-surface-container-low transition-colors duration-150" title="Lihat Scan" type="button">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-2 rounded-lg text-surat-masuk hover:bg-surat-masuk/10 transition-colors duration-150" title="Ubah" type="button">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-2 rounded-lg text-penting-dibatalkan hover:bg-penting-dibatalkan/10 transition-colors duration-150" title="Hapus" type="button">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="hover:bg-surface-container-low/40 transition-colors duration-150" data-bulan="04" data-sifat="Penting">
-<td class="py-4 px-6 font-semibold text-primary whitespace-nowrap">040/SM/2026</td>
-<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">12 Apr 2026</td>
-<td class="py-4 px-4 font-medium text-on-surface">Komite Sekolah</td>
-<td class="py-4 px-4 text-on-surface">Usulan Program Beasiswa Prestasi Semester Genap</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<span class="inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-surat-masuk/15 text-surat-masuk">Penting</span>
-</td>
-<td class="py-4 px-4 text-center whitespace-nowrap">
-<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-penting-dibatalkan/10 text-penting-dibatalkan hover:bg-penting-dibatalkan/20 transition-colors duration-150" title="Unduh PDF" type="button">
-<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
-</button>
-</td>
-<td class="py-4 px-6 text-right whitespace-nowrap">
-<div class="inline-flex items-center gap-1.5">
-<button class="p-2 rounded-lg text-primary-container hover:bg-surface-container-low transition-colors duration-150" title="Lihat Scan" type="button">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-2 rounded-lg text-surat-masuk hover:bg-surat-masuk/10 transition-colors duration-150" title="Ubah" type="button">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-2 rounded-lg text-penting-dibatalkan hover:bg-penting-dibatalkan/10 transition-colors duration-150" title="Hapus" type="button">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="hover:bg-surface-container-low/40 transition-colors duration-150" data-bulan="03" data-sifat="Biasa">
-<td class="py-4 px-6 font-semibold text-primary whitespace-nowrap">039/SM/2026</td>
-<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">28 Mar 2026</td>
-<td class="py-4 px-4 font-medium text-on-surface">Puskesmas Kecamatan</td>
-<td class="py-4 px-4 text-on-surface">Pemberitahuan Jadwal Pemeriksaan Kesehatan Berkala Siswa</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<span class="inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-template-info/15 text-template-info">Biasa</span>
-</td>
-<td class="py-4 px-4 text-center whitespace-nowrap">
-<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-penting-dibatalkan/10 text-penting-dibatalkan hover:bg-penting-dibatalkan/20 transition-colors duration-150" title="Unduh PDF" type="button">
-<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
-</button>
-</td>
-<td class="py-4 px-6 text-right whitespace-nowrap">
-<div class="inline-flex items-center gap-1.5">
-<button class="p-2 rounded-lg text-primary-container hover:bg-surface-container-low transition-colors duration-150" title="Lihat Scan" type="button">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-2 rounded-lg text-surat-masuk hover:bg-surat-masuk/10 transition-colors duration-150" title="Ubah" type="button">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-2 rounded-lg text-penting-dibatalkan hover:bg-penting-dibatalkan/10 transition-colors duration-150" title="Hapus" type="button">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<!-- Row 4 -->
-<tr class="hover:bg-surface-container-low/40 transition-colors duration-150" data-bulan="03" data-sifat="Penting">
-<td class="py-4 px-6 font-semibold text-primary whitespace-nowrap">038/SM/2026</td>
-<td class="py-4 px-4 text-on-surface-variant whitespace-nowrap">20 Mar 2026</td>
-<td class="py-4 px-4 font-medium text-on-surface">Penerbit Erlangga</td>
-<td class="py-4 px-4 text-on-surface">Penawaran Pengadaan Buku Kurikulum Merdeka Tahun Ajaran Baru</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<span class="inline-flex items-center px-3 py-1 rounded-full text-label-md font-label-md bg-surat-masuk/15 text-surat-masuk">Penting</span>
-</td>
-<td class="py-4 px-4 text-center whitespace-nowrap">
-<button class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-penting-dibatalkan/10 text-penting-dibatalkan hover:bg-penting-dibatalkan/20 transition-colors duration-150" title="Unduh PDF" type="button">
-<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
-</button>
-</td>
-<td class="py-4 px-6 text-right whitespace-nowrap">
-<div class="inline-flex items-center gap-1.5">
-<button class="p-2 rounded-lg text-primary-container hover:bg-surface-container-low transition-colors duration-150" title="Lihat Scan" type="button">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-2 rounded-lg text-surat-masuk hover:bg-surat-masuk/10 transition-colors duration-150" title="Ubah" type="button">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-2 rounded-lg text-penting-dibatalkan hover:bg-penting-dibatalkan/10 transition-colors duration-150" title="Hapus" type="button">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
+<tr data-simas-empty="1"><td class="py-10 text-center text-slate-400" colspan="7">Belum ada data surat masuk. Gunakan formulir di atas untuk mencatat surat masuk baru.</td></tr>
 </tbody>
 </table>
 </div>
 <!-- Pagination Footer -->
 <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-4 border-t border-surface-border bg-surface-container-low/30 text-body-sm font-body-sm text-on-surface-variant">
-<span>Menampilkan 1–4 dari 41 surat masuk</span>
+<span>Menampilkan 0 dari 0 surat masuk</span>
 <div class="flex items-center gap-1.5">
-<button class="px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150" type="button">Sebelumnya</button>
+<button class="px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-outline/50 cursor-not-allowed" disabled="" type="button">Sebelumnya</button>
 <button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-semibold" type="button">1</button>
-<button class="px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150" type="button">2</button>
-<button class="px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-150" type="button">Berikutnya</button>
+<button class="px-3 py-1.5 rounded-lg border border-surface-border bg-surface-container-lowest text-outline/50 cursor-not-allowed" disabled="" type="button">Berikutnya</button>
 </div>
 </div>
 </section>
@@ -548,7 +436,7 @@
       const query = document.getElementById('table-search').value.toLowerCase();
       const bulan = document.getElementById('filter-bulan').value;
       const sifat = document.getElementById('filter-sifat').value;
-      const rows = document.querySelectorAll('#surat-table-body tr');
+      const rows = document.querySelectorAll('#surat-table-body tr:not([data-simas-empty="1"])');
 
       rows.forEach(row => {
         const text = row.textContent.toLowerCase();
@@ -563,7 +451,6 @@
 
     function handleFormSubmit(e) {
       e.preventDefault();
-      alert('Surat masuk baru (042/SM/2026) berhasil disimpan ke arsip!');
     }
 
     function scrollToForm() {
@@ -574,5 +461,5 @@
       form.scrollIntoView({ behavior: 'smooth' });
     }
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-10"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body></html>

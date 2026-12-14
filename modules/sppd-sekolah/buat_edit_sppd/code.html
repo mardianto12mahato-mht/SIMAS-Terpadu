@@ -12,7 +12,7 @@
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-2"></script>
+  <script src="../sppd-core.js?v=20261214-13"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -42,7 +42,7 @@
         }
         const today = new Date().toISOString().slice(0, 10);
         const seq = all.length + 1;
-        const firstEmp = (g.employees && g.employees[0]) || { nama: g.officials.kepalaSekolah, nip: g.officials.nipKepsek, jabatan: 'Kepala Sekolah', status: 'PNS', golongan: 'IV/a' };
+        const firstEmp = (g.employees && g.employees[0]) || { nama: g.officials.kepalaSekolah || '', nip: g.officials.nipKepsek || '', jabatan: g.officials.kepalaSekolah ? 'Kepala Sekolah' : '', status: '', golongan: '' };
         return {
           id: 'sppd-' + Date.now(),
           nomorST: C.formatPattern(st.polaST, seq, today),
@@ -51,7 +51,7 @@
           dasarSurat: 'Surat Undangan / Program Kerja Sekolah TA ' + ((g.budget && g.budget.tahunAnggaran) || '2026'),
           maksud: MAKSUD_PRESETS[0],
           kategoriTujuan: 'dalam_kec',
-          tempatBerangkat: g.school.namaSekolah || 'SDN 039 Tambusai Utara',
+          tempatBerangkat: g.school.namaSekolah || '',
           tempatTujuan: '',
           tglBerangkat: today,
           tglKembali: today,
@@ -60,10 +60,10 @@
           sumberDana: st.sumberDanaDefault || 'BOSP Reguler',
           kodeRekening: st.kodeRekeningBosp || '5.1.02.04.01.0003 — Belanja Perjalanan Dinas Dalam Daerah',
           pegawai: {
-            nama: firstEmp.nama,
+            nama: firstEmp.nama || '',
             nip: firstEmp.nip || '-',
-            pangkatGol: `${firstEmp.status || 'PNS'}${firstEmp.golongan && firstEmp.golongan !== '-' ? ' / ' + firstEmp.golongan : ''}`,
-            jabatan: firstEmp.jabatan || 'Guru'
+            pangkatGol: firstEmp.status ? `${firstEmp.status}${firstEmp.golongan && firstEmp.golongan !== '-' ? ' / ' + firstEmp.golongan : ''}` : '-',
+            jabatan: firstEmp.jabatan || ''
           },
           pengikut: [],
           biaya: {
@@ -285,7 +285,7 @@
                     </select>
                   </div>
                   <div class="field"><label>Tempat Berangkat</label><input id="fTempatBerangkat" value="${C.escapeHtml(model.tempatBerangkat)}" /></div>
-                  <div class="field"><label>Tempat Tujuan</label><input id="fTempatTujuan" value="${C.escapeHtml(model.tempatTujuan)}" placeholder="Contoh: Kantor Disdikpora Kab. Rokan Hulu" /></div>
+                  <div class="field"><label>Tempat Tujuan</label><input id="fTempatTujuan" value="${C.escapeHtml(model.tempatTujuan)}" placeholder="Contoh: Kantor Dinas Pendidikan Kabupaten / Kota" /></div>
                   <div class="field"><label>Tanggal Berangkat</label><input id="fTglBerangkat" type="date" value="${C.escapeHtml(model.tglBerangkat)}" /></div>
                   <div class="field"><label>Tanggal Harus Kembali</label><input id="fTglKembali" type="date" value="${C.escapeHtml(model.tglKembali)}" /></div>
                   <div class="field"><label>Lama Perjalanan (Hari — Otomatis)</label><input id="fLamaHari" type="number" readonly value="${model.lamaHari || 1}" /></div>
@@ -507,6 +507,6 @@
       });
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-4"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body>
 </html>

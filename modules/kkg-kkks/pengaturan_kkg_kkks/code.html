@@ -250,17 +250,17 @@
 <form class="space-y-space-md" onsubmit="event.preventDefault();">
 <div>
 <label class="block text-title-md font-title-md text-text-primary dark:text-inverse-on-surface mb-1.5" for="nama-lengkap">Nama Lengkap</label>
-<input class="w-full rounded-[10px] bg-surface-card border border-outline-variant px-3.5 py-2.5 text-body-md font-body-md text-text-primary focus:border-status-active focus:ring-2 focus:ring-status-active/20 outline-none transition-all" id="nama-lengkap" type="text" value="Drs. Hendra Wijaya, M.Pd."/>
+<input class="w-full rounded-[10px] bg-surface-card border border-outline-variant px-3.5 py-2.5 text-body-md font-body-md text-text-primary focus:border-status-active focus:ring-2 focus:ring-status-active/20 outline-none transition-all" id="nama-lengkap" placeholder="Masukkan nama lengkap beserta gelar" type="text" value=""/>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
 <div>
 <label class="block text-title-md font-title-md text-text-primary dark:text-inverse-on-surface mb-1.5" for="nip">NIP</label>
-<input class="w-full rounded-[10px] bg-surface-card border border-outline-variant px-3.5 py-2.5 text-body-md font-body-md text-text-primary focus:border-status-active focus:ring-2 focus:ring-status-active/20 outline-none transition-all" id="nip" type="text" value="19720814 199803 1 004"/>
+<input class="w-full rounded-[10px] bg-surface-card border border-outline-variant px-3.5 py-2.5 text-body-md font-body-md text-text-primary focus:border-status-active focus:ring-2 focus:ring-status-active/20 outline-none transition-all" id="nip" placeholder="Masukkan 18 digit NIP" type="text" value=""/>
 </div>
 <div>
 <label class="block text-title-md font-title-md text-text-primary dark:text-inverse-on-surface mb-1.5" for="no-hp">No. HP</label>
-<input aria-describedby="no-hp-error" aria-invalid="true" class="w-full rounded-[10px] bg-surface-card border border-error px-3.5 py-2.5 text-body-md font-body-md text-text-primary focus:border-error focus:ring-2 focus:ring-error/20 outline-none transition-all" id="no-hp" type="tel" value="0812-345"/>
-<p class="mt-1.5 flex items-center gap-1 text-body-sm font-body-sm text-error" id="no-hp-error">
+<input class="w-full rounded-[10px] bg-surface-card border border-outline-variant px-3.5 py-2.5 text-body-md font-body-md text-text-primary focus:border-status-active focus:ring-2 focus:ring-status-active/20 outline-none transition-all" id="no-hp" placeholder="Masukkan nomor HP aktif (min. 10 digit)" type="tel" value=""/>
+<p class="mt-1.5 hidden items-center gap-1 text-body-sm font-body-sm text-error" id="no-hp-error">
 <span class="material-symbols-outlined text-[16px]">error</span>
                   Nomor HP minimal 10 digit angka yang valid.
                 </p>
@@ -341,13 +341,13 @@
 <div class="min-w-0">
 <div class="flex items-center gap-2">
 <p class="text-title-md font-title-md text-text-primary dark:text-inverse-on-surface">Google Account</p>
-<span class="px-2 py-0.5 rounded-full bg-status-completed/10 text-status-completed text-label-sm font-label-sm">Terhubung</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-text-secondary text-label-sm font-label-sm">Belum terhubung</span>
 </div>
-<p class="text-body-sm font-body-sm text-text-secondary truncate">hendra.wijaya@belajar.id</p>
+<p class="text-body-sm font-body-sm text-text-secondary truncate">Belum ada akun Google tertaut</p>
 </div>
 </div>
 <button class="px-3 py-1.5 rounded-[10px] border border-outline-variant text-label-md font-label-md text-text-primary hover:bg-surface-container transition-colors shrink-0" type="button">
-                Putuskan
+                Hubungkan
               </button>
 </div>
 </div>
@@ -390,5 +390,5 @@
       }
     }
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-9"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body></html>

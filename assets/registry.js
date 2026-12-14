@@ -6,7 +6,7 @@ window.SIMAS_REGISTRY = {
   app: {
     name: 'SIMAS Terpadu',
     subtitle: 'Sistem Manajemen Administrasi & Keuangan Sekolah',
-    schoolName: 'SDN 039 Tambusai Utara',
+    schoolName: 'Semua Satuan Pendidikan',
     version: '1.0.0-unified'
   },
 
@@ -82,7 +82,7 @@ window.SIMAS_REGISTRY = {
     {
       id: 'amprah-kwitansi',
       shortTitle: 'Amprah & Kwitansi',
-      title: 'Amprah & Kwitansi SDN 039',
+      title: 'Amprah & Kwitansi Sekolah',
       category: 'Keuangan & BOSP',
       icon: 'payments',
       accent: '#003441',

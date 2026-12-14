@@ -198,7 +198,7 @@
 </div>
 <!-- Footer Info -->
 <div class="px-3 pt-4 border-t border-on-primary/10">
-<div class="text-label-sm font-label-sm text-on-primary/60">Tahun Anggaran 2024</div>
+<div class="text-label-sm font-label-sm text-on-primary/60">Tahun Anggaran Aktif</div>
 <div class="text-body-sm font-body-sm text-on-primary/80 mt-0.5">Versi 1.0 • Standar BOS</div>
 </div>
 </div>
@@ -241,7 +241,7 @@
 <div class="flex flex-col">
 <label class="sr-only" for="room-selector">Pilih Ruangan</label>
 <select class="h-10 rounded-lg border border-border-subtle bg-surface-card text-body-md font-body-md text-text-primary pl-3 pr-9 focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="room-selector">
-<option value="kelas-7a">Ruang Kelas VII-A</option>
+<option value="kelas">Ruang Kelas</option>
 <option value="guru-tu">Ruang Guru &amp; Tata Usaha (TU)</option>
 <option value="perpustakaan">Perpustakaan</option>
 <option value="lab-ipa">Laboratorium IPA</option>
@@ -268,10 +268,10 @@
 <div>
 <!-- Official School Letterhead (KOP Sekolah) -->
 <header class="border-b-4 border-double border-black pb-3 mb-6 text-center relative" style="font-family: Arial, Helvetica, sans-serif; line-height: 1.25; color: #000000;">
-<div class="uppercase" data-simas-kop="l1" style="font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 400;">PEMERINTAH KABUPATEN ROKAN HULU</div>
-<div class="uppercase" data-simas-kop="l2" style="font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 400;">DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</div>
-<div class="uppercase" data-simas-kop="l3" style="font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-weight: 700; margin: 2px 0;">SDN 039 TAMBUSAI UTARA</div>
-<div data-simas-kop="l4" style="font-family: Arial, Helvetica, sans-serif; font-size: 9pt; font-weight: 400; margin-top: 2px;">Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau • NPSN: 10495762</div>
+<div class="uppercase" data-simas-kop="l1" style="font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 400;">PEMERINTAH KABUPATEN / KOTA</div>
+<div class="uppercase" data-simas-kop="l2" style="font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 400;">DINAS PENDIDIKAN</div>
+<div class="uppercase" data-simas-kop="l3" style="font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-weight: 700; margin: 2px 0;">NAMA SATUAN PENDIDIKAN</div>
+<div data-simas-kop="l4" style="font-family: Arial, Helvetica, sans-serif; font-size: 9pt; font-weight: 400; margin-top: 2px;">Alamat Satuan Pendidikan • NPSN: -</div>
 </header>
 <!-- Document Title -->
 <div class="text-center mb-6">
@@ -282,17 +282,17 @@
 <div class="flex">
 <span class="w-32 font-semibold">Nama Ruangan</span>
 <span class="mr-2">:</span>
-<span class="font-medium" id="meta-room-name">Ruang Kelas VII-A</span>
+<span class="font-medium" id="meta-room-name">Ruang Kelas</span>
 </div>
 <div class="flex">
 <span class="w-32 font-semibold">Tahun Anggaran</span>
 <span class="mr-2">:</span>
-<span class="font-medium">2024</span>
+<span class="font-medium">-</span>
 </div>
 <div class="flex">
 <span class="w-32 font-semibold">Kode Ruangan</span>
 <span class="mr-2">:</span>
-<span class="font-medium" id="meta-room-code">KLS-VII-A</span>
+<span class="font-medium" id="meta-room-code">R-KLS-01</span>
 </div>
 <div class="flex">
 <span class="w-32 font-semibold">Sumber Dana</span>
@@ -319,123 +319,16 @@
 </tr>
 </thead>
 <tbody id="kir-table-body">
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">1</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-01</td>
-<td class="border border-black px-2.5 py-1.5">Meja Siswa (Tunggal / Ganda)</td>
-<td class="border border-black px-2 py-1.5 text-center">2022</td>
-<td class="border border-black px-2 py-1.5 text-center">32</td>
-<td class="border border-black px-1.5 py-1.5 text-center">30</td>
-<td class="border border-black px-1.5 py-1.5 text-center">2</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Kayu / Rangka Besi</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">2</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-02</td>
-<td class="border border-black px-2.5 py-1.5">Kursi Siswa</td>
-<td class="border border-black px-2 py-1.5 text-center">2022</td>
-<td class="border border-black px-2 py-1.5 text-center">32</td>
-<td class="border border-black px-1.5 py-1.5 text-center">31</td>
-<td class="border border-black px-1.5 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Kayu / Rangka Besi</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">3</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-03</td>
-<td class="border border-black px-2.5 py-1.5">Meja Guru Kelas</td>
-<td class="border border-black px-2 py-1.5 text-center">2021</td>
-<td class="border border-black px-2 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Lengkap dengan laci kunci</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">4</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-04</td>
-<td class="border border-black px-2.5 py-1.5">Kursi Guru Kelas</td>
-<td class="border border-black px-2 py-1.5 text-center">2021</td>
-<td class="border border-black px-2 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Sandaran standar</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">5</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-05</td>
-<td class="border border-black px-2.5 py-1.5">Papan Tulis (Whiteboard)</td>
-<td class="border border-black px-2 py-1.5 text-center">2023</td>
-<td class="border border-black px-2 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Ukuran 120 x 240 cm</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">6</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-06</td>
-<td class="border border-black px-2.5 py-1.5">Lemari Kelas / Loker Siswa</td>
-<td class="border border-black px-2 py-1.5 text-center">2021</td>
-<td class="border border-black px-2 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Kayu / Besi</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">7</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-07</td>
-<td class="border border-black px-2.5 py-1.5">Kipas Angin Dinding / Plafon</td>
-<td class="border border-black px-2 py-1.5 text-center">2022</td>
-<td class="border border-black px-2 py-1.5 text-center">2</td>
-<td class="border border-black px-1.5 py-1.5 text-center">2</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Elektronik kelas</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">8</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-08</td>
-<td class="border border-black px-2.5 py-1.5">Proyektor LCD Permanen / Bracket</td>
-<td class="border border-black px-2 py-1.5 text-center">2023</td>
-<td class="border border-black px-2 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Kelas multimedia</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">9</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-09</td>
-<td class="border border-black px-2.5 py-1.5">Bingkai Foto Presiden, Wakil Presiden &amp; Garuda</td>
-<td class="border border-black px-2 py-1.5 text-center">2024</td>
-<td class="border border-black px-2 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Kelengkapan wajib kelas</td>
-</tr>
-<tr>
-<td class="border border-black px-2 py-1.5 text-center">10</td>
-<td class="border border-black px-2 py-1.5 text-center">KLS-10</td>
-<td class="border border-black px-2.5 py-1.5">Jam Dinding &amp; Papan Absensi</td>
-<td class="border border-black px-2 py-1.5 text-center">2023</td>
-<td class="border border-black px-2 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">1</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-1.5 py-1.5 text-center">-</td>
-<td class="border border-black px-2.5 py-1.5">Perlengkapan administrasi</td>
+<tr data-simas-empty="1">
+<td class="border border-black px-4 py-8 text-center text-slate-400" colspan="9">Belum ada data barang inventaris untuk ruangan ini.</td>
 </tr>
 </tbody>
 <tfoot>
 <tr class="font-bold">
 <td class="border border-black px-2.5 py-2 text-right uppercase" colspan="4">Total Keseluruhan</td>
-<td class="border border-black px-2 py-2 text-center" id="total-units">73</td>
-<td class="border border-black px-1.5 py-2 text-center" id="total-b">70</td>
-<td class="border border-black px-1.5 py-2 text-center" id="total-rr">3</td>
+<td class="border border-black px-2 py-2 text-center" id="total-units">0</td>
+<td class="border border-black px-1.5 py-2 text-center" id="total-b">0</td>
+<td class="border border-black px-1.5 py-2 text-center" id="total-rr">0</td>
 <td class="border border-black px-1.5 py-2 text-center" id="total-rb">0</td>
 <td class="border border-black px-2.5 py-2"></td>
 </tr>
@@ -451,14 +344,14 @@
 <div class="text-center">
 <div class="mb-1">Mengetahui,</div>
 <div class="font-semibold mb-16">Kepala Sekolah</div>
-<div class="font-bold underline underline-offset-2">Drs. H. Ahmad Fauzi, M.Pd.</div>
-<div class="mt-0.5">NIP. 19680512 199403 1 007</div>
+<div class="font-bold underline underline-offset-2">( Nama Kepala Sekolah )</div>
+<div class="mt-0.5">NIP. ..............................</div>
 </div>
 <div class="text-center">
-<div class="mb-1">Sidoarjo, 15 Juli 2024</div>
+<div class="mb-1">...................., ....................</div>
 <div class="font-semibold mb-16">Wakasek Sarpras / Pengelola Ruangan</div>
-<div class="font-bold underline underline-offset-2">Budi Santoso, S.Pd.</div>
-<div class="mt-0.5">NIP. 19820920 201001 1 012</div>
+<div class="font-bold underline underline-offset-2">( Nama Pengelola Ruangan )</div>
+<div class="mt-0.5">NIP. ..............................</div>
 </div>
 </footer>
 </article>
@@ -467,57 +360,25 @@
 </div>
 <script>
     const roomData = {
-      "kelas-7a": {
-        name: "Ruang Kelas VII-A",
-        code: "KLS-VII-A",
-        items: [
-          ["KLS-01", "Meja Siswa (Tunggal / Ganda)", "2022", 32, 30, 2, 0, "Kayu / Rangka Besi"],
-          ["KLS-02", "Kursi Siswa", "2022", 32, 31, 1, 0, "Kayu / Rangka Besi"],
-          ["KLS-03", "Meja Guru Kelas", "2021", 1, 1, 0, 0, "Lengkap dengan laci kunci"],
-          ["KLS-04", "Kursi Guru Kelas", "2021", 1, 1, 0, 0, "Sandaran standar"],
-          ["KLS-05", "Papan Tulis (Whiteboard)", "2023", 1, 1, 0, 0, "Ukuran 120 x 240 cm"],
-          ["KLS-06", "Lemari Kelas / Loker Siswa", "2021", 1, 1, 0, 0, "Kayu / Besi"],
-          ["KLS-07", "Kipas Angin Dinding / Plafon", "2022", 2, 2, 0, 0, "Elektronik kelas"],
-          ["KLS-08", "Proyektor LCD Permanen / Bracket", "2023", 1, 1, 0, 0, "Kelas multimedia"],
-          ["KLS-09", "Bingkai Foto Presiden, Wakil Presiden & Garuda", "2024", 1, 1, 0, 0, "Kelengkapan wajib kelas"],
-          ["KLS-10", "Jam Dinding & Papan Absensi", "2023", 1, 1, 0, 0, "Perlengkapan administrasi"]
-        ]
+      "kelas": {
+        name: "Ruang Kelas",
+        code: "R-KLS-01",
+        items: []
       },
       "guru-tu": {
         name: "Ruang Guru & Tata Usaha (TU)",
-        code: "KTR-01",
-        items: [
-          ["KTR-01", "Meja Kerja Staf / Guru", "2021", 18, 18, 0, 0, "1/2 Biro atau 1 Biro"],
-          ["KTR-02", "Kursi Kerja Putar / Kantor", "2021", 18, 16, 2, 0, "Hidrolik / Roda"],
-          ["KTR-03", "Komputer Desktop (PC) / Laptop Operasional", "2023", 6, 6, 0, 0, "Administrasi & Dapodik"],
-          ["KTR-04", "Printer & Scanner Multifungsi", "2023", 3, 3, 0, 0, "Cetak dokumen & rapor"],
-          ["KTR-06", "Lemari Arsip Besi (Filling Cabinet)", "2020", 4, 4, 0, 0, "4 Laci / Pintu geser"],
-          ["KTR-07", "Brankas Besi Tahan Api", "2019", 1, 1, 0, 0, "Penyimpanan dokumen penting"],
-          ["KTR-08", "Unit AC (Air Conditioner)", "2022", 2, 2, 0, 0, "Pendingin ruang kantor"]
-        ]
+        code: "R-KTR-01",
+        items: []
       },
       "perpustakaan": {
         name: "Perpustakaan",
-        code: "PRP-01",
-        items: [
-          ["PRP-01", "Rak Buku Dua Muka (Double Face)", "2021", 8, 8, 0, 0, "Besi / Kayu"],
-          ["PRP-02", "Rak Majalah & Surat Kabar", "2022", 2, 2, 0, 0, "Display berkala"],
-          ["PRP-03", "Meja Baca Panjang", "2021", 6, 5, 1, 0, "Kapasitas 4–6 siswa"],
-          ["PRP-04", "Kursi Baca", "2021", 24, 24, 0, 0, "Standar perpustakaan"],
-          ["PRP-05", "Meja Sirkulasi & Layanan Pustakawan", "2022", 1, 1, 0, 0, "Area peminjaman"],
-          ["PRP-08", "Komputer Katalog (OPAC)", "2023", 2, 2, 0, 0, "Pencarian buku digital"]
-        ]
+        code: "R-PRP-01",
+        items: []
       },
       "lab-ipa": {
         name: "Laboratorium IPA",
-        code: "LAB-IPA-01",
-        items: [
-          ["LAB-01", "Meja Praktikum Tahan Bahan Kimia", "2020", 6, 6, 0, 0, "Lab IPA"],
-          ["LAB-02", "Kursi Bangku Lab (Stool)", "2020", 24, 22, 2, 0, "Tanpa sandaran"],
-          ["LAB-03", "Mikroskop Binokuler / Monokuler", "2022", 10, 9, 1, 0, "Praktikum Biologi"],
-          ["LAB-04", "Kit Peraga Fisika, Kimia & Torso Anatomi", "2021", 4, 4, 0, 0, "Alat peraga sains"],
-          ["LAB-05", "Lemari Asam / Lemari Penyimpanan Zat", "2020", 2, 2, 0, 0, "Keamanan bahan kimia"]
-        ]
+        code: "R-LAB-01",
+        items: []
       }
     };
 
@@ -538,26 +399,30 @@
       metaRoomCode.textContent = data.code;
 
       let totalUnits = 0, totalB = 0, totalRR = 0, totalRB = 0;
-      tableBody.innerHTML = data.items.map((item, idx) => {
-        const [kode, nama, tahun, unit, b, rr, rb, ket] = item;
-        totalUnits += unit;
-        totalB += b;
-        totalRR += rr;
-        totalRB += rb;
-        return `
-          <tr>
-            <td class="border border-black px-2 py-1.5 text-center">${idx + 1}</td>
-            <td class="border border-black px-2 py-1.5 text-center">${kode}</td>
-            <td class="border border-black px-2.5 py-1.5">${nama}</td>
-            <td class="border border-black px-2 py-1.5 text-center">${tahun}</td>
-            <td class="border border-black px-2 py-1.5 text-center">${unit}</td>
-            <td class="border border-black px-1.5 py-1.5 text-center">${b || "-"}</td>
-            <td class="border border-black px-1.5 py-1.5 text-center">${rr || "-"}</td>
-            <td class="border border-black px-1.5 py-1.5 text-center">${rb || "-"}</td>
-            <td class="border border-black px-2.5 py-1.5">${ket}</td>
-          </tr>
-        `;
-      }).join("");
+      if (!data.items.length) {
+        tableBody.innerHTML = '<tr data-simas-empty="1"><td class="border border-black px-4 py-8 text-center text-slate-400" colspan="9">Belum ada data barang inventaris untuk ruangan ini.</td></tr>';
+      } else {
+        tableBody.innerHTML = data.items.map((item, idx) => {
+          const [kode, nama, tahun, unit, b, rr, rb, ket] = item;
+          totalUnits += unit;
+          totalB += b;
+          totalRR += rr;
+          totalRB += rb;
+          return `
+            <tr>
+              <td class="border border-black px-2 py-1.5 text-center">${idx + 1}</td>
+              <td class="border border-black px-2 py-1.5 text-center">${kode}</td>
+              <td class="border border-black px-2.5 py-1.5">${nama}</td>
+              <td class="border border-black px-2 py-1.5 text-center">${tahun}</td>
+              <td class="border border-black px-2 py-1.5 text-center">${unit}</td>
+              <td class="border border-black px-1.5 py-1.5 text-center">${b || "-"}</td>
+              <td class="border border-black px-1.5 py-1.5 text-center">${rr || "-"}</td>
+              <td class="border border-black px-1.5 py-1.5 text-center">${rb || "-"}</td>
+              <td class="border border-black px-2.5 py-1.5">${ket}</td>
+            </tr>
+          `;
+        }).join("");
+      }
 
       totalUnitsEl.textContent = totalUnits;
       totalBEl.textContent = totalB;
@@ -575,5 +440,5 @@
       sidebar.classList.toggle("-translate-x-full");
     });
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-4"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body></html>

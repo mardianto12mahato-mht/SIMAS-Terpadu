@@ -195,7 +195,7 @@
     const role = STORE.getActiveRole();
     const isCloud = API.isCloudMode();
 
-    el.brandSchoolSub.textContent = st.school.namaSekolah || 'SDN 039 Tambusai Utara';
+    el.brandSchoolSub.textContent = st.school.namaSekolah || 'Atur Identitas Sekolah';
     el.topbarTaBadge.textContent = `TA ${st.budget.tahunAnggaran || '2026'}`;
 
     if (st.school.logoDataUrl) {
@@ -832,7 +832,7 @@
                 ${
                   !isCloud
                     ? `<label class="btn-secondary" style="cursor:pointer">Impor JSON<input type="file" id="inputImportJson" accept="application/json" style="display:none" /></label>
-                       <button type="button" class="btn-danger" id="btnResetDefaults">Reset Default</button>`
+                       <button type="button" class="btn-danger" id="btnResetDefaults">Bersihkan Data Lokal (Mulai dari Nol)</button>`
                     : ''
                 }
               </div>
@@ -989,7 +989,7 @@
           </div>
           <form id="formCreateUser" class="form-grid" style="margin-bottom:16px;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px">
             <div class="field-group"><label>Username (huruf kecil/angka)</label><input name="username" required minlength="3" placeholder="contoh: bendahara" /></div>
-            <div class="field-group"><label>Nama Lengkap</label><input name="nama" required placeholder="Siti Rahmawati, S.Pd." /></div>
+            <div class="field-group"><label>Nama Lengkap</label><input name="nama" required placeholder="Masukkan nama lengkap pengguna" /></div>
             <div class="field-group"><label>Role Akses</label>
               <select name="role">
                 ${STORE.ROLES.map((r) => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('')}
@@ -1248,9 +1248,9 @@
     });
 
     on('btnResetDefaults', 'click', () => {
-      if (confirm('Kembalikan pengaturan lokal ke bawaan awal?')) {
-        STORE.resetDefaults();
-        showToast('Pengaturan lokal direset.');
+      if (confirm('Bersihkan seluruh data contoh & transaksi lokal di browser agar mulai dari nol?\n(Data Referensi CSV yang sudah Anda unggah tetap aman tidak dihapus)')) {
+        STORE.purgeAllLocalSampleData(false);
+        showToast('Seluruh data contoh & transaksi lokal berhasil dibersihkan!');
       }
     });
   }
@@ -1310,7 +1310,7 @@
     renderSubbar();
 
     el.iframeLoader.classList.add('visible');
-    const cacheBust = '20261214-12';
+    const cacheBust = '20261214-13';
     el.moduleFrame.src = scr.path + (scr.path.includes('?') ? '&' : '?') + 'v=' + cacheBust;
     if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
   }
@@ -1336,39 +1336,16 @@
   }
 
   const PIPELINE_PRESETS = {
-    'amprah-to-bku': [
-      { title: 'Honorarium Guru Honorer Bulan Maret 2026', code: 'BPU01/SDN039TU/III/2026', qty: '1 Bulan', amount: 450000 },
-      { title: 'Belanja Alat Tulis Kantor (ATK) Triwulan I', code: 'BPU02/SDN039TU/III/2026', qty: '1 Paket', amount: 1250000 },
-      { title: 'Pemeliharaan Rutin Ruang Kelas & Sanitasi', code: 'BPU03/SDN039TU/III/2026', qty: '1 Paket', amount: 850000 },
-      { title: 'Transportasi Pengambilan & Pelaporan Dana BOS', code: 'BPU04/SDN039TU/III/2026', qty: '1 Kegiatan', amount: 300000 },
-      { title: 'Amprah Honorarium Tenaga Kependidikan & Ekstrakurikuler', code: 'AMP/01/III/2026', qty: '6 Penerima', amount: 6400000 }
-    ],
-    'pbd-to-erkas': [
-      { title: 'Pengadaan Buku Teks Literasi & Pojok Baca Kelas', code: '03.03.05 — Pengembangan Perpustakaan', qty: '1 Paket', amount: 18500000 },
-      { title: 'Workshop & IHT Peningkatan Kompetensi Numerasi Guru (KKG)', code: '04.06.01 — Peningkatan Kompetensi PTK', qty: '1 Kegiatan', amount: 7500000 },
-      { title: 'Pemeliharaan Ringan Ruang Kelas & Sanitasi Sekolah', code: '05.08.01 — Pemeliharaan Sarpras', qty: '6 Ruang', amount: 12000000 },
-      { title: 'Pengadaan Perangkat TIK & Chromebook Pembelajaran ANBK', code: '05.08.04 — Peralatan Multimedia', qty: '4 Unit', amount: 19800000 },
-      { title: 'Pelaksanaan Asesmen Nasional (ANBK) & Sumatif', code: '08.04.01 — Pelaksanaan Asesmen', qty: '1 Paket', amount: 4200000 }
-    ],
-    'belanja-to-sibas': [
-      { title: 'Laptop Acer Chromebook 14" (Belanja Modal TIK)', code: '5.2.02.10.01.0002 — SIPLah BOSP', qty: '2 Unit', amount: 9900000 },
-      { title: 'LCD Proyektor Epson EB-X51 3800 Lumens', code: '5.2.02.10.02.0003 — SIPLah BOSP', qty: '1 Unit', amount: 5900000 },
-      { title: 'Printer Multifungsi EcoTank Epson L3210', code: '5.2.02.10.02.0003 — SIPLah BOSP', qty: '2 Unit', amount: 5300000 },
-      { title: 'Meja & Kursi Belajar Siswa Set Kayu Standar SD', code: '5.2.02.05.02.0001 — SIPLah BOSP', qty: '20 Set', amount: 14000000 },
-      { title: 'Buku Teks Utama & Pengayaan Kurikulum Merdeka', code: '5.2.05.01.01.0001 — SIPLah BOSP', qty: '250 Eksemplar', amount: 11250000 },
-      { title: 'Lemari Arsip Besi 2 Pintu Ruang Kantor/TU', code: '5.2.02.05.01.0004 — SIPLah BOSP', qty: '2 Unit', amount: 4600000 }
-    ],
-    'sppd-to-bku': [
-      { title: 'SPPD Rapat Koordinasi Pengelolaan Dana BOSP (2 Orang / 2 Hari)', code: '5.1.02.04.01.0003 — Perjalanan Dinas Dalam Daerah', qty: '2 Hari • 2 Orang', amount: 900000 },
-      { title: 'SPPD Workshop KKG Gugus & Kurikulum Merdeka', code: '5.1.02.04.01.0003 — Perjalanan Dinas Dalam Daerah', qty: '1 Hari • 2 Orang', amount: 350000 },
-      { title: 'SPPD Bimtek Operator Sekolah (Dapodik & ARKAS)', code: '5.1.02.04.01.0001 — Perjalanan Dinas Biasa', qty: '3 Hari • 1 Orang', amount: 2350000 }
-    ]
+    'amprah-to-bku': [],
+    'pbd-to-erkas': [],
+    'belanja-to-sibas': [],
+    'sppd-to-bku': []
   };
 
   function applyPipelinePreset(flowId, idxStr) {
     const flow = STORE.PIPELINE_FLOWS[flowId];
     const presets = PIPELINE_PRESETS[flowId] || [];
-    if (idxStr === '__manual__') {
+    if (!presets.length || idxStr === '__manual__') {
       el.pfTitle.value = '';
       el.pfCode.value = flow ? flow.defaultCode : '';
       el.pfQty.value = '1 Paket';
@@ -1395,8 +1372,8 @@
     el.pfPresetSelect.innerHTML =
       presets
         .map((p, idx) => `<option value="${idx}">${escapeHtml(p.title)} (${STORE.formatRupiah(p.amount)})</option>`)
-        .join('') + `<option value="__manual__">+ Lainnya (Ketik Uraian Manual)</option>`;
-    applyPipelinePreset(flowId, '0');
+        .join('') + `<option value="__manual__">Input Uraian Manual</option>`;
+    applyPipelinePreset(flowId, presets.length ? '0' : '__manual__');
     el.pipelineModalBackdrop.classList.remove('hidden');
   }
 

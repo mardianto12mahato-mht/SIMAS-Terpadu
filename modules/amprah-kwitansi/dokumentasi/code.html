@@ -80,7 +80,7 @@
       <div class="flex items-center gap-3 px-2 mb-8">
         <img alt="Logo Sekolah" class="w-10 h-10 rounded-xl object-contain bg-surface-warm p-0.5 shrink-0" data-simas-logo="1" id="docSidebarLogo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='20' r='5' fill='%23deab54'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E" />
         <div class="min-w-0">
-          <div class="text-base font-bold text-on-primary truncate" id="docSidebarSchool">SDN 039 Tambusai Utara</div>
+          <div class="text-base font-bold text-on-primary truncate" id="docSidebarSchool">Nama Sekolah</div>
           <div class="text-xs text-on-primary-container truncate">Amprah &amp; Kwitansi</div>
         </div>
       </div>
@@ -164,9 +164,9 @@
           <div class="no-print bg-surface-warm rounded-xl ambient-card p-4 sm:p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div>
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-xs font-bold tabular-nums" id="selDocNomor">No. BPU01 / SDN.039-TU / III / 2026</div>
-                <h2 class="text-lg font-bold text-primary mt-1.5" id="selDocUraian">Honorarium Guru Ekstrakurikuler Pramuka &amp; Seni</h2>
-                <p class="text-xs text-on-surface-variant mt-0.5" id="selDocMeta">Maret 2026 • Rp 1.850.000</p>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-xs font-bold tabular-nums" id="selDocNomor">-</div>
+                <h2 class="text-lg font-bold text-primary mt-1.5" id="selDocUraian">Belum ada kegiatan dipilih</h2>
+                <p class="text-xs text-on-surface-variant mt-0.5" id="selDocMeta">Silakan buat Amprah atau klik "+ Kegiatan" untuk menambahkan dokumentasi</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <button class="amprah-local-btn doc-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-primary-container text-on-primary" data-doc-tab="manage" type="button">1. Upload &amp; Kelola Foto</button>
@@ -234,26 +234,26 @@
     <span id="docToastMsg">Berhasil.</span>
   </div>
 
-  <script src="../amprah-shared.js?v=20261214-10"></script>
+  <script src="../amprah-shared.js?v=20261214-13"></script>
   <script>
     (function () {
       const S = window.SIMAS_AMPRAH_SHARED;
       const esc = S.escapeHtml;
 
       let schoolInfo = {
-        kop1: 'PEMERINTAH KABUPATEN ROKAN HULU',
-        kop2: 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA',
-        namaSekolah: 'SDN 039 TAMBUSAI UTARA',
-        singkatan: 'SDN.039-TU',
-        alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau',
-        npsn: '10495762',
+        kop1: 'PEMERINTAH KABUPATEN / KOTA',
+        kop2: 'DINAS PENDIDIKAN',
+        namaSekolah: 'NAMA SEKOLAH',
+        singkatan: 'SEKOLAH',
+        alamat: '',
+        npsn: '',
         email: '',
-        kecamatan: 'Tambusai Utara',
+        kecamatan: '',
         logoDataUrl: '',
-        kepsek: 'Drs. H. Ahmad Fauzi, M.Pd.',
-        nipKepsek: '19680514 199303 1 004',
-        bendahara: 'Siti Rahmawati, S.Pd.',
-        nipBendahara: '19841122 201001 2 015',
+        kepsek: '',
+        nipKepsek: '',
+        bendahara: '',
+        nipBendahara: '',
         tahun: '2026'
       };
       try {
@@ -324,7 +324,9 @@
 
         if (!wrap) return;
         if (!filtered.length) {
-          wrap.innerHTML = '<div class="py-8 text-center text-xs text-on-surface-variant">Kegiatan tidak ditemukan.</div>';
+          wrap.innerHTML = items.length === 0
+            ? '<div class="py-8 px-3 text-center text-xs text-on-surface-variant">Belum ada kegiatan Amprah / Kwitansi. Klik tombol <strong>+ Kegiatan</strong> di atas atau buat Amprah terlebih dahulu.</div>'
+            : '<div class="py-8 text-center text-xs text-on-surface-variant">Kegiatan tidak ditemukan.</div>';
           return;
         }
         wrap.innerHTML = filtered.map((it) => {
@@ -347,7 +349,21 @@
 
       function renderSelectedWorkspace() {
         const it = getSelectedItem();
-        if (!it) return;
+        if (!it) {
+          document.getElementById('selDocNomor').textContent = '-';
+          document.getElementById('selDocUraian').textContent = 'Belum ada kegiatan dipilih';
+          document.getElementById('selDocMeta').textContent = 'Silakan buat Amprah atau klik "+ Kegiatan" untuk menambahkan dokumentasi';
+          document.getElementById('selDocCount').textContent = '0';
+          const grid = document.getElementById('docPhotoGrid');
+          if (grid) {
+            grid.innerHTML = '<div class="md:col-span-2 py-10 px-4 text-center rounded-xl border border-dashed border-outline-variant text-xs text-on-surface-variant">Belum ada kegiatan yang tersedia untuk unggah dokumentasi.</div>';
+          }
+          const sheetTarget = document.getElementById('docPrintSheetTarget');
+          if (sheetTarget) {
+            sheetTarget.innerHTML = '<div class="py-10 text-center text-xs text-on-surface-variant">Belum ada dokumen kegiatan untuk dicetak.</div>';
+          }
+          return;
+        }
         const docs = S.getDocsForNomor(it.nomor);
         document.getElementById('selDocNomor').textContent = it.nomor;
         document.getElementById('selDocUraian').textContent = it.uraian;
@@ -566,6 +582,6 @@
       renderSelectedWorkspace();
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-10"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body>
 </html>

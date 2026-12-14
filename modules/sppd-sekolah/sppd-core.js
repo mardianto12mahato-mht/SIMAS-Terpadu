@@ -10,7 +10,7 @@
   const EDIT_ID_KEY = 'simas_sppd_edit_id_v1';
 
   const DEFAULT_SETTINGS = {
-    kotaSurat: 'Tambusai Utara',
+    kotaSurat: '',
     polaST: '{NO}/ST/{SINGKATAN}/{BLN_RM}/{THN}',
     polaSPPD: '{NO}/SPPD/{SINGKATAN}/{BLN_RM}/{THN}',
     kodeRekeningBosp: '5.1.02.04.01.0003 — Belanja Perjalanan Dinas Biasa / Dalam Daerah',
@@ -24,173 +24,33 @@
     logoKananDataUrl: ''
   };
 
-  const DEFAULT_RECORDS = [
-    {
-      id: 'sppd-2026-001',
-      nomorST: '001/ST/SDN039TU/III/2026',
-      nomorSPPD: '001/SPPD/SDN039TU/III/2026',
-      tglSurat: '2026-03-09',
-      dasarSurat: 'Undangan Dinas Pendidikan Pemuda dan Olahraga Kab. Rokan Hulu No. 421/Disdikpora/III/2026',
-      maksud: 'Menghadiri Rapat Koordinasi Pengelolaan & Pelaporan Dana BOSP Tahap I Tahun 2026',
-      kategoriTujuan: 'dalam_kab',
-      tempatBerangkat: 'SDN 039 Tambusai Utara',
-      tempatTujuan: 'Kantor Disdikpora Kab. Rokan Hulu (Pasir Pengaraian)',
-      tglBerangkat: '2026-03-10',
-      tglKembali: '2026-03-11',
-      lamaHari: 2,
-      alatAngkut: 'Kendaraan Pribadi (Roda 4)',
-      sumberDana: 'BOSP Reguler',
-      kodeRekening: '5.1.02.04.01.0003 — Belanja Perjalanan Dinas Dalam Daerah',
-      pegawai: {
-        nama: 'Drs. H. Ahmad Fauzi, M.Pd.',
-        nip: '19680514 199303 1 004',
-        pangkatGol: 'Pembina / IV/a',
-        jabatan: 'Kepala Sekolah'
-      },
-      pengikut: [
-        { nama: 'Siti Rahmawati, S.Pd.', nip: '19841122 201001 2 015', pangkatGol: 'Penata Tk. I / III/d', jabatan: 'Bendahara BOSP' }
-      ],
-      biaya: {
-        uangHarianTarif: 150000,
-        uangHarianQty: 4, // 2 orang x 2 hari
-        transport: 300000,
-        penginapanMalam: 0,
-        penginapanTarif: 0,
-        representasi: 0
-      },
-      dprItems: [
-        { uraian: 'BBM Kendaraan PP (Tambusai Utara – Pasir Pengaraian)', jumlah: 250000, ket: 'Tanpa struk SPBU resmi' },
-        { uraian: 'Parkir & Retribusi Lokal di Lokasi Rapat', jumlah: 50000, ket: 'Pengeluaran riil lapangan' }
-      ],
-      status: 'Selesai / Lunas',
-      bkuSent: false,
-      dokumentasi: [],
-      laporan: {
-        hasil: '1. Penyelarasan jadwal pencairan dan pelaporan BKU BOSP Reguler Tahap I 2026.\n2. Penegasan kewajiban input NTPN pajak sebelum penutupan BKU bulanan.\n3. Pemutakhiran data Dapodik cut-off sebagai dasar perhitungan Pagu BOSP.',
-        tindakLanjut: 'Segera melakukan rekonsiliasi BKU Maret 2026 bersama Bendahara dan Operator Sekolah serta melengkapi bukti pajak NTPN.',
-        pejabatTujuan: 'Kabid Pembinaan SD Disdikpora Kab. Rokan Hulu'
-      }
-    },
-    {
-      id: 'sppd-2026-002',
-      nomorST: '002/ST/SDN039TU/III/2026',
-      nomorSPPD: '002/SPPD/SDN039TU/III/2026',
-      tglSurat: '2026-03-17',
-      dasarSurat: 'Surat Undangan Pengurus KKG Gugus III Kec. Tambusai Utara No. 08/KKG-G3/III/2026',
-      maksud: 'Mengikuti Workshop Penyusunan Modul Ajar Deep Learning & Asesmen Kurikulum Merdeka',
-      kategoriTujuan: 'dalam_kec',
-      tempatBerangkat: 'SDN 039 Tambusai Utara',
-      tempatTujuan: 'SDN 016 Tambusai Utara (Sekolah Inti Gugus III)',
-      tglBerangkat: '2026-03-18',
-      tglKembali: '2026-03-18',
-      lamaHari: 1,
-      alatAngkut: 'Kendaraan Pribadi (Roda 2)',
-      sumberDana: 'BOSP Reguler',
-      kodeRekening: '5.1.02.04.01.0003 — Belanja Perjalanan Dinas Dalam Daerah',
-      pegawai: {
-        nama: 'Rina Marlina, S.Pd.SD',
-        nip: '19890715 201903 2 008',
-        pangkatGol: 'PPPK / IX',
-        jabatan: 'Guru Kelas IV'
-      },
-      pengikut: [
-        { nama: 'Budi Santoso, S.Pd.', nip: '19860410 201407 1 002', pangkatGol: 'Penata / III/c', jabatan: 'Guru Kelas V' }
-      ],
-      biaya: {
-        uangHarianTarif: 100000,
-        uangHarianQty: 2,
-        transport: 150000,
-        penginapanMalam: 0,
-        penginapanTarif: 0,
-        representasi: 0
-      },
-      dprItems: [
-        { uraian: 'Transportasi Lokal / BBM Sepeda Motor (2 Peserta PP)', jumlah: 150000, ket: 'Rp 75.000 x 2 orang' }
-      ],
-      status: 'Berjalan',
-      bkuSent: false,
-      dokumentasi: [],
-      laporan: {
-        hasil: '1. Tersusun contoh Modul Ajar & Rubrik Asesmen Formatif untuk Kelas IV dan V.\n2. Disepakati jadwal berbagi praktik baik antar sekolah anggota Gugus III.',
-        tindakLanjut: 'Mendiseminasikan hasil workshop pada rapat dewan guru hari Sabtu di sekolah.',
-        pejabatTujuan: 'Ketua KKG Gugus III Kec. Tambusai Utara'
-      }
-    },
-    {
-      id: 'sppd-2026-003',
-      nomorST: '003/ST/SDN039TU/IV/2026',
-      nomorSPPD: '003/SPPD/SDN039TU/IV/2026',
-      tglSurat: '2026-04-06',
-      dasarSurat: 'Surat Tugas Kepala Sekolah tentang Verifikasi & Sinkronisasi ANBK & Dapodik',
-      maksud: 'Bimbingan Teknis Operator Sekolah & Sinkronisasi Rapor Pendidikan / ARKAS 4',
-      kategoriTujuan: 'luar_kab',
-      tempatBerangkat: 'SDN 039 Tambusai Utara',
-      tempatTujuan: 'BGP Provinsi Riau — Pekanbaru',
-      tglBerangkat: '2026-04-08',
-      tglKembali: '2026-04-10',
-      lamaHari: 3,
-      alatAngkut: 'Angkutan Umum / Travel Antar Kabupaten',
-      sumberDana: 'BOSP Reguler',
-      kodeRekening: '5.1.02.04.01.0001 — Belanja Perjalanan Dinas Biasa',
-      pegawai: {
-        nama: 'Aqmar Pratama, S.Kom.',
-        nip: '-',
-        pangkatGol: 'Honorer / Operator',
-        jabatan: 'Operator Sekolah / Tata Usaha'
-      },
-      pengikut: [],
-      biaya: {
-        uangHarianTarif: 350000,
-        uangHarianQty: 3,
-        transport: 400000,
-        penginapanMalam: 2,
-        penginapanTarif: 450000,
-        representasi: 0
-      },
-      dprItems: [
-        { uraian: 'Transportasi Lokal / Ojek dari Terminal ke Lokasi BGP PP', jumlah: 100000, ket: 'Tanpa bukti struk cetak' }
-      ],
-      status: 'Draf',
-      bkuSent: false,
-      dokumentasi: [],
-      laporan: {
-        hasil: 'Persiapan pelaksanaan bimbingan teknis sinkronisasi Dapodik, Rapor Pendidikan, dan e-RKAS.',
-        tindakLanjut: 'Memperbarui data sarpras dan PTK pasca Bimtek.',
-        pejabatTujuan: 'Panitia Bimtek BGP Provinsi Riau'
-      }
-    }
-  ];
+  const DEMO_RECORD_IDS = ['sppd-2026-001', 'sppd-2026-002', 'sppd-2026-003'];
+  const DEFAULT_RECORDS = [];
 
   const DEFAULT_GLOBAL = {
     school: {
-      namaSekolah: 'SDN 039 Tambusai Utara',
-      singkatan: 'SDN039TU',
-      npsn: '10495762',
-      dinas: 'Dinas Pendidikan Pemuda dan Olahraga Kab. Rokan Hulu',
-      kopBaris1: 'PEMERINTAH KABUPATEN ROKAN HULU',
-      kopBaris2: 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA',
-      alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau 28558',
-      email: 'sdn039tambusaiutara@sekolah.id',
-      telepon: '(0762) 91234',
+      namaSekolah: '',
+      singkatan: '',
+      npsn: '',
+      dinas: '',
+      kopBaris1: '',
+      kopBaris2: '',
+      alamat: '',
+      email: '',
+      telepon: '',
       logoDataUrl: ''
     },
     officials: {
-      kepalaSekolah: 'Drs. H. Ahmad Fauzi, M.Pd.',
-      nipKepsek: '19680514 199303 1 004',
-      bendahara: 'Siti Rahmawati, S.Pd.',
-      nipBendahara: '19841122 201001 2 015',
-      pengurusBarang: 'Budi Santoso, S.Pd.',
-      ketuaKomite: 'H. Syamsul Bahri',
-      operatorTu: 'Aqmar Pratama, S.Kom.'
+      kepalaSekolah: '',
+      nipKepsek: '',
+      bendahara: '',
+      nipBendahara: '',
+      pengurusBarang: '',
+      ketuaKomite: '',
+      operatorTu: ''
     },
     budget: { tahunAnggaran: '2026' },
-    employees: [
-      { id: 'emp-1', nama: 'Drs. H. Ahmad Fauzi, M.Pd.', nip: '19680514 199303 1 004', jabatan: 'Kepala Sekolah', status: 'PNS', golongan: 'IV/a' },
-      { id: 'emp-2', nama: 'Siti Rahmawati, S.Pd.', nip: '19841122 201001 2 015', jabatan: 'Bendahara BOSP / Guru Kelas VI', status: 'PNS', golongan: 'III/d' },
-      { id: 'emp-3', nama: 'Budi Santoso, S.Pd.', nip: '19860410 201407 1 002', jabatan: 'Pengurus Barang / Guru Kelas V', status: 'PNS', golongan: 'III/c' },
-      { id: 'emp-4', nama: 'Rina Marlina, S.Pd.SD', nip: '19890715 201903 2 008', jabatan: 'Guru Kelas IV', status: 'PPPK', golongan: 'IX' },
-      { id: 'emp-5', nama: 'Aqmar Pratama, S.Kom.', nip: '-', jabatan: 'Operator Sekolah / Tata Usaha', status: 'Honorer', golongan: '-' }
-    ]
+    employees: []
   };
 
   let globalState = JSON.parse(JSON.stringify(DEFAULT_GLOBAL));
@@ -286,12 +146,23 @@
     }
   }
 
+  function stripDemoRecords(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter((r) => !(r && DEMO_RECORD_IDS.includes(String(r.id || ''))));
+  }
+
   function loadRecords() {
     try {
       const raw = localStorage.getItem(RECORDS_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          const cleaned = stripDemoRecords(parsed);
+          if (cleaned.length !== parsed.length) {
+            try { localStorage.setItem(RECORDS_KEY, JSON.stringify(cleaned)); } catch {}
+          }
+          return cleaned;
+        }
       }
     } catch {}
     return JSON.parse(JSON.stringify(DEFAULT_RECORDS));
@@ -414,10 +285,10 @@
       <div class="kop-box">
         <div><img class="kop-logo" src="${getLogoKiri()}" alt="Logo Daerah" /></div>
         <div class="kop-center">
-          <div class="kop-l1">${escapeHtml(s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU')}</div>
-          <div class="kop-l2">${escapeHtml(s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA')}</div>
-          <div class="kop-school">${escapeHtml((s.namaSekolah || 'SDN 039 Tambusai Utara').toUpperCase())}</div>
-          <div class="kop-meta">NPSN: ${escapeHtml(s.npsn || '-')} • ${escapeHtml(s.alamat || '')}${s.email ? ' • Email: ' + escapeHtml(s.email) : ''}</div>
+          <div class="kop-l1">${escapeHtml(s.kopBaris1 || 'PEMERINTAH KABUPATEN / KOTA')}</div>
+          <div class="kop-l2">${escapeHtml(s.kopBaris2 || 'DINAS PENDIDIKAN')}</div>
+          <div class="kop-school">${escapeHtml((s.namaSekolah || 'NAMA SEKOLAH').toUpperCase())}</div>
+          <div class="kop-meta">NPSN: ${escapeHtml(s.npsn || '-')} • ${escapeHtml(s.alamat || '-')}${s.email ? ' • Email: ' + escapeHtml(s.email) : ''}</div>
         </div>
         <div><img class="kop-logo" src="${getLogoKanan()}" alt="Logo Pendidikan" /></div>
       </div>`;
@@ -509,12 +380,13 @@
     if (st.school) globalState.school = Object.assign({}, globalState.school, st.school);
     if (st.officials) globalState.officials = Object.assign({}, globalState.officials, st.officials);
     if (st.budget) globalState.budget = Object.assign({}, globalState.budget, st.budget);
-    if (Array.isArray(st.employees) && st.employees.length) globalState.employees = st.employees;
+    if (Array.isArray(st.employees)) globalState.employees = st.employees;
     if (st.sppd) {
-      if (Array.isArray(st.sppd.records) && st.sppd.records.length) {
+      if (Array.isArray(st.sppd.records)) {
+        const cleanedCloud = stripDemoRecords(st.sppd.records);
         try {
-          if (!localStorage.getItem(RECORDS_KEY)) {
-            localStorage.setItem(RECORDS_KEY, JSON.stringify(st.sppd.records));
+          if (!localStorage.getItem(RECORDS_KEY) && cleanedCloud.length) {
+            localStorage.setItem(RECORDS_KEY, JSON.stringify(cleanedCloud));
           }
         } catch {}
       }
@@ -565,7 +437,7 @@
     if (!rec) return '';
     const g = globalState;
     const st = loadSettings();
-    const kota = st.kotaSurat || 'Tambusai Utara';
+    const kota = st.kotaSurat || '........................';
     const calc = calcTotalBiaya(rec);
     const rowsBiaya = [];
     if (calc.harian > 0) {
@@ -623,8 +495,8 @@
             <div style="font-weight:700;margin-bottom:6px;">${formatRupiah(calc.total)}</div>
             <div>Bendahara BOSP,</div>
             <div class="sig-space"></div>
-            <div class="sig-name">${escapeHtml(g.officials.bendahara)}</div>
-            <div>NIP. ${escapeHtml(g.officials.nipBendahara)}</div>
+            <div class="sig-name">${escapeHtml(g.officials.bendahara || '........................')}</div>
+            <div>NIP. ${escapeHtml(g.officials.nipBendahara || '-')}</div>
           </div>
           <div>
             <div>${escapeHtml(kota)}, ${formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
@@ -647,8 +519,8 @@
               <div>Mengetahui / Menyetujui,</div>
               <div style="font-weight:700;">Kepala Sekolah</div>
               <div class="sig-space"></div>
-              <div class="sig-name">${escapeHtml(g.officials.kepalaSekolah)}</div>
-              <div>NIP. ${escapeHtml(g.officials.nipKepsek)}</div>
+              <div class="sig-name">${escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+              <div>NIP. ${escapeHtml(g.officials.nipKepsek || '-')}</div>
             </div>
           </div>
         </div>
@@ -659,7 +531,7 @@
     if (!rec) return '';
     const g = globalState;
     const st = loadSettings();
-    const kota = st.kotaSurat || 'Tambusai Utara';
+    const kota = st.kotaSurat || '........................';
     const dprItems = rec.dprItems || [];
     const totalDpr = calcTotalDpr(rec);
     return `
@@ -673,7 +545,7 @@
         <table style="width:100%;border-collapse:collapse;font-size:10.5pt;margin-bottom:10px;">
           <tr><td style="width:130px;padding:2px 0;">Nama</td><td style="width:14px">:</td><td><strong>${escapeHtml(rec.pegawai.nama)}</strong></td></tr>
           <tr><td style="padding:2px 0;">NIP</td><td>:</td><td>${escapeHtml(rec.pegawai.nip || '-')}</td></tr>
-          <tr><td style="padding:2px 0;">Jabatan</td><td>:</td><td>${escapeHtml(rec.pegawai.jabatan || '-')} — ${escapeHtml(g.school.namaSekolah)}</td></tr>
+          <tr><td style="padding:2px 0;">Jabatan</td><td>:</td><td>${escapeHtml(rec.pegawai.jabatan || '-')} — ${escapeHtml(g.school.namaSekolah || 'Nama Sekolah')}</td></tr>
         </table>
         <p style="text-align:justify;margin-bottom:10px;">
           Berdasarkan Surat Tugas Nomor <strong>${escapeHtml(rec.nomorST)}</strong> dan SPPD Nomor <strong>${escapeHtml(rec.nomorSPPD)}</strong> tanggal ${formatTglIndo(rec.tglSurat)}, dengan ini menyatakan bahwa pengeluaran operasional perjalanan dinas berikut ini tidak tersedia bukti cetak resminya namun benar-benar dikeluarkan untuk pelaksanaan tugas:
@@ -710,7 +582,7 @@
     if (!rec) return '';
     const g = globalState;
     const st = loadSettings();
-    const kota = st.kotaSurat || 'Tambusai Utara';
+    const kota = st.kotaSurat || '........................';
     const lap = rec.laporan || {};
     return `
       <article class="doc-sheet ${paperCls || ''}">
@@ -759,7 +631,7 @@
     if (!rec) return '';
     const g = globalState;
     const st = loadSettings();
-    const kota = st.kotaSurat || 'Tambusai Utara';
+    const kota = st.kotaSurat || '........................';
     const docs = Array.isArray(rec.dokumentasi) ? rec.dokumentasi : [];
     const chunks = [];
     if (docs.length === 0) {
@@ -803,8 +675,8 @@
               <div>Mengetahui,</div>
               <div style="font-weight:700;">Kepala Sekolah</div>
               <div class="sig-space"></div>
-              <div class="sig-name">${escapeHtml(g.officials.kepalaSekolah)}</div>
-              <div>NIP. ${escapeHtml(g.officials.nipKepsek)}</div>
+              <div class="sig-name">${escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+              <div>NIP. ${escapeHtml(g.officials.nipKepsek || '-')}</div>
             </div>
             <div>
               <div>${escapeHtml(kota)}, ${formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>

@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-2"></script>
+  <script src="../sppd-core.js?v=20261214-13"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -39,7 +39,7 @@
         const st = C.loadSettings();
         const all = C.loadRecords();
         const rec = C.getActiveRecord();
-        const kota = st.kotaSurat || 'Tambusai Utara';
+        const kota = st.kotaSurat || '........................';
         applyPageRule();
 
         const filteredRekap = all.filter((r) => {
@@ -116,8 +116,8 @@
                   <div>Mengetahui,</div>
                   <div style="font-weight:700;">Kepala Sekolah</div>
                   <div class="sig-space"></div>
-                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}</div>
                 </div>
                 <div>
                   <div>${C.escapeHtml(kota)}, ${C.formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
@@ -224,7 +224,9 @@
                   </tr>
                 </thead>
                 <tbody>
-                  ${filteredRekap.map((r, i) => {
+                  ${filteredRekap.length === 0 ? `
+                    <tr data-simas-empty="1"><td colspan="11" class="ctr" style="padding:20px;color:#64748b;">Belum ada data SPPD pada periode ini.</td></tr>
+                  ` : filteredRekap.map((r, i) => {
                     const c = C.calcTotalBiaya(r);
                     const peng = (r.pengikut || []).map((p) => p.nama).join(', ');
                     return `
@@ -258,15 +260,15 @@
                   <div>Mengetahui,</div>
                   <div style="font-weight:700;">Kepala Sekolah</div>
                   <div class="sig-space"></div>
-                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}</div>
                 </div>
                 <div style="text-align:center;">
                   <div>${C.escapeHtml(kota)}, ${C.formatTglIndo(new Date().toISOString().slice(0, 10))}</div>
                   <div style="font-weight:700;">Bendahara BOSP</div>
                   <div class="sig-space"></div>
-                  <div class="sig-name">${C.escapeHtml(g.officials.bendahara)}</div>
-                  <div>NIP. ${C.escapeHtml(g.officials.nipBendahara)}</div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.bendahara || '........................')}</div>
+                  <div>NIP. ${C.escapeHtml(g.officials.nipBendahara || '-')}</div>
                 </div>
               </div>
             </article>
@@ -284,7 +286,7 @@
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 ${(activeTab === 'laporan' || activeTab === 'dokumentasi') ? `
                   <select id="selRec" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;max-width:250px;">
-                    ${all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('')}
+                    ${all.length ? all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('') : '<option value="">-- Belum ada data SPPD --</option>'}
                   </select>` : ''}
                 <button class="btn btn-primary" id="btnTopPrint" type="button">
                   <span class="material-symbols-outlined" style="font-size:17px">print</span>
@@ -419,6 +421,6 @@
       C.onGlobalSync(render);
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-4"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body>
 </html>

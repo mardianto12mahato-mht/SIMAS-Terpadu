@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-2"></script>
+  <script src="../sppd-core.js?v=20261214-13"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -36,7 +36,7 @@
         const rec = C.getActiveRecord();
         applyPageRule();
 
-        const kota = st.kotaSurat || 'Tambusai Utara';
+        const kota = st.kotaSurat || '........................';
         const paperCls = paperSize === 'f4' ? 'paper-f4' : '';
         const calc = rec ? C.calcTotalBiaya(rec) : { harian: 0, transport: 0, penginapan: 0, representasi: 0, total: 0 };
         const dprItems = (rec && rec.dprItems) || [];
@@ -124,8 +124,8 @@
                 <div style="font-weight:700;margin-bottom:6px;">${C.formatRupiah(calc.total)}</div>
                 <div>Bendahara BOSP,</div>
                 <div class="sig-space"></div>
-                <div class="sig-name">${C.escapeHtml(g.officials.bendahara)}</div>
-                <div>NIP. ${C.escapeHtml(g.officials.nipBendahara)}</div>
+                <div class="sig-name">${C.escapeHtml(g.officials.bendahara || '........................')}</div>
+                <div>NIP. ${C.escapeHtml(g.officials.nipBendahara || '-')}</div>
               </div>
               <div>
                 <div>${C.escapeHtml(kota)}, ${C.formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
@@ -149,8 +149,8 @@
                   <div>Mengetahui / Menyetujui,</div>
                   <div style="font-weight:700;">Kepala Sekolah</div>
                   <div class="sig-space"></div>
-                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                  <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                  <div>NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}</div>
                 </div>
               </div>
             </div>
@@ -167,7 +167,7 @@
             <table style="width:100%;border-collapse:collapse;font-size:10.5pt;margin-bottom:10px;">
               <tr><td style="width:130px;padding:2px 0;">Nama</td><td style="width:14px">:</td><td><strong>${C.escapeHtml(rec.pegawai.nama)}</strong></td></tr>
               <tr><td style="padding:2px 0;">NIP</td><td>:</td><td>${C.escapeHtml(rec.pegawai.nip || '-')}</td></tr>
-              <tr><td style="padding:2px 0;">Jabatan</td><td>:</td><td>${C.escapeHtml(rec.pegawai.jabatan || '-')} — ${C.escapeHtml(g.school.namaSekolah)}</td></tr>
+              <tr><td style="padding:2px 0;">Jabatan</td><td>:</td><td>${C.escapeHtml(rec.pegawai.jabatan || '-')} — ${C.escapeHtml(g.school.namaSekolah || 'Nama Sekolah')}</td></tr>
             </table>
             <p style="text-align:justify;margin-bottom:10px;">
               Berdasarkan Surat Tugas Nomor <strong>${C.escapeHtml(rec.nomorST)}</strong> dan SPPD Nomor <strong>${C.escapeHtml(rec.nomorSPPD)}</strong> tanggal ${C.formatTglIndo(rec.tglSurat)}, dengan ini menyatakan bahwa pengeluaran operasional perjalanan dinas berikut ini tidak tersedia bukti cetak resminya namun benar-benar dikeluarkan untuk pelaksanaan tugas:
@@ -211,8 +211,8 @@
                 <div>Mengetahui / Menyetujui,</div>
                 <div style="font-weight:700;">Kepala Sekolah</div>
                 <div class="sig-space"></div>
-                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah)}</div>
-                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek)}</div>
+                <div class="sig-name">${C.escapeHtml(g.officials.kepalaSekolah || '........................')}</div>
+                <div>NIP. ${C.escapeHtml(g.officials.nipKepsek || '-')}</div>
               </div>
               <div>
                 <div>${C.escapeHtml(kota)}, ${C.formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
@@ -235,7 +235,7 @@
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <select id="selRec" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;max-width:250px;">
-                  ${all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('')}
+                  ${all.length ? all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('') : '<option value="">-- Belum ada data SPPD --</option>'}
                 </select>
                 <select id="selPaper" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;">
                   <option value="f4" ${paperSize === 'f4' ? 'selected' : ''}>Kertas F4 / Folio</option>
@@ -260,7 +260,7 @@
               </div>
 
               <div class="print-stage">
-                ${!rec ? '<div class="card">Belum ada data SPPD.</div>' : ''}
+                ${!rec ? '<div class="card">Belum ada data SPPD. Silakan buat SPPD terlebih dahulu melalui menu Buat / Edit SPPD.</div>' : ''}
                 ${(viewMode === 'all' || viewMode === 'kwitansi') ? kwitansiSheet : ''}
                 ${(viewMode === 'all' || viewMode === 'dpr') ? dprSheet : ''}
               </div>
@@ -289,6 +289,6 @@
       C.onGlobalSync(render);
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-4"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body>
 </html>

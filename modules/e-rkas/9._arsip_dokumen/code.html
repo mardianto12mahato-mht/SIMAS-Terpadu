@@ -197,8 +197,8 @@
 <!-- TopNavBar -->
 <header class="sticky top-0 w-full h-16 flex items-center justify-between px-margin z-30 bg-surface dark:bg-inverse-surface border-b border-border dark:border-outline-variant">
 <div class="flex items-center gap-3">
-<span class="font-card-title text-card-title text-text dark:text-inverse-on-surface font-bold tracking-tight">SDN 01 Jakarta Pusat</span>
-<span class="px-2.5 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">NPSN: 20100123</span>
+<span class="font-card-title text-card-title text-text dark:text-inverse-on-surface font-bold tracking-tight">Nama Sekolah</span>
+<span class="px-2.5 py-0.5 rounded-full bg-info-bg text-info font-badge text-badge">NPSN: -</span>
 </div>
 <div class="flex items-center gap-4">
 <button aria-label="Notifikasi" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-neutral-bg hover:text-text transition-colors duration-150" type="button">
@@ -209,8 +209,8 @@
 <div class="flex items-center gap-2.5">
 <img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-border" data-alt="A clean, professional headshot portrait of an Indonesian school treasurer in neat formal attire against a soft neutral light-gray studio background, illuminated by balanced softbox lighting, matching a modern corporate light-mode administrative interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYMGPvW-u6KhSYDAw3Q0kI4QMQ8Q5SXcd_1C-bKunxELPDlZpaatqliCM0N_YVgg8ev95Wl45dZid4EBQuEc3JYnGoZIjTwtm-U9Evs8jDzYICDQl7tbzb8Fg1WBiVbzH9u1hQKJ1wQZjmUxPrdAmV4UMBM5ylzK3wm5mxVLY3fCLtnBvJuXcrryh-1502GqrJFZ508qk5X70kesmjlWePGteNxZVHtU_NfYJnAQ"/>
 <div class="hidden sm:flex flex-col text-left">
-<span class="font-body-semibold text-body-semibold text-text leading-tight">Siti Rahmawati</span>
-<span class="font-caption text-caption text-on-surface-variant">Bendahara Sekolah</span>
+<span class="font-body-semibold text-body-semibold text-text leading-tight">Bendahara BOSP</span>
+<span class="font-caption text-caption text-on-surface-variant">Operator ARKAS</span>
 </div>
 </div>
 </div>
@@ -225,7 +225,7 @@
 </div>
 <div class="flex items-center gap-2 bg-info-bg text-info px-3.5 py-2 rounded-xl border border-primary-fixed">
 <span class="material-symbols-outlined text-[18px]" data-icon="info">info</span>
-<span class="font-label-md text-label-md">Total <strong class="tabular-nums" id="doc-count">6</strong> dokumen tersimpan</span>
+<span class="font-label-md text-label-md">Total <strong class="tabular-nums" id="doc-count">0</strong> dokumen tersimpan</span>
 </div>
 </div>
 <!-- Filter Bar -->
@@ -298,8 +298,8 @@
 <div class="bg-surface border border-border rounded-lg p-8 w-full max-w-xl shadow-[0_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-4">
 <div class="flex items-center justify-between border-b border-border pb-4">
 <div>
-<p class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Pemerintah Provinsi DKI Jakarta</p>
-<p class="font-body-semibold text-body-semibold text-text">SDN 01 Jakarta Pusat</p>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Dinas Pendidikan</p>
+<p class="font-body-semibold text-body-semibold text-text">Nama Sekolah</p>
 </div>
 <span class="px-2.5 py-1 rounded-full bg-success-bg text-success font-badge text-badge">Terarsip Resmi</span>
 </div>
@@ -337,68 +337,7 @@
 <span class="font-body-md text-body-md" id="toast-message">Mengunduh dokumen PDF...</span>
 </div>
 <script>
-    const documents = [
-      {
-        id: 1,
-        title: "RKAS BOSP Reguler 2026 (Disahkan)",
-        jenis: "RKAS Disahkan",
-        sumber: "BOSP Reguler",
-        tahun: "2026",
-        date: "14 Januari 2026",
-        size: "2,4 MB",
-        status: "Sudah Disahkan"
-      },
-      {
-        id: 2,
-        title: "BKU Maret 2026 (Sudah Selesai)",
-        jenis: "BKU Bulanan",
-        sumber: "BOSP Reguler",
-        tahun: "2026",
-        date: "02 April 2026",
-        size: "1,1 MB",
-        status: "Sudah Selesai"
-      },
-      {
-        id: 3,
-        title: "BKU Februari 2026 (Sudah Selesai)",
-        jenis: "BKU Bulanan",
-        sumber: "BOSP Daerah",
-        tahun: "2026",
-        date: "03 Maret 2026",
-        size: "980 KB",
-        status: "Sudah Selesai"
-      },
-      {
-        id: 4,
-        title: "RKAS BOSP Kinerja 2026 (Disahkan)",
-        jenis: "RKAS Disahkan",
-        sumber: "BOSP Kinerja",
-        tahun: "2026",
-        date: "20 Januari 2026",
-        size: "1,8 MB",
-        status: "Sudah Disahkan"
-      },
-      {
-        id: 5,
-        title: "BKU Tahunan BOSP Reguler 2025",
-        jenis: "BKU Tahunan",
-        sumber: "BOSP Reguler",
-        tahun: "2025",
-        date: "05 Januari 2026",
-        size: "4,6 MB",
-        status: "Sudah Selesai"
-      },
-      {
-        id: 6,
-        title: "RKAS BOSP Daerah 2024 (Disahkan)",
-        jenis: "RKAS Disahkan",
-        sumber: "BOSP Daerah",
-        tahun: "2024",
-        date: "18 Januari 2024",
-        size: "2,1 MB",
-        status: "Sudah Disahkan"
-      }
-    ];
+    const documents = [];
 
     const grid = document.getElementById("document-grid");
     const emptyState = document.getElementById("empty-state");
@@ -535,5 +474,5 @@
 
     renderDocuments();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-12"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body></html>

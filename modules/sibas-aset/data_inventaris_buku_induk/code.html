@@ -174,7 +174,7 @@
 <!-- Footer Info -->
 <div class="px-3 pt-4 border-t border-on-primary/15">
 <div class="rounded-lg bg-on-primary/10 p-3">
-<p class="text-label-sm font-label-sm text-on-primary/90">Tahun Anggaran 2025/2026</p>
+<p class="text-label-sm font-label-sm text-on-primary/90">Tahun Anggaran Aktif</p>
 <p class="text-body-sm font-body-sm text-on-primary/70 mt-0.5">Sinkronisasi BOS &amp; Dapodik Aktif</p>
 </div>
 </div>
@@ -286,7 +286,7 @@
 </div>
 <!-- Table Footer -->
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 bg-surface-canvas border-t border-border-subtle">
-<p class="font-body-sm text-body-sm text-on-surface-variant" id="tableSummary">Menampilkan 10 dari 10 barang inventaris</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="tableSummary">Menampilkan 0 dari 0 barang inventaris</p>
 <p class="font-body-sm text-body-sm font-semibold text-text-primary" id="totalAssetSummary">Total Nilai Aset: Rp 0</p>
 </div>
 </section>
@@ -309,7 +309,7 @@
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Tahun Perolehan</label>
-<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newTahun" max="2030" min="2000" required="" type="number" value="2025"/>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newTahun" max="2030" min="2000" required="" type="number" value="2026"/>
 </div>
 </div>
 <div>
@@ -343,7 +343,7 @@
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Harga Satuan (Rp)</label>
-<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newHarga" min="0" required="" type="number" value="500000"/>
+<input class="w-full h-10 px-3 rounded-lg border border-border-subtle font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container" id="newHarga" min="0" required="" type="number" value="0"/>
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Kondisi</label>
@@ -362,18 +362,7 @@
 </div>
 </div>
 <script>
-    const inventoryData = [
-      { id: 1, kode: "KLS-01", nama: "Meja Siswa (Tunggal / Ganda)", ruangan: "Ruang Kelas", tahun: 2023, sumber: "Dana BOS", jumlah: 180, harga: 450000, kondisi: "B" },
-      { id: 2, kode: "KLS-05", nama: "Papan Tulis (Whiteboard 120x240 cm)", ruangan: "Ruang Kelas", tahun: 2022, sumber: "Dana BOS", jumlah: 12, harga: 850000, kondisi: "B" },
-      { id: 3, kode: "KTR-03", nama: "Komputer Desktop (PC) / Laptop Operasional", ruangan: "Ruang Guru & TU", tahun: 2024, sumber: "Dana BOS", jumlah: 8, harga: 7500000, kondisi: "B" },
-      { id: 4, kode: "KTR-06", nama: "Lemari Arsip Besi (Filling Cabinet)", ruangan: "Ruang Guru & TU", tahun: 2020, sumber: "APBD", jumlah: 4, harga: 2200000, kondisi: "RR" },
-      { id: 5, kode: "PRP-01", nama: "Rak Buku Dua Muka (Double Face)", ruangan: "Perpustakaan", tahun: 2021, sumber: "APBD", jumlah: 10, harga: 3100000, kondisi: "B" },
-      { id: 6, kode: "PRP-06", nama: "Buku Teks Pelajaran (Kurikulum)", ruangan: "Perpustakaan", tahun: 2024, sumber: "Dana BOS", jumlah: 450, harga: 65000, kondisi: "B" },
-      { id: 7, kode: "LAB-03", nama: "Mikroskop Binokuler / Monokuler", ruangan: "Laboratorium", tahun: 2019, sumber: "Hibah", jumlah: 15, harga: 2800000, kondisi: "RR" },
-      { id: 8, kode: "LAB-06", nama: "Komputer Klien Siswa & Server Utama", ruangan: "Laboratorium", tahun: 2023, sumber: "APBD", jumlah: 32, harga: 6800000, kondisi: "B" },
-      { id: 9, kode: "UKS-01", nama: "Tempat Tidur Pasien (Examination Bed)", ruangan: "UKS & Umum", tahun: 2018, sumber: "Dana BOS", jumlah: 2, harga: 2400000, kondisi: "RB" },
-      { id: 10, kode: "UMM-02", nama: "APAR (Alat Pemadam Api Ringan)", ruangan: "UKS & Umum", tahun: 2024, sumber: "Dana BOS", jumlah: 6, harga: 750000, kondisi: "B" }
-    ];
+    const inventoryData = [];
 
     function formatRupiah(num) {
       return new Intl.NumberFormat('id-ID').format(num);
@@ -411,9 +400,9 @@
 
       if (filtered.length === 0) {
         tbody.innerHTML = `
-          <tr>
-            <td colspan="11" class="px-4 py-10 text-center text-on-surface-variant font-body-md text-body-md">
-              Tidak ada data barang inventaris yang sesuai dengan filter.
+          <tr data-simas-empty="1">
+            <td colspan="11" class="px-4 py-10 text-center text-slate-400 font-body-md text-body-md">
+              ${inventoryData.length === 0 ? 'Belum ada data barang inventaris. Klik <strong>+ Tambah Barang</strong> untuk menambahkan.' : 'Tidak ada data barang inventaris yang sesuai dengan filter.'}
             </td>
           </tr>
         `;
@@ -529,5 +518,5 @@
 
     renderTable();
   </script>
-  <script src="../../../assets/module-bridge.js"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body></html>

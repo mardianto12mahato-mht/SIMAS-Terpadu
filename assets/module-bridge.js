@@ -169,6 +169,7 @@
   function appendErkasRowToDom(item) {
     const tbody = document.getElementById('kertas-kerja-body') || document.querySelector('table tbody');
     if (!tbody) return;
+    tbody.querySelectorAll('[data-simas-empty]').forEach((n) => n.remove());
     const rowNo = tbody.querySelectorAll('tr').length + 1;
     const total = (Number(item.jumlah) || 1) * (Number(item.harga) || 0);
     const tr = document.createElement('tr');
@@ -984,15 +985,15 @@
     const o = (latestSyncedState && latestSyncedState.officials) || {};
     const b = (latestSyncedState && latestSyncedState.budget) || {};
     return {
-      kop1: s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU',
-      kop2: s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA',
-      namaSekolah: (s.namaSekolah || 'SDN 039 Tambusai Utara').toUpperCase(),
-      alamat: s.alamat || 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau',
-      npsn: s.npsn || '10495762',
-      kepsek: o.kepalaSekolah || 'Drs. H. Ahmad Fauzi, M.Pd.',
-      nipKepsek: o.nipKepsek || '19680514 199303 1 004',
-      bendahara: o.bendahara || 'Siti Rahmawati, S.Pd.',
-      nipBendahara: o.nipBendahara || '19841122 201001 2 015',
+      kop1: s.kopBaris1 || 'PEMERINTAH KABUPATEN / KOTA',
+      kop2: s.kopBaris2 || 'DINAS PENDIDIKAN',
+      namaSekolah: (s.namaSekolah || 'NAMA SEKOLAH').toUpperCase(),
+      alamat: s.alamat || '',
+      npsn: s.npsn || '-',
+      kepsek: o.kepalaSekolah || '................................',
+      nipKepsek: o.nipKepsek || '-',
+      bendahara: o.bendahara || '................................',
+      nipBendahara: o.nipBendahara || '-',
       tahun: b.tahunAnggaran || '2026',
       logoDataUrl: s.logoDataUrl || (function () { try { return localStorage.getItem('simas_school_logo_fallback_v1') || ''; } catch { return ''; } })()
     };
@@ -1631,8 +1632,8 @@
             </div>
             <div><label style="display:block;font-weight:700;margin-bottom:4px;">Materi / Agenda</label><input name="materi" required placeholder="Penyusunan asesmen & modul ajar" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tutor / Narasumber</label><input name="tutor" value="Budi Santoso, S.Pd." style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
-              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tempat / Sekolah Tuan Rumah</label><input name="tempat" value="SDN 039 Tambusai Utara" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tutor / Narasumber</label><input name="tutor" placeholder="Nama tutor / narasumber" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+              <div><label style="display:block;font-weight:700;margin-bottom:4px;">Tempat / Sekolah Tuan Rumah</label><input name="tempat" placeholder="Nama sekolah / lokasi kegiatan" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
               <button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan Jadwal</button>
@@ -1723,9 +1724,9 @@
       if (txt.includes('tambah data')) {
         openKkgSimpleModal('Tambah Data Sekolah / PTK Gugus', 'Data KKG & KKKS', `
           <form id="kkgAddDataForm" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
-            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Nama Sekolah / Nama PTK</label><input name="col1" required placeholder="Contoh: SDN 040 Tambusai Utara / Dewi Lestari, S.Pd." style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
-            <div><label style="display:block;font-weight:700;margin-bottom:4px;">NPSN / NIP</label><input name="col2" required placeholder="Contoh: 10495800 atau 19900101 202012 2 001" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
-            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Alamat / Jabatan / Sekolah Induk</label><input name="col3" required placeholder="Contoh: Desa Mahato / Guru Kelas V" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Nama Sekolah / Nama PTK</label><input name="col1" required placeholder="Masukkan nama sekolah atau nama PTK" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">NPSN / NIP</label><input name="col2" required placeholder="Masukkan NPSN atau NIP" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Alamat / Jabatan / Sekolah Induk</label><input name="col3" required placeholder="Masukkan alamat / jabatan / sekolah induk" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
             <div><label style="display:block;font-weight:700;margin-bottom:4px;">Status / Kontak</label><input name="col4" value="Aktif" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;"><button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan ke Tabel</button></div>
           </form>`, (m, closeM) => {
@@ -1734,6 +1735,7 @@
             const fd = new FormData(ev.target);
             const tbody = document.querySelector('table tbody');
             if (tbody) {
+              tbody.querySelectorAll('[data-simas-empty]').forEach((n) => n.remove());
               const colCount = (document.querySelector('table thead tr') && document.querySelector('table thead tr').children.length) || 5;
               const tr = document.createElement('tr');
               tr.className = 'bg-blue-50/60 hover:bg-surface-container-low transition-colors';
@@ -1832,7 +1834,7 @@
               <div><label style="display:block;font-weight:700;margin-bottom:4px;">Jabatan Pengurus</label><input name="jabatan" required placeholder="Koordinator Bidang Kurikulum" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
               <div><label style="display:block;font-weight:700;margin-bottom:4px;">Forum</label><select name="forum" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"><option>KKG</option><option>KKKS</option></select></div>
             </div>
-            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Asal Sekolah</label><input name="sekolah" required value="SDN 039 Tambusai Utara" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
+            <div><label style="display:block;font-weight:700;margin-bottom:4px;">Asal Sekolah</label><input name="sekolah" required placeholder="Nama sekolah asal" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;" /></div>
             <div style="display:flex;justify-content:flex-end;margin-top:4px;"><button type="submit" style="border:none;background:#1d4ed8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">Simpan Pengurus</button></div>
           </form>`, (m, closeM) => {
           m.querySelector('#kkgAddOrgForm').addEventListener('submit', (ev) => {
@@ -1840,6 +1842,7 @@
             const fd = new FormData(ev.target);
             const grid = document.querySelector('main .grid');
             if (grid) {
+              grid.querySelectorAll('[data-simas-empty]').forEach((n) => n.remove());
               const card = document.createElement('div');
               card.className = 'bg-white border border-blue-200 rounded-xl p-4 shadow-sm flex flex-col gap-2';
               card.innerHTML = `
@@ -1965,9 +1968,9 @@
   }
 
   function extractRowSummary(tr) {
-    if (!tr) return { no: '421.2/001/SDN039TU/2026', perihal: 'Surat Resmi Sekolah', pihak: 'Penerima', tanggal: '', status: '' };
+    if (!tr) return { no: '421.2/001/SEKOLAH/2026', perihal: 'Surat Resmi Sekolah', pihak: 'Penerima', tanggal: '', status: '' };
     const cells = Array.from(tr.querySelectorAll('td')).map((td) => td.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
-    const no = cells.find((c) => /\//.test(c) || /\d{3}/.test(c)) || cells[0] || '421.2/001/SDN039TU/2026';
+    const no = cells.find((c) => /\//.test(c) || /\d{3}/.test(c)) || cells[0] || '421.2/001/SEKOLAH/2026';
     const perihal = cells.find((c) => c !== no && c.length > 10 && !/^\d{1,2}\s/.test(c)) || cells[1] || 'Surat Resmi Sekolah';
     const tanggal = cells.find((c) => /(jan|feb|mar|apr|mei|jun|jul|agu|sep|okt|nov|des|202\d)/i.test(c)) || '';
     const pihak = cells.find((c) => c !== no && c !== perihal && c !== tanggal && c.length > 3) || 'Penerima / Instansi Terkait';
@@ -1981,8 +1984,7 @@
     if (txt === 'notifikasi') {
       openKkgSimpleModal('Notifikasi Persuratan Sekolah', 'Surat Sekolah v2.0', `
         <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
-          <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;"><strong>Surat Masuk Baru:</strong> Undangan Rapat Koordinasi Dinas Pendidikan menunggu disposisi.</div>
-          <div style="padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;"><strong>Siap Cetak:</strong> 5 surat keluar berstatus Terbit siap dicetak massal.</div>
+          <div style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;color:#64748b;text-align:center;">Belum ada notifikasi persuratan baru.</div>
         </div>`);
       return true;
     }
@@ -2147,10 +2149,11 @@
         const inputs = Array.from(document.querySelectorAll('#catat-surat-form input:not([type="file"]), #catat-surat-form textarea, #catat-surat-form select'));
         const vals = inputs.map((i) => (i.value || '').trim()).filter(Boolean);
         const noSrt = vals[0] || 'SM-' + String(Date.now()).slice(-4) + '/2026';
-        const asal = vals[1] || 'Dinas Pendidikan Kab. Rokan Hulu';
+        const asal = vals[1] || 'Instansi Pengirim';
         const perihal = vals[2] || 'Surat Masuk Baru';
         const tbody = document.querySelector('table tbody');
         if (tbody) {
+          tbody.querySelectorAll('[data-simas-empty]').forEach((n) => n.remove());
           const cols = (document.querySelector('table thead tr') && document.querySelector('table thead tr').children.length) || 6;
           const tr = document.createElement('tr');
           tr.className = 'bg-blue-50/70';
@@ -2270,122 +2273,7 @@
     buku: '3. Belanja Aset Lainnya (Buku)'
   };
 
-  const BELANJA_EXTRA_DEFAULTS = [
-    // Kategori 2: Belanja Modal Peralatan & Mesin
-    {
-      kode: 'TRX-2026-M01',
-      kategori: 'modal',
-      sumber: 'BOSP Reguler',
-      tahun: '2026',
-      barang: 'Laptop Operasional Guru & TU (Core i3 / 8GB / SSD 256GB)',
-      pesanan: 2,
-      datang: 2,
-      harga: 6750000,
-      tglPesan: '14/01/2026',
-      noSiplah: 'SIPL-2601-2104',
-      penyedia: 'PT Teknologi Edukasi Nusantara',
-      status: 'Lunas',
-      tglBayar: '19/01/2026',
-      keterangan: 'Dicatat ke KIB B Peralatan & Mesin'
-    },
-    {
-      kode: 'TRX-2026-M02',
-      kategori: 'modal',
-      sumber: 'BOSP Reguler',
-      tahun: '2026',
-      barang: 'Printer Inkjet Multifungsi Epson L3210',
-      pesanan: 3,
-      datang: 2,
-      harga: 2450000,
-      tglPesan: '04/02/2026',
-      noSiplah: 'SIPL-2602-2218',
-      penyedia: 'CV Mitra Edukasi Nusantara',
-      status: 'Proses Transfer',
-      tglBayar: '-',
-      keterangan: 'Pengiriman tahap 1, kurang 1 unit'
-    },
-    {
-      kode: 'TRX-2026-M03',
-      kategori: 'modal',
-      sumber: 'BOSP Kinerja',
-      tahun: '2026',
-      barang: 'Proyektor LCD Epson EB-E500 + Layar Tripod',
-      pesanan: 1,
-      datang: 1,
-      harga: 5850000,
-      tglPesan: '18/02/2026',
-      noSiplah: 'SIPL-2602-2390',
-      penyedia: 'CV Sarana Multimedia',
-      status: 'Lunas',
-      tglBayar: '21/02/2026',
-      keterangan: 'Untuk ruang kelas 5 & 6'
-    },
-    // Kategori 3: Belanja Aset Lainnya (Buku)
-    {
-      kode: 'TRX-2026-B01',
-      kategori: 'buku',
-      sumber: 'BOSP Reguler',
-      tahun: '2026',
-      barang: 'Buku Teks Utama Matematika SD Kelas 1–6 (Kurikulum Merdeka)',
-      pesanan: 120,
-      datang: 120,
-      harga: 28500,
-      tglPesan: '10/01/2026',
-      noSiplah: 'SIPL-2601-3101',
-      penyedia: 'PT Intan Pariwara Edukasi',
-      status: 'Lunas',
-      tglBayar: '16/01/2026',
-      keterangan: 'Lengkap sesuai BAST Perpustakaan'
-    },
-    {
-      kode: 'TRX-2026-B02',
-      kategori: 'buku',
-      sumber: 'BOSP Reguler',
-      tahun: '2026',
-      barang: 'Buku Teks Utama Bahasa Indonesia SD Kelas 1–6',
-      pesanan: 120,
-      datang: 110,
-      harga: 27000,
-      tglPesan: '15/01/2026',
-      noSiplah: 'SIPL-2601-3145',
-      penyedia: 'PT Penerbit Erlangga',
-      status: 'Proses Transfer',
-      tglBayar: '-',
-      keterangan: 'Kurang 10 eksemplar kelas 4, menyusul'
-    },
-    {
-      kode: 'TRX-2026-B03',
-      kategori: 'buku',
-      sumber: 'BOSP Reguler',
-      tahun: '2026',
-      barang: 'Buku Teks Utama IPAS SD Kelas 3–6 (Siswa & Panduan Guru)',
-      pesanan: 80,
-      datang: 80,
-      harga: 31000,
-      tglPesan: '27/01/2026',
-      noSiplah: 'SIPL-2601-3209',
-      penyedia: 'CV Pustaka Mandiri',
-      status: 'Lunas',
-      tglBayar: '30/01/2026',
-      keterangan: 'Sudah diberi label inventaris KIB E'
-    },
-    {
-      kode: 'TRX-2026-B04',
-      kategori: 'buku',
-      sumber: 'BOSP Kinerja',
-      tahun: '2026',
-      barang: 'Paket Buku Pengayaan Literasi & Numerasi Perpustakaan',
-      pesanan: 50,
-      datang: 50,
-      harga: 42000,
-      tglPesan: '11/02/2026',
-      noSiplah: 'SIPL-2602-3312',
-      penyedia: 'Toko Buku Pelita Ilmu',
-      status: 'Belum Bayar',
-      tglBayar: '-',
-      keterangan: 'Menunggu tanda tangan BAST Kepsek'
-    }
-  ];
+  const BELANJA_EXTRA_DEFAULTS = [];
 
   function getActiveBelanjaCat() {
     try {
@@ -2481,7 +2369,7 @@
     // Update styling tab aktif
     const tabBtns = document.querySelectorAll('.tab-btn');
     const counts = { barang: 0, modal: 0, buku: 0 };
-    const dataRows = Array.from(tbody.querySelectorAll('tr:not(#belanja-empty-row)'));
+    const dataRows = Array.from(tbody.querySelectorAll('tr:not(#belanja-empty-row):not([data-simas-empty])'));
     dataRows.forEach((tr) => {
       const k = tr.getAttribute('data-kategori') || 'barang';
       if (counts[k] != null) counts[k]++;
@@ -2550,6 +2438,7 @@
     if (currentScreenId === 'daftar_belanja') {
       const tbody = document.getElementById('tableBody');
       if (tbody) {
+        tbody.querySelectorAll('[data-simas-empty]').forEach((n) => n.remove());
         const deleted = loadBelanjaDeleted();
         Array.from(tbody.querySelectorAll('tr')).forEach((tr) => {
           const kode = tr.cells[0] ? tr.cells[0].textContent.trim() : '';
@@ -3029,9 +2918,9 @@
     if (!state || !state.school || !state.officials) return;
     const s = state.school;
     const o = state.officials;
-    const schoolUpper = (s.namaSekolah || 'SDN 039 Tambusai Utara').toUpperCase();
-    const schoolTitle = s.namaSekolah || 'SDN 039 Tambusai Utara';
-    const shortCode = s.singkatan || 'SDN039TU';
+    const schoolUpper = (s.namaSekolah || 'NAMA SEKOLAH').toUpperCase();
+    const schoolTitle = s.namaSekolah || 'Nama Sekolah';
+    const shortCode = s.singkatan || 'SEKOLAH';
 
     const replacements = [
       [/SMP NEGERI 1 NUSANTARA/g, schoolUpper],
@@ -3046,16 +2935,16 @@
       [/SDN 01 Jakarta Pusat/gi, schoolTitle],
       [/SDN 039 TAMBUSAI UTARA/g, schoolUpper],
       [/SDN 039 Tambusai Utara/gi, schoolTitle],
-      [/SDN039TU/g, shortCode === 'SDN039TU' ? 'SDN.039-TU' : shortCode],
-      [/PEMERINTAH KOTA NUSANTARA|PEMERINTAH KABUPATEN SIDOARJO|PEMERINTAH KOTA BANDUNG/gi, s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU'],
-      [/DINAS PENDIDIKAN DAN KEBUDAYAAN/gi, s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA'],
+      [/SDN039TU/g, shortCode],
+      [/PEMERINTAH KOTA NUSANTARA|PEMERINTAH KABUPATEN SIDOARJO|PEMERINTAH KOTA BANDUNG|PEMERINTAH KABUPATEN ROKAN HULU/gi, s.kopBaris1 || 'PEMERINTAH KABUPATEN / KOTA'],
+      [/DINAS PENDIDIKAN DAN KEBUDAYAAN|DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA/gi, s.kopBaris2 || 'DINAS PENDIDIKAN'],
       [/SMP Negeri 1 Sidoarjo/gi, schoolTitle],
-      [/Dinas Pendidikan Kota Bandung/gi, s.dinas || 'Dinas Pendidikan Pemuda dan Olahraga Kab. Rokan Hulu'],
-      [/20104512|20100123|20104567|20245678/g, s.npsn || '10495762'],
-      [/Drs\.\s*Budi Santoso,\s*M\.Pd\.|Drs\.\s*H\.\s*Ahmad Fauzi,\s*M\.Pd\.|Drs\.\s*Hendra Wijaya|H\.\s*Sudirman,\s*S\.Pd\.?/g, o.kepalaSekolah || 'Drs. H. Ahmad Fauzi, M.Pd.'],
-      [/19680514\s*199303\s*1\s*004|19680512\s*199412\s*1\s*003|19720514\s*199803\s*1\s*004|19750412\s*200003\s*1\s*004|19680512\s*199403\s*1\s*007|19720415\s*199802\s*1\s*003/g, o.nipKepsek || '19680514 199303 1 004'],
-      [/Siti Rahmawati,\s*S\.Pd\.?|Siti Rahmawati|Siti Aminah,\s*S\.Pd\.?/g, o.bendahara || 'Siti Rahmawati, S.Pd.'],
-      [/19841122\s*201001\s*2\s*015|19840817\s*201001\s*2\s*012|19840512\s*201001\s*2\s*014|19840812\s*201001\s*2\s*015/g, o.nipBendahara || '19841122 201001 2 015']
+      [/Dinas Pendidikan Kota Bandung/gi, s.dinas || 'Dinas Pendidikan'],
+      [/20104512|20100123|20104567|20245678|10495762/g, s.npsn || '-'],
+      [/Drs\.\s*Budi Santoso,\s*M\.Pd\.|Drs\.\s*H\.\s*Ahmad Fauzi,\s*M\.Pd\.|Drs\.\s*Hendra Wijaya|H\.\s*Sudirman,\s*S\.Pd\.?/g, o.kepalaSekolah || 'Kepala Sekolah'],
+      [/19680514\s*199303\s*1\s*004|19680512\s*199412\s*1\s*003|19720514\s*199803\s*1\s*004|19750412\s*200003\s*1\s*004|19680512\s*199403\s*1\s*007|19720415\s*199802\s*1\s*003/g, o.nipKepsek || '-'],
+      [/Siti Rahmawati,\s*S\.Pd\.?|Siti Rahmawati|Siti Aminah,\s*S\.Pd\.?/g, o.bendahara || 'Bendahara BOSP'],
+      [/19841122\s*201001\s*2\s*015|19840817\s*201001\s*2\s*012|19840512\s*201001\s*2\s*014|19840812\s*201001\s*2\s*015/g, o.nipBendahara || '-']
     ];
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -3223,13 +3112,14 @@
   function applyKopElementsSync(state) {
     if (!state || !state.school) return;
     const s = state.school;
-    const l1 = (s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU').toUpperCase();
-    const l2 = (s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA').toUpperCase();
-    const l3 = (s.namaSekolah || 'SDN 039 Tambusai Utara').toUpperCase();
-    const addrParts = [s.alamat || 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau'];
+    const l1 = (s.kopBaris1 || 'PEMERINTAH KABUPATEN / KOTA').toUpperCase();
+    const l2 = (s.kopBaris2 || 'DINAS PENDIDIKAN').toUpperCase();
+    const l3 = (s.namaSekolah || 'NAMA SEKOLAH').toUpperCase();
+    const addrParts = [];
+    if (s.alamat) addrParts.push(s.alamat);
     if (s.npsn) addrParts.push('NPSN: ' + s.npsn);
     if (s.email) addrParts.push('Email: ' + s.email);
-    const l4 = addrParts.join(' • ');
+    const l4 = addrParts.join(' • ') || 'Alamat Sekolah (atur di Pengaturan Global)';
     document.querySelectorAll('[data-simas-kop="l1"]').forEach((el) => { el.textContent = l1; });
     document.querySelectorAll('[data-simas-kop="l2"]').forEach((el) => { el.textContent = l2; });
     document.querySelectorAll('[data-simas-kop="l3"]').forEach((el) => { el.textContent = l3; });
@@ -3577,6 +3467,21 @@
       });
     }
   }
+
+  // Otomatis hapus baris placeholder kosong [data-simas-empty] jika ada baris data baru masuk ke tbody
+  try {
+    const emptyBodies = document.querySelectorAll('tbody');
+    emptyBodies.forEach((tb) => {
+      if (!tb.querySelector('[data-simas-empty]')) return;
+      const obs = new MutationObserver(() => {
+        const realRows = tb.querySelectorAll('tr:not([data-simas-empty])');
+        if (realRows.length > 0) {
+          tb.querySelectorAll('[data-simas-empty]').forEach((n) => n.remove());
+        }
+      });
+      obs.observe(tb, { childList: true });
+    });
+  } catch { /* ignore */ }
 
   hydrateAddedErkasRows();
   applySavedBkuTaxes();

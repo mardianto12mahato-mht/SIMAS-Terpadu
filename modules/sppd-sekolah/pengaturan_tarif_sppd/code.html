@@ -12,7 +12,7 @@
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-2"></script>
+  <script src="../sppd-core.js?v=20261214-13"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -54,7 +54,7 @@
                 <h3 class="card-title">2. Pola Nomor Surat Tugas, SPPD, Akun BOSP &amp; Logo Kanan Kop</h3>
                 <p class="card-sub">Token tersedia: <code>{NO}</code>, <code>{SINGKATAN}</code>, <code>{BLN_RM}</code>, <code>{THN}</code>.</p>
                 <div class="form-grid">
-                  <div class="field"><label>Kota / Kecamatan Penandatanganan</label><input id="sKota" value="${C.escapeHtml(st.kotaSurat)}" /></div>
+                  <div class="field"><label>Kota / Kecamatan Penandatanganan</label><input id="sKota" value="${C.escapeHtml(st.kotaSurat)}" placeholder="Contoh: Nama Kecamatan / Kabupaten" /></div>
                   <div class="field"><label>Sumber Dana Default</label><input id="sSumber" value="${C.escapeHtml(st.sumberDanaDefault)}" /></div>
                   <div class="field"><label>Pola Nomor Surat Tugas (ST)</label><input id="sPolaST" value="${C.escapeHtml(st.polaST)}" /></div>
                   <div class="field"><label>Pola Nomor SPPD</label><input id="sPolaSPPD" value="${C.escapeHtml(st.polaSPPD)}" /></div>
@@ -72,7 +72,7 @@
 
               <section class="card">
                 <h3 class="card-title">3. Pratinjau Kop Resmi &amp; Cadangan Data SPPD</h3>
-                <p class="card-sub">Data sekolah aktif: <strong>${C.escapeHtml(g.school.namaSekolah)}</strong> • Kepsek: <strong>${C.escapeHtml(g.officials.kepalaSekolah)}</strong> • Bendahara: <strong>${C.escapeHtml(g.officials.bendahara)}</strong></p>
+                <p class="card-sub">Data sekolah aktif: <strong>${C.escapeHtml(g.school.namaSekolah || 'Nama Sekolah')}</strong> • Kepsek: <strong>${C.escapeHtml(g.officials.kepalaSekolah || '-')}</strong> • Bendahara: <strong>${C.escapeHtml(g.officials.bendahara || '-')}</strong></p>
                 <div style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;background:#fff;margin-bottom:14px;">
                   ${C.renderKopSuratHtml()}
                 </div>
@@ -108,7 +108,7 @@
         });
         document.getElementById('btnSaveSppdSet').addEventListener('click', () => {
           const next = {
-            kotaSurat: document.getElementById('sKota').value.trim() || 'Tambusai Utara',
+            kotaSurat: document.getElementById('sKota').value.trim(),
             sumberDanaDefault: document.getElementById('sSumber').value.trim() || 'BOSP Reguler',
             polaST: document.getElementById('sPolaST').value.trim() || C.DEFAULT_SETTINGS.polaST,
             polaSPPD: document.getElementById('sPolaSPPD').value.trim() || C.DEFAULT_SETTINGS.polaSPPD,
@@ -163,6 +163,6 @@
       C.onGlobalSync(render);
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-4"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body>
 </html>

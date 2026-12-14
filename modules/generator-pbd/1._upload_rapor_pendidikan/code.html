@@ -128,7 +128,7 @@
 </div>
 <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
 <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Tahun Anggaran 2025</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tahun Anggaran Aktif</span>
 </div>
 </div>
 <nav aria-label="Wizard Navigation" class="flex items-center gap-6 overflow-x-auto no-scrollbar">
@@ -160,9 +160,9 @@
 </div>
 <div class="mt-4 flex items-center justify-between gap-3">
 <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant" id="pdf-file-chip">
-<span class="material-symbols-outlined text-[18px] text-primary-container">picture_as_pdf</span>
-<span class="font-label-md text-label-md text-on-surface" id="pdf-file-name">Rapor_Pendidikan_SDN_01_Maju_2025.pdf</span>
-<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" id="pdf-file-icon">picture_as_pdf</span>
+<span class="font-label-md text-label-md text-on-surface-variant" id="pdf-file-name">Belum ada file Rapor Pendidikan dipilih</span>
+<span class="material-symbols-outlined text-[18px] text-secondary hidden" id="pdf-check-icon" style="font-variation-settings: 'FILL' 1;">check_circle</span>
 </div>
 </div>
 </section>
@@ -193,7 +193,7 @@
 </div>
 <div class="flex flex-col gap-1.5 mb-6">
 <label class="font-label-md text-label-md text-on-surface" for="backend-url">Backend URL</label>
-<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" id="backend-url" type="url" value="https://pbd-generator.vercel.app"/>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" id="backend-url" placeholder="https://server-pbd-anda.example.com (opsional)" type="url" value=""/>
 </div>
 <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-outline-variant">
 <button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors shadow-sm" id="btn-process-ai" type="button">
@@ -209,7 +209,7 @@
 </main>
 <div class="fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 shadow-sm" id="toast-notification">
 <span class="material-symbols-outlined text-[20px] text-primary-container" style="font-variation-settings: 'FILL' 1;">info</span>
-<span class="font-label-md text-label-md text-on-surface" id="toast-message">Siap memproses Rapor Pendidikan</span>
+<span class="font-label-md text-label-md text-on-surface" id="toast-message">Unggah file Rapor Pendidikan (.pdf) atau pilih Mode Offline</span>
 <button aria-label="Tutup notifikasi" class="ml-2 text-on-surface-variant hover:text-on-surface transition-colors" id="close-toast" type="button">
 <span class="material-symbols-outlined text-[18px]">close</span>
 </button>
@@ -218,6 +218,19 @@
     const pdfDropzone = document.getElementById('pdf-dropzone');
     const pdfInput = document.getElementById('pdf-input');
     const pdfFileName = document.getElementById('pdf-file-name');
+    const pdfFileIcon = document.getElementById('pdf-file-icon');
+    const pdfCheckIcon = document.getElementById('pdf-check-icon');
+
+    function setSelectedPdf(name) {
+      pdfFileName.textContent = name;
+      pdfFileName.classList.remove('text-on-surface-variant');
+      pdfFileName.classList.add('text-on-surface');
+      if (pdfFileIcon) {
+        pdfFileIcon.classList.remove('text-on-surface-variant');
+        pdfFileIcon.classList.add('text-primary-container');
+      }
+      if (pdfCheckIcon) pdfCheckIcon.classList.remove('hidden');
+    }
 
     const excelDropzone = document.getElementById('excel-dropzone');
     const excelInput = document.getElementById('excel-input');
@@ -229,7 +242,7 @@
     pdfDropzone.addEventListener('click', () => pdfInput.click());
     pdfInput.addEventListener('change', (e) => {
       if (e.target.files.length > 0) {
-        pdfFileName.textContent = e.target.files[0].name;
+        setSelectedPdf(e.target.files[0].name);
       }
     });
 
@@ -253,7 +266,7 @@
         zone.classList.remove('border-primary-container', 'bg-surface-container-low');
         if (e.dataTransfer.files.length > 0) {
           if (zone === pdfDropzone) {
-            pdfFileName.textContent = e.dataTransfer.files[0].name;
+            setSelectedPdf(e.dataTransfer.files[0].name);
           } else {
             excelStatus.textContent = e.dataTransfer.files[0].name;
           }
@@ -265,5 +278,5 @@
       toast.classList.add('hidden');
     });
   </script>
-  <script src="../../../assets/module-bridge.js"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-13"></script>
 </body></html>
