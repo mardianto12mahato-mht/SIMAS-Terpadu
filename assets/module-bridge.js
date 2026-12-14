@@ -336,38 +336,65 @@
     }
   ];
 
+  let __erkasCatalogCache = null;
+  let __erkasCatalogSig = '';
+
   function getMergedErkasCatalog() {
-    // Gabungkan Program/Kegiatan bawaan + hasil impor CSV
+    const rawKeg = (() => { try { return localStorage.getItem('simas_erkas_custom_kegiatan_v1') || ''; } catch { return ''; } })();
+    const rawSsh = (() => { try { return localStorage.getItem('simas_erkas_custom_ssh_v1') || ''; } catch { return ''; } })();
+    const sig = rawKeg.length + ':' + rawSsh.length;
+    if (__erkasCatalogCache && __erkasCatalogSig === sig) return __erkasCatalogCache;
+
+    // Gabungkan Program/Kegiatan bawaan + hasil impor CSV (O(N) dengan Set)
     const kegiatanMap = {};
     Object.keys(ERKAS_REF_KEGIATAN).forEach((k) => {
       kegiatanMap[k] = ERKAS_REF_KEGIATAN[k].slice();
     });
-    try {
-      const customKeg = JSON.parse(localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '[]');
-      customKeg.forEach((ck) => {
-        if (!ck.program || !ck.kegiatan) return;
-        if (!kegiatanMap[ck.program]) kegiatanMap[ck.program] = [];
-        if (!kegiatanMap[ck.program].includes(ck.kegiatan)) kegiatanMap[ck.program].push(ck.kegiatan);
-      });
-    } catch { /* ignore */ }
-
-    // Gabungkan Kode Rekening & SSH bawaan + hasil impor CSV (termasuk kode rekening baru!)
-    const rekList = ERKAS_REF_REKENING.map((r) => ({ kode: r.kode, ssh: r.ssh.slice() }));
-    try {
-      const customSsh = JSON.parse(localStorage.getItem('simas_erkas_custom_ssh_v1') || '[]');
-      customSsh.forEach((cs) => {
-        if (!cs.kode || !cs.uraian) return;
-        const prefix = String(cs.kode).split(' - ')[0].trim();
-        let target = rekList.find((r) => r.kode.split(' - ')[0].trim() === prefix);
-        if (!target) {
-          target = { kode: String(cs.kode).trim(), ssh: [] };
-          rekList.push(target);
+    const kegSets = {};
+    Object.keys(kegiatanMap).forEach((k) => { kegSets[k] = new Set(kegiatanMap[k]); });
+    if (rawKeg) {
+      try {
+        const customKeg = JSON.parse(rawKeg);
+        for (let i = 0; i < customKeg.length; i++) {
+          const ck = customKeg[i];
+          if (!ck || !ck.program || !ck.kegiatan) continue;
+          if (!kegiatanMap[ck.program]) {
+            kegiatanMap[ck.program] = [];
+            kegSets[ck.program] = new Set();
+          }
+          if (!kegSets[ck.program].has(ck.kegiatan)) {
+            kegSets[ck.program].add(ck.kegiatan);
+            kegiatanMap[ck.program].push(ck.kegiatan);
+          }
         }
-        target.ssh.push({ uraian: cs.uraian, satuan: cs.satuan || 'Unit', harga: Number(cs.harga) || 0 });
-      });
-    } catch { /* ignore */ }
+      } catch { /* ignore */ }
+    }
 
-    return { kegiatanMap, rekList };
+    // Gabungkan Kode Rekening & SSH bawaan + hasil impor CSV (O(N) dengan Map — bebas lemot!)
+    const rekList = ERKAS_REF_REKENING.map((r) => ({ kode: r.kode, ssh: r.ssh.slice() }));
+    const rekIndex = new Map();
+    rekList.forEach((r) => rekIndex.set(r.kode.split(' - ')[0].trim(), r));
+    if (rawSsh) {
+      try {
+        const customSsh = JSON.parse(rawSsh);
+        for (let i = 0; i < customSsh.length; i++) {
+          const cs = customSsh[i];
+          if (!cs || !cs.kode || !cs.uraian) continue;
+          const prefix = String(cs.kode).split(' - ')[0].trim();
+          let target = rekIndex.get(prefix);
+          if (!target) {
+            target = { kode: String(cs.kode).trim(), ssh: [] };
+            rekIndex.set(prefix, target);
+            rekList.push(target);
+          }
+          target.ssh.push({ uraian: cs.uraian, satuan: cs.satuan || 'Unit', harga: Number(cs.harga) || 0 });
+        }
+      } catch { /* ignore */ }
+    }
+
+    __erkasCatalogCache = { kegiatanMap, rekList };
+    __erkasCatalogSig = sig;
+    return __erkasCatalogCache;
   }
 
   function openErkasAddActivityModal(modeTitle) {
@@ -419,14 +446,17 @@
 
           <div>
             <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">3. Kode Rekening Belanja (${catalog.rekList.length} Rekening Referensi)</label>
+            ${catalog.rekList.length > 25 ? '<input id="simasFilterRek" type="text" placeholder="Ketik kode atau nama rekening untuk memfilter cepat..." style="width:100%;margin-bottom:5px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;" />' : ''}
             <select id="simasRefRekening" name="rekeningIdx" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
-              ${rekeningOptions}
+              ${catalog.rekList.slice(0, 120).map((r, i) => `<option value="${i}">${escapeHtml(r.kode)}</option>`).join('')}
             </select>
           </div>
 
           <div>
             <label style="display:block;font-weight:700;margin-bottom:4px;color:#334155;">4. Uraian Barang / Jasa (Dari Referensi SSH — Satuan &amp; Harga Otomatis)</label>
+            <input id="simasFilterUraian" type="text" placeholder="Cari cepat uraian barang/jasa SSH (mis. kertas, spidol, laptop)..." style="width:100%;margin-bottom:5px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;" />
             <select id="simasRefUraian" name="uraianIdx" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></select>
+            <div id="simasUraianHint" style="font-size:11px;color:#64748b;margin-top:3px;"></div>
             <input id="simasRefUraianCustom" name="uraianCustom" placeholder="Ketik uraian barang/jasa khusus..." style="display:none;width:100%;margin-top:6px;padding:8px 10px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff;" />
           </div>
 
@@ -475,20 +505,58 @@
     }
 
     function populateKegiatan() {
-      const list = catalog.kegiatanMap[selProg.value] || [];
+      const list = (catalog.kegiatanMap[selProg.value] || []).slice(0, 150);
       selKeg.innerHTML = list.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+    }
+
+    const inpFilterRek = modal.querySelector('#simasFilterRek');
+    const inpFilterUraian = modal.querySelector('#simasFilterUraian');
+    const lblUraianHint = modal.querySelector('#simasUraianHint');
+
+    if (inpFilterRek) {
+      inpFilterRek.addEventListener('input', () => {
+        const q = inpFilterRek.value.trim().toLowerCase();
+        const matches = [];
+        for (let i = 0; i < catalog.rekList.length; i++) {
+          if (!q || catalog.rekList[i].kode.toLowerCase().includes(q)) {
+            matches.push(`<option value="${i}">${escapeHtml(catalog.rekList[i].kode)}</option>`);
+            if (matches.length >= 120) break;
+          }
+        }
+        selRek.innerHTML = matches.join('') || '<option value="0">Rekening tidak ditemukan</option>';
+        populateUraian();
+      });
     }
 
     function populateUraian() {
       const rek = catalog.rekList[Number(selRek.value) || 0] || catalog.rekList[0];
-      selUraian.innerHTML =
-        rek.ssh
-          .map(
-            (u, idx) =>
-              `<option value="${idx}">${escapeHtml(u.uraian)} — ${formatRupiah(u.harga)} / ${escapeHtml(u.satuan)}</option>`
-          )
-          .join('') + `<option value="__custom__">+ Lainnya (Input Uraian Khusus)</option>`;
+      const q = ((inpFilterUraian && inpFilterUraian.value) || '').trim().toLowerCase();
+      const opts = [];
+      let totalMatched = 0;
+      for (let idx = 0; idx < rek.ssh.length; idx++) {
+        const u = rek.ssh[idx];
+        if (!q || String(u.uraian || '').toLowerCase().includes(q)) {
+          totalMatched++;
+          if (opts.length < 120) {
+            opts.push(`<option value="${idx}">${escapeHtml(u.uraian)} — ${formatRupiah(u.harga)} / ${escapeHtml(u.satuan)}</option>`);
+          }
+        }
+      }
+      selUraian.innerHTML = opts.join('') + `<option value="__custom__">+ Lainnya (Input Uraian Khusus)</option>`;
+      if (lblUraianHint) {
+        lblUraianHint.textContent = totalMatched > 120
+          ? `Menampilkan 120 dari ${totalMatched.toLocaleString('id-ID')} item SSH. Ketik kata kunci di atas untuk pencarian instan.`
+          : `${totalMatched.toLocaleString('id-ID')} item SSH tersedia pada rekening ini.`;
+      }
       applySelectedSsh();
+    }
+
+    if (inpFilterUraian) {
+      let fTmr = null;
+      inpFilterUraian.addEventListener('input', () => {
+        clearTimeout(fTmr);
+        fTmr = setTimeout(populateUraian, 100);
+      });
     }
 
     function applySelectedSsh() {

@@ -749,11 +749,20 @@
 
       if (activeTab === 'referensi') {
         const customSsh = loadCustomSsh();
+        let customKeg = [];
+        try { customKeg = JSON.parse(localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '[]'); } catch {}
+        const sshSizeKb = Math.round((localStorage.getItem(ERKAS_CUSTOM_REF_KEY) || '').length / 1024);
+        const kegSizeKb = Math.round((localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '').length / 1024);
+
         box.innerHTML = `
-          <div class="flex items-center justify-between gap-3 pb-4 border-b border-border mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border mb-5">
             <div>
               <h2 class="text-base font-bold text-text">Data Referensi ARKAS &amp; SSH</h2>
-              <p class="text-xs text-on-surface-variant">Item tambahan yang Anda simpan di sini otomatis muncul pada dropdown <strong>+ Tambah Kegiatan</strong> Kertas Kerja.</p>
+              <p class="text-xs text-on-surface-variant">Tersimpan <strong>${fmtNum(customSsh.length)} item SSH</strong> (${sshSizeKb} KB) &amp; <strong>${fmtNum(customKeg.length)} Kegiatan</strong> (${kegSizeKb} KB). Menggunakan pagination 50 baris/halaman agar tetap ringan &amp; cepat.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${customSsh.length > 0 ? '<button type="button" id="btnClearAllSsh" class="px-3 py-1.5 rounded-lg border border-danger text-danger hover:bg-danger-bg text-xs font-semibold">🗑 Hapus Semua SSH CSV</button>' : ''}
+              ${customKeg.length > 0 ? '<button type="button" id="btnClearAllKeg" class="px-3 py-1.5 rounded-lg border border-danger text-danger hover:bg-danger-bg text-xs font-semibold">🗑 Hapus Kegiatan CSV</button>' : ''}
             </div>
           </div>
           <form id="formAddSsh" class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-neutral-bg border border-border mb-5">
@@ -777,43 +786,122 @@
             <div><label class="block text-xs font-semibold mb-1">Harga Satuan Batas Atas (Rp)</label><input name="harga" type="number" min="100" required value="450000" class="std-input" /></div>
             <div class="md:col-span-2 flex justify-end"><button type="submit" class="px-4 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">+ Tambahkan ke Referensi SSH</button></div>
           </form>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <input id="refSshSearch" type="text" class="std-input max-w-sm" placeholder="Cari kode rekening atau uraian SSH..." />
+            <div class="flex items-center gap-2 text-xs">
+              <span id="refPageInfo" class="text-on-surface-variant font-medium"></span>
+              <button type="button" id="refPrevPage" class="px-2.5 py-1 rounded-lg border border-border bg-white hover:bg-neutral-bg font-semibold disabled:opacity-40">‹ Prev</button>
+              <button type="button" id="refNextPage" class="px-2.5 py-1 rounded-lg border border-border bg-white hover:bg-neutral-bg font-semibold disabled:opacity-40">Next ›</button>
+            </div>
+          </div>
           <div class="border border-border rounded-xl overflow-hidden">
             <table class="w-full text-left text-xs">
               <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-2.5">Kode Rekening</th><th class="p-2.5">Uraian SSH Tambahan</th><th class="p-2.5">Satuan</th><th class="p-2.5 text-right">Harga</th><th class="p-2.5 text-center">Aksi</th></tr></thead>
-              <tbody class="divide-y divide-border">
-                ${
-                  customSsh.length === 0
-                    ? '<tr><td colspan="5" class="p-4 text-center text-on-surface-variant">Belum ada item SSH tambahan (32 item referensi standar BOSP sudah aktif bawaan).</td></tr>'
-                    : customSsh.map((c, idx) => `<tr><td class="p-2.5 text-on-surface-variant">${esc(c.kode.split(' - ')[0])}</td><td class="p-2.5 font-semibold">${esc(c.uraian)}</td><td class="p-2.5">${esc(c.satuan)}</td><td class="p-2.5 text-right font-semibold">${fmtRp(c.harga)}</td><td class="p-2.5 text-center"><button type="button" data-del-ssh="${idx}" class="text-danger hover:underline font-semibold">Hapus</button></td></tr>`).join('')
-                }
-              </tbody>
+              <tbody id="refSshTbody" class="divide-y divide-border"></tbody>
             </table>
           </div>`;
+
+        const PAGE_SIZE = 50;
+        let refPage = 1;
+        let refList = customSsh;
+        const tbodyEl = document.getElementById('refSshTbody');
+        const searchEl = document.getElementById('refSshSearch');
+        const pageInfoEl = document.getElementById('refPageInfo');
+        const prevBtn = document.getElementById('refPrevPage');
+        const nextBtn = document.getElementById('refNextPage');
+
+        function renderRefTable() {
+          const q = ((searchEl && searchEl.value) || '').trim().toLowerCase();
+          const indexed = [];
+          for (let i = 0; i < refList.length; i++) {
+            const c = refList[i];
+            if (!q || (String(c.kode || '') + ' ' + String(c.uraian || '')).toLowerCase().includes(q)) {
+              indexed.push({ c, idx: i });
+            }
+          }
+          const totalPages = Math.max(1, Math.ceil(indexed.length / PAGE_SIZE));
+          if (refPage > totalPages) refPage = totalPages;
+          const start = (refPage - 1) * PAGE_SIZE;
+          const slice = indexed.slice(start, start + PAGE_SIZE);
+
+          if (pageInfoEl) {
+            pageInfoEl.textContent = indexed.length
+              ? `Menampilkan ${start + 1}–${start + slice.length} dari ${fmtNum(indexed.length)} (Hal ${refPage}/${totalPages})`
+              : '0 item tambahan';
+          }
+          if (prevBtn) prevBtn.disabled = refPage <= 1;
+          if (nextBtn) nextBtn.disabled = refPage >= totalPages;
+
+          if (!slice.length) {
+            tbodyEl.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-on-surface-variant">Belum ada item SSH tambahan yang cocok (32 item referensi standar BOSP sudah aktif bawaan).</td></tr>';
+            return;
+          }
+          tbodyEl.innerHTML = slice.map(({ c, idx }) => `<tr><td class="p-2.5 text-on-surface-variant">${esc(String(c.kode || '').split(' - ')[0])}</td><td class="p-2.5 font-semibold">${esc(c.uraian)}</td><td class="p-2.5">${esc(c.satuan)}</td><td class="p-2.5 text-right font-semibold">${fmtRp(c.harga)}</td><td class="p-2.5 text-center"><button type="button" data-del-ssh="${idx}" class="text-danger hover:underline font-semibold">Hapus</button></td></tr>`).join('');
+        }
+
+        let searchTmr = null;
+        if (searchEl) {
+          searchEl.addEventListener('input', () => {
+            clearTimeout(searchTmr);
+            searchTmr = setTimeout(() => { refPage = 1; renderRefTable(); }, 120);
+          });
+        }
+        if (prevBtn) prevBtn.addEventListener('click', () => { if (refPage > 1) { refPage--; renderRefTable(); } });
+        if (nextBtn) nextBtn.addEventListener('click', () => { refPage++; renderRefTable(); });
+
+        if (tbodyEl) {
+          tbodyEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-del-ssh]');
+            if (!btn) return;
+            refList.splice(Number(btn.getAttribute('data-del-ssh')), 1);
+            try { localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(refList)); } catch {}
+            renderRefTable();
+            showToast('Item SSH tambahan dihapus.');
+          });
+        }
+
+        const btnClearSsh = document.getElementById('btnClearAllSsh');
+        if (btnClearSsh) {
+          btnClearSsh.addEventListener('click', () => {
+            if (!confirm(`Yakin hapus seluruh ${fmtNum(refList.length)} item SSH hasil impor CSV? (32 referensi standar bawaan tetap aman)`)) return;
+            localStorage.removeItem(ERKAS_CUSTOM_REF_KEY);
+            pushLog('Membersihkan seluruh item SSH hasil impor CSV');
+            persistAndSyncGlobal('local');
+            showToast('Seluruh data SSH hasil impor CSV berhasil dibersihkan — aplikasi kembali ringan!');
+            renderTab();
+          });
+        }
+        const btnClearKeg = document.getElementById('btnClearAllKeg');
+        if (btnClearKeg) {
+          btnClearKeg.addEventListener('click', () => {
+            if (!confirm(`Yakin hapus seluruh ${fmtNum(customKeg.length)} kegiatan hasil impor CSV?`)) return;
+            localStorage.removeItem('simas_erkas_custom_kegiatan_v1');
+            pushLog('Membersihkan seluruh referensi kegiatan hasil impor CSV');
+            persistAndSyncGlobal('local');
+            showToast('Data kegiatan hasil impor CSV dibersihkan.');
+            renderTab();
+          });
+        }
+
         document.getElementById('formAddSsh').addEventListener('submit', (e) => {
           e.preventDefault();
           const fd = new FormData(e.target);
-          const arr = loadCustomSsh();
-          arr.push({
+          refList.unshift({
             kode: String(fd.get('kode') || ''),
             uraian: String(fd.get('uraian') || '').trim(),
             satuan: String(fd.get('satuan') || 'Unit').trim(),
             harga: Number(fd.get('harga')) || 0
           });
-          localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(arr));
+          try { localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(refList)); } catch {}
           pushLog('Menambah item Referensi SSH: ' + fd.get('uraian'));
           persistAndSyncGlobal('local');
           showToast('Item SSH ditambahkan & langsung tersedia di dropdown + Tambah Kegiatan!');
-          renderTab();
+          refPage = 1;
+          renderRefTable();
+          e.target.reset();
         });
-        box.querySelectorAll('[data-del-ssh]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const arr = loadCustomSsh();
-            arr.splice(Number(btn.getAttribute('data-del-ssh')), 1);
-            localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(arr));
-            renderTab();
-            showToast('Item SSH tambahan dihapus.');
-          });
-        });
+
+        renderRefTable();
         return;
       }
 
@@ -844,9 +932,15 @@
             <div id="csvPreviewWrap" class="hidden space-y-3">
               <div id="csvPreviewMeta" class="p-3 rounded-xl bg-info-bg border border-blue-200 text-xs text-info font-semibold flex items-center justify-between gap-2 flex-wrap"></div>
               <div class="border border-border rounded-xl overflow-x-auto max-h-64 overflow-y-auto" id="csvPreviewTable"></div>
-              <div class="flex justify-end gap-2">
-                <button type="button" id="btnCancelCsv" class="px-3.5 py-2 rounded-lg border border-border bg-white text-xs font-semibold">Batal</button>
-                <button type="button" id="btnCommitCsv" class="px-4 py-2 rounded-lg bg-success hover:opacity-95 text-white text-xs font-semibold">✓ Terapkan &amp; Simpan ke Referensi e-RKAS</button>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2 text-xs text-text cursor-pointer">
+                  <input type="checkbox" id="chkReplaceCsv" class="rounded border-border" />
+                  <span>Ganti seluruh data impor lama (disarankan bila impor ulang agar tidak menumpuk)</span>
+                </label>
+                <div class="flex justify-end gap-2">
+                  <button type="button" id="btnCancelCsv" class="px-3.5 py-2 rounded-lg border border-border bg-white text-xs font-semibold">Batal</button>
+                  <button type="button" id="btnCommitCsv" class="px-4 py-2 rounded-lg bg-success hover:opacity-95 text-white text-xs font-semibold">✓ Terapkan &amp; Simpan ke Referensi e-RKAS</button>
+                </div>
               </div>
             </div>
             <div id="csvResult" class="text-xs text-on-surface-variant"></div>
@@ -941,18 +1035,46 @@
 
         document.getElementById('btnCommitCsv').addEventListener('click', () => {
           if (!stagedCsvRows.length) return;
-          if (stagedKind === 'kegiatan') {
-            const cur = JSON.parse(localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '[]');
-            localStorage.setItem('simas_erkas_custom_kegiatan_v1', JSON.stringify(cur.concat(stagedCsvRows)));
-          } else {
-            const cur = loadCustomSsh();
-            localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(cur.concat(stagedCsvRows)));
+          const replaceOld = Boolean(document.getElementById('chkReplaceCsv') && document.getElementById('chkReplaceCsv').checked);
+          const MAX_ROWS = 3000;
+          try {
+            let finalCount = 0;
+            if (stagedKind === 'kegiatan') {
+              const cur = replaceOld ? [] : JSON.parse(localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '[]');
+              const map = new Map();
+              cur.concat(stagedCsvRows).forEach((r) => {
+                if (!r || !r.program || !r.kegiatan) return;
+                const key = (String(r.program).trim() + '|' + String(r.kegiatan).trim()).toLowerCase();
+                if (!map.has(key)) map.set(key, { program: String(r.program).trim(), kegiatan: String(r.kegiatan).trim() });
+              });
+              const merged = Array.from(map.values()).slice(0, MAX_ROWS);
+              localStorage.setItem('simas_erkas_custom_kegiatan_v1', JSON.stringify(merged));
+              finalCount = merged.length;
+            } else {
+              const cur = replaceOld ? [] : loadCustomSsh();
+              const map = new Map();
+              cur.concat(stagedCsvRows).forEach((r) => {
+                if (!r || !r.kode || !r.uraian) return;
+                const key = (String(r.kode).split(' - ')[0].trim() + '|' + String(r.uraian).trim()).toLowerCase();
+                map.set(key, {
+                  kode: String(r.kode).trim().slice(0, 120),
+                  uraian: String(r.uraian).trim().slice(0, 160),
+                  satuan: String(r.satuan || 'Unit').trim().slice(0, 30),
+                  harga: Number(r.harga) || 0
+                });
+              });
+              const merged = Array.from(map.values()).slice(0, MAX_ROWS);
+              localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(merged));
+              finalCount = merged.length;
+            }
+            pushLog(`Mengimpor ${stagedCsvRows.length} baris Referensi ${stagedKind.toUpperCase()} via CSV (total unik: ${finalCount})`);
+            persistAndSyncGlobal('local');
+            document.getElementById('csvPreviewWrap').classList.add('hidden');
+            document.getElementById('csvResult').innerHTML = `<span class="text-success font-semibold">✓ Berhasil menerapkan referensi (total ${fmtNum(finalCount)} baris unik, bebas duplikat &amp; ringan). Langsung tersedia di dropdown + Tambah Kegiatan!</span>`;
+            showToast(`Berhasil! Total ${fmtNum(finalCount)} referensi unik tersimpan.`);
+          } catch (err) {
+            document.getElementById('csvResult').innerHTML = `<span class="text-danger font-semibold">Penyimpanan browser penuh. Centang "Ganti seluruh data impor lama" atau kecilkan jumlah baris CSV (maks 3.000 baris).</span>`;
           }
-          pushLog(`Mengimpor ${stagedCsvRows.length} baris Referensi ${stagedKind.toUpperCase()} via CSV`);
-          persistAndSyncGlobal('local');
-          document.getElementById('csvPreviewWrap').classList.add('hidden');
-          document.getElementById('csvResult').innerHTML = `<span class="text-success font-semibold">✓ Berhasil menerapkan ${stagedCsvRows.length} baris referensi! Langsung tersedia di dropdown + Tambah Kegiatan.</span>`;
-          showToast(`${stagedCsvRows.length} baris referensi berhasil diimpor!`);
           stagedCsvRows = [];
         });
         return;
@@ -1137,6 +1259,6 @@
 
     renderTab();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-20"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-11"></script>
 </body>
 </html>

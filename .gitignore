@@ -1,5 +1,6 @@
 # Jangan pernah mengunggah kode backend Google Apps Script ke repositori publik GitHub Pages
 backend-gas/
+app-struk-offline/
 
 # Lindungi catatan akun, kata sandi, atau dokumen rahasia lokal agar tidak terunggah ke GitHub publik
 AKUN SIMAS TERPADU.txt

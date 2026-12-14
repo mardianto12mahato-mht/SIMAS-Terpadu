@@ -912,12 +912,12 @@
           const erkasRows = JSON.parse(sessionStorage.getItem('simas_erkas_kk_rows_v1') || '[]');
           const erkasCustom = JSON.parse(localStorage.getItem('simas_erkas_custom_ssh_v1') || '[]');
           const extraNames = [];
-          erkasRows.forEach((r) => { if (r && r.kegiatan) extraNames.push(r.kegiatan + (r.uraian ? ' — ' + r.uraian : '')); });
-          erkasCustom.forEach((r) => { if (r && r.uraian) extraNames.push(r.uraian); });
+          erkasRows.slice(0, 30).forEach((r) => { if (r && r.kegiatan) extraNames.push(r.kegiatan + (r.uraian ? ' — ' + r.uraian : '')); });
+          erkasCustom.slice(0, 30).forEach((r) => { if (r && r.uraian) extraNames.push(r.uraian); });
           if (extraNames.length) {
             const grp = document.createElement('optgroup');
             grp.label = 'Referensi dari e-RKAS Sekolah';
-            Array.from(new Set(extraNames)).forEach((nm) => {
+            Array.from(new Set(extraNames)).slice(0, 40).forEach((nm) => {
               const opt = document.createElement('option');
               opt.value = nm;
               opt.textContent = nm;
@@ -1527,5 +1527,5 @@
       applyFilters();
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-10"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-11"></script>
 </body></html>
