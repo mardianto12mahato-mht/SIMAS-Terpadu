@@ -125,8 +125,8 @@
       display: flex !important;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
+      gap: 8px;
+      padding-bottom: 7px;
       border-bottom: 3px double #111d21;
       font-family: Arial, Helvetica, sans-serif;
       color: #000000;
@@ -135,33 +135,38 @@
       font-family: Arial, Helvetica, sans-serif;
       text-align: center;
       flex: 1;
-      line-height: 1.2;
-      padding: 0 4px;
+      min-width: 0;
+      line-height: 1.22;
+      padding: 0 2px;
     }
     .kw-kop-l1 {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 14pt;
+      font-size: 10pt;
       font-weight: 400;
       text-transform: uppercase;
+      letter-spacing: 0.01em;
     }
     .kw-kop-l2 {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 14pt;
+      font-size: 10pt;
       font-weight: 400;
       text-transform: uppercase;
+      letter-spacing: 0.01em;
     }
     .kw-kop-l3 {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 16pt;
+      font-size: 12pt;
       font-weight: 700;
       text-transform: uppercase;
       margin: 1px 0;
+      letter-spacing: 0.01em;
     }
     .kw-kop-l4 {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 9pt;
+      font-size: 7.5pt;
       font-weight: 400;
       margin-top: 2px;
+      line-height: 1.2;
     }
     .kw-field-row {
       display: grid !important;
@@ -264,17 +269,22 @@
         min-width: 0 !important;
         width: 100% !important;
       }
-      .kw-kop-logo-box, .kw-kop-logo-box img {
-        width: 44px !important;
-        height: 44px !important;
+      .kw-kop-row {
+        gap: 6px !important;
+        padding-bottom: 5px !important;
       }
-      .kw-kop-text { font-family: Arial, Helvetica, sans-serif !important; line-height: 1.18 !important; }
-      .kw-kop-l1 { font-family: Arial, Helvetica, sans-serif !important; font-size: 14pt !important; font-weight: 400 !important; }
-      .kw-kop-l2 { font-family: Arial, Helvetica, sans-serif !important; font-size: 14pt !important; font-weight: 400 !important; }
-      .kw-kop-l3 { font-family: Arial, Helvetica, sans-serif !important; font-size: 16pt !important; font-weight: 700 !important; }
-      .kw-kop-l4 { font-family: Arial, Helvetica, sans-serif !important; font-size: 9pt !important; font-weight: 400 !important; }
-      .kw-box-title { font-size: 8.5px !important; }
-      .kw-box-no { font-size: 9px !important; }
+      .kw-kop-logo-box, .kw-kop-logo-box img {
+        width: 40px !important;
+        height: 40px !important;
+      }
+      .kw-kop-text { font-family: Arial, Helvetica, sans-serif !important; line-height: 1.18 !important; padding: 0 2px !important; }
+      .kw-kop-l1 { font-family: Arial, Helvetica, sans-serif !important; font-size: 9pt !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+      .kw-kop-l2 { font-family: Arial, Helvetica, sans-serif !important; font-size: 9pt !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+      .kw-kop-l3 { font-family: Arial, Helvetica, sans-serif !important; font-size: 11pt !important; font-weight: 700 !important; letter-spacing: 0 !important; margin: 1px 0 !important; }
+      .kw-kop-l4 { font-family: Arial, Helvetica, sans-serif !important; font-size: 7pt !important; font-weight: 400 !important; margin-top: 1px !important; }
+      .kw-box-wrap { padding: 3px 6px !important; }
+      .kw-box-title { font-size: 8px !important; }
+      .kw-box-no { font-size: 8.5px !important; }
       .kw-field-row {
         grid-template-columns: 92px 8px minmax(0, 1fr) !important;
         font-size: 10px !important;
@@ -484,11 +494,11 @@
 <!-- Kontainer Kertas F4 Landscape (dibagi 2 saat cetak: kiri 152mm, kanan opsional) -->
 <div id="kwitansi-sheet-container">
 <div class="kw-paper-box bg-surface-container-lowest text-on-surface border border-on-surface p-5 md:p-6 rounded-sm shadow-inner overflow-x-auto" id="kwitansi-paper">
-<div class="kw-paper-inner min-w-[480px]">
-<!-- Logo Kiri + 3-Line Header Tengah + KWITANSI Number Box Kanan -->
+<div class="kw-paper-inner min-w-[520px]">
+<!-- Logo Kiri + 4-Line Header Tengah (Arial Proporsional 1/2 F4) + KWITANSI Number Box Kanan -->
 <div class="kw-kop-row">
-<div class="kw-kop-logo-box w-14 h-14 shrink-0 flex items-center justify-center" id="kwitansi-kop-logo-wrap">
-<img alt="Logo Sekolah" class="w-14 h-14 object-contain" id="kwitansi-kop-logo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='20' r='5' fill='%23deab54'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E"/>
+<div class="kw-kop-logo-box w-12 h-12 shrink-0 flex items-center justify-center" id="kwitansi-kop-logo-wrap">
+<img alt="Logo Sekolah" class="w-12 h-12 object-contain" id="kwitansi-kop-logo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='20' r='5' fill='%23deab54'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E"/>
 </div>
 <div class="kw-kop-text">
 <div class="kw-kop-l1" data-simas-kop="l1">PEMERINTAH KABUPATEN ROKAN HULU</div>
@@ -496,9 +506,9 @@
 <div class="kw-kop-l3" data-simas-kop="l3">SDN 039 TAMBUSAI UTARA</div>
 <div class="kw-kop-l4" data-simas-kop="l4">Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau • NPSN: 10495762</div>
 </div>
-<div class="border-2 border-on-surface px-2.5 py-1 text-center shrink-0">
-<div class="kw-box-title text-[10px] font-bold tracking-widest uppercase border-b border-on-surface pb-0.5 mb-0.5 text-center">KWITANSI</div>
-<div class="kw-box-no text-[10.5px] font-semibold tabular-nums whitespace-nowrap text-center" id="preview-number">No: BPU01/SDN039TU/III/2026</div>
+<div class="kw-box-wrap border-2 border-on-surface px-2 py-1 text-center shrink-0">
+<div class="kw-box-title text-[9.5px] font-bold tracking-widest uppercase border-b border-on-surface pb-0.5 mb-0.5 text-center">KWITANSI</div>
+<div class="kw-box-no text-[10px] font-semibold tabular-nums whitespace-nowrap text-center" id="preview-number">No: BPU01/SDN039TU/III/2026</div>
 </div>
 </div>
 <!-- Receipt Fields (Mendatar Presisi) -->
@@ -658,5 +668,5 @@
       window.print();
     }
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-4"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-5"></script>
 </body></html>
