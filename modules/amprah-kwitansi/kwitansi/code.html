@@ -315,6 +315,14 @@
         display: block !important;
         border-left: 1px dashed #94a3b8 !important;
       }
+      #kwitansi-print-docs {
+        display: none !important;
+      }
+      body.kw-with-docs #kwitansi-print-docs {
+        display: block !important;
+        page-break-before: always !important;
+        width: 100% !important;
+      }
     }
   </style>
 </head>
@@ -343,6 +351,10 @@
 <a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg bg-secondary/40 text-on-primary dark:text-inverse-on-surface font-semibold transition-all duration-200" href="#">
 <span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
 <span>Kwitansi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="photo_library">photo_library</span>
+<span>Ruang Dokumentasi</span>
 </a>
 <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-primary-container dark:text-surface-variant hover:bg-secondary/20 dark:hover:bg-primary/20 hover:text-on-primary dark:hover:text-inverse-on-surface transition-all duration-200" href="#">
 <span class="material-symbols-outlined text-on-tertiary-container dark:text-tertiary-fixed-dim" data-icon="group">group</span>
@@ -398,78 +410,17 @@
 <div class="no-print mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
 <div>
 <h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Kwitansi Pembayaran</h1>
-<p class="text-body-md font-body-md text-on-surface-variant mt-1">Daftar kwitansi resmi yang terhubung dengan amprah yang telah disetujui.</p>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Nomor kwitansi seragam dengan No. Bukti (BPU) Amprah &amp; e-RKAS, terhubung langsung ke Ruang Dokumentasi.</p>
 </div>
 <div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant bg-surface-warm px-3 py-1.5 rounded-lg ambient-shadow">
 <span class="material-symbols-outlined text-secondary text-base" data-icon="verified">verified</span>
-<span>4 Kwitansi Terbit</span>
+<span id="kwTotalCountLabel">4 Kwitansi Terbit</span>
 </div>
 </div>
 <!-- Two-Column Layout -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start" id="kwitansi-outer-grid">
-<!-- Left Column: List of Receipts -->
-<section aria-label="Daftar Kwitansi" class="no-print lg:col-span-5 space-y-3">
-<!-- Receipt Card 1 (Active) -->
-<button class="receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ring-2 ring-primary-container transition-all duration-200 hover:bg-surface-warm/90" id="receipt-card-0" onclick="selectReceipt(0)" type="button">
-<div class="flex items-center justify-between gap-2 mb-2">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
-                Kwitansi terbit
-              </span>
-<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">BPU01/SDN039TU/III/2026</span>
-</div>
-<h2 class="text-title-md font-title-md text-on-surface mb-1">Honorarium Guru Honorer Bulan Maret 2026</h2>
-<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-outline-variant/40">
-<span class="text-body-sm font-body-sm text-on-surface-variant">Amprah: AMP/01/III/2026</span>
-<span class="text-title-md font-title-md text-primary-container tabular-nums">Rp 450.000</span>
-</div>
-</button>
-<!-- Receipt Card 2 -->
-<button class="receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ring-1 ring-outline-variant/30 transition-all duration-200 hover:ring-primary-container/50" id="receipt-card-1" onclick="selectReceipt(1)" type="button">
-<div class="flex items-center justify-between gap-2 mb-2">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
-                Kwitansi terbit
-              </span>
-<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">BPU02/SDN039TU/III/2026</span>
-</div>
-<h2 class="text-title-md font-title-md text-on-surface mb-1">Belanja Alat Tulis Kantor (ATK) Triwulan I</h2>
-<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-outline-variant/40">
-<span class="text-body-sm font-body-sm text-on-surface-variant">Amprah: AMP/02/III/2026</span>
-<span class="text-title-md font-title-md text-primary-container tabular-nums">Rp 1.250.000</span>
-</div>
-</button>
-<!-- Receipt Card 3 -->
-<button class="receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ring-1 ring-outline-variant/30 transition-all duration-200 hover:ring-primary-container/50" id="receipt-card-2" onclick="selectReceipt(2)" type="button">
-<div class="flex items-center justify-between gap-2 mb-2">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
-                Kwitansi terbit
-              </span>
-<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">BPU03/SDN039TU/III/2026</span>
-</div>
-<h2 class="text-title-md font-title-md text-on-surface mb-1">Pemeliharaan Rutin Ruang Kelas &amp; Sanitasi</h2>
-<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-outline-variant/40">
-<span class="text-body-sm font-body-sm text-on-surface-variant">Amprah: AMP/03/III/2026</span>
-<span class="text-title-md font-title-md text-primary-container tabular-nums">Rp 850.000</span>
-</div>
-</button>
-<!-- Receipt Card 4 -->
-<button class="receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ring-1 ring-outline-variant/30 transition-all duration-200 hover:ring-primary-container/50" id="receipt-card-3" onclick="selectReceipt(3)" type="button">
-<div class="flex items-center justify-between gap-2 mb-2">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
-                Kwitansi terbit
-              </span>
-<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">BPU04/SDN039TU/III/2026</span>
-</div>
-<h2 class="text-title-md font-title-md text-on-surface mb-1">Transportasi Pengambilan &amp; Pelaporan Dana BOS</h2>
-<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-outline-variant/40">
-<span class="text-body-sm font-body-sm text-on-surface-variant">Amprah: AMP/04/III/2026</span>
-<span class="text-title-md font-title-md text-primary-container tabular-nums">Rp 300.000</span>
-</div>
-</button>
-</section>
+<!-- Left Column: List of Receipts (Dinamis seragam dengan Amprah & BPU e-RKAS) -->
+<section aria-label="Daftar Kwitansi" class="no-print lg:col-span-5 space-y-3" id="kwitansi-card-list"></section>
 <!-- Right Column: Pratinjau Dokumen Cetak (Separuh F4 Landscape = 1/2 dari 330x215mm) -->
 <section class="lg:col-span-7 bg-surface-warm rounded-xl p-4 md:p-6 ambient-shadow" id="kwitansi-preview-section">
 <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-outline-variant/40">
@@ -481,11 +432,19 @@
 </div>
 </div>
 <div class="flex items-center gap-2 flex-wrap">
+<button class="amprah-local-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-secondary text-secondary hover:bg-secondary hover:text-white text-xs font-semibold transition-colors" id="btnKwOpenDocs" type="button">
+<span class="material-symbols-outlined text-base">photo_library</span>
+<span id="kwDocsBtnLabel">Dokumentasi (0)</span>
+</button>
+<label class="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface bg-white border border-outline-variant rounded-lg px-2.5 py-2 cursor-pointer" title="Ikut cetak halaman lampiran foto dokumentasi">
+<input checked="" id="kwIncludeDocsChk" type="checkbox"/>
+<span>+ Lampiran Foto</span>
+</label>
 <select class="text-xs font-semibold border border-outline-variant rounded-lg px-2.5 py-2 bg-white text-on-surface" id="kwPrintModeSelect" title="Pilih format cetak F4 Landscape">
 <option selected="" value="single">1/2 F4 (Separuh Kiri)</option>
 <option value="dual">2× 1/2 F4 (Kiri &amp; Kanan)</option>
 </select>
-<button class="inline-flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2 rounded-lg text-label-lg font-label-lg hover:bg-primary transition-colors active:scale-95" onclick="printKwitansiHalfF4()" type="button">
+<button class="amprah-local-btn inline-flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2 rounded-lg text-label-lg font-label-lg hover:bg-primary transition-colors active:scale-95" onclick="printKwitansiHalfF4()" type="button">
 <span class="material-symbols-outlined text-lg" data-icon="print">print</span>
 <span>Cetak PDF</span>
 </button>
@@ -508,7 +467,7 @@
 </div>
 <div class="kw-box-wrap border-2 border-on-surface px-2 py-1 text-center shrink-0">
 <div class="kw-box-title text-[9.5px] font-bold tracking-widest uppercase border-b border-on-surface pb-0.5 mb-0.5 text-center">KWITANSI</div>
-<div class="kw-box-no text-[10px] font-semibold tabular-nums whitespace-nowrap text-center" id="preview-number">No: BPU01/SDN039TU/III/2026</div>
+<div class="kw-box-no text-[9.5px] font-semibold tabular-nums whitespace-nowrap text-center" id="preview-number">No. BPU01 / SDN.039-TU / III / 2026</div>
 </div>
 </div>
 <!-- Receipt Fields (Mendatar Presisi) -->
@@ -579,6 +538,19 @@
 </div>
 <div class="kw-paper-box" id="kwitansi-print-duplicate"></div>
 </div>
+<!-- Halaman Lampiran Dokumentasi Foto (tampil saat dicetak jika dicentang & ada foto) -->
+<div class="hidden" id="kwitansi-print-docs"></div>
+<!-- Ringkasan Dokumentasi Terlampir (Tampilan Layar) -->
+<div class="no-print mt-4 p-3.5 rounded-xl bg-white border border-outline-variant/50 flex flex-wrap items-center justify-between gap-3" id="kwDocsMiniBar">
+  <div class="flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-secondary">photo_library</span>
+    <div>
+      <div class="text-xs font-bold text-primary" id="kwDocsMiniTitle">Dokumentasi Kegiatan (0 Foto Terlampir)</div>
+      <div class="text-[11px] text-on-surface-variant" id="kwDocsMiniSub">Klik "Kelola Dokumentasi" untuk mengunggah foto kegiatan / nota sesuai uraian kegiatan.</div>
+    </div>
+  </div>
+  <button class="amprah-local-btn px-3 py-1.5 rounded-lg bg-secondary/10 text-secondary hover:bg-secondary hover:text-white text-xs font-semibold transition-colors" id="btnKwMiniDocs" type="button">Kelola Dokumentasi</button>
+</div>
 </section>
 </div>
 </main>
@@ -606,56 +578,121 @@
 <span>Laporan</span>
 </a>
 </nav>
+<script src="../amprah-shared.js?v=20261214-10"></script>
 <script>
-    const receipts = [
-      {
-        number: "No: BPU01/SDN039TU/III/2026",
-        terbilang: "Terbilang: Empat Ratus Lima Puluh Ribu Rupiah",
-        purpose: ": Honorarium Guru Honorer Bulan Maret 2026",
-        amount: "Rp 450.000",
-        recipient: "Rina Marlina, S.Pd"
-      },
-      {
-        number: "No: BPU02/SDN039TU/III/2026",
-        terbilang: "Terbilang: Satu Juta Dua Ratus Lima Puluh Ribu Rupiah",
-        purpose: ": Belanja Alat Tulis Kantor (ATK) Triwulan I",
-        amount: "Rp 1.250.000",
-        recipient: "Toko Pustaka Jaya"
-      },
-      {
-        number: "No: BPU03/SDN039TU/III/2026",
-        terbilang: "Terbilang: Delapan Ratus Lima Puluh Ribu Rupiah",
-        purpose: ": Pemeliharaan Rutin Ruang Kelas & Sanitasi",
-        amount: "Rp 850.000",
-        recipient: "Ahmad Fauzi"
-      },
-      {
-        number: "No: BPU04/SDN039TU/III/2026",
-        terbilang: "Terbilang: Tiga Ratus Ribu Rupiah",
-        purpose: ": Transportasi Pengambilan & Pelaporan Dana BOS",
-        amount: "Rp 300.000",
-        recipient: "Siti Aminah, S.Pd"
+    const S = window.SIMAS_AMPRAH_SHARED;
+    let kwSchoolInfo = {
+      kop1: 'PEMERINTAH KABUPATEN ROKAN HULU',
+      kop2: 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA',
+      namaSekolah: 'SDN 039 TAMBUSAI UTARA',
+      singkatan: 'SDN.039-TU',
+      alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau',
+      npsn: '10495762',
+      email: '',
+      kecamatan: 'Tambusai Utara',
+      logoDataUrl: '',
+      kepsek: 'Drs. H. Ahmad Fauzi, M.Pd.',
+      nipKepsek: '19680514 199303 1 004',
+      bendahara: 'Siti Rahmawati, S.Pd.',
+      nipBendahara: '19841122 201001 2 015',
+      tahun: '2026'
+    };
+    try {
+      const fbLogo = localStorage.getItem('simas_school_logo_fallback_v1');
+      if (fbLogo) kwSchoolInfo.logoDataUrl = fbLogo;
+    } catch {}
+
+    let receipts = [];
+    let selectedIndex = 0;
+
+    function loadReceiptsData() {
+      const all = S.getAllAmprahItems(kwSchoolInfo.singkatan, kwSchoolInfo.tahun);
+      receipts = all.map((it) => ({
+        bpu: it.bpu,
+        number: it.nomor,
+        amprahNo: it.nomor,
+        bulan: it.bulan,
+        status: it.status,
+        terbilang: 'Terbilang: ' + S.terbilang(it.nominalNum) + ' Rupiah',
+        purpose: it.uraian,
+        amount: it.nominal,
+        recipient: it.penerimaUtama || 'Penerima',
+        recipientRole: it.jabatanPenerima || 'Penerima'
+      }));
+    }
+
+    function renderReceiptCards() {
+      const wrap = document.getElementById('kwitansi-card-list');
+      const countEl = document.getElementById('kwTotalCountLabel');
+      const searchEl = document.getElementById('searchInput');
+      const q = ((searchEl && searchEl.value) || '').trim().toLowerCase();
+      if (countEl) countEl.textContent = `${receipts.length} Kwitansi Terbit`;
+      if (!wrap) return;
+
+      const filtered = receipts
+        .map((r, i) => ({ r, i }))
+        .filter(({ r }) => !q || (r.number + ' ' + r.purpose + ' ' + r.recipient + ' ' + r.bulan).toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        wrap.innerHTML = '<div class="bg-surface-warm rounded-xl p-6 text-center text-xs text-on-surface-variant">Kwitansi tidak ditemukan.</div>';
+        return;
       }
-    ];
+
+      wrap.innerHTML = filtered.map(({ r, i }) => {
+        const isSel = i === selectedIndex;
+        const docCnt = S.countDocsForNomor(r.number);
+        return `
+          <button class="amprah-local-btn receipt-card w-full text-left bg-surface-warm rounded-xl p-4 ambient-shadow ${isSel ? 'ring-2 ring-primary-container' : 'ring-1 ring-outline-variant/30 hover:ring-primary-container/50'} transition-all duration-200" id="receipt-card-${i}" onclick="selectReceipt(${i})" type="button">
+            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                ${S.escapeHtml(r.status === 'Draft' ? 'Draft' : 'Kwitansi terbit')}
+              </span>
+              <span class="text-[11px] font-bold text-primary tabular-nums">${S.escapeHtml(r.number)}</span>
+            </div>
+            <h2 class="text-title-md font-title-md text-on-surface mb-1">${S.escapeHtml(r.purpose)}</h2>
+            <div class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-outline-variant/40">
+              <span class="text-[11px] text-on-surface-variant truncate">Amprah: ${S.escapeHtml(r.amprahNo)}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${docCnt > 0 ? 'bg-secondary-container text-on-secondary-container' : 'bg-canvas-cream text-on-surface-variant'}" title="Jumlah foto dokumentasi">📷 ${docCnt}</span>
+                <span class="text-title-md font-title-md text-primary-container tabular-nums">${S.escapeHtml(r.amount)}</span>
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+    }
 
     function selectReceipt(index) {
-      const data = receipts[index];
+      if (!receipts.length) return;
+      selectedIndex = Math.max(0, Math.min(receipts.length - 1, index));
+      const data = receipts[selectedIndex];
       document.getElementById("preview-number").textContent = data.number;
       document.getElementById("preview-terbilang").textContent = data.terbilang;
-      document.getElementById("preview-purpose").textContent = data.purpose.replace(/^:\s*/, "");
+      document.getElementById("preview-purpose").textContent = data.purpose;
       document.getElementById("preview-amount").textContent = data.amount;
       document.getElementById("preview-recipient").textContent = data.recipient;
+      const roleEl = document.getElementById("preview-recipient") && document.getElementById("preview-recipient").nextElementSibling;
+      if (roleEl) roleEl.textContent = data.recipientRole || 'Penerima';
 
-      document.querySelectorAll(".receipt-card").forEach((card, i) => {
-        if (i === index) {
-          card.classList.remove("ring-1", "ring-outline-variant/30");
-          card.classList.add("ring-2", "ring-primary-container");
-        } else {
-          card.classList.remove("ring-2", "ring-primary-container");
-          card.classList.add("ring-1", "ring-outline-variant/30");
-        }
-      });
+      const docCnt = S.countDocsForNomor(data.number);
+      const btnLbl = document.getElementById('kwDocsBtnLabel');
+      if (btnLbl) btnLbl.textContent = `Dokumentasi (${docCnt})`;
+      const miniTitle = document.getElementById('kwDocsMiniTitle');
+      const miniSub = document.getElementById('kwDocsMiniSub');
+      if (miniTitle) miniTitle.textContent = `Dokumentasi Kegiatan — ${data.number} (${docCnt} Foto)`;
+      if (miniSub) miniSub.textContent = docCnt > 0
+        ? `${docCnt} foto siap dilampirkan otomatis saat klik Cetak PDF.`
+        : `Belum ada foto untuk "${data.purpose}". Klik Kelola Dokumentasi untuk mengunggah.`;
+
+      renderReceiptCards();
     }
+
+    function openSelectedKwDocs() {
+      const data = receipts[selectedIndex];
+      if (!data) return;
+      S.openDokumentasiScreen(data.number, data.purpose);
+    }
+
     function printKwitansiHalfF4() {
       const modeSel = document.getElementById("kwPrintModeSelect");
       const isDual = modeSel && modeSel.value === "dual";
@@ -665,8 +702,57 @@
         const dup = document.getElementById("kwitansi-print-duplicate");
         if (src && dup) dup.innerHTML = src.innerHTML;
       }
+      const incChk = document.getElementById('kwIncludeDocsChk');
+      const data = receipts[selectedIndex];
+      const docs = data ? S.getDocsForNomor(data.number) : [];
+      const docsWrap = document.getElementById('kwitansi-print-docs');
+      const attachDocs = Boolean(incChk && incChk.checked && docs.length > 0 && docsWrap);
+      document.body.classList.toggle('kw-with-docs', attachDocs);
+      if (attachDocs) {
+        docsWrap.innerHTML = S.renderLampiranDokumentasiHtml(
+          { nomor: data.number, uraian: data.purpose, bulan: data.bulan, nominal: data.amount },
+          kwSchoolInfo,
+          docs
+        );
+      }
       window.print();
     }
+
+    const btnKwDocs = document.getElementById('btnKwOpenDocs');
+    const btnKwMini = document.getElementById('btnKwMiniDocs');
+    if (btnKwDocs) btnKwDocs.addEventListener('click', openSelectedKwDocs);
+    if (btnKwMini) btnKwMini.addEventListener('click', openSelectedKwDocs);
+    const searchInp = document.getElementById('searchInput');
+    if (searchInp) searchInp.addEventListener('input', renderReceiptCards);
+
+    window.addEventListener('message', (ev) => {
+      const d = ev && ev.data;
+      if (!d || d.source !== 'SIMAS_SHELL' || d.type !== 'SYNC_STATE' || !d.state) return;
+      const st = d.state;
+      if (st.school) {
+        kwSchoolInfo.kop1 = (st.school.kopBaris1 || kwSchoolInfo.kop1).toUpperCase();
+        kwSchoolInfo.kop2 = (st.school.kopBaris2 || kwSchoolInfo.kop2).toUpperCase();
+        kwSchoolInfo.namaSekolah = (st.school.namaSekolah || kwSchoolInfo.namaSekolah).toUpperCase();
+        kwSchoolInfo.singkatan = S.formatSchoolCode(st.school.singkatan);
+        kwSchoolInfo.alamat = st.school.alamat || kwSchoolInfo.alamat;
+        kwSchoolInfo.npsn = st.school.npsn || kwSchoolInfo.npsn;
+        kwSchoolInfo.email = st.school.email || '';
+        kwSchoolInfo.kecamatan = st.school.kecamatan || kwSchoolInfo.kecamatan;
+        if (st.school.logoDataUrl) kwSchoolInfo.logoDataUrl = st.school.logoDataUrl;
+      }
+      if (st.officials) {
+        kwSchoolInfo.kepsek = st.officials.kepalaSekolah || kwSchoolInfo.kepsek;
+        kwSchoolInfo.nipKepsek = st.officials.nipKepsek || kwSchoolInfo.nipKepsek;
+        kwSchoolInfo.bendahara = st.officials.bendahara || kwSchoolInfo.bendahara;
+        kwSchoolInfo.nipBendahara = st.officials.nipBendahara || kwSchoolInfo.nipBendahara;
+      }
+      if (st.budget && st.budget.tahunAnggaran) kwSchoolInfo.tahun = String(st.budget.tahunAnggaran);
+      loadReceiptsData();
+      selectReceipt(selectedIndex);
+    });
+
+    loadReceiptsData();
+    selectReceipt(0);
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-5"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-10"></script>
 </body></html>

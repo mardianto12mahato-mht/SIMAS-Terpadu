@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Ruang Dokumentasi Kegiatan — Amprah &amp; Kwitansi SIMAS Terpadu</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-container": "#87bbce",
+            "tertiary-container": "#5e4000",
+            "on-tertiary-container": "#deab54",
+            "tertiary-fixed": "#ffdeac",
+            "on-tertiary-fixed-variant": "#604100",
+            "primary-container": "#0f4c5c",
+            "primary": "#003441",
+            "on-primary": "#ffffff",
+            "secondary": "#006a66",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#97efe8",
+            "on-secondary-container": "#006f6a",
+            "canvas-cream": "#F5F1E8",
+            "surface-warm": "#FFFDF8",
+            "surface-container": "#e3f0f5",
+            "surface-container-low": "#e9f6fb",
+            "outline-variant": "#c0c8cb",
+            "outline": "#70787c",
+            "on-surface": "#111d21",
+            "on-surface-variant": "#40484b",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6"
+          },
+          fontFamily: {
+            "headline": ["Playfair Display", "serif"],
+            "sans": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .ambient-card { box-shadow: 0 2px 12px rgba(30, 42, 46, 0.06); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .dropzone-active { border-color: #006a66 !important; background: #e9f6fb !important; }
+    .amprah-doc-page { page-break-before: auto !important; }
+    .amprah-doc-page + .amprah-doc-page { page-break-before: always !important; margin-top: 24px; padding-top: 24px; border-top: 2px dashed #cbd5e1; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print, aside, nav, header, #simas-bridge-sync-pill, #simas-bridge-toast { display: none !important; }
+      .lg\:pl-64 { padding-left: 0 !important; }
+      main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      #docPrintPreviewCard {
+        display: block !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .amprah-doc-page + .amprah-doc-page {
+        border-top: none !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas-cream text-on-surface font-sans antialiased min-h-screen">
+  <!-- SideNavBar -->
+  <aside class="no-print bg-primary-container shadow-sm w-64 hidden lg:flex flex-col fixed inset-y-0 left-0 z-40 justify-between px-4 py-6">
+    <div>
+      <div class="flex items-center gap-3 px-2 mb-8">
+        <img alt="Logo Sekolah" class="w-10 h-10 rounded-xl object-contain bg-surface-warm p-0.5 shrink-0" data-simas-logo="1" id="docSidebarLogo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='20' r='5' fill='%23deab54'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E" />
+        <div class="min-w-0">
+          <div class="text-base font-bold text-on-primary truncate" id="docSidebarSchool">SDN 039 Tambusai Utara</div>
+          <div class="text-xs text-on-primary-container truncate">Amprah &amp; Kwitansi</div>
+        </div>
+      </div>
+      <nav aria-label="Navigasi Utama" class="space-y-1.5">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-on-primary-container hover:bg-secondary/20 hover:text-on-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-on-tertiary-container">home</span><span>Beranda</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-on-primary-container hover:bg-secondary/20 hover:text-on-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-on-tertiary-container">receipt_long</span><span>Amprah</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-on-primary-container hover:bg-secondary/20 hover:text-on-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-on-tertiary-container">payments</span><span>Kwitansi</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-secondary text-on-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">photo_library</span><span>Ruang Dokumentasi</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-on-primary-container hover:bg-secondary/20 hover:text-on-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-on-tertiary-container">group</span><span>Daftar Pegawai</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-on-primary-container hover:bg-secondary/20 hover:text-on-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-on-tertiary-container">bar_chart</span><span>Laporan</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-on-primary-container hover:bg-secondary/20 hover:text-on-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-on-tertiary-container">settings</span><span>Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+    <div class="px-3 py-3 rounded-xl bg-primary/40 text-on-primary-container">
+      <div class="text-[11px] font-medium">Tahun Anggaran</div>
+      <div class="text-sm font-semibold text-on-primary" id="docSidebarTa">2026 / BOS Reguler</div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-8">
+    <header class="no-print bg-surface-warm shadow-sm sticky top-0 z-30 flex items-center justify-between w-full px-4 sm:px-6 py-3 gap-4">
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <div class="relative w-full max-w-sm">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-2 rounded-lg bg-canvas-cream text-sm text-on-surface placeholder:text-on-surface-variant border-0 focus:ring-2 focus:ring-secondary" id="docSearchInput" placeholder="Cari No. BPU atau uraian kegiatan..." type="text" />
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button class="amprah-local-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-secondary text-on-secondary text-xs font-semibold hover:opacity-95" id="btnPrintDocTop" type="button">
+          <span class="material-symbols-outlined text-base">print</span>
+          <span>Cetak Lampiran Foto</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 sm:px-6 py-6 max-w-7xl w-full mx-auto space-y-6">
+      <div class="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-2xl md:text-3xl font-bold text-primary">Ruang Dokumentasi Amprah &amp; Kwitansi</h1>
+          <p class="text-sm text-on-surface-variant mt-1">Simpan foto kegiatan, nota, daftar hadir, dan bukti pembayaran sesuai <strong>No. BPU</strong> &amp; <strong>Uraian Kegiatan</strong> agar siap dicetak satu paket.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold bg-surface-warm px-3.5 py-2 rounded-xl ambient-card text-primary">
+          <span class="material-symbols-outlined text-secondary text-lg">photo_library</span>
+          <span id="docGlobalStats">0 Kegiatan • 0 Foto Tersimpan</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Kolom Kiri: Daftar Kegiatan Amprah & Kwitansi berdasarkan No. BPU -->
+        <section class="no-print lg:col-span-4 bg-surface-warm rounded-xl ambient-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant/40">
+            <div>
+              <h2 class="text-base font-bold text-primary">Daftar Kegiatan (No. BPU)</h2>
+              <p class="text-xs text-on-surface-variant">Pilih kegiatan untuk unggah / lihat foto</p>
+            </div>
+            <button class="amprah-local-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary" id="btnNewDocActivity" type="button">
+              <span class="material-symbols-outlined text-sm">add</span><span>Kegiatan</span>
+            </button>
+          </div>
+          <div class="space-y-2 max-h-[560px] overflow-y-auto pr-1" id="docActivityList"></div>
+        </section>
+
+        <!-- Kolom Kanan: Workspace Upload & Pratinjau Cetak Lampiran -->
+        <section class="lg:col-span-8 space-y-4">
+          <!-- Header Kegiatan Terpilih + Tab -->
+          <div class="no-print bg-surface-warm rounded-xl ambient-card p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-xs font-bold tabular-nums" id="selDocNomor">No. BPU01 / SDN.039-TU / III / 2026</div>
+                <h2 class="text-lg font-bold text-primary mt-1.5" id="selDocUraian">Honorarium Guru Ekstrakurikuler Pramuka &amp; Seni</h2>
+                <p class="text-xs text-on-surface-variant mt-0.5" id="selDocMeta">Maret 2026 • Rp 1.850.000</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button class="amprah-local-btn doc-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-primary-container text-on-primary" data-doc-tab="manage" type="button">1. Upload &amp; Kelola Foto</button>
+                <button class="amprah-local-btn doc-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-canvas-cream text-on-surface-variant hover:bg-surface-container" data-doc-tab="preview" type="button">2. Pratinjau Cetak (A4)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 1: Upload & Kelola Foto -->
+          <div class="no-print bg-surface-warm rounded-xl ambient-card p-4 sm:p-6 space-y-5" id="docManagePanel">
+            <!-- Kategori Default + Dropzone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-on-surface mb-1" for="defaultKategoriSel">Kategori Foto yang Diunggah</label>
+                <select class="w-full rounded-lg bg-surface-warm border border-outline-variant text-sm text-on-surface px-3 py-2 focus:ring-2 focus:ring-secondary" id="defaultKategoriSel">
+                  <option value="Foto Kegiatan / Pelaksanaan">Foto Kegiatan / Pelaksanaan</option>
+                  <option value="Nota / Struk Pembelian">Nota / Struk Pembelian</option>
+                  <option value="Daftar Hadir / TTD Penerima">Daftar Hadir / TTD Penerima</option>
+                  <option value="Penyerahan Honor / Barang">Penyerahan Honor / Barang</option>
+                  <option value="Bukti Transfer / Setor Pajak">Bukti Transfer / Setor Pajak</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface mb-1" for="defaultTanggalInp">Tanggal Dokumentasi</label>
+                <input class="w-full rounded-lg bg-surface-warm border border-outline-variant text-sm text-on-surface px-3 py-2 focus:ring-2 focus:ring-secondary" id="defaultTanggalInp" type="date" />
+              </div>
+            </div>
+
+            <label class="block border-2 border-dashed border-outline-variant hover:border-secondary rounded-xl p-6 text-center cursor-pointer transition-colors bg-canvas-cream/40" for="docFileInput" id="docDropZone">
+              <span class="material-symbols-outlined text-4xl text-secondary">add_photo_alternate</span>
+              <div class="text-sm font-bold text-primary mt-1">Klik untuk Pilih Foto atau Tarik File ke Sini</div>
+              <div class="text-xs text-on-surface-variant mt-1">Mendukung JPG, PNG, WebP (bisa banyak foto sekaligus — otomatis dikompresi agar hemat penyimpanan).</div>
+            </label>
+            <input accept="image/*" class="hidden" id="docFileInput" multiple type="file" />
+
+            <!-- Grid Kartu Foto Terunggah -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-primary">Foto Dokumentasi Tersimpan (<span id="selDocCount">0</span>)</h3>
+                <button class="amprah-local-btn text-xs font-semibold text-secondary hover:underline" id="btnSwitchToPreview" type="button">Lihat Pratinjau Cetak Resmi →</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="docPhotoGrid"></div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Pratinjau Cetak Resmi (KOP Arial + Grid 2x2) -->
+          <div class="hidden bg-surface-warm rounded-xl ambient-card p-4 sm:p-6" id="docPrintPreviewCard">
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-outline-variant/40">
+              <div class="text-xs font-semibold text-on-surface-variant">Pratinjau Lembar Resmi Lampiran Dokumentasi (KOP Arial 14/14/16 Bold/9 • Grid 2×2)</div>
+              <button class="amprah-local-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary" id="btnPrintDocNow" type="button">
+                <span class="material-symbols-outlined text-base">print</span>
+                <span>Cetak / Simpan PDF</span>
+              </button>
+            </div>
+            <div class="bg-white border border-outline-variant/60 rounded-lg p-6 sm:p-8 shadow-inner" id="docPrintSheetTarget"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="no-print fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-primary-container text-on-primary shadow-xl text-xs font-semibold" id="docToast">
+    <span class="material-symbols-outlined text-on-tertiary-container text-lg">check_circle</span>
+    <span id="docToastMsg">Berhasil.</span>
+  </div>
+
+  <script src="../amprah-shared.js?v=20261214-10"></script>
+  <script>
+    (function () {
+      const S = window.SIMAS_AMPRAH_SHARED;
+      const esc = S.escapeHtml;
+
+      let schoolInfo = {
+        kop1: 'PEMERINTAH KABUPATEN ROKAN HULU',
+        kop2: 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA',
+        namaSekolah: 'SDN 039 TAMBUSAI UTARA',
+        singkatan: 'SDN.039-TU',
+        alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau',
+        npsn: '10495762',
+        email: '',
+        kecamatan: 'Tambusai Utara',
+        logoDataUrl: '',
+        kepsek: 'Drs. H. Ahmad Fauzi, M.Pd.',
+        nipKepsek: '19680514 199303 1 004',
+        bendahara: 'Siti Rahmawati, S.Pd.',
+        nipBendahara: '19841122 201001 2 015',
+        tahun: '2026'
+      };
+      try {
+        const fbLogo = localStorage.getItem('simas_school_logo_fallback_v1');
+        if (fbLogo) {
+          schoolInfo.logoDataUrl = fbLogo;
+          const img = document.getElementById('docSidebarLogo');
+          if (img) img.src = fbLogo;
+        }
+      } catch {}
+
+      let items = [];
+      let selectedKey = '';
+      let activeTab = 'manage';
+      const defaultTglEl = document.getElementById('defaultTanggalInp');
+      if (defaultTglEl) defaultTglEl.value = new Date().toISOString().slice(0, 10);
+
+      function showToast(msg) {
+        const t = document.getElementById('docToast');
+        const m = document.getElementById('docToastMsg');
+        if (!t || !m) return;
+        m.textContent = msg;
+        t.classList.remove('hidden');
+        t.classList.add('flex');
+        clearTimeout(window.__docToastTmr);
+        window.__docToastTmr = setTimeout(() => {
+          t.classList.add('hidden');
+          t.classList.remove('flex');
+        }, 2800);
+      }
+
+      function loadItems() {
+        items = S.getAllAmprahItems(schoolInfo.singkatan, schoolInfo.tahun);
+        // Cek apakah diarahkan dari tombol Dokumentasi di Amprah / Kwitansi
+        const target = S.consumeDokumentasiTarget();
+        if (target && target.key) {
+          const found = items.find((x) => S.getDocStorageKey(x.nomor) === target.key);
+          if (found) {
+            selectedKey = S.getDocStorageKey(found.nomor);
+          } else if (target.nomor) {
+            items.unshift({
+              id: 'tmp-' + target.key,
+              bpu: target.key,
+              nomor: S.normalizeFullNomor(target.nomor, schoolInfo.singkatan, 'Maret', schoolInfo.tahun),
+              uraian: target.uraian || 'Kegiatan Sekolah',
+              bulan: `Maret ${schoolInfo.tahun}`,
+              nominal: '-',
+              status: 'Kwitansi terbit'
+            });
+            selectedKey = target.key;
+          }
+        }
+        if (!selectedKey && items[0]) selectedKey = S.getDocStorageKey(items[0].nomor);
+      }
+
+      function getSelectedItem() {
+        return items.find((x) => S.getDocStorageKey(x.nomor) === selectedKey) || items[0] || null;
+      }
+
+      function renderActivityList() {
+        const wrap = document.getElementById('docActivityList');
+        const q = (document.getElementById('docSearchInput').value || '').trim().toLowerCase();
+        const filtered = items.filter((it) => !q || (it.nomor + ' ' + it.uraian + ' ' + it.bulan).toLowerCase().includes(q));
+        let totalPhotos = 0;
+        items.forEach((it) => { totalPhotos += S.countDocsForNomor(it.nomor); });
+        const statsEl = document.getElementById('docGlobalStats');
+        if (statsEl) statsEl.textContent = `${items.length} Kegiatan • ${totalPhotos} Foto Tersimpan`;
+
+        if (!wrap) return;
+        if (!filtered.length) {
+          wrap.innerHTML = '<div class="py-8 text-center text-xs text-on-surface-variant">Kegiatan tidak ditemukan.</div>';
+          return;
+        }
+        wrap.innerHTML = filtered.map((it) => {
+          const k = S.getDocStorageKey(it.nomor);
+          const cnt = S.countDocsForNomor(it.nomor);
+          const isSel = k === selectedKey;
+          return `
+            <button type="button" data-select-doc="${esc(k)}" class="amprah-local-btn w-full text-left p-3 rounded-xl border transition-all ${isSel ? 'bg-primary-container text-on-primary border-primary-container shadow-sm' : 'bg-canvas-cream/50 hover:bg-canvas-cream text-on-surface border-outline-variant/40'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold tabular-nums ${isSel ? 'text-tertiary-fixed' : 'text-primary'}">${esc(it.nomor)}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold ${cnt > 0 ? (isSel ? 'bg-secondary text-white' : 'bg-secondary-container text-on-secondary-container') : (isSel ? 'bg-white/15 text-white' : 'bg-outline-variant/40 text-on-surface-variant')}">
+                  <span class="material-symbols-outlined text-[12px]">photo_camera</span>${cnt}
+                </span>
+              </div>
+              <div class="text-xs font-semibold mt-1 line-clamp-2 ${isSel ? 'text-white' : 'text-on-surface'}">${esc(it.uraian)}</div>
+              <div class="text-[11px] mt-1 ${isSel ? 'text-on-primary-container' : 'text-on-surface-variant'}">${esc(it.bulan)} • ${esc(it.nominal)}</div>
+            </button>`;
+        }).join('');
+      }
+
+      function renderSelectedWorkspace() {
+        const it = getSelectedItem();
+        if (!it) return;
+        const docs = S.getDocsForNomor(it.nomor);
+        document.getElementById('selDocNomor').textContent = it.nomor;
+        document.getElementById('selDocUraian').textContent = it.uraian;
+        document.getElementById('selDocMeta').textContent = `${it.bulan} • ${it.nominal} • ${docs.length} Foto Dokumentasi`;
+        document.getElementById('selDocCount').textContent = String(docs.length);
+
+        const grid = document.getElementById('docPhotoGrid');
+        if (grid) {
+          if (!docs.length) {
+            grid.innerHTML = `<div class="md:col-span-2 py-10 px-4 text-center rounded-xl border border-dashed border-outline-variant text-xs text-on-surface-variant">Belum ada foto dokumentasi untuk <strong>${esc(it.nomor)}</strong>. Silakan unggah foto di atas.</div>`;
+          } else {
+            const kats = ['Foto Kegiatan / Pelaksanaan', 'Nota / Struk Pembelian', 'Daftar Hadir / TTD Penerima', 'Penyerahan Honor / Barang', 'Bukti Transfer / Setor Pajak'];
+            grid.innerHTML = docs.map((d, idx) => `
+              <div class="rounded-xl border border-outline-variant/60 bg-white overflow-hidden shadow-sm flex flex-col" data-doc-card="${esc(d.id)}">
+                <div class="relative h-48 bg-slate-100 flex items-center justify-center overflow-hidden">
+                  <img src="${d.dataUrl}" alt="${esc(d.caption || d.kategori)}" class="max-w-full max-h-full object-contain" />
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-bold">Foto ${idx + 1}</span>
+                  <button type="button" data-del-doc="${esc(d.id)}" class="amprah-local-btn absolute top-2 right-2 p-1.5 rounded-lg bg-error text-white hover:opacity-90" title="Hapus foto">
+                    <span class="material-symbols-outlined text-sm">delete</span>
+                  </button>
+                </div>
+                <div class="p-3 space-y-2 text-xs">
+                  <select data-upd-kat="${esc(d.id)}" class="w-full rounded-md border border-outline-variant text-xs px-2 py-1 bg-surface-warm">
+                    ${kats.map((k) => `<option value="${esc(k)}" ${d.kategori === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
+                  </select>
+                  <input type="text" data-upd-cap="${esc(d.id)}" value="${esc(d.caption || '')}" placeholder="Keterangan foto (mis. Penyerahan honor guru...)" class="w-full rounded-md border border-outline-variant text-xs px-2 py-1" />
+                  <input type="date" data-upd-tgl="${esc(d.id)}" value="${esc(d.tanggal || '')}" class="w-full rounded-md border border-outline-variant text-xs px-2 py-1" />
+                </div>
+              </div>`).join('');
+          }
+        }
+
+        const sheetTarget = document.getElementById('docPrintSheetTarget');
+        if (sheetTarget) {
+          sheetTarget.innerHTML = S.renderLampiranDokumentasiHtml(it, schoolInfo, docs);
+        }
+      }
+
+      function switchTab(tab) {
+        activeTab = tab === 'preview' ? 'preview' : 'manage';
+        document.getElementById('docManagePanel').classList.toggle('hidden', activeTab !== 'manage');
+        document.getElementById('docPrintPreviewCard').classList.toggle('hidden', activeTab !== 'preview');
+        document.querySelectorAll('.doc-tab-btn').forEach((b) => {
+          const isAct = b.getAttribute('data-doc-tab') === activeTab;
+          b.className = isAct
+            ? 'amprah-local-btn doc-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-primary-container text-on-primary'
+            : 'amprah-local-btn doc-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-canvas-cream text-on-surface-variant hover:bg-surface-container';
+        });
+        if (activeTab === 'preview') renderSelectedWorkspace();
+      }
+
+      async function handleFiles(files) {
+        const it = getSelectedItem();
+        if (!it || !files || !files.length) return;
+        const kat = document.getElementById('defaultKategoriSel').value || 'Foto Kegiatan / Pelaksanaan';
+        const tgl = (defaultTglEl && defaultTglEl.value) || new Date().toISOString().slice(0, 10);
+        let okCount = 0;
+        for (const f of Array.from(files)) {
+          if (!f.type.startsWith('image/')) continue;
+          try {
+            const dataUrl = await S.compressImageFile(f, 960);
+            const ok = S.addDocToNomor(it.nomor, {
+              kategori: kat,
+              caption: it.uraian,
+              tanggal: tgl,
+              dataUrl
+            });
+            if (ok) okCount++;
+            else {
+              showToast('Penyimpanan browser penuh — hapus beberapa foto lama dulu.');
+              break;
+            }
+          } catch {}
+        }
+        if (okCount > 0) {
+          renderActivityList();
+          renderSelectedWorkspace();
+          showToast(`${okCount} foto dokumentasi berhasil disimpan untuk ${it.bpu || it.nomor}!`);
+        }
+      }
+
+      // Event Bindings
+      document.getElementById('docActivityList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-select-doc]');
+        if (!btn) return;
+        selectedKey = btn.getAttribute('data-select-doc');
+        renderActivityList();
+        renderSelectedWorkspace();
+      });
+
+      document.getElementById('docSearchInput').addEventListener('input', renderActivityList);
+
+      document.querySelectorAll('.doc-tab-btn').forEach((b) => {
+        b.addEventListener('click', () => switchTab(b.getAttribute('data-doc-tab')));
+      });
+      document.getElementById('btnSwitchToPreview').addEventListener('click', () => switchTab('preview'));
+
+      const fileInput = document.getElementById('docFileInput');
+      fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+        fileInput.value = '';
+      });
+
+      const dropZone = document.getElementById('docDropZone');
+      ['dragenter', 'dragover'].forEach((ev) => {
+        dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('dropzone-active'); });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('dropzone-active'); });
+      });
+      dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+      });
+
+      const photoGrid = document.getElementById('docPhotoGrid');
+      photoGrid.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del-doc]');
+        if (!del) return;
+        const it = getSelectedItem();
+        if (!it) return;
+        if (!confirm('Hapus foto dokumentasi ini?')) return;
+        S.removeDocFromNomor(it.nomor, del.getAttribute('data-del-doc'));
+        renderActivityList();
+        renderSelectedWorkspace();
+        showToast('Foto dokumentasi dihapus.');
+      });
+      photoGrid.addEventListener('change', (e) => {
+        const it = getSelectedItem();
+        if (!it) return;
+        if (e.target.hasAttribute('data-upd-kat')) {
+          S.updateDocMeta(it.nomor, e.target.getAttribute('data-upd-kat'), { kategori: e.target.value });
+          renderSelectedWorkspace();
+        } else if (e.target.hasAttribute('data-upd-cap')) {
+          S.updateDocMeta(it.nomor, e.target.getAttribute('data-upd-cap'), { caption: e.target.value });
+        } else if (e.target.hasAttribute('data-upd-tgl')) {
+          S.updateDocMeta(it.nomor, e.target.getAttribute('data-upd-tgl'), { tanggal: e.target.value });
+        }
+      });
+
+      document.getElementById('btnNewDocActivity').addEventListener('click', () => {
+        const nextNum = 'BPU' + String(items.length + 1).padStart(2, '0');
+        const bpu = prompt('Kode Bukti e-RKAS (mis. BPU05):', nextNum);
+        if (!bpu || !bpu.trim()) return;
+        const uraian = prompt('Uraian Kegiatan sesuai e-RKAS / Amprah:', '');
+        if (!uraian || !uraian.trim()) return;
+        const bulan = prompt('Bulan Kegiatan (mis. Maret 2026):', `Maret ${schoolInfo.tahun}`) || `Maret ${schoolInfo.tahun}`;
+        const nomor = S.formatBpuNumber(bpu, schoolInfo.singkatan, bulan, schoolInfo.tahun, true);
+        const newItem = {
+          id: 'doc-act-' + Date.now(),
+          bpu: S.normalizeBpuCode(bpu),
+          nomor,
+          uraian: uraian.trim(),
+          bulan: bulan.trim(),
+          nominal: 'Rp 0',
+          status: 'Kwitansi terbit',
+          rows: []
+        };
+        try {
+          const arr = JSON.parse(localStorage.getItem(S.AMPRAH_STORE_KEY) || '[]');
+          arr.unshift(newItem);
+          localStorage.setItem(S.AMPRAH_STORE_KEY, JSON.stringify(arr));
+        } catch {}
+        items.unshift(newItem);
+        selectedKey = S.getDocStorageKey(nomor);
+        renderActivityList();
+        renderSelectedWorkspace();
+        showToast(`Kegiatan ${nomor} ditambahkan ke Ruang Dokumentasi.`);
+      });
+
+      function doPrintLampiran() {
+        switchTab('preview');
+        setTimeout(() => window.print(), 120);
+      }
+      document.getElementById('btnPrintDocTop').addEventListener('click', doPrintLampiran);
+      document.getElementById('btnPrintDocNow').addEventListener('click', doPrintLampiran);
+
+      window.addEventListener('message', (ev) => {
+        const d = ev && ev.data;
+        if (!d || d.source !== 'SIMAS_SHELL' || d.type !== 'SYNC_STATE' || !d.state) return;
+        const st = d.state;
+        if (st.school) {
+          schoolInfo.kop1 = (st.school.kopBaris1 || schoolInfo.kop1).toUpperCase();
+          schoolInfo.kop2 = (st.school.kopBaris2 || schoolInfo.kop2).toUpperCase();
+          schoolInfo.namaSekolah = (st.school.namaSekolah || schoolInfo.namaSekolah).toUpperCase();
+          schoolInfo.singkatan = S.formatSchoolCode(st.school.singkatan);
+          schoolInfo.alamat = st.school.alamat || schoolInfo.alamat;
+          schoolInfo.npsn = st.school.npsn || schoolInfo.npsn;
+          schoolInfo.email = st.school.email || '';
+          schoolInfo.kecamatan = st.school.kecamatan || schoolInfo.kecamatan;
+          if (st.school.logoDataUrl) {
+            schoolInfo.logoDataUrl = st.school.logoDataUrl;
+            const img = document.getElementById('docSidebarLogo');
+            if (img) img.src = st.school.logoDataUrl;
+          }
+          const scEl = document.getElementById('docSidebarSchool');
+          if (scEl) scEl.textContent = st.school.namaSekolah || schoolInfo.namaSekolah;
+        }
+        if (st.officials) {
+          schoolInfo.kepsek = st.officials.kepalaSekolah || schoolInfo.kepsek;
+          schoolInfo.nipKepsek = st.officials.nipKepsek || schoolInfo.nipKepsek;
+          schoolInfo.bendahara = st.officials.bendahara || schoolInfo.bendahara;
+          schoolInfo.nipBendahara = st.officials.nipBendahara || schoolInfo.nipBendahara;
+        }
+        if (st.budget && st.budget.tahunAnggaran) {
+          schoolInfo.tahun = String(st.budget.tahunAnggaran);
+          const taEl = document.getElementById('docSidebarTa');
+          if (taEl) taEl.textContent = `${schoolInfo.tahun} / BOS Reguler`;
+        }
+        loadItems();
+        renderActivityList();
+        renderSelectedWorkspace();
+      });
+
+      loadItems();
+      renderActivityList();
+      renderSelectedWorkspace();
+    })();
+  </script>
+  <script src="../../../assets/module-bridge.js?v=20261214-10"></script>
+</body>
+</html>

@@ -56,6 +56,7 @@
       { match: ['beranda'], screen: 'beranda_dashboard' },
       { match: ['amprah'], screen: 'amprah_daftar_form' },
       { match: ['kwitansi'], screen: 'kwitansi' },
+      { match: ['ruang dokumentasi', 'dokumentasi'], screen: 'dokumentasi' },
       { match: ['daftar pegawai', 'pegawai'], screen: 'daftar_pegawai' },
       { match: ['laporan'], screen: 'laporan' },
       { match: ['pengaturan'], screen: 'pengaturan' }
@@ -2618,7 +2619,7 @@
       [/SDN 01 Jakarta Pusat/gi, schoolTitle],
       [/SDN 039 TAMBUSAI UTARA/g, schoolUpper],
       [/SDN 039 Tambusai Utara/gi, schoolTitle],
-      [/SDN039TU/g, shortCode],
+      [/SDN039TU/g, shortCode === 'SDN039TU' ? 'SDN.039-TU' : shortCode],
       [/PEMERINTAH KOTA NUSANTARA|PEMERINTAH KABUPATEN SIDOARJO|PEMERINTAH KOTA BANDUNG/gi, s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU'],
       [/DINAS PENDIDIKAN DAN KEBUDAYAAN/gi, s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA'],
       [/SMP Negeri 1 Sidoarjo/gi, schoolTitle],

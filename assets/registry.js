@@ -96,6 +96,7 @@ window.SIMAS_REGISTRY = {
         { id: 'beranda_dashboard', label: 'Beranda', icon: 'dashboard', path: 'modules/amprah-kwitansi/beranda_dashboard/code.html' },
         { id: 'amprah_daftar_form', label: 'Amprah Pembayaran', icon: 'request_quote', path: 'modules/amprah-kwitansi/amprah_daftar_form/code.html' },
         { id: 'kwitansi', label: 'Kwitansi', icon: 'receipt', path: 'modules/amprah-kwitansi/kwitansi/code.html' },
+        { id: 'dokumentasi', label: 'Ruang Dokumentasi', icon: 'photo_library', path: 'modules/amprah-kwitansi/dokumentasi/code.html' },
         { id: 'daftar_pegawai', label: 'Daftar Pegawai', icon: 'groups', path: 'modules/amprah-kwitansi/daftar_pegawai/code.html' },
         { id: 'laporan', label: 'Laporan', icon: 'summarize', path: 'modules/amprah-kwitansi/laporan/code.html' },
         { id: 'pengaturan', label: 'Pengaturan', icon: 'settings', path: 'modules/amprah-kwitansi/pengaturan/code.html', isSettings: true }
