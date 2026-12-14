@@ -305,7 +305,7 @@
 <!-- Bottom Fiscal Year Badge -->
 <div class="px-3 py-3 rounded-xl bg-primary/40 text-on-primary-container">
 <div class="text-label-sm font-label-sm">Tahun Anggaran</div>
-<div class="text-label-lg font-label-lg text-on-primary">2024 / BOS Reguler</div>
+<div class="text-label-lg font-label-lg text-on-primary" id="amprahSidebarTa">2026 / BOS Reguler</div>
 </div>
 </aside>
 <!-- Main Content Wrapper -->
@@ -321,7 +321,13 @@
 </div>
 </div>
 <div class="flex items-center gap-3">
-<button aria-label="Notifikasi" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-[0.98] relative" type="button">
+<div class="flex items-center gap-1.5 rounded-xl bg-canvas-cream px-2.5 py-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span>
+<select aria-label="Pilih Bulan Aktif" class="bg-transparent border-0 text-label-md font-label-md text-on-surface py-0.5 pl-0.5 pr-6 focus:ring-0 cursor-pointer" id="amprahTopMonthSel">
+<option value="Semua">Semua Bulan</option>
+</select>
+</div>
+<button aria-label="Notifikasi" class="amprah-local-btn p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-[0.98] relative" id="btnAmprahNotif" type="button">
 <span class="material-symbols-outlined">notifications</span>
 <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-on-tertiary-container"></span>
 </button>
@@ -362,7 +368,8 @@
 <button class="status-filter-btn px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-canvas-cream text-on-surface-variant hover:bg-surface-container transition-all" data-status-filter="Disetujui" type="button">Disetujui</button>
 <button class="status-filter-btn px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-canvas-cream text-on-surface-variant hover:bg-surface-container transition-all" data-status-filter="Kwitansi terbit" type="button">Kwitansi terbit</button>
 </div>
-<div class="flex items-center gap-3">
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-label-sm font-label-sm text-secondary bg-secondary/10 px-2.5 py-1 rounded-full tabular-nums" id="amprahFilterSummary">4 dokumen • Rp 4.450.000</span>
 <label class="text-label-md font-label-md text-on-surface-variant whitespace-nowrap" for="filter-bulan">Bulan:</label>
 <select class="rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md text-on-surface py-1.5 pl-3 pr-8 focus:ring-2 focus:ring-secondary focus:border-secondary" id="filter-bulan">
 <option selected="" value="Semua">Semua Bulan</option>
@@ -370,9 +377,14 @@
 <option value="Februari 2026">Februari 2026</option>
 <option value="Maret 2026">Maret 2026</option>
 <option value="April 2026">April 2026</option>
-<option value="Oktober 2024">Oktober 2024</option>
-<option value="September 2024">September 2024</option>
-<option value="Agustus 2024">Agustus 2024</option>
+<option value="Mei 2026">Mei 2026</option>
+<option value="Juni 2026">Juni 2026</option>
+<option value="Juli 2026">Juli 2026</option>
+<option value="Agustus 2026">Agustus 2026</option>
+<option value="September 2026">September 2026</option>
+<option value="Oktober 2026">Oktober 2026</option>
+<option value="November 2026">November 2026</option>
+<option value="Desember 2026">Desember 2026</option>
 </select>
 </div>
 </div>
@@ -390,10 +402,10 @@
 </tr>
 </thead>
 <tbody class="divide-y divide-outline-variant/30 text-body-md font-body-md" id="amprah-list-body">
-<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Oktober 2024" data-status="Kwitansi terbit">
-<td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">AMP/2024/10/001</td>
+<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Maret 2026" data-status="Kwitansi terbit">
+<td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">AMP/2026/03/001</td>
 <td class="py-3.5 px-3 text-on-surface">Honorarium Guru Ekstrakurikuler Pramuka &amp; Seni</td>
-<td class="py-3.5 px-3 text-on-surface-variant">Oktober 2024</td>
+<td class="py-3.5 px-3 text-on-surface-variant">Maret 2026</td>
 <td class="py-3.5 px-3 text-right font-label-lg text-label-lg tabular-nums">Rp 1.850.000</td>
 <td class="py-3.5 px-3">
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-on-tertiary-container/20 text-tertiary-container">Kwitansi terbit</span>
@@ -405,10 +417,10 @@
 </button>
 </td>
 </tr>
-<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Oktober 2024" data-status="Disetujui">
-<td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">AMP/2024/10/002</td>
+<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Maret 2026" data-status="Disetujui">
+<td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">AMP/2026/03/002</td>
 <td class="py-3.5 px-3 text-on-surface">Transport Pengawas Ujian Tengah Semester</td>
-<td class="py-3.5 px-3 text-on-surface-variant">Oktober 2024</td>
+<td class="py-3.5 px-3 text-on-surface-variant">Maret 2026</td>
 <td class="py-3.5 px-3 text-right font-label-lg text-label-lg tabular-nums">Rp 900.000</td>
 <td class="py-3.5 px-3">
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary/15 text-secondary">Disetujui</span>
@@ -420,13 +432,28 @@
 </button>
 </td>
 </tr>
-<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Oktober 2024" data-status="Draft">
-<td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">AMP/2024/10/003</td>
+<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Februari 2026" data-status="Draft">
+<td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">AMP/2026/02/003</td>
 <td class="py-3.5 px-3 text-on-surface">Honorarium Tenaga Kebersihan &amp; Penjaga Sekolah</td>
-<td class="py-3.5 px-3 text-on-surface-variant">Oktober 2024</td>
+<td class="py-3.5 px-3 text-on-surface-variant">Februari 2026</td>
 <td class="py-3.5 px-3 text-right font-label-lg text-label-lg tabular-nums">Rp 450.000</td>
 <td class="py-3.5 px-3">
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-status-draft/15 text-status-draft">Draft</span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="amprah-local-btn btn-print-amprah-row inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary-container hover:bg-primary-container hover:text-on-primary text-label-md font-label-md transition-colors" title="Cetak Amprah" type="button">
+<span class="material-symbols-outlined text-base">print</span>
+<span>Cetak</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Januari 2026" data-status="Kwitansi terbit">
+<td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">AMP/2026/01/004</td>
+<td class="py-3.5 px-3 text-on-surface">Transport Rapat Koordinasi KKG &amp; Awal Semester</td>
+<td class="py-3.5 px-3 text-on-surface-variant">Januari 2026</td>
+<td class="py-3.5 px-3 text-right font-label-lg text-label-lg tabular-nums">Rp 1.250.000</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-on-tertiary-container/20 text-tertiary-container">Kwitansi terbit</span>
 </td>
 <td class="py-3.5 px-3 text-right">
 <button class="amprah-local-btn btn-print-amprah-row inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary-container hover:bg-primary-container hover:text-on-primary text-label-md font-label-md transition-colors" title="Cetak Amprah" type="button">
@@ -735,6 +762,7 @@
         }
         if (st.budget && st.budget.tahunAnggaran) {
           schoolInfo.tahun = String(st.budget.tahunAnggaran);
+          if (typeof populateMonthSelectors === 'function') populateMonthSelectors(schoolInfo.tahun);
         }
         if (printModal && !printModal.classList.contains('hidden')) {
           renderCurrentPrintSheet();
@@ -895,21 +923,26 @@
       const listBody = document.getElementById('amprah-list-body');
       const AMPRAH_STORE_KEY = 'simas_amprah_custom_v1';
 
-      // Data rincian bawaan untuk 3 baris awal agar saat dicetak langsung terisi lengkap
+      // Data rincian bawaan untuk baris awal agar saat dicetak langsung terisi lengkap
       const DEFAULT_AMPRAH_DETAILS = {
-        'AMP/2024/10/001': [
+        'AMP/2026/03/001': [
           { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 8, tarif: 75000, total: 600000, pph: 30000, diterima: 570000 },
           { nama: 'Budi Santoso, S.Pd.', gol: 'Penata / IIIc', vol: 8, tarif: 75000, total: 600000, pph: 30000, diterima: 570000 },
           { nama: 'Rina Marlina, S.Pd.SD', gol: 'Honorer', vol: 10, tarif: 71000, total: 710000, pph: 0, diterima: 710000 }
         ],
-        'AMP/2024/10/002': [
+        'AMP/2026/03/002': [
           { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 },
           { nama: 'Budi Santoso, S.Pd.', gol: 'Penata / IIIc', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 },
           { nama: 'Rina Marlina, S.Pd.SD', gol: 'Pengatur / IIc', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 }
         ],
-        'AMP/2024/10/003': [
+        'AMP/2026/02/003': [
           { nama: 'Ahmad Fauzi', gol: 'Tenaga Kebersihan', vol: 1, tarif: 250000, total: 250000, pph: 0, diterima: 250000 },
           { nama: 'Hendra Wijaya', gol: 'Penjaga Sekolah', vol: 1, tarif: 200000, total: 200000, pph: 0, diterima: 200000 }
+        ],
+        'AMP/2026/01/004': [
+          { nama: 'Drs. H. Ahmad Fauzi, M.Pd.', gol: 'Pembina / IVa', vol: 2, tarif: 150000, total: 300000, pph: 0, diterima: 300000 },
+          { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 3, tarif: 150000, total: 450000, pph: 0, diterima: 450000 },
+          { nama: 'Budi Santoso, S.Pd.', gol: 'Penata / IIIc', vol: 4, tarif: 125000, total: 500000, pph: 0, diterima: 500000 }
         ]
       };
       const amprahDetailsByNo = Object.assign({}, DEFAULT_AMPRAH_DETAILS);
@@ -951,15 +984,104 @@
         });
       } catch {}
 
+      const ALL_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const MONTH_SYNC_KEY = 'simas_amprah_active_month_v1';
+      const topMonthSel = document.getElementById('amprahTopMonthSel');
+      const summaryEl = document.getElementById('amprahFilterSummary');
+      const formBulanSel = document.getElementById('bulan-amprah');
+
+      function populateMonthSelectors(yr) {
+        const y = String(yr || schoolInfo.tahun || '2026');
+        const prevVal = (bulanSelect && bulanSelect.value) || 'Semua';
+        const optsHtml = `<option value="Semua">Semua Bulan (${y})</option>` +
+          ALL_MONTHS.map((m) => `<option value="${m} ${y}">${m} ${y}</option>`).join('');
+        if (bulanSelect) {
+          bulanSelect.innerHTML = optsHtml;
+          bulanSelect.value = prevVal.startsWith('Semua') ? 'Semua' : prevVal.replace(/\d{4}$/, y);
+          if (!bulanSelect.value) bulanSelect.value = 'Semua';
+        }
+        if (topMonthSel) {
+          topMonthSel.innerHTML = optsHtml;
+          topMonthSel.value = bulanSelect ? bulanSelect.value : 'Semua';
+        }
+        if (formBulanSel) {
+          const prevForm = formBulanSel.value || `Maret ${y}`;
+          formBulanSel.innerHTML = ALL_MONTHS.map((m) => `<option value="${m} ${y}">${m} ${y}</option>`).join('');
+          formBulanSel.value = prevForm.replace(/\d{4}$/, y);
+          if (!formBulanSel.value) formBulanSel.value = `Maret ${y}`;
+        }
+        const sideTa = document.getElementById('amprahSidebarTa');
+        if (sideTa) sideTa.textContent = `${y} / BOS Reguler`;
+      }
+
+      function syncActiveMonthChoice(val, fromSync) {
+        const cleanVal = val || 'Semua';
+        if (bulanSelect && bulanSelect.value !== cleanVal) bulanSelect.value = cleanVal;
+        if (topMonthSel && topMonthSel.value !== cleanVal) topMonthSel.value = cleanVal;
+        if (!fromSync) {
+          const mName = cleanVal === 'Semua' ? 'Semua' : cleanVal.split(' ')[0];
+          try { localStorage.setItem(MONTH_SYNC_KEY, mName); } catch {}
+        }
+        // Selaraskan Bulan Pembayaran & kode bulan Nomor Amprah di Form Amprah Baru
+        if (cleanVal !== 'Semua' && formBulanSel) {
+          formBulanSel.value = cleanVal;
+          const mIdx = ALL_MONTHS.indexOf(cleanVal.split(' ')[0]);
+          const nomorEl = document.getElementById('nomor-amprah');
+          if (mIdx >= 0 && nomorEl) {
+            const mm = String(mIdx + 1).padStart(2, '0');
+            const yr = schoolInfo.tahun || '2026';
+            const curNo = nomorEl.value.trim();
+            const tail = (curNo.match(/\/(\d+)$/) && curNo.match(/\/(\d+)$/)[1]) || '005';
+            nomorEl.value = `AMP/${yr}/${mm}/${tail}`;
+          }
+        }
+        applyFilters();
+      }
+
       const applyFilters = () => {
         const selectedBulan = bulanSelect ? bulanSelect.value : 'Semua';
+        const selectedMonthWord = selectedBulan === 'Semua' ? '' : selectedBulan.split(' ')[0].toLowerCase();
         const q = ((searchInput && searchInput.value) || '').toLowerCase().trim();
+        let shownCount = 0;
+        let shownSum = 0;
+
+        // Hapus baris kosong lama jika ada
+        const oldEmpty = document.getElementById('amprah-empty-filter-row');
+        if (oldEmpty) oldEmpty.remove();
+
         document.querySelectorAll('#amprah-list-body tr').forEach((row) => {
+          const rowBulan = String(row.dataset.bulan || '').toLowerCase();
           const matchStatus = activeStatus === 'Semua' || row.dataset.status === activeStatus;
-          const matchBulan = selectedBulan === 'Semua' || row.dataset.bulan === selectedBulan;
+          const matchBulan = selectedBulan === 'Semua' || rowBulan === selectedBulan.toLowerCase() || (selectedMonthWord && rowBulan.startsWith(selectedMonthWord));
           const matchQ = !q || row.textContent.toLowerCase().includes(q);
-          row.style.display = (matchStatus && matchBulan && matchQ) ? '' : 'none';
+          const visible = matchStatus && matchBulan && matchQ;
+          row.style.display = visible ? '' : 'none';
+          if (visible) {
+            shownCount += 1;
+            const nomTxt = row.cells[3] ? row.cells[3].textContent : '0';
+            shownSum += Number(String(nomTxt).replace(/[^\d]/g, '')) || 0;
+          }
         });
+
+        if (summaryEl) {
+          summaryEl.textContent = `${shownCount} dokumen • ${formatRupiah(shownSum)}`;
+        }
+
+        if (shownCount === 0 && listBody) {
+          const emptyTr = document.createElement('tr');
+          emptyTr.id = 'amprah-empty-filter-row';
+          emptyTr.innerHTML = `
+            <td colspan="6" class="py-8 px-4 text-center text-body-md text-on-surface-variant">
+              Belum ada amprah pada periode <strong>${escapeHtml(selectedBulan)}</strong>${activeStatus !== 'Semua' ? ' dengan status <strong>' + escapeHtml(activeStatus) + '</strong>' : ''}.
+              <div class="mt-3 flex items-center justify-center gap-2">
+                <button type="button" id="btnShowAllMonthsInline" class="amprah-local-btn px-3 py-1.5 rounded-lg border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-canvas-cream">Tampilkan Semua Bulan</button>
+                <a href="#form-amprah-baru" class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md">+ Buat Amprah ${escapeHtml(selectedBulan === 'Semua' ? '' : selectedBulan)}</a>
+              </div>
+            </td>`;
+          listBody.appendChild(emptyTr);
+          const btnAll = emptyTr.querySelector('#btnShowAllMonthsInline');
+          if (btnAll) btnAll.addEventListener('click', () => syncActiveMonthChoice('Semua'));
+        }
       };
 
       statusButtons.forEach((btn) => {
@@ -975,8 +1097,26 @@
         });
       });
 
-      if (bulanSelect) bulanSelect.addEventListener('change', applyFilters);
+      if (bulanSelect) bulanSelect.addEventListener('change', () => syncActiveMonthChoice(bulanSelect.value));
+      if (topMonthSel) topMonthSel.addEventListener('change', () => syncActiveMonthChoice(topMonthSel.value));
       if (searchInput) searchInput.addEventListener('input', applyFilters);
+
+      const btnNotifTop = document.getElementById('btnAmprahNotif');
+      if (btnNotifTop) {
+        btnNotifTop.addEventListener('click', () => {
+          const sumTxt = summaryEl ? summaryEl.textContent : '';
+          alert(`Ringkasan periode aktif (${bulanSelect ? bulanSelect.value : 'Semua'}): ${sumTxt}`);
+        });
+      }
+
+      populateMonthSelectors(schoolInfo.tahun);
+      // Ikuti bulan aktif dari Beranda jika sudah pernah dipilih
+      try {
+        const savedMonthWord = localStorage.getItem(MONTH_SYNC_KEY);
+        if (savedMonthWord && savedMonthWord !== 'Semua' && ALL_MONTHS.includes(savedMonthWord)) {
+          syncActiveMonthChoice(`${savedMonthWord} ${schoolInfo.tahun}`, true);
+        }
+      } catch {}
 
       // Simpan Draft / Ajukan Persetujuan (lengkap dengan daftar penerima)
       function saveNewAmprah(statusLabel) {
@@ -995,8 +1135,7 @@
           localStorage.setItem(AMPRAH_STORE_KEY, JSON.stringify(arr));
         } catch {}
         if (listBody) listBody.insertBefore(renderAmprahRow(item), listBody.firstChild);
-        if (bulanSelect) bulanSelect.value = 'Semua';
-        applyFilters();
+        syncActiveMonthChoice(bulan);
         if (nomorEl) {
           const m = nomor.match(/^(.*\/)(\d+)$/);
           if (m) nomorEl.value = m[1] + String(Number(m[2]) + 1).padStart(m[2].length, '0');
@@ -1269,5 +1408,5 @@
       applyFilters();
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-6"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-8"></script>
 </body></html>
