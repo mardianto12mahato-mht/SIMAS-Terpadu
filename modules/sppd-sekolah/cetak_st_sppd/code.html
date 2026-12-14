@@ -8,17 +8,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../sppd.css?v=20261214-1" />
+  <link rel="stylesheet" href="../sppd.css?v=20261214-2" />
   <style id="dynamicPageStyle">@page { size: 215mm 330mm portrait; margin: 12mm; }</style>
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-1"></script>
+  <script src="../sppd-core.js?v=20261214-2"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
       let paperSize = 'f4';
-      let viewMode = 'all'; // 'all' | 'st' | 'sppd1' | 'sppd2'
+      let viewMode = 'paket'; // 'paket' | 'all' | 'st' | 'sppd1' | 'sppd2' | 'dok'
+      try {
+        const pm = sessionStorage.getItem('simas_sppd_print_mode_v1');
+        if (pm) { viewMode = pm; sessionStorage.removeItem('simas_sppd_print_mode_v1'); }
+      } catch {}
 
       function applyPageRule() {
         const stEl = document.getElementById('dynamicPageStyle');
@@ -239,17 +243,23 @@
 
             <main class="sppd-content">
               <div class="tabs-bar no-print">
-                <button class="tab-pill ${viewMode === 'all' ? 'active' : ''}" data-view="all" type="button">Semua (3 Halaman)</button>
-                <button class="tab-pill ${viewMode === 'st' ? 'active' : ''}" data-view="st" type="button">Surat Tugas (ST)</button>
-                <button class="tab-pill ${viewMode === 'sppd1' ? 'active' : ''}" data-view="sppd1" type="button">SPPD Halaman Depan</button>
-                <button class="tab-pill ${viewMode === 'sppd2' ? 'active' : ''}" data-view="sppd2" type="button">SPPD Halaman Belakang (Visum)</button>
+                <button class="tab-pill ${viewMode === 'paket' ? 'active' : ''}" data-view="paket" type="button">★ 1 Paket Utuh (ST + SPPD + Kwitansi + DPR + Laporan + Foto)</button>
+                <button class="tab-pill ${viewMode === 'all' ? 'active' : ''}" data-view="all" type="button">ST &amp; SPPD Saja (3 Hal)</button>
+                <button class="tab-pill ${viewMode === 'st' ? 'active' : ''}" data-view="st" type="button">Surat Tugas</button>
+                <button class="tab-pill ${viewMode === 'sppd1' ? 'active' : ''}" data-view="sppd1" type="button">SPPD Depan</button>
+                <button class="tab-pill ${viewMode === 'sppd2' ? 'active' : ''}" data-view="sppd2" type="button">SPPD Visum</button>
+                <button class="tab-pill ${viewMode === 'dok' ? 'active' : ''}" data-view="dok" type="button">Lampiran Foto (${(rec && rec.dokumentasi && rec.dokumentasi.length) || 0})</button>
               </div>
 
               <div class="print-stage">
                 ${!rec ? '<div class="card">Belum ada data SPPD. Silakan buat SPPD terlebih dahulu.</div>' : ''}
-                ${(viewMode === 'all' || viewMode === 'st') ? stSheet : ''}
-                ${(viewMode === 'all' || viewMode === 'sppd1') ? sppd1Sheet : ''}
-                ${(viewMode === 'all' || viewMode === 'sppd2') ? sppd2Sheet : ''}
+                ${(viewMode === 'paket' || viewMode === 'all' || viewMode === 'st') ? stSheet : ''}
+                ${(viewMode === 'paket' || viewMode === 'all' || viewMode === 'sppd1') ? sppd1Sheet : ''}
+                ${(viewMode === 'paket' || viewMode === 'all' || viewMode === 'sppd2') ? sppd2Sheet : ''}
+                ${viewMode === 'paket' ? C.renderKwitansiSheetHtml(rec, paperCls) : ''}
+                ${viewMode === 'paket' ? C.renderDprSheetHtml(rec, paperCls) : ''}
+                ${viewMode === 'paket' ? C.renderLaporanSheetHtml(rec, paperCls) : ''}
+                ${(viewMode === 'paket' || viewMode === 'dok') ? C.renderDokumentasiSheetHtml(rec, paperCls) : ''}
               </div>
             </main>
           </div>`;
@@ -266,6 +276,6 @@
       C.onGlobalSync(render);
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-1"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-2"></script>
 </body>
 </html>

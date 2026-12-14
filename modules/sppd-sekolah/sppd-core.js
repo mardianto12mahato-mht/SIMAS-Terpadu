@@ -64,6 +64,7 @@
       ],
       status: 'Selesai / Lunas',
       bkuSent: false,
+      dokumentasi: [],
       laporan: {
         hasil: '1. Penyelarasan jadwal pencairan dan pelaporan BKU BOSP Reguler Tahap I 2026.\n2. Penegasan kewajiban input NTPN pajak sebelum penutupan BKU bulanan.\n3. Pemutakhiran data Dapodik cut-off sebagai dasar perhitungan Pagu BOSP.',
         tindakLanjut: 'Segera melakukan rekonsiliasi BKU Maret 2026 bersama Bendahara dan Operator Sekolah serta melengkapi bukti pajak NTPN.',
@@ -108,6 +109,7 @@
       ],
       status: 'Berjalan',
       bkuSent: false,
+      dokumentasi: [],
       laporan: {
         hasil: '1. Tersusun contoh Modul Ajar & Rubrik Asesmen Formatif untuk Kelas IV dan V.\n2. Disepakati jadwal berbagi praktik baik antar sekolah anggota Gugus III.',
         tindakLanjut: 'Mendiseminasikan hasil workshop pada rapat dewan guru hari Sabtu di sekolah.',
@@ -150,6 +152,7 @@
       ],
       status: 'Draf',
       bkuSent: false,
+      dokumentasi: [],
       laporan: {
         hasil: 'Persiapan pelaksanaan bimbingan teknis sinkronisasi Dapodik, Rapor Pendidikan, dan e-RKAS.',
         tindakLanjut: 'Memperbarui data sarpras dan PTK pasca Bimtek.',
@@ -528,6 +531,292 @@
     });
   });
 
+  function compressImageFile(file, maxWidth, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+        img.onload = () => {
+          const limit = maxWidth || 960;
+          let w = img.width;
+          let h = img.height;
+          if (w > limit) {
+            h = Math.round((h * limit) / w);
+            w = limit;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality || 0.78));
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderKwitansiSheetHtml(rec, paperCls) {
+    if (!rec) return '';
+    const g = globalState;
+    const st = loadSettings();
+    const kota = st.kotaSurat || 'Tambusai Utara';
+    const calc = calcTotalBiaya(rec);
+    const rowsBiaya = [];
+    if (calc.harian > 0) {
+      rowsBiaya.push({
+        uraian: `Uang Harian Perjalanan Dinas (${rec.biaya.uangHarianQty || 1} OH × ${formatRupiah(rec.biaya.uangHarianTarif)})`,
+        jumlah: calc.harian,
+        ket: `${rec.lamaHari || 1} hari • ${1 + ((rec.pengikut && rec.pengikut.length) || 0)} orang`
+      });
+    }
+    if (calc.transport > 0) {
+      rowsBiaya.push({
+        uraian: `Biaya Transportasi / BBM / Tiket PP (${rec.alatAngkut || 'Transportasi'})`,
+        jumlah: calc.transport,
+        ket: 'Sesuai bukti / DPR'
+      });
+    }
+    if (calc.penginapan > 0) {
+      rowsBiaya.push({
+        uraian: `Biaya Penginapan / Akomodasi (${rec.biaya.penginapanMalam} malam × ${formatRupiah(rec.biaya.penginapanTarif)})`,
+        jumlah: calc.penginapan,
+        ket: 'Sesuai kuitansi hotel'
+      });
+    }
+    if (calc.representasi > 0) {
+      rowsBiaya.push({
+        uraian: 'Uang Representasi / Keperluan Dinas Lainnya',
+        jumlah: calc.representasi,
+        ket: 'Tambahan sesuai ketentuan'
+      });
+    }
+    return `
+      <article class="doc-sheet ${paperCls || ''}">
+        ${renderKopSuratHtml()}
+        <div class="doc-title">
+          <h3>RINCIAN BIAYA PERJALANAN DINAS &amp; KWITANSI</h3>
+          <p>Lampiran SPPD Nomor : ${escapeHtml(rec.nomorSPPD)} • Tanggal : ${formatTglIndo(rec.tglSurat)}</p>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:10.5pt;margin-bottom:8px;">
+          <tr><td style="width:155px;padding:2px 0;">Nama Pelaksana</td><td style="width:14px">:</td><td><strong>${escapeHtml(rec.pegawai.nama)}</strong> (NIP. ${escapeHtml(rec.pegawai.nip || '-')})</td></tr>
+          <tr><td style="padding:2px 0;">Maksud Tugas</td><td>:</td><td>${escapeHtml(rec.maksud)}</td></tr>
+          <tr><td style="padding:2px 0;">Tujuan &amp; Jadwal</td><td>:</td><td>${escapeHtml(rec.tempatTujuan)} (${formatTglIndo(rec.tglBerangkat)} s.d. ${formatTglIndo(rec.tglKembali)})</td></tr>
+          <tr><td style="padding:2px 0;">Sumber Dana / Akun</td><td>:</td><td>${escapeHtml(rec.sumberDana || 'BOSP Reguler')} — ${escapeHtml(rec.kodeRekening || '-')}</td></tr>
+        </table>
+        <table class="official-tbl">
+          <thead><tr><th style="width:36px">No</th><th>Perincian Biaya</th><th style="width:145px">Jumlah (Rp)</th><th style="width:160px">Keterangan</th></tr></thead>
+          <tbody>
+            ${rowsBiaya.map((rb, idx) => `<tr><td class="ctr">${idx + 1}</td><td>${escapeHtml(rb.uraian)}</td><td class="num">${formatRupiah(rb.jumlah)}</td><td>${escapeHtml(rb.ket)}</td></tr>`).join('')}
+            <tr><td colspan="2" style="font-weight:700;text-align:right;">JUMLAH TOTAL</td><td class="num" style="font-weight:700;">${formatRupiah(calc.total)}</td><td></td></tr>
+            <tr><td colspan="4" style="font-style:italic;font-weight:700;background:#f8fafc;">Terbilang : ${escapeHtml(terbilangRupiah(calc.total))}</td></tr>
+          </tbody>
+        </table>
+        <div class="sig-row-2">
+          <div>
+            <div>Telah dibayar sejumlah :</div>
+            <div style="font-weight:700;margin-bottom:6px;">${formatRupiah(calc.total)}</div>
+            <div>Bendahara BOSP,</div>
+            <div class="sig-space"></div>
+            <div class="sig-name">${escapeHtml(g.officials.bendahara)}</div>
+            <div>NIP. ${escapeHtml(g.officials.nipBendahara)}</div>
+          </div>
+          <div>
+            <div>${escapeHtml(kota)}, ${formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
+            <div>Telah menerima jumlah uang sebesar : <strong>${formatRupiah(calc.total)}</strong></div>
+            <div>Yang Menerima,</div>
+            <div class="sig-space"></div>
+            <div class="sig-name">${escapeHtml(rec.pegawai.nama)}</div>
+            <div>NIP. ${escapeHtml(rec.pegawai.nip || '-')}</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding-top:12px;border-top:2px solid #000;page-break-inside:avoid;">
+          <div style="text-align:center;font-weight:700;text-decoration:underline;margin-bottom:8px;">PERHITUNGAN SPPD RAMPUNG</div>
+          <table style="width:100%;max-width:440px;font-size:10.5pt;border-collapse:collapse;">
+            <tr><td style="padding:2px 0;">Ditetapkan sejumlah</td><td style="width:14px">:</td><td class="num" style="font-weight:700;">${formatRupiah(calc.total)}</td></tr>
+            <tr><td style="padding:2px 0;">Yang telah dibayar semula</td><td>:</td><td class="num">${formatRupiah(calc.total)}</td></tr>
+            <tr><td style="padding:2px 0;border-top:1px solid #000;font-weight:700;">Sisa kurang / lebih</td><td style="border-top:1px solid #000;">:</td><td class="num" style="border-top:1px solid #000;font-weight:700;">Rp 0</td></tr>
+          </table>
+          <div class="sig-row-right" style="margin-top:10px;">
+            <div class="sig-block">
+              <div>Mengetahui / Menyetujui,</div>
+              <div style="font-weight:700;">Kepala Sekolah</div>
+              <div class="sig-space"></div>
+              <div class="sig-name">${escapeHtml(g.officials.kepalaSekolah)}</div>
+              <div>NIP. ${escapeHtml(g.officials.nipKepsek)}</div>
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderDprSheetHtml(rec, paperCls) {
+    if (!rec) return '';
+    const g = globalState;
+    const st = loadSettings();
+    const kota = st.kotaSurat || 'Tambusai Utara';
+    const dprItems = rec.dprItems || [];
+    const totalDpr = calcTotalDpr(rec);
+    return `
+      <article class="doc-sheet ${paperCls || ''}">
+        ${renderKopSuratHtml()}
+        <div class="doc-title">
+          <h3>DAFTAR PENGELUARAN RIIL (DPR)</h3>
+          <p>Lampiran SPPD Nomor : ${escapeHtml(rec.nomorSPPD)}</p>
+        </div>
+        <p style="margin:6px 0 8px;">Yang bertanda tangan di bawah ini:</p>
+        <table style="width:100%;border-collapse:collapse;font-size:10.5pt;margin-bottom:10px;">
+          <tr><td style="width:130px;padding:2px 0;">Nama</td><td style="width:14px">:</td><td><strong>${escapeHtml(rec.pegawai.nama)}</strong></td></tr>
+          <tr><td style="padding:2px 0;">NIP</td><td>:</td><td>${escapeHtml(rec.pegawai.nip || '-')}</td></tr>
+          <tr><td style="padding:2px 0;">Jabatan</td><td>:</td><td>${escapeHtml(rec.pegawai.jabatan || '-')} — ${escapeHtml(g.school.namaSekolah)}</td></tr>
+        </table>
+        <p style="text-align:justify;margin-bottom:10px;">
+          Berdasarkan Surat Tugas Nomor <strong>${escapeHtml(rec.nomorST)}</strong> dan SPPD Nomor <strong>${escapeHtml(rec.nomorSPPD)}</strong> tanggal ${formatTglIndo(rec.tglSurat)}, dengan ini menyatakan bahwa pengeluaran operasional perjalanan dinas berikut ini tidak tersedia bukti cetak resminya namun benar-benar dikeluarkan untuk pelaksanaan tugas:
+        </p>
+        <table class="official-tbl">
+          <thead><tr><th style="width:36px">No</th><th>Uraian Pengeluaran Riil</th><th style="width:145px">Jumlah (Rp)</th><th style="width:170px">Keterangan</th></tr></thead>
+          <tbody>
+            ${dprItems.length === 0 ? '<tr><td colspan="4" class="ctr" style="padding:14px;">Tidak ada pengeluaran riil tanpa struk pada SPPD ini.</td></tr>' : dprItems.map((it, i) => `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(it.uraian)}</td><td class="num">${formatRupiah(it.jumlah)}</td><td>${escapeHtml(it.ket || '-')}</td></tr>`).join('')}
+            <tr><td colspan="2" style="font-weight:700;text-align:right;">JUMLAH PENGELUARAN RIIL</td><td class="num" style="font-weight:700;">${formatRupiah(totalDpr)}</td><td></td></tr>
+            <tr><td colspan="4" style="font-style:italic;font-weight:700;background:#f8fafc;">Terbilang : ${escapeHtml(terbilangRupiah(totalDpr))}</td></tr>
+          </tbody>
+        </table>
+        <p style="text-align:justify;margin-top:10px;">Pernyataan ini dibuat dengan sebenar-benarnya sebagai pertanggungjawaban biaya perjalanan dinas sesuai ketentuan yang berlaku di sekolah.</p>
+        <div class="sig-row-2" style="margin-top:22px;">
+          <div>
+            <div>Mengetahui / Menyetujui,</div>
+            <div style="font-weight:700;">Kepala Sekolah</div>
+            <div class="sig-space"></div>
+            <div class="sig-name">${escapeHtml(g.officials.kepalaSekolah)}</div>
+            <div>NIP. ${escapeHtml(g.officials.nipKepsek)}</div>
+          </div>
+          <div>
+            <div>${escapeHtml(kota)}, ${formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
+            <div style="font-weight:700;">Pelaksana Perjalanan Dinas,</div>
+            <div class="sig-space"></div>
+            <div class="sig-name">${escapeHtml(rec.pegawai.nama)}</div>
+            <div>NIP. ${escapeHtml(rec.pegawai.nip || '-')}</div>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderLaporanSheetHtml(rec, paperCls) {
+    if (!rec) return '';
+    const g = globalState;
+    const st = loadSettings();
+    const kota = st.kotaSurat || 'Tambusai Utara';
+    const lap = rec.laporan || {};
+    return `
+      <article class="doc-sheet ${paperCls || ''}">
+        ${renderKopSuratHtml()}
+        <div class="doc-title">
+          <h3>LAPORAN HASIL PERJALANAN DINAS</h3>
+          <p>Nomor SPPD : ${escapeHtml(rec.nomorSPPD)}</p>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:11pt;margin-bottom:12px;">
+          <tr><td style="width:190px;padding:3px 0;font-weight:700;">1. Dasar Pelaksanaan</td><td style="width:14px">:</td><td>Surat Tugas No. ${escapeHtml(rec.nomorST)} tanggal ${formatTglIndo(rec.tglSurat)}</td></tr>
+          <tr><td style="padding:3px 0;font-weight:700;">2. Pelaksana Tugas</td><td>:</td><td><strong>${escapeHtml(rec.pegawai.nama)}</strong> (NIP. ${escapeHtml(rec.pegawai.nip || '-')})${rec.pengikut && rec.pengikut.length ? ', bersama ' + rec.pengikut.map((p) => escapeHtml(p.nama)).join(', ') : ''}</td></tr>
+          <tr><td style="padding:3px 0;font-weight:700;">3. Maksud / Kegiatan</td><td>:</td><td>${escapeHtml(rec.maksud)}</td></tr>
+          <tr><td style="padding:3px 0;font-weight:700;">4. Waktu Pelaksanaan</td><td>:</td><td>${formatHariTglIndo(rec.tglBerangkat)}${rec.tglKembali && rec.tglKembali !== rec.tglBerangkat ? ' s.d. ' + formatHariTglIndo(rec.tglKembali) : ''} (${rec.lamaHari || 1} Hari)</td></tr>
+          <tr><td style="padding:3px 0;font-weight:700;">5. Tempat Tujuan</td><td>:</td><td>${escapeHtml(rec.tempatTujuan)}</td></tr>
+          <tr><td style="padding:3px 0;font-weight:700;">6. Pejabat / Pihak Ditemui</td><td>:</td><td id="pvLapPejabat">${escapeHtml(lap.pejabatTujuan || '-')}</td></tr>
+        </table>
+        <div style="margin:12px 0;">
+          <div style="font-weight:700;margin-bottom:4px;">7. Uraian Hasil Pelaksanaan Tugas :</div>
+          <div id="pvLapHasil" style="white-space:pre-line;text-align:justify;padding:8px 10px;border:1px solid #000;min-height:90px;">${escapeHtml(lap.hasil || 'Pelaksanaan perjalanan dinas berjalan lancar sesuai agenda yang ditetapkan.')}</div>
+        </div>
+        <div style="margin:12px 0;">
+          <div style="font-weight:700;margin-bottom:4px;">8. Kesimpulan &amp; Tindak Lanjut di Sekolah :</div>
+          <div id="pvLapTindak" style="white-space:pre-line;text-align:justify;padding:8px 10px;border:1px solid #000;min-height:70px;">${escapeHtml(lap.tindakLanjut || 'Hasil kegiatan akan disosialisasikan kepada dewan guru dan ditindaklanjuti dalam administrasi sekolah.')}</div>
+        </div>
+        <p style="text-align:justify;margin-top:10px;">Demikian laporan hasil perjalanan dinas ini dibuat sebagai bahan pertanggungjawaban sebagaimana mestinya.</p>
+        <div class="sig-row-2" style="margin-top:22px;">
+          <div>
+            <div>Mengetahui,</div>
+            <div style="font-weight:700;">Kepala Sekolah</div>
+            <div class="sig-space"></div>
+            <div class="sig-name">${escapeHtml(g.officials.kepalaSekolah)}</div>
+            <div>NIP. ${escapeHtml(g.officials.nipKepsek)}</div>
+          </div>
+          <div>
+            <div>${escapeHtml(kota)}, ${formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
+            <div style="font-weight:700;">Pelaksana Perjalanan Dinas,</div>
+            <div class="sig-space"></div>
+            <div class="sig-name">${escapeHtml(rec.pegawai.nama)}</div>
+            <div>NIP. ${escapeHtml(rec.pegawai.nip || '-')}</div>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderDokumentasiSheetHtml(rec, paperCls) {
+    if (!rec) return '';
+    const g = globalState;
+    const st = loadSettings();
+    const kota = st.kotaSurat || 'Tambusai Utara';
+    const docs = Array.isArray(rec.dokumentasi) ? rec.dokumentasi : [];
+    const chunks = [];
+    if (docs.length === 0) {
+      chunks.push([]);
+    } else {
+      for (let i = 0; i < docs.length; i += 4) {
+        chunks.push(docs.slice(i, i + 4));
+      }
+    }
+    return chunks.map((pageDocs, pageIdx) => `
+      <article class="doc-sheet ${paperCls || ''}">
+        ${renderKopSuratHtml()}
+        <div class="doc-title">
+          <h3>LAMPIRAN DOKUMENTASI KEGIATAN &amp; BUKTI SPPD${chunks.length > 1 ? ' (HAL. ' + (pageIdx + 1) + ')' : ''}</h3>
+          <p>Nomor SPPD : ${escapeHtml(rec.nomorSPPD)} • ${escapeHtml(rec.maksud)}</p>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:8px;">
+          <tr><td style="width:140px;padding:2px 0;">Pelaksana</td><td style="width:12px">:</td><td><strong>${escapeHtml(rec.pegawai.nama)}</strong></td></tr>
+          <tr><td style="padding:2px 0;">Tempat / Tanggal</td><td>:</td><td>${escapeHtml(rec.tempatTujuan)} • ${formatTglIndo(rec.tglBerangkat)}${rec.tglKembali && rec.tglKembali !== rec.tglBerangkat ? ' s.d. ' + formatTglIndo(rec.tglKembali) : ''}</td></tr>
+        </table>
+        ${pageDocs.length === 0 ? `
+          <div style="border:1px dashed #64748b;padding:42px 20px;text-align:center;color:#475569;margin:16px 0;">
+            Belum ada foto dokumentasi / bukti pendukung yang diunggah untuk SPPD ini.<br/>
+            Unggah foto kegiatan, struk BBM/hotel, atau daftar hadir melalui menu <strong>Laporan &amp; Rekap → Dokumentasi SPPD</strong> atau <strong>Edit SPPD</strong>.
+          </div>
+        ` : `
+          <div class="doc-photo-grid">
+            ${pageDocs.map((ph, idx) => `
+              <div class="doc-photo-frame">
+                <img src="${ph.dataUrl}" alt="${escapeHtml(ph.caption || 'Dokumentasi SPPD')}" />
+                <div class="doc-photo-cap">
+                  <strong>Foto ${pageIdx * 4 + idx + 1} (${escapeHtml(ph.kategori || 'Dokumentasi')}):</strong><br/>
+                  ${escapeHtml(ph.caption || rec.maksud)}
+                </div>
+              </div>`).join('')}
+          </div>
+        `}
+        ${pageIdx === chunks.length - 1 ? `
+          <div class="sig-row-2" style="margin-top:16px;">
+            <div>
+              <div>Mengetahui,</div>
+              <div style="font-weight:700;">Kepala Sekolah</div>
+              <div class="sig-space"></div>
+              <div class="sig-name">${escapeHtml(g.officials.kepalaSekolah)}</div>
+              <div>NIP. ${escapeHtml(g.officials.nipKepsek)}</div>
+            </div>
+            <div>
+              <div>${escapeHtml(kota)}, ${formatTglIndo(rec.tglKembali || rec.tglSurat)}</div>
+              <div style="font-weight:700;">Pelaksana Perjalanan Dinas,</div>
+              <div class="sig-space"></div>
+              <div class="sig-name">${escapeHtml(rec.pegawai.nama)}</div>
+              <div>NIP. ${escapeHtml(rec.pegawai.nip || '-')}</div>
+            </div>
+          </div>` : ''}
+      </article>`).join('');
+  }
+
   window.SPPD_CORE = {
     DEFAULT_SETTINGS,
     BULAN_ID,
@@ -539,6 +828,7 @@
     hitungLamaHari,
     calcTotalBiaya,
     calcTotalDpr,
+    compressImageFile,
     loadSettings,
     saveSettings,
     loadRecords,
@@ -552,6 +842,10 @@
     navigateScreen,
     kirimSppdKeBku,
     renderKopSuratHtml,
+    renderKwitansiSheetHtml,
+    renderDprSheetHtml,
+    renderLaporanSheetHtml,
+    renderDokumentasiSheetHtml,
     renderSppdSidebar,
     bindSidebarNav,
     showToast,

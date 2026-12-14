@@ -8,16 +8,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../sppd.css?v=20261214-1" />
+  <link rel="stylesheet" href="../sppd.css?v=20261214-2" />
   <style id="dynamicPageStyle">@page { size: 215mm 330mm portrait; margin: 12mm; }</style>
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-1"></script>
+  <script src="../sppd-core.js?v=20261214-2"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
-      let activeTab = 'laporan'; // 'laporan' | 'rekap'
+      let activeTab = 'laporan'; // 'laporan' | 'rekap' | 'dokumentasi'
+      try {
+        const initTab = sessionStorage.getItem('simas_sppd_lap_tab_v1');
+        if (initTab) { activeTab = initTab; sessionStorage.removeItem('simas_sppd_lap_tab_v1'); }
+      } catch {}
       let filterBulan = '';
       let filterKat = '';
 
@@ -124,6 +128,48 @@
                 </div>
               </div>
             </article>
+            ${rec && Array.isArray(rec.dokumentasi) && rec.dokumentasi.length ? C.renderDokumentasiSheetHtml(rec, 'paper-f4') : ''}
+          </div>` : '<div class="card">Belum ada data SPPD.</div>';
+
+        const KATS = ['Foto Kegiatan', 'Bukti Transport / BBM', 'Struk Hotel / Penginapan', 'Daftar Hadir / Undangan', 'Lainnya'];
+        const recDocs = (rec && Array.isArray(rec.dokumentasi)) ? rec.dokumentasi : [];
+        const dokHtml = rec ? `
+          <section class="card no-print">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <div>
+                <h3 class="card-title">Ruang Penyimpanan &amp; Upload Dokumentasi SPPD</h3>
+                <p class="card-sub" style="margin-bottom:0">Foto yang diunggah ke <strong>${C.escapeHtml(rec.nomorSPPD)}</strong> otomatis ikut tercetak saat <strong>Cetak 1 Paket Utuh</strong> atau cetak Laporan.</p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="badge badge-done">${recDocs.length} Foto Tersimpan</span>
+                <button class="btn btn-navy btn-sm" id="btnGoCetakPaket" type="button">★ Cetak 1 Paket Utuh</button>
+              </div>
+            </div>
+            <div class="upload-zone">
+              <input id="inUploadDokTab" type="file" accept="image/*" multiple style="display:none;" />
+              <button type="button" class="btn btn-primary" id="btnPickDokTab">
+                <span class="material-symbols-outlined" style="font-size:18px">add_a_photo</span>
+                <span>Upload Foto Kegiatan / Struk / Daftar Hadir (Bisa Banyak Sekaligus)</span>
+              </button>
+              <div style="font-size:11.5px;color:#0f766e;margin-top:6px;">Otomatis dikompres ringan (JPG) &amp; tersimpan langsung ke SPPD ini.</div>
+            </div>
+            ${recDocs.length ? `
+              <div class="photo-mgr-grid" id="dokTabGrid">
+                ${recDocs.map((ph, idx) => `
+                  <div class="photo-mgr-card">
+                    <img src="${ph.dataUrl}" alt="${C.escapeHtml(ph.caption || 'Foto SPPD')}" />
+                    <div class="photo-mgr-body">
+                      <select data-dt-kat="${idx}" style="width:100%;padding:5px 7px;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;">
+                        ${KATS.map((k) => `<option value="${k}" ${ph.kategori === k ? 'selected' : ''}>${k}</option>`).join('')}
+                      </select>
+                      <input type="text" value="${C.escapeHtml(ph.caption || '')}" data-dt-cap="${idx}" placeholder="Keterangan foto..." style="width:100%;padding:5px 7px;border:1px solid #cbd5e1;border-radius:7px;font-size:11.5px;" />
+                      <button type="button" class="btn btn-danger btn-sm" data-dt-rm="${idx}">Hapus Foto</button>
+                    </div>
+                  </div>`).join('')}
+              </div>` : '<p style="font-size:12.5px;color:#64748b;text-align:center;margin:14px 0 0;">Belum ada foto dokumentasi pada SPPD ini. Klik tombol hijau di atas untuk mengunggah.</p>'}
+          </section>
+          <div class="print-stage">
+            ${C.renderDokumentasiSheetHtml(rec, 'paper-f4')}
           </div>` : '<div class="card">Belum ada data SPPD.</div>';
 
         const rekapHtml = `
@@ -236,7 +282,7 @@
                 <p>Cetak Laporan Resmi per SPPD atau Rekapitulasi Bulanan/Tahunan + Ekspor Excel.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                ${activeTab === 'laporan' ? `
+                ${(activeTab === 'laporan' || activeTab === 'dokumentasi') ? `
                   <select id="selRec" style="padding:7.5px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;max-width:250px;">
                     ${all.map((r) => `<option value="${r.id}" ${rec && r.id === rec.id ? 'selected' : ''}>${C.escapeHtml(r.nomorSPPD)} — ${C.escapeHtml(r.pegawai.nama)}</option>`).join('')}
                   </select>` : ''}
@@ -250,10 +296,11 @@
             <main class="sppd-content">
               <div class="tabs-bar no-print">
                 <button class="tab-pill ${activeTab === 'laporan' ? 'active' : ''}" data-tab="laporan" type="button">1. Laporan Hasil Perjalanan Dinas</button>
-                <button class="tab-pill ${activeTab === 'rekap' ? 'active' : ''}" data-tab="rekap" type="button">2. Buku Rekapitulasi &amp; Ekspor Excel</button>
+                <button class="tab-pill ${activeTab === 'dokumentasi' ? 'active' : ''}" data-tab="dokumentasi" type="button">2. Upload Dokumentasi SPPD (${recDocs.length})</button>
+                <button class="tab-pill ${activeTab === 'rekap' ? 'active' : ''}" data-tab="rekap" type="button">3. Buku Rekapitulasi &amp; Ekspor Excel</button>
               </div>
 
-              ${activeTab === 'laporan' ? laporanHtml : rekapHtml}
+              ${activeTab === 'laporan' ? laporanHtml : activeTab === 'dokumentasi' ? dokHtml : rekapHtml}
             </main>
           </div>`;
 
@@ -286,6 +333,66 @@
           });
         }
 
+        if (activeTab === 'dokumentasi' && rec) {
+          const inpF = document.getElementById('inUploadDokTab');
+          document.getElementById('btnPickDokTab').addEventListener('click', () => inpF.click());
+          document.getElementById('btnGoCetakPaket').addEventListener('click', () => {
+            try { sessionStorage.setItem('simas_sppd_print_mode_v1', 'paket'); } catch {}
+            C.navigateScreen('cetak_st_sppd');
+          });
+          inpF.addEventListener('change', async () => {
+            const files = Array.from(inpF.files || []);
+            if (!files.length) return;
+            const nextDocs = recDocs.slice();
+            for (const f of files) {
+              try {
+                const dataUrl = await C.compressImageFile(f, 960, 0.78);
+                nextDocs.push({
+                  id: 'dok-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                  kategori: 'Foto Kegiatan',
+                  caption: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '),
+                  tanggal: new Date().toISOString().slice(0, 10),
+                  dataUrl
+                });
+              } catch {}
+            }
+            const updated = all.map((x) => x.id === rec.id ? Object.assign({}, x, { dokumentasi: nextDocs }) : x);
+            C.saveRecords(updated);
+            C.showToast(`${files.length} foto dokumentasi berhasil disimpan & siap dicetak 1 paket!`);
+            render();
+          });
+
+          const saveDokMutation = (nextDocs, msg) => {
+            const updated = all.map((x) => x.id === rec.id ? Object.assign({}, x, { dokumentasi: nextDocs }) : x);
+            C.saveRecords(updated);
+            if (msg) C.showToast(msg);
+          };
+          root.querySelectorAll('[data-dt-kat]').forEach((el) => {
+            el.addEventListener('change', () => {
+              const nextDocs = recDocs.slice();
+              nextDocs[Number(el.dataset.dtKat)].kategori = el.value;
+              saveDokMutation(nextDocs);
+              render();
+            });
+          });
+          root.querySelectorAll('[data-dt-cap]').forEach((el) => {
+            el.addEventListener('change', () => {
+              const nextDocs = recDocs.slice();
+              nextDocs[Number(el.dataset.dtCap)].caption = el.value;
+              saveDokMutation(nextDocs, 'Keterangan foto diperbarui.');
+              render();
+            });
+          });
+          root.querySelectorAll('[data-dt-rm]').forEach((el) => {
+            el.addEventListener('click', () => {
+              const nextDocs = recDocs.slice();
+              nextDocs.splice(Number(el.dataset.dtRm), 1);
+              saveDokMutation(nextDocs, 'Foto dokumentasi dihapus.');
+              render();
+            });
+          });
+        }
+
         if (activeTab === 'rekap') {
           document.getElementById('selRekapBulan').addEventListener('change', (e) => { filterBulan = e.target.value; render(); });
           document.getElementById('selRekapKat').addEventListener('change', (e) => { filterKat = e.target.value; render(); });
@@ -312,6 +419,6 @@
       C.onGlobalSync(render);
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-1"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-2"></script>
 </body>
 </html>

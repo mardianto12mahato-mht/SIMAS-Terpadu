@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../sppd.css?v=20261214-1" />
+  <link rel="stylesheet" href="../sppd.css?v=20261214-2" />
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-1"></script>
+  <script src="../sppd-core.js?v=20261214-2"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -151,13 +151,15 @@
                             <td class="num" style="white-space:nowrap;font-weight:800;">${C.formatRupiah(calc.total)}</td>
                             <td class="ctr">
                               <span class="badge ${badgeCls(r.status)}">${C.escapeHtml(r.status)}</span>
-                              ${r.bkuSent ? '<div style="font-size:10px;color:#0f766e;font-weight:700;margin-top:3px;">✓ Terkirim BKU</div>' : ''}
+                              <div style="font-size:10.5px;color:#475569;margin-top:3px;">📷 ${(r.dokumentasi && r.dokumentasi.length) || 0} Foto</div>
+                              ${r.bkuSent ? '<div style="font-size:10px;color:#0f766e;font-weight:700;margin-top:2px;">✓ Terkirim BKU</div>' : ''}
                             </td>
                             <td class="ctr" style="white-space:nowrap;">
                               <div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;">
                                 <button class="btn btn-outline btn-sm" data-act="edit" data-id="${r.id}" title="Edit SPPD">Edit</button>
-                                <button class="btn btn-outline btn-sm" data-act="cetak" data-id="${r.id}" title="Cetak ST &amp; Lembar SPPD">ST/SPPD</button>
-                                <button class="btn btn-primary btn-sm" data-act="kwitansi" data-id="${r.id}" title="Kwitansi &amp; Daftar Pengeluaran Riil">Kwitansi/DPR</button>
+                                <button class="btn btn-primary btn-sm" data-act="cetak" data-id="${r.id}" title="Cetak 1 Paket Utuh (ST+SPPD+Kwitansi+DPR+Laporan+Foto)">★ 1 Paket</button>
+                                <button class="btn btn-outline btn-sm" data-act="foto" data-id="${r.id}" title="Upload Foto Dokumentasi SPPD">+ Foto</button>
+                                <button class="btn btn-outline btn-sm" data-act="kwitansi" data-id="${r.id}" title="Kwitansi &amp; Daftar Pengeluaran Riil">Kwitansi/DPR</button>
                                 <button class="btn btn-outline btn-sm" data-act="laporan" data-id="${r.id}" title="Laporan Perjalanan Dinas">Laporan</button>
                                 <button class="btn btn-navy btn-sm" data-act="bku" data-id="${r.id}" title="Kirim realisasi ke BKU e-RKAS">→ BKU</button>
                                 <button class="btn btn-danger btn-sm" data-act="del" data-id="${r.id}" title="Hapus SPPD">Hapus</button>
@@ -220,7 +222,11 @@
               C.setEditId(id);
               C.navigateScreen('buat_edit_sppd');
             } else if (act === 'cetak') {
+              try { sessionStorage.setItem('simas_sppd_print_mode_v1', 'paket'); } catch {}
               C.navigateScreen('cetak_st_sppd');
+            } else if (act === 'foto') {
+              try { sessionStorage.setItem('simas_sppd_lap_tab_v1', 'dokumentasi'); } catch {}
+              C.navigateScreen('laporan_rekap_sppd');
             } else if (act === 'kwitansi') {
               C.navigateScreen('kwitansi_dpr');
             } else if (act === 'laporan') {
@@ -242,6 +248,6 @@
       C.onGlobalSync(render);
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-1"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-2"></script>
 </body>
 </html>
