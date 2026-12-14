@@ -2818,6 +2818,9 @@
     if (kwLogo) kwLogo.src = logoUrl;
     const setLogo = document.getElementById('logoPreview');
     if (setLogo) setLogo.src = logoUrl;
+    document.querySelectorAll('[data-simas-logo], #berandaSchoolLogo, aside img[alt*="Logo" i]').forEach((img) => {
+      if (img && img.tagName === 'IMG') img.src = logoUrl;
+    });
   }
 
   let activeHomeSumberTab = 'reguler';
