@@ -679,11 +679,11 @@ html, body {
   font-weight: 700;
 }
 .kop-logo img { width: 100%; height: 100%; object-fit: contain; }
-.kop-text { flex: 1; text-align: center; font-family: 'Times New Roman', Georgia, serif; color: #0f172a; }
-.kop-text .l1 { font-size: 14px; font-weight: 700; }
-.kop-text .l2 { font-size: 15px; font-weight: 700; }
-.kop-text .l3 { font-size: 18px; font-weight: 800; letter-spacing: 0.02em; }
-.kop-text .l4 { font-size: 11.5px; color: #334155; margin-top: 2px; }
+.kop-text { flex: 1; text-align: center; font-family: Arial, Helvetica, sans-serif; color: #000000; line-height: 1.25; }
+.kop-text .l1 { font-size: 14pt; font-weight: 400; text-transform: uppercase; }
+.kop-text .l2 { font-size: 14pt; font-weight: 400; text-transform: uppercase; }
+.kop-text .l3 { font-size: 16pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; margin: 1px 0; }
+.kop-text .l4 { font-size: 9pt; font-weight: 400; color: #0f172a; margin-top: 2px; }
 
 /* Tables */
 .data-table-wrap { overflow-x: auto; border: 1px solid var(--shell-border); border-radius: 12px; background: #ffffff; }

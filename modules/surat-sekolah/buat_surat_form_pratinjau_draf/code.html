@@ -349,12 +349,13 @@
 <!-- Paper Content -->
 <div class="relative z-0 space-y-5 text-on-surface" id="suratLivePaper">
 <!-- Official School Letterhead (Kop Surat) -->
-<div class="flex items-center gap-4 border-b-4 border-double border-on-surface pb-3">
+<div class="flex items-center gap-4 border-b-4 border-double border-on-surface pb-3" style="font-family: Arial, Helvetica, sans-serif; color: #000000; line-height: 1.25;">
 <img alt="Logo Kop Surat" class="w-16 h-16 object-contain shrink-0" id="suratKopLogo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='20' r='5' fill='%23deab54'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E"/>
-<div class="text-center flex-1 leading-snug">
-<div class="text-xs font-bold uppercase tracking-wide" id="suratKopLine1">PEMERINTAH KABUPATEN ROKAN HULU • DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</div>
-<div class="text-headline-sm font-headline-sm font-extrabold uppercase" id="suratKopSchool">SDN 039 TAMBUSAI UTARA</div>
-<div class="text-xs text-on-surface-variant" id="suratKopAddr">Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau • NPSN: 10495762</div>
+<div class="text-center flex-1">
+<div class="uppercase" data-simas-kop="l1" id="suratKopLine1" style="font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 400;">PEMERINTAH KABUPATEN ROKAN HULU</div>
+<div class="uppercase" data-simas-kop="l2" id="suratKopLine2" style="font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 400;">DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</div>
+<div class="uppercase" data-simas-kop="l3" id="suratKopSchool" style="font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-weight: 700; margin: 2px 0;">SDN 039 TAMBUSAI UTARA</div>
+<div data-simas-kop="l4" id="suratKopAddr" style="font-family: Arial, Helvetica, sans-serif; font-size: 9pt; font-weight: 400; margin-top: 2px;">Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau • NPSN: 10495762</div>
 </div>
 </div>
 <!-- Title & Letter Number -->
@@ -459,7 +460,7 @@
     let currentCat = 'Semua';
     let currentTpl = SURAT_TEMPLATES[0];
     let currentRefMode = 'siswa';
-    let schoolMeta = { nama: 'SDN 039 Tambusai Utara', singkatan: 'SDN039TU', kop1: 'PEMERINTAH KABUPATEN ROKAN HULU • DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA', alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau', npsn: '10495762', kepsek: 'Drs. H. Ahmad Fauzi, M.Pd.', nipKepsek: '19680514 199303 1 004', tahun: '2026' };
+    let schoolMeta = { nama: 'SDN 039 Tambusai Utara', singkatan: 'SDN039TU', kop1: 'PEMERINTAH KABUPATEN ROKAN HULU', kop2: 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA', alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau', npsn: '10495762', kepsek: 'Drs. H. Ahmad Fauzi, M.Pd.', nipKepsek: '19680514 199303 1 004', tahun: '2026' };
 
     const elTplDrop = document.getElementById('templateDropdown');
     const elTplSearch = document.getElementById('tplSearchInput');
@@ -610,12 +611,15 @@
       if (st.school) {
         schoolMeta.nama = st.school.namaSekolah || schoolMeta.nama;
         schoolMeta.singkatan = st.school.singkatan || schoolMeta.singkatan;
-        schoolMeta.kop1 = [st.school.kopBaris1, st.school.kopBaris2].filter(Boolean).join(' • ') || schoolMeta.kop1;
+        schoolMeta.kop1 = st.school.kopBaris1 || schoolMeta.kop1;
+        schoolMeta.kop2 = st.school.kopBaris2 || schoolMeta.kop2;
         schoolMeta.alamat = st.school.alamat || schoolMeta.alamat;
         schoolMeta.npsn = st.school.npsn || schoolMeta.npsn;
-        document.getElementById('suratKopLine1').textContent = schoolMeta.kop1;
+        document.getElementById('suratKopLine1').textContent = schoolMeta.kop1.toUpperCase();
+        const elL2 = document.getElementById('suratKopLine2');
+        if (elL2) elL2.textContent = schoolMeta.kop2.toUpperCase();
         document.getElementById('suratKopSchool').textContent = schoolMeta.nama.toUpperCase();
-        document.getElementById('suratKopAddr').textContent = `${schoolMeta.alamat} • NPSN: ${schoolMeta.npsn}`;
+        document.getElementById('suratKopAddr').textContent = `${schoolMeta.alamat} • NPSN: ${schoolMeta.npsn}${st.school.email ? ' • Email: ' + st.school.email : ''}`;
         if (st.school.logoDataUrl) document.getElementById('suratKopLogo').src = st.school.logoDataUrl;
       }
       if (st.officials) {
@@ -652,5 +656,5 @@
     selectTemplateById(currentTpl.id);
   })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-11"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-4"></script>
 </body></html>

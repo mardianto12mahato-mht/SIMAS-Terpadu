@@ -656,15 +656,15 @@
         </div>
       </div>
       <div id="simas-print-sheet" style="max-width:960px;margin:0 auto;background:#fff;color:#0f172a;padding:28px 32px;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.3);">
-        <div style="display:flex;align-items:center;gap:16px;border-bottom:3px double #0f172a;padding-bottom:10px;font-family:'Times New Roman',Georgia,serif;">
-          ${info.logoDataUrl ? `<img src="${info.logoDataUrl}" alt="Logo" style="width:60px;height:60px;object-fit:contain;flex-shrink:0;" />` : ''}
+        <div style="display:flex;align-items:center;gap:16px;border-bottom:3px double #0f172a;padding-bottom:10px;font-family:Arial,Helvetica,sans-serif;line-height:1.25;color:#000000;">
+          ${info.logoDataUrl ? `<img src="${info.logoDataUrl}" alt="Logo" style="width:64px;height:64px;object-fit:contain;flex-shrink:0;" />` : ''}
           <div style="flex:1;text-align:center;">
-            <div style="font-size:13px;font-weight:700;">${escapeHtml(info.kop1)}</div>
-            <div style="font-size:14px;font-weight:700;">${escapeHtml(info.kop2)}</div>
-            <div style="font-size:17px;font-weight:800;letter-spacing:.02em;">${escapeHtml(info.namaSekolah)}</div>
-            <div style="font-size:11px;color:#334155;">${escapeHtml(info.alamat)} • NPSN: ${escapeHtml(info.npsn)}</div>
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:14pt;font-weight:400;text-transform:uppercase;">${escapeHtml(info.kop1)}</div>
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:14pt;font-weight:400;text-transform:uppercase;">${escapeHtml(info.kop2)}</div>
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:16pt;font-weight:700;text-transform:uppercase;margin:1px 0;">${escapeHtml(info.namaSekolah)}</div>
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:9pt;font-weight:400;color:#0f172a;margin-top:2px;">${escapeHtml(info.alamat)} • NPSN: ${escapeHtml(info.npsn)}</div>
           </div>
-          ${info.logoDataUrl ? '<div style="width:60px;flex-shrink:0;"></div>' : ''}
+          ${info.logoDataUrl ? '<div style="width:64px;flex-shrink:0;"></div>' : ''}
         </div>
         <div style="text-align:center;margin:14px 0 8px;">
           <div style="font-size:15px;font-weight:800;text-transform:uppercase;">${escapeHtml(docTitle)}</div>
@@ -2617,8 +2617,9 @@
       [/SDN 039 TAMBUSAI UTARA/g, schoolUpper],
       [/SDN 039 Tambusai Utara/gi, schoolTitle],
       [/SDN039TU/g, shortCode],
-      [/PEMERINTAH KOTA NUSANTARA/gi, s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU'],
+      [/PEMERINTAH KOTA NUSANTARA|PEMERINTAH KABUPATEN SIDOARJO|PEMERINTAH KOTA BANDUNG/gi, s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU'],
       [/DINAS PENDIDIKAN DAN KEBUDAYAAN/gi, s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA'],
+      [/SMP Negeri 1 Sidoarjo/gi, schoolTitle],
       [/Dinas Pendidikan Kota Bandung/gi, s.dinas || 'Dinas Pendidikan Pemuda dan Olahraga Kab. Rokan Hulu'],
       [/20104512|20100123|20104567|20245678/g, s.npsn || '10495762'],
       [/Drs\.\s*Budi Santoso,\s*M\.Pd\.|Drs\.\s*H\.\s*Ahmad Fauzi,\s*M\.Pd\.|Drs\.\s*Hendra Wijaya|H\.\s*Sudirman,\s*S\.Pd\.?/g, o.kepalaSekolah || 'Drs. H. Ahmad Fauzi, M.Pd.'],
@@ -2787,6 +2788,22 @@
       ${rows}
     `;
     box.querySelector('#simasCloseImportBox').addEventListener('click', () => box.remove());
+  }
+
+  function applyKopElementsSync(state) {
+    if (!state || !state.school) return;
+    const s = state.school;
+    const l1 = (s.kopBaris1 || 'PEMERINTAH KABUPATEN ROKAN HULU').toUpperCase();
+    const l2 = (s.kopBaris2 || 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA').toUpperCase();
+    const l3 = (s.namaSekolah || 'SDN 039 Tambusai Utara').toUpperCase();
+    const addrParts = [s.alamat || 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau'];
+    if (s.npsn) addrParts.push('NPSN: ' + s.npsn);
+    if (s.email) addrParts.push('Email: ' + s.email);
+    const l4 = addrParts.join(' • ');
+    document.querySelectorAll('[data-simas-kop="l1"]').forEach((el) => { el.textContent = l1; });
+    document.querySelectorAll('[data-simas-kop="l2"]').forEach((el) => { el.textContent = l2; });
+    document.querySelectorAll('[data-simas-kop="l3"]').forEach((el) => { el.textContent = l3; });
+    document.querySelectorAll('[data-simas-kop="l4"]').forEach((el) => { el.textContent = l4; });
   }
 
   function applyLogoSync(state) {
@@ -3078,6 +3095,7 @@
     } else if (data.type === 'SYNC_STATE' && data.state) {
       latestSyncedState = data.state;
       applyTextSync(data.state);
+      applyKopElementsSync(data.state);
       applyFormInputSync(data.state);
       applyBudgetSync(data.state);
       applyLogoSync(data.state);
