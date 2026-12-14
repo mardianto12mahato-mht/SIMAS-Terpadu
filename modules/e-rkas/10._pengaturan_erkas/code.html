@@ -321,6 +321,16 @@
 
     let state = loadErkasState();
     let activeTab = 'pagu';
+    try {
+      const requestedTab = sessionStorage.getItem('simas_erkas_open_tab');
+      if (requestedTab) {
+        activeTab = requestedTab;
+        sessionStorage.removeItem('simas_erkas_open_tab');
+        document.querySelectorAll('#erkasSetNav .set-nav-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === activeTab);
+        });
+      }
+    } catch {}
 
     function fmtNum(n) {
       return Math.round(Number(n) || 0).toLocaleString('id-ID');
@@ -760,8 +770,9 @@
               <h2 class="text-base font-bold text-text">Data Referensi ARKAS &amp; SSH</h2>
               <p class="text-xs text-on-surface-variant">Tersimpan <strong>${fmtNum(customSsh.length)} item SSH</strong> (${sshSizeKb} KB) &amp; <strong>${fmtNum(customKeg.length)} Kegiatan</strong> (${kegSizeKb} KB). Menggunakan pagination 50 baris/halaman agar tetap ringan &amp; cepat.</p>
             </div>
-            <div class="flex items-center gap-2">
-              ${customSsh.length > 0 ? '<button type="button" id="btnClearAllSsh" class="px-3 py-1.5 rounded-lg border border-danger text-danger hover:bg-danger-bg text-xs font-semibold">🗑 Hapus Semua SSH CSV</button>' : ''}
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" id="btnGoKertasKerjaRef" class="px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-white text-xs font-semibold">→ Buka Kertas Kerja</button>
+              ${customSsh.length > 0 ? '<button type="button" id="btnClearAllSsh" class="px-3 py-1.5 rounded-lg border border-danger text-danger hover:bg-danger-bg text-xs font-semibold">🗑 Hapus SSH CSV</button>' : ''}
               ${customKeg.length > 0 ? '<button type="button" id="btnClearAllKeg" class="px-3 py-1.5 rounded-lg border border-danger text-danger hover:bg-danger-bg text-xs font-semibold">🗑 Hapus Kegiatan CSV</button>' : ''}
             </div>
           </div>
@@ -783,12 +794,16 @@
             </div>
             <div class="md:col-span-2"><label class="block text-xs font-semibold mb-1">Uraian Barang / Jasa (SSH Daerah)</label><input name="uraian" required class="std-input" placeholder="Contoh: Meja Belajar Siswa Kayu Jati Lokal" /></div>
             <div><label class="block text-xs font-semibold mb-1">Satuan</label><input name="satuan" required value="Unit" class="std-input" /></div>
-            <div><label class="block text-xs font-semibold mb-1">Harga Satuan Batas Atas (Rp)</label><input name="harga" type="number" min="100" required value="450000" class="std-input" /></div>
+            <div><label class="block text-xs font-semibold mb-1">Harga Satuan Batas Atas (Rp)</label><input name="harga" type="number" min="0" required value="450000" class="std-input" /></div>
             <div class="md:col-span-2 flex justify-end"><button type="submit" class="px-4 py-2 rounded-lg bg-primary-container text-white text-xs font-semibold">+ Tambahkan ke Referensi SSH</button></div>
           </form>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <input id="refSshSearch" type="text" class="std-input max-w-sm" placeholder="Cari kode rekening atau uraian SSH..." />
-            <div class="flex items-center gap-2 text-xs">
+            <div class="inline-flex rounded-lg border border-border bg-neutral-bg p-0.5 text-xs">
+              <button type="button" id="btnSubTabSsh" class="px-3 py-1.5 rounded-md font-semibold bg-white text-primary-container shadow-sm">SSH &amp; Rekening (${fmtNum(customSsh.length)})</button>
+              <button type="button" id="btnSubTabKeg" class="px-3 py-1.5 rounded-md font-semibold text-on-surface-variant hover:text-text">Program &amp; Kegiatan (${fmtNum(customKeg.length)})</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <input id="refSshSearch" type="text" class="std-input w-56" placeholder="Cari data referensi CSV..." />
               <span id="refPageInfo" class="text-on-surface-variant font-medium"></span>
               <button type="button" id="refPrevPage" class="px-2.5 py-1 rounded-lg border border-border bg-white hover:bg-neutral-bg font-semibold disabled:opacity-40">‹ Prev</button>
               <button type="button" id="refNextPage" class="px-2.5 py-1 rounded-lg border border-border bg-white hover:bg-neutral-bg font-semibold disabled:opacity-40">Next ›</button>
@@ -796,22 +811,69 @@
           </div>
           <div class="border border-border rounded-xl overflow-hidden">
             <table class="w-full text-left text-xs">
-              <thead class="bg-neutral-bg text-on-surface-variant"><tr><th class="p-2.5">Kode Rekening</th><th class="p-2.5">Uraian SSH Tambahan</th><th class="p-2.5">Satuan</th><th class="p-2.5 text-right">Harga</th><th class="p-2.5 text-center">Aksi</th></tr></thead>
+              <thead id="refThead" class="bg-neutral-bg text-on-surface-variant"></thead>
               <tbody id="refSshTbody" class="divide-y divide-border"></tbody>
             </table>
           </div>`;
 
         const PAGE_SIZE = 50;
+        let refView = customSsh.length === 0 && customKeg.length > 0 ? 'keg' : 'ssh';
         let refPage = 1;
         let refList = customSsh;
+        let kegList = customKeg;
+        const theadEl = document.getElementById('refThead');
         const tbodyEl = document.getElementById('refSshTbody');
         const searchEl = document.getElementById('refSshSearch');
         const pageInfoEl = document.getElementById('refPageInfo');
         const prevBtn = document.getElementById('refPrevPage');
         const nextBtn = document.getElementById('refNextPage');
+        const btnSubSsh = document.getElementById('btnSubTabSsh');
+        const btnSubKeg = document.getElementById('btnSubTabKeg');
+
+        function updateSubTabStyle() {
+          if (btnSubSsh) {
+            btnSubSsh.className = refView === 'ssh'
+              ? 'px-3 py-1.5 rounded-md font-semibold bg-white text-primary-container shadow-sm'
+              : 'px-3 py-1.5 rounded-md font-semibold text-on-surface-variant hover:text-text';
+            btnSubSsh.textContent = `SSH & Rekening (${fmtNum(refList.length)})`;
+          }
+          if (btnSubKeg) {
+            btnSubKeg.className = refView === 'keg'
+              ? 'px-3 py-1.5 rounded-md font-semibold bg-white text-primary-container shadow-sm'
+              : 'px-3 py-1.5 rounded-md font-semibold text-on-surface-variant hover:text-text';
+            btnSubKeg.textContent = `Program & Kegiatan (${fmtNum(kegList.length)})`;
+          }
+        }
 
         function renderRefTable() {
+          updateSubTabStyle();
           const q = ((searchEl && searchEl.value) || '').trim().toLowerCase();
+
+          if (refView === 'keg') {
+            if (theadEl) theadEl.innerHTML = '<tr><th class="p-2.5">Standar / Program</th><th class="p-2.5">Nama Kegiatan (CSV)</th><th class="p-2.5 text-center w-20">Aksi</th></tr>';
+            const indexed = [];
+            for (let i = 0; i < kegList.length; i++) {
+              const c = kegList[i];
+              if (!q || (String(c.program || '') + ' ' + String(c.kegiatan || '')).toLowerCase().includes(q)) {
+                indexed.push({ c, idx: i });
+              }
+            }
+            const totalPages = Math.max(1, Math.ceil(indexed.length / PAGE_SIZE));
+            if (refPage > totalPages) refPage = totalPages;
+            const start = (refPage - 1) * PAGE_SIZE;
+            const slice = indexed.slice(start, start + PAGE_SIZE);
+            if (pageInfoEl) pageInfoEl.textContent = indexed.length ? `${start + 1}–${start + slice.length} / ${fmtNum(indexed.length)} (Hal ${refPage}/${totalPages})` : '0 kegiatan CSV';
+            if (prevBtn) prevBtn.disabled = refPage <= 1;
+            if (nextBtn) nextBtn.disabled = refPage >= totalPages;
+            if (!slice.length) {
+              tbodyEl.innerHTML = '<tr><td colspan="3" class="p-4 text-center text-on-surface-variant">Belum ada data Kegiatan tambahan dari CSV (18 kegiatan standar BOSP sudah aktif bawaan).</td></tr>';
+              return;
+            }
+            tbodyEl.innerHTML = slice.map(({ c, idx }) => `<tr><td class="p-2.5 font-semibold text-primary-container">${esc(c.program)}</td><td class="p-2.5">${esc(c.kegiatan)}</td><td class="p-2.5 text-center"><button type="button" data-del-keg="${idx}" class="text-danger hover:underline font-semibold">Hapus</button></td></tr>`).join('');
+            return;
+          }
+
+          if (theadEl) theadEl.innerHTML = '<tr><th class="p-2.5">Kode Rekening</th><th class="p-2.5">Uraian SSH Tambahan</th><th class="p-2.5">Satuan</th><th class="p-2.5 text-right">Harga</th><th class="p-2.5 text-center">Aksi</th></tr>';
           const indexed = [];
           for (let i = 0; i < refList.length; i++) {
             const c = refList[i];
@@ -826,7 +888,7 @@
 
           if (pageInfoEl) {
             pageInfoEl.textContent = indexed.length
-              ? `Menampilkan ${start + 1}–${start + slice.length} dari ${fmtNum(indexed.length)} (Hal ${refPage}/${totalPages})`
+              ? `${start + 1}–${start + slice.length} / ${fmtNum(indexed.length)} (Hal ${refPage}/${totalPages})`
               : '0 item tambahan';
           }
           if (prevBtn) prevBtn.disabled = refPage <= 1;
@@ -837,6 +899,20 @@
             return;
           }
           tbodyEl.innerHTML = slice.map(({ c, idx }) => `<tr><td class="p-2.5 text-on-surface-variant">${esc(String(c.kode || '').split(' - ')[0])}</td><td class="p-2.5 font-semibold">${esc(c.uraian)}</td><td class="p-2.5">${esc(c.satuan)}</td><td class="p-2.5 text-right font-semibold">${fmtRp(c.harga)}</td><td class="p-2.5 text-center"><button type="button" data-del-ssh="${idx}" class="text-danger hover:underline font-semibold">Hapus</button></td></tr>`).join('');
+        }
+
+        if (btnSubSsh) btnSubSsh.addEventListener('click', () => { refView = 'ssh'; refPage = 1; renderRefTable(); });
+        if (btnSubKeg) btnSubKeg.addEventListener('click', () => { refView = 'keg'; refPage = 1; renderRefTable(); });
+
+        const btnGoKk = document.getElementById('btnGoKertasKerjaRef');
+        if (btnGoKk) {
+          btnGoKk.addEventListener('click', () => {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: 'NAVIGATE_SCREEN', moduleId: 'e-rkas', screenId: '2._menyusun_kertas_kerja' }, '*');
+            } else {
+              window.location.href = '../2._menyusun_kertas_kerja/code.html';
+            }
+          });
         }
 
         let searchTmr = null;
@@ -851,12 +927,21 @@
 
         if (tbodyEl) {
           tbodyEl.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-del-ssh]');
-            if (!btn) return;
-            refList.splice(Number(btn.getAttribute('data-del-ssh')), 1);
-            try { localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(refList)); } catch {}
-            renderRefTable();
-            showToast('Item SSH tambahan dihapus.');
+            const btnSsh = e.target.closest('[data-del-ssh]');
+            if (btnSsh) {
+              refList.splice(Number(btnSsh.getAttribute('data-del-ssh')), 1);
+              try { localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(refList)); } catch {}
+              renderRefTable();
+              showToast('Item SSH tambahan dihapus.');
+              return;
+            }
+            const btnKeg = e.target.closest('[data-del-keg]');
+            if (btnKeg) {
+              kegList.splice(Number(btnKeg.getAttribute('data-del-keg')), 1);
+              try { localStorage.setItem('simas_erkas_custom_kegiatan_v1', JSON.stringify(kegList)); } catch {}
+              renderRefTable();
+              showToast('Referensi kegiatan tambahan dihapus.');
+            }
           });
         }
 
@@ -874,7 +959,7 @@
         const btnClearKeg = document.getElementById('btnClearAllKeg');
         if (btnClearKeg) {
           btnClearKeg.addEventListener('click', () => {
-            if (!confirm(`Yakin hapus seluruh ${fmtNum(customKeg.length)} kegiatan hasil impor CSV?`)) return;
+            if (!confirm(`Yakin hapus seluruh ${fmtNum(kegList.length)} kegiatan hasil impor CSV?`)) return;
             localStorage.removeItem('simas_erkas_custom_kegiatan_v1');
             pushLog('Membersihkan seluruh referensi kegiatan hasil impor CSV');
             persistAndSyncGlobal('local');
@@ -896,6 +981,7 @@
           pushLog('Menambah item Referensi SSH: ' + fd.get('uraian'));
           persistAndSyncGlobal('local');
           showToast('Item SSH ditambahkan & langsung tersedia di dropdown + Tambah Kegiatan!');
+          refView = 'ssh';
           refPage = 1;
           renderRefTable();
           e.target.reset();
@@ -908,23 +994,24 @@
       if (activeTab === 'impor') {
         box.innerHTML = `
           <div class="pb-4 border-b border-border mb-5">
-            <h2 class="text-base font-bold text-text">Impor Referensi CSV (Excel Indonesia / ARKAS)</h2>
-            <p class="text-xs text-on-surface-variant mt-0.5">Mendukung pemisah koma (<code>,</code>) maupun titik koma (<code>;</code>) bawaan Excel Windows, serta otomatis menambah Kode Rekening / Kegiatan / SSH baru ke dropdown <strong>+ Tambah Kegiatan</strong>.</p>
+            <h2 class="text-base font-bold text-text">Impor Referensi CSV (Excel Indonesia / ARKAS — Deteksi Kolom Otomatis)</h2>
+            <p class="text-xs text-on-surface-variant mt-0.5">Mendukung pemisah koma (<code>,</code>), titik koma (<code>;</code>), maupun Tab, serta <strong>otomatis membaca nama kolom header</strong> (No, Program/SNP, Kegiatan, Kode Rekening, Nama Rekening, Uraian/Barang, Satuan, Harga) agar langsung terhubung ke <strong>+ Tambah Kegiatan</strong>.</p>
           </div>
           <div class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold mb-1.5">Jenis Data Referensi yang Diimpor</label>
                 <select id="inCsvKind" class="std-input">
-                  <option value="ssh">Referensi Kode Rekening &amp; Uraian SSH (kode, uraian, satuan, harga)</option>
+                  <option value="ssh">Referensi Kode Rekening &amp; Uraian SSH (otomatis deteksi kolom)</option>
                   <option value="kegiatan">Referensi Program &amp; Kegiatan BOSP (program_snp, kegiatan)</option>
+                  <option value="lengkap">Paket Lengkap ARKAS (Program + Kegiatan + Rekening + SSH sekaligus)</option>
                 </select>
               </div>
               <div class="flex items-end gap-2 flex-wrap">
                 <label class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">
                   <span class="material-symbols-outlined" style="font-size:16px">upload_file</span>
                   <span>Pilih Berkas CSV</span>
-                  <input id="inCsvFile" type="file" accept=".csv,text/csv,text/plain" class="hidden" />
+                  <input id="inCsvFile" type="file" accept=".csv,.tsv,text/csv,text/plain" class="hidden" />
                 </label>
                 <button type="button" id="btnDlCsvTpl" class="px-3.5 py-2 rounded-lg border border-border bg-white hover:bg-neutral-bg text-xs font-semibold">Unduh Template CSV</button>
               </div>
@@ -965,18 +1052,67 @@
           return out;
         }
 
-        let stagedCsvRows = [];
+        function normHdr(s) {
+          return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        }
+
+        function detectCsvHeaderMap(headers) {
+          const idx = {
+            no: -1,
+            kodeProgram: -1,
+            program: -1,
+            kodeKegiatan: -1,
+            kegiatan: -1,
+            kodeRek: -1,
+            namaRek: -1,
+            uraian: -1,
+            satuan: -1,
+            harga: -1
+          };
+          headers.forEach((raw, i) => {
+            const h = normHdr(raw);
+            if (!h) return;
+            if (idx.no < 0 && (h === 'no' || h === 'nomor' || h === 'urut' || h === 'no_urut')) idx.no = i;
+            else if (idx.kodeProgram < 0 && (h === 'kode_program' || h === 'kd_program' || h === 'kode_snp')) idx.kodeProgram = i;
+            else if (idx.program < 0 && (h.includes('program') || h.includes('standar') || h === 'snp')) idx.program = i;
+            else if (idx.kodeKegiatan < 0 && (h === 'kode_kegiatan' || h === 'kd_kegiatan' || h === 'kode_giat')) idx.kodeKegiatan = i;
+            else if (idx.kegiatan < 0 && (h.includes('kegiatan') || h.includes('sub_giat') || h.includes('aktivitas'))) idx.kegiatan = i;
+            else if (idx.kodeRek < 0 && (h === 'kode' || h.includes('kode_rek') || h === 'koderekening' || h === 'rekening' || h === 'rekening_belanja' || h === 'akun' || h === 'kode_akun')) idx.kodeRek = i;
+            else if (idx.namaRek < 0 && (h.includes('nama_rek') || h.includes('uraian_rek') || h === 'rekening_nama' || h === 'nama_akun')) idx.namaRek = i;
+            else if (idx.uraian < 0 && (h.includes('uraian') || h.includes('barang') || h.includes('komponen') || h.includes('spesifikasi') || h.includes('nama_ssh') || h === 'item' || h === 'deskripsi' || h === 'nama_item')) idx.uraian = i;
+            else if (idx.satuan < 0 && (h.includes('satuan') || h === 'unit' || h === 'uom')) idx.satuan = i;
+            else if (idx.harga < 0 && (h.includes('harga') || h.includes('tarif') || h.includes('nominal') || h.includes('biaya') || h.includes('nilai') || h === 'ssh')) idx.harga = i;
+          });
+          return idx;
+        }
+
+        function joinCodeName(codeVal, nameVal) {
+          const c = String(codeVal || '').trim();
+          const n = String(nameVal || '').trim();
+          if (c && n && !n.toLowerCase().startsWith(c.toLowerCase())) return c + ' - ' + n;
+          return n || c;
+        }
+
+        let stagedSshRows = [];
+        let stagedKegRows = [];
         let stagedKind = 'ssh';
 
         document.getElementById('btnDlCsvTpl').addEventListener('click', () => {
           const kind = document.getElementById('inCsvKind').value;
-          const sample =
-            kind === 'kegiatan'
-              ? 'program_snp;kegiatan\n02. Standar Isi;02.03.05 - Pengadaan Buku Muatan Lokal & Literasi Sekolah\n05. Standar Sarpras;05.08.09 - Pengadaan Meja dan Kursi Belajar Siswa\n'
-              : 'kode;uraian;satuan;harga\n5.1.02.01.01.0024 - Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor;Kertas Buffalo Warna (Pak isi 100);Pak;42000\n5.2.02.05.01.0005 - Belanja Modal Alat Kantor Lainnya;Papan Tulis Whiteboard Gantung 120x240cm;Unit;780000\n';
+          let sample = '';
+          let fname = 'template-ssh-rekening-erkas.csv';
+          if (kind === 'kegiatan') {
+            sample = 'program_snp;kegiatan\n02. Standar Isi;02.03.05 - Pengadaan Buku Muatan Lokal & Literasi Sekolah\n05. Standar Sarpras;05.08.09 - Pengadaan Meja dan Kursi Belajar Siswa\n';
+            fname = 'template-kegiatan-erkas.csv';
+          } else if (kind === 'lengkap') {
+            sample = 'program_snp;kegiatan;kode_rekening;uraian;satuan;harga\n03. Standar Proses;03.03.04 - Pengadaan Alat Tulis Kantor & Bahan Pembelajaran;5.1.02.01.01.0024 - Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor;Kertas HVS A4 80gr Sidu;Rim;58000\n05. Standar Sarpras;05.08.04 - Pengadaan Peralatan TIK & Multimedia;5.2.02.10.01.0002 - Belanja Modal Personal Computer;Laptop Chromebook Pendidikan TKDN;Unit;5850000\n';
+            fname = 'template-lengkap-arkas-erkas.csv';
+          } else {
+            sample = 'kode_rekening;uraian;satuan;harga\n5.1.02.01.01.0024 - Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor;Kertas Buffalo Warna (Pak isi 100);Pak;42000\n5.2.02.05.01.0005 - Belanja Modal Alat Kantor Lainnya;Papan Tulis Whiteboard Gantung 120x240cm;Unit;780000\n';
+          }
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob([sample], { type: 'text/csv;charset=utf-8' }));
-          a.download = kind === 'kegiatan' ? 'template-kegiatan-erkas.csv' : 'template-ssh-rekening-erkas.csv';
+          a.download = fname;
           a.click();
         });
 
@@ -987,95 +1123,183 @@
           const r = new FileReader();
           r.onload = () => {
             const rawLines = String(r.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim().length > 0);
-            if (rawLines.length < 2) {
-              document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Berkas CSV kosong atau hanya berisi header.</span>';
+            if (!rawLines.length) {
+              document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Berkas CSV kosong.</span>';
               return;
             }
-            const sep = (rawLines[0].match(/;/g) || []).length >= (rawLines[0].match(/,/g) || []).length ? ';' : ',';
-            stagedCsvRows = [];
-            rawLines.slice(1).forEach((ln) => {
+            const first = rawLines[0];
+            const semiC = (first.match(/;/g) || []).length;
+            const commaC = (first.match(/,/g) || []).length;
+            const tabC = (first.match(/\t/g) || []).length;
+            const sep = tabC > semiC && tabC > commaC ? '\t' : (semiC >= commaC ? ';' : ',');
+
+            const firstCells = parseCsvLine(first, sep);
+            const colMap = detectCsvHeaderMap(firstCells);
+            const hasHeaderHit =
+              colMap.program >= 0 || colMap.kegiatan >= 0 || colMap.kodeRek >= 0 ||
+              colMap.uraian >= 0 || colMap.satuan >= 0 || colMap.harga >= 0 || colMap.no >= 0;
+            const dataLines = hasHeaderHit ? rawLines.slice(1) : rawLines;
+
+            if (!dataLines.length) {
+              document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Berkas CSV hanya berisi baris header tanpa data.</span>';
+              return;
+            }
+
+            stagedSshRows = [];
+            stagedKegRows = [];
+
+            const hasKegCols = colMap.kegiatan >= 0 || colMap.kodeKegiatan >= 0;
+            const hasSshCols = (colMap.kodeRek >= 0 || colMap.namaRek >= 0) && colMap.uraian >= 0;
+            const skipOffset = colMap.no === 0 ? 1 : 0;
+
+            dataLines.forEach((ln) => {
               const p = parseCsvLine(ln, sep);
-              if (stagedKind === 'kegiatan' && p.length >= 2 && p[0] && p[1]) {
-                stagedCsvRows.push({ program: p[0], kegiatan: p[1] });
-              } else if (stagedKind === 'ssh' && p.length >= 4 && p[0] && p[1]) {
-                stagedCsvRows.push({
-                  kode: p[0],
-                  uraian: p[1],
-                  satuan: p[2] || 'Unit',
-                  harga: parseNum(p[3])
-                });
+              if (p.length < 2) return;
+
+              // Ekstrak Kegiatan (bila mode kegiatan / lengkap / atau kolom kegiatan terdeteksi otomatis)
+              if (stagedKind === 'kegiatan' || stagedKind === 'lengkap' || (hasHeaderHit && hasKegCols)) {
+                let prog = '';
+                let keg = '';
+                if (hasHeaderHit && hasKegCols) {
+                  prog = joinCodeName(colMap.kodeProgram >= 0 ? p[colMap.kodeProgram] : '', colMap.program >= 0 ? p[colMap.program] : '');
+                  keg = joinCodeName(colMap.kodeKegiatan >= 0 ? p[colMap.kodeKegiatan] : '', colMap.kegiatan >= 0 ? p[colMap.kegiatan] : '');
+                  if (!prog && keg) prog = '00. Referensi CSV Unggahan';
+                } else if (stagedKind === 'kegiatan') {
+                  prog = p[skipOffset] || '';
+                  keg = p[skipOffset + 1] || '';
+                } else if (stagedKind === 'lengkap' && p.length >= 6) {
+                  prog = p[skipOffset] || '';
+                  keg = p[skipOffset + 1] || '';
+                }
+                if (prog && keg) stagedKegRows.push({ program: prog, kegiatan: keg });
+              }
+
+              // Ekstrak SSH & Kode Rekening (bila mode ssh / lengkap / atau kolom SSH terdeteksi otomatis)
+              if (stagedKind === 'ssh' || stagedKind === 'lengkap' || (hasHeaderHit && hasSshCols)) {
+                let kode = '';
+                let uraian = '';
+                let satuan = 'Unit';
+                let harga = 0;
+                if (hasHeaderHit && hasSshCols) {
+                  kode = joinCodeName(colMap.kodeRek >= 0 ? p[colMap.kodeRek] : '', colMap.namaRek >= 0 ? p[colMap.namaRek] : '');
+                  uraian = colMap.uraian >= 0 ? (p[colMap.uraian] || '') : '';
+                  satuan = (colMap.satuan >= 0 ? p[colMap.satuan] : '') || 'Unit';
+                  harga = colMap.harga >= 0 ? parseNum(p[colMap.harga]) : 0;
+                } else if (stagedKind === 'lengkap' && p.length >= 6) {
+                  kode = p[skipOffset + 2] || '';
+                  uraian = p[skipOffset + 3] || '';
+                  satuan = p[skipOffset + 4] || 'Unit';
+                  harga = parseNum(p[skipOffset + 5]);
+                } else if (stagedKind === 'ssh' && p.length >= 2) {
+                  kode = p[skipOffset] || '';
+                  uraian = p[skipOffset + 1] || '';
+                  satuan = p[skipOffset + 2] || 'Unit';
+                  harga = p.length > skipOffset + 3 ? parseNum(p[skipOffset + 3]) : 0;
+                }
+                if (kode && uraian) {
+                  stagedSshRows.push({ kode, uraian, satuan: satuan || 'Unit', harga });
+                }
               }
             });
 
-            if (!stagedCsvRows.length) {
-              document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Tidak ada baris valid terbaca. Cek jumlah kolom sesuai template CSV.</span>';
+            if (!stagedSshRows.length && !stagedKegRows.length) {
+              document.getElementById('csvResult').innerHTML = '<span class="text-danger font-semibold">Tidak ada baris valid terbaca. Pastikan CSV memiliki minimal kolom Kode Rekening &amp; Uraian (untuk SSH) atau Program &amp; Kegiatan.</span>';
               return;
             }
 
             const wrap = document.getElementById('csvPreviewWrap');
             wrap.classList.remove('hidden');
-            document.getElementById('csvPreviewMeta').innerHTML = `<span>Terbaca <strong>${stagedCsvRows.length} baris</strong> (pemisah: <code>${sep}</code>) dari <code>${esc(f.name)}</code>. Pratinjau 10 baris pertama:</span>`;
-            const headHtml = stagedKind === 'kegiatan'
-              ? '<tr><th class="p-2">Program / SNP</th><th class="p-2">Nama Kegiatan</th></tr>'
-              : '<tr><th class="p-2">Kode Rekening</th><th class="p-2">Uraian SSH</th><th class="p-2">Satuan</th><th class="p-2 text-right">Harga</th></tr>';
-            const bodyHtml = stagedCsvRows.slice(0, 10).map((row) =>
-              stagedKind === 'kegiatan'
-                ? `<tr><td class="p-2 font-semibold">${esc(row.program)}</td><td class="p-2">${esc(row.kegiatan)}</td></tr>`
-                : `<tr><td class="p-2 text-on-surface-variant">${esc(row.kode)}</td><td class="p-2 font-semibold">${esc(row.uraian)}</td><td class="p-2">${esc(row.satuan)}</td><td class="p-2 text-right font-semibold">${fmtRp(row.harga)}</td></tr>`
-            ).join('');
-            document.getElementById('csvPreviewTable').innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-neutral-bg">${headHtml}</thead><tbody class="divide-y divide-border">${bodyHtml}</tbody></table>`;
+            const sepLabel = sep === '\t' ? 'TAB' : sep;
+            const summaryParts = [];
+            if (stagedSshRows.length) summaryParts.push(`<strong>${fmtNum(stagedSshRows.length)} baris SSH/Rekening</strong>`);
+            if (stagedKegRows.length) summaryParts.push(`<strong>${fmtNum(stagedKegRows.length)} baris Program/Kegiatan</strong>`);
+            document.getElementById('csvPreviewMeta').innerHTML =
+              `<span>Terdeteksi ${summaryParts.join(' + ')} (pemisah: <code>${sepLabel}</code>${hasHeaderHit ? ', kolom header terdeteksi otomatis' : ', mode urutan kolom'}) dari <code>${esc(f.name)}</code>. Pratinjau 10 baris pertama:</span>`;
+
+            let previewHtml = '';
+            if (stagedSshRows.length) {
+              const sshBody = stagedSshRows.slice(0, 10).map((row) =>
+                `<tr><td class="p-2 text-on-surface-variant">${esc(row.kode)}</td><td class="p-2 font-semibold">${esc(row.uraian)}</td><td class="p-2">${esc(row.satuan)}</td><td class="p-2 text-right font-semibold">${fmtRp(row.harga)}</td></tr>`
+              ).join('');
+              previewHtml += `<table class="w-full text-left text-xs"><thead class="bg-neutral-bg"><tr><th class="p-2">Kode Rekening</th><th class="p-2">Uraian SSH</th><th class="p-2">Satuan</th><th class="p-2 text-right">Harga</th></tr></thead><tbody class="divide-y divide-border">${sshBody}</tbody></table>`;
+            }
+            if (stagedKegRows.length) {
+              const kegBody = stagedKegRows.slice(0, 10).map((row) =>
+                `<tr><td class="p-2 font-semibold text-primary-container">${esc(row.program)}</td><td class="p-2">${esc(row.kegiatan)}</td></tr>`
+              ).join('');
+              previewHtml += `${stagedSshRows.length ? '<div class="px-2 py-1.5 bg-neutral-bg border-y border-border text-[11px] font-bold text-on-surface-variant">Pratinjau Program &amp; Kegiatan Terdeteksi:</div>' : ''}<table class="w-full text-left text-xs"><thead class="bg-neutral-bg"><tr><th class="p-2">Program / SNP</th><th class="p-2">Nama Kegiatan</th></tr></thead><tbody class="divide-y divide-border">${kegBody}</tbody></table>`;
+            }
+            document.getElementById('csvPreviewTable').innerHTML = previewHtml;
+            document.getElementById('csvResult').innerHTML = '';
           };
           r.readAsText(f, 'UTF-8');
         });
 
         document.getElementById('btnCancelCsv').addEventListener('click', () => {
-          stagedCsvRows = [];
+          stagedSshRows = [];
+          stagedKegRows = [];
           document.getElementById('csvPreviewWrap').classList.add('hidden');
         });
 
         document.getElementById('btnCommitCsv').addEventListener('click', () => {
-          if (!stagedCsvRows.length) return;
+          if (!stagedSshRows.length && !stagedKegRows.length) return;
           const replaceOld = Boolean(document.getElementById('chkReplaceCsv') && document.getElementById('chkReplaceCsv').checked);
           const MAX_ROWS = 3000;
           try {
-            let finalCount = 0;
-            if (stagedKind === 'kegiatan') {
+            const savedInfo = [];
+            if (stagedKegRows.length) {
               const cur = replaceOld ? [] : JSON.parse(localStorage.getItem('simas_erkas_custom_kegiatan_v1') || '[]');
               const map = new Map();
-              cur.concat(stagedCsvRows).forEach((r) => {
+              cur.concat(stagedKegRows).forEach((r) => {
                 if (!r || !r.program || !r.kegiatan) return;
                 const key = (String(r.program).trim() + '|' + String(r.kegiatan).trim()).toLowerCase();
-                if (!map.has(key)) map.set(key, { program: String(r.program).trim(), kegiatan: String(r.kegiatan).trim() });
+                if (!map.has(key)) map.set(key, { program: String(r.program).trim().slice(0, 140), kegiatan: String(r.kegiatan).trim().slice(0, 180) });
               });
-              const merged = Array.from(map.values()).slice(0, MAX_ROWS);
-              localStorage.setItem('simas_erkas_custom_kegiatan_v1', JSON.stringify(merged));
-              finalCount = merged.length;
-            } else {
+              const mergedKeg = Array.from(map.values()).slice(0, MAX_ROWS);
+              localStorage.setItem('simas_erkas_custom_kegiatan_v1', JSON.stringify(mergedKeg));
+              savedInfo.push(`${fmtNum(mergedKeg.length)} Kegiatan unik`);
+            }
+            if (stagedSshRows.length) {
               const cur = replaceOld ? [] : loadCustomSsh();
               const map = new Map();
-              cur.concat(stagedCsvRows).forEach((r) => {
+              cur.concat(stagedSshRows).forEach((r) => {
                 if (!r || !r.kode || !r.uraian) return;
                 const key = (String(r.kode).split(' - ')[0].trim() + '|' + String(r.uraian).trim()).toLowerCase();
                 map.set(key, {
-                  kode: String(r.kode).trim().slice(0, 120),
-                  uraian: String(r.uraian).trim().slice(0, 160),
+                  kode: String(r.kode).trim().slice(0, 140),
+                  uraian: String(r.uraian).trim().slice(0, 180),
                   satuan: String(r.satuan || 'Unit').trim().slice(0, 30),
                   harga: Number(r.harga) || 0
                 });
               });
-              const merged = Array.from(map.values()).slice(0, MAX_ROWS);
-              localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(merged));
-              finalCount = merged.length;
+              const mergedSsh = Array.from(map.values()).slice(0, MAX_ROWS);
+              localStorage.setItem(ERKAS_CUSTOM_REF_KEY, JSON.stringify(mergedSsh));
+              savedInfo.push(`${fmtNum(mergedSsh.length)} Item SSH unik`);
             }
-            pushLog(`Mengimpor ${stagedCsvRows.length} baris Referensi ${stagedKind.toUpperCase()} via CSV (total unik: ${finalCount})`);
+            pushLog(`Mengimpor Referensi CSV (${savedInfo.join(' & ')})`);
             persistAndSyncGlobal('local');
             document.getElementById('csvPreviewWrap').classList.add('hidden');
-            document.getElementById('csvResult').innerHTML = `<span class="text-success font-semibold">✓ Berhasil menerapkan referensi (total ${fmtNum(finalCount)} baris unik, bebas duplikat &amp; ringan). Langsung tersedia di dropdown + Tambah Kegiatan!</span>`;
-            showToast(`Berhasil! Total ${fmtNum(finalCount)} referensi unik tersimpan.`);
+            document.getElementById('csvResult').innerHTML = `
+              <div class="p-3 rounded-xl bg-success-bg border border-green-200 text-success font-semibold flex flex-wrap items-center justify-between gap-2">
+                <span>✓ Berhasil menerapkan ${savedInfo.join(' &amp; ')} ke Referensi e-RKAS. Langsung aktif di <strong>+ Tambah Kegiatan</strong>!</span>
+                <button type="button" id="btnJumpKkAfterCsv" class="px-3 py-1.5 rounded-lg bg-primary-container text-white text-xs font-semibold">→ Buka Kertas Kerja (+ Tambah Kegiatan)</button>
+              </div>`;
+            const jumpBtn = document.getElementById('btnJumpKkAfterCsv');
+            if (jumpBtn) {
+              jumpBtn.addEventListener('click', () => {
+                if (window.parent && window.parent !== window) {
+                  window.parent.postMessage({ type: 'NAVIGATE_SCREEN', moduleId: 'e-rkas', screenId: '2._menyusun_kertas_kerja' }, '*');
+                } else {
+                  window.location.href = '../2._menyusun_kertas_kerja/code.html';
+                }
+              });
+            }
+            showToast(`Berhasil! ${savedInfo.join(' & ')} tersimpan & terhubung.`);
           } catch (err) {
             document.getElementById('csvResult').innerHTML = `<span class="text-danger font-semibold">Penyimpanan browser penuh. Centang "Ganti seluruh data impor lama" atau kecilkan jumlah baris CSV (maks 3.000 baris).</span>`;
           }
-          stagedCsvRows = [];
+          stagedSshRows = [];
+          stagedKegRows = [];
         });
         return;
       }
@@ -1259,6 +1483,6 @@
 
     renderTab();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-11"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-12"></script>
 </body>
 </html>

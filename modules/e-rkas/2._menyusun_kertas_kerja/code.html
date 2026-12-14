@@ -440,12 +440,12 @@
 <script>
     (function () {
       const tabs = document.querySelectorAll('.month-tab');
-      const rows = document.querySelectorAll('#kertas-kerja-body tr');
       const searchInput = document.getElementById('search-input');
       let activeMonth = 'Semua';
 
       function filterRows() {
         const query = (searchInput.value || '').toLowerCase().trim();
+        const rows = document.querySelectorAll('#kertas-kerja-body tr');
         rows.forEach((row) => {
           const rowMonth = row.getAttribute('data-month');
           const matchesMonth = activeMonth === 'Semua' || rowMonth === activeMonth;
@@ -470,5 +470,5 @@
       searchInput.addEventListener('input', filterRows);
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-17"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-12"></script>
 </body></html>
