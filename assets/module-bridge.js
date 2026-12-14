@@ -2492,7 +2492,8 @@
   function findRoute(el) {
     const routes = MODULE_ROUTES[currentModuleId];
     if (!routes) return null;
-    if (el.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-kkg-modal, #simas-print-overlay')) return null;
+    if (el.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-kkg-modal, #simas-print-overlay, #amprah-print-modal')) return null;
+    if (el.classList.contains('amprah-local-btn')) return null;
 
     const text = getCleanText(el);
     if (!text) return null;
@@ -2536,7 +2537,8 @@
     function (e) {
       const target = e.target.closest('a, button');
       if (!target) return;
-      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-kkg-modal, #simas-print-overlay, #erkasSetNav, #erkasSetContent')) return;
+      if (target.closest('#simas-bridge-sync-pill, #simas-pipeline-import-box, #simas-erkas-add-modal, #simas-bku-modal, #simas-kkg-modal, #simas-print-overlay, #amprah-print-modal, #erkasSetNav, #erkasSetContent')) return;
+      if (target.classList.contains('amprah-local-btn')) return;
 
       const txt = getCleanText(target);
 
@@ -3086,7 +3088,9 @@
     if (!data || data.source !== 'SIMAS_SHELL') return;
 
     if (data.type === 'PRINT_SCREEN') {
-      if (currentModuleId === 'e-rkas') {
+      if (typeof window.__openAmprahPrintModal === 'function') {
+        window.__openAmprahPrintModal('__form__');
+      } else if (currentModuleId === 'e-rkas') {
         const h1 = document.querySelector('main h1') || document.querySelector('h1');
         openOfficialPrintPreview((h1 && h1.textContent.trim()) || 'Dokumen e-RKAS Sekolah');
       } else {

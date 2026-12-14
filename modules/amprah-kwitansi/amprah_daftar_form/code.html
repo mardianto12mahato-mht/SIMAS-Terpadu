@@ -123,6 +123,143 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+    /* Modal & Lembar Cetak Resmi Amprah */
+    #amprah-print-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(11, 28, 54, 0.72);
+      overflow-y: auto;
+      padding: 18px 14px 36px;
+    }
+    #amprah-print-modal.hidden {
+      display: none !important;
+    }
+    .amprah-print-toolbar {
+      max-width: 1120px;
+      margin: 0 auto 14px;
+      background: #0f4c5c;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .amprah-print-sheet {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #000000;
+      padding: 26px 32px;
+      border-radius: 8px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.38;
+    }
+    .amprah-print-sheet.paper-a4 {
+      max-width: 820px;
+    }
+    .amprah-kop-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 3px double #000000;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+    }
+    .amprah-kop-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .amprah-kop-center {
+      flex: 1;
+      text-align: center;
+      line-height: 1.24;
+    }
+    .amprah-kop-l1 { font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 400; text-transform: uppercase; }
+    .amprah-kop-l2 { font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 400; text-transform: uppercase; }
+    .amprah-kop-l3 { font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-weight: 700; text-transform: uppercase; margin: 1px 0; }
+    .amprah-kop-l4 { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; font-weight: 400; margin-top: 2px; }
+    .amprah-doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5pt;
+      margin-top: 10px;
+    }
+    .amprah-doc-table th,
+    .amprah-doc-table td {
+      border: 1px solid #000000;
+      padding: 5px 6px;
+      vertical-align: middle;
+    }
+    .amprah-doc-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+    }
+    .amprah-ttd-cell {
+      min-width: 112px;
+      height: 30px;
+      font-size: 8.5pt;
+      white-space: nowrap;
+    }
+    .amprah-sig-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 22px;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .amprah-sig-space {
+      height: 54px;
+    }
+
+    @media print {
+      body.amprah-printing-official > *:not(#amprah-print-modal) {
+        display: none !important;
+      }
+      body.amprah-printing-official #amprah-print-modal {
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      body.amprah-printing-official .amprah-print-toolbar,
+      #simas-bridge-sync-pill,
+      #simas-bridge-toast {
+        display: none !important;
+      }
+      body.amprah-printing-official .amprah-print-sheet {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      .amprah-doc-table th {
+        background: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
   </style>
 </head>
 <body class="bg-canvas-cream text-on-surface font-body-md text-body-md antialiased min-h-screen">
@@ -205,9 +342,15 @@
 <h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">Amprah Pembayaran</h1>
 <p class="text-body-md font-body-md text-on-surface-variant mt-1">Kelola daftar amprah honorarium, persetujuan kepala sekolah, dan perhitungan PPh 21.</p>
 </div>
-<a class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98] shrink-0" href="#form-amprah-baru">
+<div class="flex flex-wrap items-center gap-2.5 shrink-0">
+<button class="amprah-local-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-secondary text-on-secondary text-label-lg font-label-lg hover:opacity-95 transition-all duration-200 active:scale-[0.98]" id="btnOpenPrintHeader" type="button">
+<span class="material-symbols-outlined text-lg">print</span>
+<span>Cetak Amprah</span>
+</button>
+<a class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" href="#form-amprah-baru">
 <span>+ Buat Amprah Baru</span>
 </a>
+</div>
 </div>
 <!-- Top Section: Filter Bar & Amprah Table -->
 <section class="bg-surface-warm rounded-xl ambient-card p-4 sm:p-6 space-y-4">
@@ -256,8 +399,9 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-on-tertiary-container/20 text-tertiary-container">Kwitansi terbit</span>
 </td>
 <td class="py-3.5 px-3 text-right">
-<button class="inline-flex items-center justify-center p-1.5 rounded-lg text-primary-container hover:bg-surface-container transition-colors" title="Unduh PDF Amprah" type="button">
-<span class="material-symbols-outlined text-xl">picture_as_pdf</span>
+<button class="amprah-local-btn btn-print-amprah-row inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary-container hover:bg-primary-container hover:text-on-primary text-label-md font-label-md transition-colors" title="Cetak Amprah" type="button">
+<span class="material-symbols-outlined text-base">print</span>
+<span>Cetak</span>
 </button>
 </td>
 </tr>
@@ -270,8 +414,9 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary/15 text-secondary">Disetujui</span>
 </td>
 <td class="py-3.5 px-3 text-right">
-<button class="inline-flex items-center justify-center p-1.5 rounded-lg text-primary-container hover:bg-surface-container transition-colors" title="Unduh PDF Amprah" type="button">
-<span class="material-symbols-outlined text-xl">picture_as_pdf</span>
+<button class="amprah-local-btn btn-print-amprah-row inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary-container hover:bg-primary-container hover:text-on-primary text-label-md font-label-md transition-colors" title="Cetak Amprah" type="button">
+<span class="material-symbols-outlined text-base">print</span>
+<span>Cetak</span>
 </button>
 </td>
 </tr>
@@ -284,8 +429,9 @@
 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-status-draft/15 text-status-draft">Draft</span>
 </td>
 <td class="py-3.5 px-3 text-right">
-<button class="inline-flex items-center justify-center p-1.5 rounded-lg text-primary-container hover:bg-surface-container transition-colors" title="Unduh PDF Amprah" type="button">
-<span class="material-symbols-outlined text-xl">picture_as_pdf</span>
+<button class="amprah-local-btn btn-print-amprah-row inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary-container hover:bg-primary-container hover:text-on-primary text-label-md font-label-md transition-colors" title="Cetak Amprah" type="button">
+<span class="material-symbols-outlined text-base">print</span>
+<span>Cetak</span>
 </button>
 </td>
 </tr>
@@ -361,73 +507,85 @@
 </div>
 </div>
 <!-- Wide Detail Table -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="text-label-md font-label-md text-on-surface-variant">Rincian Daftar Penerima &amp; Perhitungan PPh 21 (dapat diubah langsung)</div>
+<button class="amprah-local-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary-container text-primary-container hover:bg-surface-container text-label-md font-label-md transition-colors" id="btnAddAmprahRecipient" type="button">
+<span class="material-symbols-outlined text-base">person_add</span>
+<span>+ Tambah Penerima</span>
+</button>
+</div>
 <div class="overflow-x-auto rounded-lg border border-outline-variant/50">
-<table class="w-full text-left border-collapse min-w-[820px]">
+<table class="w-full text-left border-collapse min-w-[860px]">
 <thead>
 <tr class="bg-canvas-cream/70 border-b border-outline-variant/50 text-label-md font-label-md text-on-surface-variant">
 <th class="py-3 px-3 w-12 text-center">No</th>
 <th class="py-3 px-3">Nama</th>
 <th class="py-3 px-3">Pangkat/Gol</th>
-<th class="py-3 px-3 text-center">Volume</th>
-<th class="py-3 px-3 text-right">Jumlah</th>
+<th class="py-3 px-3 text-center w-20">Volume</th>
+<th class="py-3 px-3 text-right w-32">Jumlah (Rp)</th>
 <th class="py-3 px-3 text-right">Total</th>
-<th class="py-3 px-3 text-right w-36">PPh 21 (Rp)</th>
+<th class="py-3 px-3 text-right w-32">PPh 21 (Rp)</th>
 <th class="py-3 px-3 text-right">Diterima</th>
 <th class="py-3 px-3 text-center w-24">TTD</th>
+<th class="py-3 px-2 text-center w-12">Hapus</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-outline-variant/30 text-body-md font-body-md" id="amprah-detail-rows">
 <tr class="detail-row hover:bg-canvas-cream/40" data-total="150000" data-volume="4">
-<td class="py-3 px-3 text-center tabular-nums text-on-surface-variant">1</td>
-<td class="py-3 px-3 font-label-lg text-label-lg text-on-surface">Siti Aminah, S.Pd</td>
-<td class="py-3 px-3 text-on-surface-variant">Penata Muda / IIIa</td>
-<td class="py-3 px-3 text-center tabular-nums">4</td>
-<td class="py-3 px-3 text-right tabular-nums">Rp 37.500</td>
-<td class="py-3 px-3 text-right tabular-nums font-label-lg text-label-lg">Rp 150.000</td>
-<td class="py-3 px-3 text-right">
-<input aria-label="PPh 21 Siti Aminah" class="pph-input w-28 text-right rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2.5 py-1.5 focus:ring-2 focus:ring-secondary focus:border-secondary" max="150000" min="0" type="number" value="7500"/>
+<td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">1</td>
+<td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" type="text" value="Siti Aminah, S.Pd"/></td>
+<td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" type="text" value="Penata Muda / IIIa"/></td>
+<td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="4"/></td>
+<td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="37500"/></td>
+<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">Rp 150.000</td>
+<td class="py-2.5 px-3 text-right">
+<input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="7500"/>
 </td>
-<td class="py-3 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 142.500</td>
-<td class="py-3 px-3 text-center text-on-surface-variant text-body-sm font-body-sm">1. .......</td>
+<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 142.500</td>
+<td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">1. .......</td>
+<td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
 </tr>
 <tr class="detail-row hover:bg-canvas-cream/40" data-total="120000" data-volume="4">
-<td class="py-3 px-3 text-center tabular-nums text-on-surface-variant">2</td>
-<td class="py-3 px-3 font-label-lg text-label-lg text-on-surface">Budi Santoso, S.Pd</td>
-<td class="py-3 px-3 text-on-surface-variant">Penata / IIIc</td>
-<td class="py-3 px-3 text-center tabular-nums">4</td>
-<td class="py-3 px-3 text-right tabular-nums">Rp 30.000</td>
-<td class="py-3 px-3 text-right tabular-nums font-label-lg text-label-lg">Rp 120.000</td>
-<td class="py-3 px-3 text-right">
-<input aria-label="PPh 21 Budi Santoso" class="pph-input w-28 text-right rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2.5 py-1.5 focus:ring-2 focus:ring-secondary focus:border-secondary" max="120000" min="0" type="number" value="6000"/>
+<td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">2</td>
+<td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" type="text" value="Budi Santoso, S.Pd"/></td>
+<td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" type="text" value="Penata / IIIc"/></td>
+<td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="4"/></td>
+<td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="30000"/></td>
+<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">Rp 120.000</td>
+<td class="py-2.5 px-3 text-right">
+<input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="6000"/>
 </td>
-<td class="py-3 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 114.000</td>
-<td class="py-3 px-3 text-center text-on-surface-variant text-body-sm font-body-sm">2. .......</td>
+<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 114.000</td>
+<td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">2. .......</td>
+<td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
 </tr>
 <tr class="detail-row hover:bg-canvas-cream/40" data-total="100000" data-volume="2">
-<td class="py-3 px-3 text-center tabular-nums text-on-surface-variant">3</td>
-<td class="py-3 px-3 font-label-lg text-label-lg text-on-surface">Rina Marlina, S.Pd.SD</td>
-<td class="py-3 px-3 text-on-surface-variant">Pengatur / IIc</td>
-<td class="py-3 px-3 text-center tabular-nums">2</td>
-<td class="py-3 px-3 text-right tabular-nums">Rp 50.000</td>
-<td class="py-3 px-3 text-right tabular-nums font-label-lg text-label-lg">Rp 100.000</td>
-<td class="py-3 px-3 text-right">
-<input aria-label="PPh 21 Rina Marlina" class="pph-input w-28 text-right rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2.5 py-1.5 focus:ring-2 focus:ring-secondary focus:border-secondary" max="100000" min="0" type="number" value="0"/>
+<td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">3</td>
+<td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" type="text" value="Rina Marlina, S.Pd.SD"/></td>
+<td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" type="text" value="Pengatur / IIc"/></td>
+<td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="2"/></td>
+<td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="50000"/></td>
+<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">Rp 100.000</td>
+<td class="py-2.5 px-3 text-right">
+<input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="0"/>
 </td>
-<td class="py-3 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 100.000</td>
-<td class="py-3 px-3 text-center text-on-surface-variant text-body-sm font-body-sm">3. .......</td>
+<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 100.000</td>
+<td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">3. .......</td>
+<td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
 </tr>
 <tr class="detail-row hover:bg-canvas-cream/40" data-total="80000" data-volume="2">
-<td class="py-3 px-3 text-center tabular-nums text-on-surface-variant">4</td>
-<td class="py-3 px-3 font-label-lg text-label-lg text-on-surface">Ahmad Fauzi</td>
-<td class="py-3 px-3 text-on-surface-variant">Honorer</td>
-<td class="py-3 px-3 text-center tabular-nums">2</td>
-<td class="py-3 px-3 text-right tabular-nums">Rp 40.000</td>
-<td class="py-3 px-3 text-right tabular-nums font-label-lg text-label-lg">Rp 80.000</td>
-<td class="py-3 px-3 text-right">
-<input aria-label="PPh 21 Ahmad Fauzi" class="pph-input w-28 text-right rounded-lg bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2.5 py-1.5 focus:ring-2 focus:ring-secondary focus:border-secondary" max="80000" min="0" type="number" value="0"/>
+<td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">4</td>
+<td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" type="text" value="Ahmad Fauzi"/></td>
+<td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" type="text" value="Honorer"/></td>
+<td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="2"/></td>
+<td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="40000"/></td>
+<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">Rp 80.000</td>
+<td class="py-2.5 px-3 text-right">
+<input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="0"/>
 </td>
-<td class="py-3 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 80.000</td>
-<td class="py-3 px-3 text-center text-on-surface-variant text-body-sm font-body-sm">4. .......</td>
+<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 80.000</td>
+<td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">4. .......</td>
+<td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
 </tr>
 </tbody>
 <!-- Pinned Totals Row -->
@@ -439,17 +597,21 @@
 <td class="py-3.5 px-3 text-right tabular-nums" id="total-nominal">Rp 450.000</td>
 <td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant" id="total-pph">Rp 13.500</td>
 <td class="py-3.5 px-3 text-right tabular-nums text-secondary" id="total-diterima">Rp 436.500</td>
-<td class="py-3.5 px-3"></td>
+<td class="py-3.5 px-3" colspan="2"></td>
 </tr>
 </tfoot>
 </table>
 </div>
 <!-- Form Actions -->
 <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
-<button id="btnSimpanDraftAmprah" class="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-outline text-label-lg font-label-lg text-on-surface hover:bg-canvas-cream transition-all duration-200 active:scale-[0.98]" type="button">
+<button id="btnCetakFormAmprah" class="amprah-local-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-secondary text-on-secondary text-label-lg font-label-lg hover:opacity-95 transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-lg">print</span>
+<span>Pratinjau &amp; Cetak Amprah</span>
+</button>
+<button id="btnSimpanDraftAmprah" class="amprah-local-btn w-full sm:w-auto px-4 py-2.5 rounded-lg border border-outline text-label-lg font-label-lg text-on-surface hover:bg-canvas-cream transition-all duration-200 active:scale-[0.98]" type="button">
             Simpan sebagai Draft
           </button>
-<button id="btnAjukanAmprah" class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
+<button id="btnAjukanAmprah" class="amprah-local-btn w-full sm:w-auto px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
             Ajukan Persetujuan
           </button>
 </div>
@@ -479,44 +641,217 @@
 <span class="text-label-sm font-label-sm">Laporan</span>
 </a>
 </nav>
+<!-- Modal Pratinjau & Cetak Resmi Amprah -->
+<div class="hidden" id="amprah-print-modal" role="dialog" aria-modal="true" aria-label="Pratinjau Cetak Amprah">
+  <div class="amprah-print-toolbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="material-symbols-outlined">print</span>
+      <div>
+        <div style="font-size:13.5px;font-weight:700;line-height:1.2;">Pratinjau &amp; Cetak Resmi Amprah Pembayaran</div>
+        <div style="font-size:11px;opacity:.85;">KOP Standar Arial (14/14/16 Bold/9) • Kolom TTD Zig-Zag • Pejabat Tersinkron</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <select id="amprahPrintSourceSel" style="background:#fff;color:#0f172a;border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;max-width:250px;" title="Pilih Amprah yang Dicetak"></select>
+      <select id="amprahPrintPaperSel" style="background:#fff;color:#0f172a;border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;" title="Ukuran &amp; Orientasi Kertas">
+        <option value="f4-land" selected>F4 Landscape (330×215 mm)</option>
+        <option value="a4-port">A4 Portrait (210×297 mm)</option>
+      </select>
+      <button type="button" id="btnAmprahDoPrint" style="display:inline-flex;align-items:center;gap:6px;background:#deab54;color:#1b1200;border:none;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;">
+        <span class="material-symbols-outlined" style="font-size:17px;">print</span>
+        <span>Cetak / Simpan PDF</span>
+      </button>
+      <button type="button" id="btnAmprahClosePrint" style="background:#ffffff;color:#0f172a;border:none;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;">Tutup</button>
+    </div>
+  </div>
+  <div class="amprah-print-sheet" id="amprah-print-sheet"></div>
+</div>
+<style id="amprah-dynamic-page-style">@page { size: 330mm 215mm landscape; margin: 10mm; }</style>
 <script>
     (function () {
-      const formatRupiah = (num) => {
-        return 'Rp ' + Math.max(0, num).toLocaleString('id-ID');
-      };
+      const formatRupiah = (num) => 'Rp ' + Math.max(0, Math.round(Number(num) || 0)).toLocaleString('id-ID');
+      const escapeHtml = (str) => String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-      // Live PPh 21 & Diterima calculation
-      const detailRows = document.querySelectorAll('.detail-row');
+      function terbilang(n) {
+        const num = Math.floor(Math.abs(Number(n) || 0));
+        if (num === 0) return 'Nol';
+        const satuan = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
+        const rec = (x) => {
+          if (x < 12) return satuan[x];
+          if (x < 20) return rec(x - 10) + ' Belas';
+          if (x < 100) return rec(Math.floor(x / 10)) + ' Puluh' + (x % 10 ? ' ' + rec(x % 10) : '');
+          if (x < 200) return 'Seratus' + (x - 100 ? ' ' + rec(x - 100) : '');
+          if (x < 1000) return rec(Math.floor(x / 100)) + ' Ratus' + (x % 100 ? ' ' + rec(x % 100) : '');
+          if (x < 2000) return 'Seribu' + (x - 1000 ? ' ' + rec(x - 1000) : '');
+          if (x < 1000000) return rec(Math.floor(x / 1000)) + ' Ribu' + (x % 1000 ? ' ' + rec(x % 1000) : '');
+          if (x < 1000000000) return rec(Math.floor(x / 1000000)) + ' Juta' + (x % 1000000 ? ' ' + rec(x % 1000000) : '');
+          return rec(Math.floor(x / 1000000000)) + ' Miliar' + (x % 1000000000 ? ' ' + rec(x % 1000000000) : '');
+        };
+        return rec(num).replace(/\s+/g, ' ').trim();
+      }
+
+      // Metadata sekolah & pejabat (otomatis disinkronkan dari Shell SIMAS)
+      const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23003441' stroke='%23deab54' stroke-width='3'/%3E%3Cpath d='M22 48c6-4 12-4 18 0 6-4 12-4 18 0V28c-6-4-12-4-18 0-6-4-12-4-18 0v20z' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='20' r='5' fill='%23deab54'/%3E%3Ctext x='40' y='63' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-size='8' font-weight='700'%3ESEKOLAH%3C/text%3E%3C/svg%3E";
+      let schoolInfo = {
+        kop1: 'PEMERINTAH KABUPATEN ROKAN HULU',
+        kop2: 'DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA',
+        namaSekolah: 'SDN 039 TAMBUSAI UTARA',
+        alamat: 'Desa Mahato, Kec. Tambusai Utara, Kab. Rokan Hulu, Riau',
+        npsn: '10495762',
+        email: '',
+        kecamatan: 'Tambusai Utara',
+        logoDataUrl: '',
+        kepsek: 'Drs. H. Ahmad Fauzi, M.Pd.',
+        nipKepsek: '19680514 199303 1 004',
+        bendahara: 'Siti Rahmawati, S.Pd.',
+        nipBendahara: '19841122 201001 2 015',
+        tahun: '2026'
+      };
+      try {
+        const fbLogo = localStorage.getItem('simas_school_logo_fallback_v1');
+        if (fbLogo) schoolInfo.logoDataUrl = fbLogo;
+      } catch {}
+
+      window.addEventListener('message', (ev) => {
+        const d = ev && ev.data;
+        if (!d || d.source !== 'SIMAS_SHELL' || d.type !== 'SYNC_STATE' || !d.state) return;
+        const st = d.state;
+        if (st.school) {
+          schoolInfo.kop1 = (st.school.kopBaris1 || schoolInfo.kop1).toUpperCase();
+          schoolInfo.kop2 = (st.school.kopBaris2 || schoolInfo.kop2).toUpperCase();
+          schoolInfo.namaSekolah = (st.school.namaSekolah || schoolInfo.namaSekolah).toUpperCase();
+          schoolInfo.alamat = st.school.alamat || schoolInfo.alamat;
+          schoolInfo.npsn = st.school.npsn || schoolInfo.npsn;
+          schoolInfo.email = st.school.email || '';
+          schoolInfo.kecamatan = st.school.kecamatan || schoolInfo.kecamatan;
+          if (st.school.logoDataUrl) schoolInfo.logoDataUrl = st.school.logoDataUrl;
+        }
+        if (st.officials) {
+          schoolInfo.kepsek = st.officials.kepalaSekolah || schoolInfo.kepsek;
+          schoolInfo.nipKepsek = st.officials.nipKepsek || schoolInfo.nipKepsek;
+          schoolInfo.bendahara = st.officials.bendahara || schoolInfo.bendahara;
+          schoolInfo.nipBendahara = st.officials.nipBendahara || schoolInfo.nipBendahara;
+        }
+        if (st.budget && st.budget.tahunAnggaran) {
+          schoolInfo.tahun = String(st.budget.tahunAnggaran);
+        }
+        if (printModal && !printModal.classList.contains('hidden')) {
+          renderCurrentPrintSheet();
+        }
+      });
+
+      // Live Volume, Tarif, PPh 21 & Diterima calculation
+      const detailTbody = document.getElementById('amprah-detail-rows');
+      const totalVolEl = document.getElementById('total-volume');
+      const totalNominalEl = document.getElementById('total-nominal');
       const totalPphEl = document.getElementById('total-pph');
       const totalDiterimaEl = document.getElementById('total-diterima');
 
       const recalculateTotals = () => {
+        let sumVol = 0;
+        let sumTotal = 0;
         let sumPph = 0;
         let sumDiterima = 0;
 
-        detailRows.forEach((row) => {
-          const total = parseInt(row.dataset.total, 10) || 0;
-          const pphInput = row.querySelector('.pph-input');
-          let pph = parseInt(pphInput.value, 10) || 0;
+        const rows = detailTbody ? detailTbody.querySelectorAll('.detail-row') : [];
+        rows.forEach((row, idx) => {
+          const noCell = row.querySelector('.row-no-cell');
+          const ttdCell = row.querySelector('.row-ttd-cell');
+          if (noCell) noCell.textContent = String(idx + 1);
+          if (ttdCell) ttdCell.textContent = `${idx + 1}. .......`;
 
-          if (pph < 0) pph = 0;
+          const volInput = row.querySelector('.rec-vol');
+          const tarifInput = row.querySelector('.rec-tarif');
+          const pphInput = row.querySelector('.pph-input');
+          const vol = Math.max(0, parseInt(volInput ? volInput.value : row.dataset.volume, 10) || 0);
+          const tarif = Math.max(0, parseInt(tarifInput ? tarifInput.value : 0, 10) || 0);
+          const total = vol * tarif;
+          row.dataset.volume = String(vol);
+          row.dataset.total = String(total);
+
+          let pph = Math.max(0, parseInt(pphInput ? pphInput.value : 0, 10) || 0);
           if (pph > total) pph = total;
-          pphInput.value = pph;
+          if (pphInput) {
+            pphInput.max = String(total);
+            if (String(pphInput.value) !== '' && parseInt(pphInput.value, 10) !== pph) pphInput.value = String(pph);
+          }
 
           const diterima = total - pph;
-          row.querySelector('.diterima-cell').textContent = formatRupiah(diterima);
+          const totalCell = row.querySelector('.total-cell');
+          if (totalCell) totalCell.textContent = formatRupiah(total);
+          const ditCell = row.querySelector('.diterima-cell');
+          if (ditCell) ditCell.textContent = formatRupiah(diterima);
 
+          sumVol += vol;
+          sumTotal += total;
           sumPph += pph;
           sumDiterima += diterima;
         });
 
-        totalPphEl.textContent = formatRupiah(sumPph);
-        totalDiterimaEl.textContent = formatRupiah(sumDiterima);
+        if (totalVolEl) totalVolEl.textContent = String(sumVol);
+        if (totalNominalEl) totalNominalEl.textContent = formatRupiah(sumTotal);
+        if (totalPphEl) totalPphEl.textContent = formatRupiah(sumPph);
+        if (totalDiterimaEl) totalDiterimaEl.textContent = formatRupiah(sumDiterima);
       };
 
-      document.querySelectorAll('.pph-input').forEach((input) => {
-        input.addEventListener('input', recalculateTotals);
-      });
+      function getFormRecipients() {
+        const list = [];
+        const rows = detailTbody ? detailTbody.querySelectorAll('.detail-row') : [];
+        rows.forEach((row) => {
+          const nama = ((row.querySelector('.rec-nama') && row.querySelector('.rec-nama').value) || '').trim() || '-';
+          const gol = ((row.querySelector('.rec-gol') && row.querySelector('.rec-gol').value) || '').trim() || '-';
+          const vol = Math.max(0, parseInt(row.querySelector('.rec-vol') && row.querySelector('.rec-vol').value, 10) || 0);
+          const tarif = Math.max(0, parseInt(row.querySelector('.rec-tarif') && row.querySelector('.rec-tarif').value, 10) || 0);
+          const total = vol * tarif;
+          const pph = Math.min(total, Math.max(0, parseInt(row.querySelector('.pph-input') && row.querySelector('.pph-input').value, 10) || 0));
+          list.push({ nama, gol, vol, tarif, total, pph, diterima: total - pph });
+        });
+        return list;
+      }
+
+      function addRecipientRow(rec) {
+        if (!detailTbody) return;
+        const r = Object.assign({ nama: '', gol: 'Honorer', vol: 1, tarif: 50000, pph: 0 }, rec || {});
+        const idx = detailTbody.querySelectorAll('.detail-row').length + 1;
+        const tr = document.createElement('tr');
+        tr.className = 'detail-row hover:bg-canvas-cream/40';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">${idx}</td>
+          <td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" placeholder="Nama penerima..." type="text" value="${escapeHtml(r.nama)}"/></td>
+          <td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" placeholder="Pangkat / Gol" type="text" value="${escapeHtml(r.gol)}"/></td>
+          <td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="${r.vol}"/></td>
+          <td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="${r.tarif}"/></td>
+          <td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">${formatRupiah(r.vol * r.tarif)}</td>
+          <td class="py-2.5 px-3 text-right"><input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="${r.pph}"/></td>
+          <td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">${formatRupiah(r.vol * r.tarif - r.pph)}</td>
+          <td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">${idx}. .......</td>
+          <td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
+        `;
+        detailTbody.appendChild(tr);
+        recalculateTotals();
+        const nmInp = tr.querySelector('.rec-nama');
+        if (nmInp && !r.nama) nmInp.focus();
+      }
+
+      if (detailTbody) {
+        detailTbody.addEventListener('input', (e) => {
+          if (e.target.matches('.rec-vol, .rec-tarif, .pph-input')) recalculateTotals();
+        });
+        detailTbody.addEventListener('click', (e) => {
+          const delBtn = e.target.closest('.btn-del-rec');
+          if (!delBtn) return;
+          if (detailTbody.querySelectorAll('.detail-row').length <= 1) {
+            alert('Minimal harus ada 1 baris penerima pada Amprah.');
+            return;
+          }
+          delBtn.closest('.detail-row').remove();
+          recalculateTotals();
+        });
+      }
+
+      const btnAddRec = document.getElementById('btnAddAmprahRecipient');
+      if (btnAddRec) btnAddRec.addEventListener('click', () => addRecipientRow());
 
       // Referensi Uraian Kegiatan (termasuk data dari e-RKAS Kertas Kerja / SSH jika ada)
       const uraianRefSelect = document.getElementById('uraian-amprah-ref');
@@ -560,6 +895,25 @@
       const listBody = document.getElementById('amprah-list-body');
       const AMPRAH_STORE_KEY = 'simas_amprah_custom_v1';
 
+      // Data rincian bawaan untuk 3 baris awal agar saat dicetak langsung terisi lengkap
+      const DEFAULT_AMPRAH_DETAILS = {
+        'AMP/2024/10/001': [
+          { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 8, tarif: 75000, total: 600000, pph: 30000, diterima: 570000 },
+          { nama: 'Budi Santoso, S.Pd.', gol: 'Penata / IIIc', vol: 8, tarif: 75000, total: 600000, pph: 30000, diterima: 570000 },
+          { nama: 'Rina Marlina, S.Pd.SD', gol: 'Honorer', vol: 10, tarif: 71000, total: 710000, pph: 0, diterima: 710000 }
+        ],
+        'AMP/2024/10/002': [
+          { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 },
+          { nama: 'Budi Santoso, S.Pd.', gol: 'Penata / IIIc', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 },
+          { nama: 'Rina Marlina, S.Pd.SD', gol: 'Pengatur / IIc', vol: 6, tarif: 50000, total: 300000, pph: 0, diterima: 300000 }
+        ],
+        'AMP/2024/10/003': [
+          { nama: 'Ahmad Fauzi', gol: 'Tenaga Kebersihan', vol: 1, tarif: 250000, total: 250000, pph: 0, diterima: 250000 },
+          { nama: 'Hendra Wijaya', gol: 'Penjaga Sekolah', vol: 1, tarif: 200000, total: 200000, pph: 0, diterima: 200000 }
+        ]
+      };
+      const amprahDetailsByNo = Object.assign({}, DEFAULT_AMPRAH_DETAILS);
+
       function statusBadgeHtml(status) {
         if (status === 'Kwitansi terbit') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-on-tertiary-container/20 text-tertiary-container">Kwitansi terbit</span>';
         if (status === 'Disetujui') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary/15 text-secondary">Disetujui</span>';
@@ -571,15 +925,19 @@
         tr.className = 'hover:bg-canvas-cream/60 transition-colors';
         tr.setAttribute('data-bulan', item.bulan || 'Maret 2026');
         tr.setAttribute('data-status', item.status || 'Draft');
+        if (Array.isArray(item.rows) && item.rows.length) {
+          amprahDetailsByNo[item.nomor] = item.rows;
+        }
         tr.innerHTML = `
-          <td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">${item.nomor}</td>
-          <td class="py-3.5 px-3 text-on-surface">${item.uraian}</td>
-          <td class="py-3.5 px-3 text-on-surface-variant">${item.bulan}</td>
-          <td class="py-3.5 px-3 text-right font-label-lg text-label-lg tabular-nums">${item.nominal}</td>
+          <td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">${escapeHtml(item.nomor)}</td>
+          <td class="py-3.5 px-3 text-on-surface">${escapeHtml(item.uraian)}</td>
+          <td class="py-3.5 px-3 text-on-surface-variant">${escapeHtml(item.bulan)}</td>
+          <td class="py-3.5 px-3 text-right font-label-lg text-label-lg tabular-nums">${escapeHtml(item.nominal)}</td>
           <td class="py-3.5 px-3">${statusBadgeHtml(item.status)}</td>
           <td class="py-3.5 px-3 text-right">
-            <button class="inline-flex items-center justify-center p-1.5 rounded-lg text-primary-container hover:bg-surface-container transition-colors" title="Unduh PDF Amprah" type="button">
-              <span class="material-symbols-outlined text-xl">picture_as_pdf</span>
+            <button class="amprah-local-btn btn-print-amprah-row inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary-container hover:bg-primary-container hover:text-on-primary text-label-md font-label-md transition-colors" title="Cetak Amprah" type="button">
+              <span class="material-symbols-outlined text-base">print</span>
+              <span>Cetak</span>
             </button>
           </td>`;
         return tr;
@@ -620,15 +978,17 @@
       if (bulanSelect) bulanSelect.addEventListener('change', applyFilters);
       if (searchInput) searchInput.addEventListener('input', applyFilters);
 
-      // Simpan Draft / Ajukan Persetujuan
+      // Simpan Draft / Ajukan Persetujuan (lengkap dengan daftar penerima)
       function saveNewAmprah(statusLabel) {
+        recalculateTotals();
         const nomorEl = document.getElementById('nomor-amprah');
         const bulanEl = document.getElementById('bulan-amprah');
         const nomor = (nomorEl && nomorEl.value.trim()) || ('AMP/2026/03/' + String(Date.now()).slice(-3));
         const bulan = (bulanEl && bulanEl.value) || 'Maret 2026';
         const uraian = (uraianInput && uraianInput.value.trim()) || 'Honorarium Kegiatan Sekolah';
-        const nominal = (document.getElementById('total-diterima') && document.getElementById('total-diterima').textContent.trim()) || 'Rp 436.500';
-        const item = { nomor, bulan, uraian, nominal, status: statusLabel };
+        const nominal = (totalDiterimaEl && totalDiterimaEl.textContent.trim()) || 'Rp 436.500';
+        const rows = getFormRecipients();
+        const item = { nomor, bulan, uraian, nominal, status: statusLabel, rows };
         try {
           const arr = JSON.parse(localStorage.getItem(AMPRAH_STORE_KEY) || '[]');
           arr.unshift(item);
@@ -650,16 +1010,264 @@
       if (btnDraft) btnDraft.addEventListener('click', () => saveNewAmprah('Draft'));
       if (btnAjukan) btnAjukan.addEventListener('click', () => saveNewAmprah('Disetujui'));
 
-      // Tombol Unduh PDF Amprah di tiap baris
-      if (listBody) {
-        listBody.addEventListener('click', (e) => {
-          const pdfBtn = e.target.closest('button[title="Unduh PDF Amprah"]');
-          if (pdfBtn) window.print();
+      // ===== PRATINJAU & CETAK AMPRAH RESMI =====
+      const printModal = document.getElementById('amprah-print-modal');
+      const printSheet = document.getElementById('amprah-print-sheet');
+      const printSourceSel = document.getElementById('amprahPrintSourceSel');
+      const printPaperSel = document.getElementById('amprahPrintPaperSel');
+      const pageStyleEl = document.getElementById('amprah-dynamic-page-style');
+
+      function collectAllPrintableAmprah() {
+        recalculateTotals();
+        const items = [];
+        // 1. Data dari Form Amprah Aktif
+        const formNomor = (document.getElementById('nomor-amprah') && document.getElementById('nomor-amprah').value.trim()) || 'AMP/2026/03/004';
+        const formBulan = (document.getElementById('bulan-amprah') && document.getElementById('bulan-amprah').value) || 'Maret 2026';
+        const formUraian = (uraianInput && uraianInput.value.trim()) || 'Honorarium Kegiatan Tambahan Pembelajaran';
+        items.push({
+          key: '__form__',
+          label: `[Form Aktif] ${formNomor} — ${formUraian.slice(0, 34)}`,
+          nomor: formNomor,
+          bulan: formBulan,
+          uraian: formUraian,
+          status: 'Form Aktif',
+          rows: getFormRecipients()
+        });
+
+        // 2. Semua baris dari Tabel Daftar Amprah
+        document.querySelectorAll('#amprah-list-body tr').forEach((tr, i) => {
+          const tds = tr.querySelectorAll('td');
+          if (tds.length < 4) return;
+          const nomor = tds[0].textContent.trim();
+          const uraian = tds[1].textContent.trim();
+          const bulan = tds[2].textContent.trim();
+          const nominalNum = Number(String(tds[3].textContent || '').replace(/[^\d]/g, '')) || 0;
+          const status = tr.dataset.status || 'Draft';
+          let rows = amprahDetailsByNo[nomor];
+          if (!rows || !rows.length) {
+            rows = [{ nama: 'Penerima Terdaftar (' + uraian + ')', gol: '-', vol: 1, tarif: nominalNum, total: nominalNum, pph: 0, diterima: nominalNum }];
+          }
+          items.push({
+            key: 'row-' + i + '-' + nomor,
+            label: `${nomor} — ${uraian.slice(0, 36)}`,
+            nomor,
+            bulan,
+            uraian,
+            status,
+            rows
+          });
+        });
+        return items;
+      }
+
+      let cachedPrintableList = [];
+
+      function buildAmprahSheetHtml(doc) {
+        const rows = Array.isArray(doc.rows) ? doc.rows : [];
+        let sumVol = 0, sumBruto = 0, sumPph = 0, sumDiterima = 0;
+        const tbodyHtml = rows.map((r, idx) => {
+          const no = idx + 1;
+          const vol = Number(r.vol) || 0;
+          const tarif = Number(r.tarif) || 0;
+          const bruto = Number(r.total) || (vol * tarif);
+          const pph = Number(r.pph) || 0;
+          const diterima = Number(r.diterima != null ? r.diterima : (bruto - pph));
+          sumVol += vol;
+          sumBruto += bruto;
+          sumPph += pph;
+          sumDiterima += diterima;
+          const isEven = no % 2 === 0;
+          const ttdHtml = isEven
+            ? `<div style="text-align:right;padding-right:4px;">${no}. ............</div>`
+            : `<div style="text-align:left;padding-left:4px;">${no}. ............</div>`;
+          return `
+            <tr>
+              <td style="text-align:center;">${no}</td>
+              <td>${escapeHtml(r.nama)}</td>
+              <td>${escapeHtml(r.gol || '-')}</td>
+              <td style="text-align:center;">${vol}</td>
+              <td style="text-align:right;">${formatRupiah(tarif)}</td>
+              <td style="text-align:right;">${formatRupiah(bruto)}</td>
+              <td style="text-align:right;">${formatRupiah(pph)}</td>
+              <td style="text-align:right;font-weight:700;">${formatRupiah(diterima)}</td>
+              <td class="amprah-ttd-cell">${ttdHtml}</td>
+            </tr>`;
+        }).join('');
+
+        const addrParts = [schoolInfo.alamat];
+        if (schoolInfo.npsn) addrParts.push('NPSN: ' + schoolInfo.npsn);
+        if (schoolInfo.email) addrParts.push('Email: ' + schoolInfo.email);
+        const logoSrc = schoolInfo.logoDataUrl || DEFAULT_LOGO_SVG;
+        const tglIndo = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        const kota = schoolInfo.kecamatan || 'Tambusai Utara';
+
+        return `
+          <div class="amprah-kop-header">
+            <img class="amprah-kop-logo" src="${logoSrc}" alt="Logo Sekolah" />
+            <div class="amprah-kop-center">
+              <div class="amprah-kop-l1">${escapeHtml(schoolInfo.kop1)}</div>
+              <div class="amprah-kop-l2">${escapeHtml(schoolInfo.kop2)}</div>
+              <div class="amprah-kop-l3">${escapeHtml(schoolInfo.namaSekolah)}</div>
+              <div class="amprah-kop-l4">${escapeHtml(addrParts.join(' • '))}</div>
+            </div>
+            <div style="width:64px;flex-shrink:0;"></div>
+          </div>
+
+          <div style="text-align:center;margin:10px 0 12px;">
+            <div style="font-size:13pt;font-weight:700;text-decoration:underline;text-transform:uppercase;letter-spacing:0.3px;">DAFTAR AMPRAH PEMBAYARAN</div>
+            <div style="font-size:10pt;margin-top:2px;">Nomor: <strong>${escapeHtml(doc.nomor)}</strong></div>
+          </div>
+
+          <table style="width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:8px;">
+            <tr>
+              <td style="width:150px;padding:2px 0;">Uraian Pembayaran</td>
+              <td style="width:12px;">:</td>
+              <td><strong>${escapeHtml(doc.uraian)}</strong></td>
+              <td style="width:130px;padding:2px 0;">Bulan / Periode</td>
+              <td style="width:12px;">:</td>
+              <td>${escapeHtml(doc.bulan)}</td>
+            </tr>
+            <tr>
+              <td style="padding:2px 0;">Sumber Dana</td>
+              <td>:</td>
+              <td>Dana BOSP Reguler TA ${escapeHtml(schoolInfo.tahun)}</td>
+              <td style="padding:2px 0;">Status Dokumen</td>
+              <td>:</td>
+              <td>${escapeHtml(doc.status || 'Draft')}</td>
+            </tr>
+          </table>
+
+          <table class="amprah-doc-table">
+            <thead>
+              <tr>
+                <th style="width:32px;">No</th>
+                <th>Nama Penerima</th>
+                <th style="width:135px;">Pangkat / Gol</th>
+                <th style="width:48px;">Vol</th>
+                <th style="width:92px;">Satuan (Rp)</th>
+                <th style="width:98px;">Total Bruto</th>
+                <th style="width:88px;">PPh 21</th>
+                <th style="width:105px;">Jumlah Diterima</th>
+                <th style="width:120px;">Tanda Tangan</th>
+              </tr>
+            </thead>
+            <tbody>${tbodyHtml}</tbody>
+            <tfoot>
+              <tr style="background:#f8fafc;font-weight:700;">
+                <td colspan="3" style="text-align:right;">JUMLAH TOTAL</td>
+                <td style="text-align:center;">${sumVol}</td>
+                <td></td>
+                <td style="text-align:right;">${formatRupiah(sumBruto)}</td>
+                <td style="text-align:right;">${formatRupiah(sumPph)}</td>
+                <td style="text-align:right;">${formatRupiah(sumDiterima)}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div style="margin-top:8px;padding:6px 10px;border:1px solid #000;background:#f8fafc;font-size:9.5pt;">
+            <strong>Terbilang :</strong> <em>${escapeHtml(terbilang(sumDiterima))} Rupiah</em>
+          </div>
+
+          <div class="amprah-sig-row">
+            <div>
+              <div>Mengetahui,</div>
+              <div style="font-weight:700;">Kepala Sekolah</div>
+              <div class="amprah-sig-space"></div>
+              <div style="font-weight:700;text-decoration:underline;">${escapeHtml(schoolInfo.kepsek)}</div>
+              <div>NIP. ${escapeHtml(schoolInfo.nipKepsek)}</div>
+            </div>
+            <div>
+              <div>${escapeHtml(kota)}, ${escapeHtml(tglIndo)}</div>
+              <div style="font-weight:700;">Lunas Dibayar, Bendahara BOSP</div>
+              <div class="amprah-sig-space"></div>
+              <div style="font-weight:700;text-decoration:underline;">${escapeHtml(schoolInfo.bendahara)}</div>
+              <div>NIP. ${escapeHtml(schoolInfo.nipBendahara)}</div>
+            </div>
+          </div>`;
+      }
+
+      function applyPaperMode() {
+        const mode = printPaperSel ? printPaperSel.value : 'f4-land';
+        if (printSheet) {
+          printSheet.classList.toggle('paper-a4', mode === 'a4-port');
+        }
+        if (pageStyleEl) {
+          pageStyleEl.textContent = mode === 'a4-port'
+            ? '@page { size: A4 portrait; margin: 12mm; }'
+            : '@page { size: 330mm 215mm landscape; margin: 10mm; }';
+        }
+      }
+
+      function renderCurrentPrintSheet() {
+        if (!printSheet || !printSourceSel) return;
+        const key = printSourceSel.value;
+        const picked = cachedPrintableList.find((x) => x.key === key) || cachedPrintableList[0];
+        if (!picked) return;
+        applyPaperMode();
+        printSheet.innerHTML = buildAmprahSheetHtml(picked);
+      }
+
+      function openAmprahPrintModal(preferNomorOrKey) {
+        cachedPrintableList = collectAllPrintableAmprah();
+        if (printSourceSel) {
+          printSourceSel.innerHTML = cachedPrintableList.map((it) => `<option value="${escapeHtml(it.key)}">${escapeHtml(it.label)}</option>`).join('');
+          if (preferNomorOrKey) {
+            const found = cachedPrintableList.find((it) => it.key === preferNomorOrKey || it.nomor === preferNomorOrKey);
+            if (found) printSourceSel.value = found.key;
+          }
+        }
+        renderCurrentPrintSheet();
+        if (printModal) printModal.classList.remove('hidden');
+      }
+
+      function closeAmprahPrintModal() {
+        if (printModal) printModal.classList.add('hidden');
+        document.body.classList.remove('amprah-printing-official');
+      }
+
+      function triggerOfficialAmprahPrint() {
+        applyPaperMode();
+        document.body.classList.add('amprah-printing-official');
+        setTimeout(() => {
+          window.print();
+          setTimeout(() => document.body.classList.remove('amprah-printing-official'), 500);
+        }, 80);
+      }
+
+      window.__openAmprahPrintModal = openAmprahPrintModal;
+
+      const btnPrintHeader = document.getElementById('btnOpenPrintHeader');
+      const btnPrintForm = document.getElementById('btnCetakFormAmprah');
+      const btnDoPrint = document.getElementById('btnAmprahDoPrint');
+      const btnClosePrint = document.getElementById('btnAmprahClosePrint');
+
+      if (btnPrintHeader) btnPrintHeader.addEventListener('click', () => openAmprahPrintModal('__form__'));
+      if (btnPrintForm) btnPrintForm.addEventListener('click', () => openAmprahPrintModal('__form__'));
+      if (btnDoPrint) btnDoPrint.addEventListener('click', triggerOfficialAmprahPrint);
+      if (btnClosePrint) btnClosePrint.addEventListener('click', closeAmprahPrintModal);
+      if (printSourceSel) printSourceSel.addEventListener('change', renderCurrentPrintSheet);
+      if (printPaperSel) printPaperSel.addEventListener('change', renderCurrentPrintSheet);
+      if (printModal) {
+        printModal.addEventListener('click', (e) => {
+          if (e.target === printModal) closeAmprahPrintModal();
         });
       }
 
+      // Tombol Cetak Amprah di tiap baris tabel daftar amprah
+      if (listBody) {
+        listBody.addEventListener('click', (e) => {
+          const printBtn = e.target.closest('.btn-print-amprah-row, button[title="Cetak Amprah"], button[title="Unduh PDF Amprah"]');
+          if (!printBtn) return;
+          const tr = printBtn.closest('tr');
+          const nomor = tr && tr.cells[0] ? tr.cells[0].textContent.trim() : '__form__';
+          openAmprahPrintModal(nomor);
+        });
+      }
+
+      recalculateTotals();
       applyFilters();
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261213-16"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-6"></script>
 </body></html>
