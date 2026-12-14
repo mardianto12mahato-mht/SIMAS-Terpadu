@@ -346,7 +346,7 @@
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 <div>
 <h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">Amprah Pembayaran</h1>
-<p class="text-body-md font-body-md text-on-surface-variant mt-1">Kelola daftar amprah honorarium, persetujuan kepala sekolah, dan perhitungan PPh 21.</p>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Kelola daftar amprah honorarium, cetak amprah resmi, dan perhitungan PPh 21.</p>
 </div>
 <div class="flex flex-wrap items-center gap-2.5 shrink-0">
 <button class="amprah-local-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-secondary text-on-secondary text-label-lg font-label-lg hover:opacity-95 transition-all duration-200 active:scale-[0.98]" id="btnOpenPrintHeader" type="button">
@@ -365,7 +365,6 @@
 <div aria-label="Filter Status Amprah" class="flex flex-wrap items-center gap-2" role="group">
 <button class="status-filter-btn px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-all" data-status-filter="Semua" type="button">Semua</button>
 <button class="status-filter-btn px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-canvas-cream text-on-surface-variant hover:bg-surface-container transition-all" data-status-filter="Draft" type="button">Draft</button>
-<button class="status-filter-btn px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-canvas-cream text-on-surface-variant hover:bg-surface-container transition-all" data-status-filter="Disetujui" type="button">Disetujui</button>
 <button class="status-filter-btn px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-canvas-cream text-on-surface-variant hover:bg-surface-container transition-all" data-status-filter="Kwitansi terbit" type="button">Kwitansi terbit</button>
 </div>
 <div class="flex flex-wrap items-center gap-3">
@@ -417,13 +416,13 @@
 </button>
 </td>
 </tr>
-<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Maret 2026" data-status="Disetujui">
+<tr class="hover:bg-canvas-cream/60 transition-colors" data-bulan="Maret 2026" data-status="Kwitansi terbit">
 <td class="py-3.5 px-3 font-label-lg text-label-lg text-primary tabular-nums">AMP/2026/03/002</td>
 <td class="py-3.5 px-3 text-on-surface">Transport Pengawas Ujian Tengah Semester</td>
 <td class="py-3.5 px-3 text-on-surface-variant">Maret 2026</td>
 <td class="py-3.5 px-3 text-right font-label-lg text-label-lg tabular-nums">Rp 900.000</td>
 <td class="py-3.5 px-3">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary/15 text-secondary">Disetujui</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-on-tertiary-container/20 text-tertiary-container">Kwitansi terbit</span>
 </td>
 <td class="py-3.5 px-3 text-right">
 <button class="amprah-local-btn btn-print-amprah-row inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary-container hover:bg-primary-container hover:text-on-primary text-label-md font-label-md transition-colors" title="Cetak Amprah" type="button">
@@ -534,19 +533,24 @@
 </div>
 </div>
 <!-- Wide Detail Table -->
-<div class="flex flex-wrap items-center justify-between gap-2">
-<div class="text-label-md font-label-md text-on-surface-variant">Rincian Daftar Penerima &amp; Perhitungan PPh 21 (dapat diubah langsung)</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="text-label-md font-label-md text-on-surface-variant">Rincian Daftar Penerima (gulir &amp; pilih dari Daftar Pegawai atau ketik manual)</div>
+<div class="flex flex-wrap items-center gap-2">
+<select aria-label="Pilih Pegawai untuk Ditambahkan" class="rounded-lg bg-surface-warm border border-outline-variant text-body-sm font-body-sm text-on-surface py-1.5 pl-3 pr-8 focus:ring-2 focus:ring-secondary focus:border-secondary max-w-[260px]" id="quickAddPegawaiSelect">
+<option value="">-- Gulir &amp; Tambah dari Pegawai --</option>
+</select>
 <button class="amprah-local-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary-container text-primary-container hover:bg-surface-container text-label-md font-label-md transition-colors" id="btnAddAmprahRecipient" type="button">
 <span class="material-symbols-outlined text-base">person_add</span>
 <span>+ Tambah Penerima</span>
 </button>
 </div>
-<div class="overflow-x-auto rounded-lg border border-outline-variant/50">
-<table class="w-full text-left border-collapse min-w-[860px]">
-<thead>
-<tr class="bg-canvas-cream/70 border-b border-outline-variant/50 text-label-md font-label-md text-on-surface-variant">
+</div>
+<div class="overflow-x-auto max-h-[420px] overflow-y-auto rounded-lg border border-outline-variant/50">
+<table class="w-full text-left border-collapse min-w-[920px]">
+<thead class="sticky top-0 z-10 bg-canvas-cream">
+<tr class="bg-canvas-cream border-b border-outline-variant/50 text-label-md font-label-md text-on-surface-variant">
 <th class="py-3 px-3 w-12 text-center">No</th>
-<th class="py-3 px-3">Nama</th>
+<th class="py-3 px-3 min-w-[230px]">Nama Penerima (Gulir Pegawai)</th>
 <th class="py-3 px-3">Pangkat/Gol</th>
 <th class="py-3 px-3 text-center w-20">Volume</th>
 <th class="py-3 px-3 text-right w-32">Jumlah (Rp)</th>
@@ -557,79 +561,22 @@
 <th class="py-3 px-2 text-center w-12">Hapus</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-outline-variant/30 text-body-md font-body-md" id="amprah-detail-rows">
-<tr class="detail-row hover:bg-canvas-cream/40" data-total="150000" data-volume="4">
-<td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">1</td>
-<td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" type="text" value="Siti Aminah, S.Pd"/></td>
-<td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" type="text" value="Penata Muda / IIIa"/></td>
-<td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="4"/></td>
-<td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="37500"/></td>
-<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">Rp 150.000</td>
-<td class="py-2.5 px-3 text-right">
-<input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="7500"/>
-</td>
-<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 142.500</td>
-<td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">1. .......</td>
-<td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
-</tr>
-<tr class="detail-row hover:bg-canvas-cream/40" data-total="120000" data-volume="4">
-<td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">2</td>
-<td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" type="text" value="Budi Santoso, S.Pd"/></td>
-<td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" type="text" value="Penata / IIIc"/></td>
-<td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="4"/></td>
-<td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="30000"/></td>
-<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">Rp 120.000</td>
-<td class="py-2.5 px-3 text-right">
-<input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="6000"/>
-</td>
-<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 114.000</td>
-<td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">2. .......</td>
-<td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
-</tr>
-<tr class="detail-row hover:bg-canvas-cream/40" data-total="100000" data-volume="2">
-<td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">3</td>
-<td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" type="text" value="Rina Marlina, S.Pd.SD"/></td>
-<td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" type="text" value="Pengatur / IIc"/></td>
-<td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="2"/></td>
-<td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="50000"/></td>
-<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">Rp 100.000</td>
-<td class="py-2.5 px-3 text-right">
-<input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="0"/>
-</td>
-<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 100.000</td>
-<td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">3. .......</td>
-<td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
-</tr>
-<tr class="detail-row hover:bg-canvas-cream/40" data-total="80000" data-volume="2">
-<td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">4</td>
-<td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" type="text" value="Ahmad Fauzi"/></td>
-<td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" type="text" value="Honorer"/></td>
-<td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="2"/></td>
-<td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="40000"/></td>
-<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">Rp 80.000</td>
-<td class="py-2.5 px-3 text-right">
-<input aria-label="PPh 21" class="pph-input w-24 text-right rounded-md bg-surface-warm border border-outline-variant text-body-md font-body-md tabular-nums px-2 py-1 focus:ring-2 focus:ring-secondary focus:border-secondary" min="0" type="number" value="0"/>
-</td>
-<td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg text-secondary diterima-cell">Rp 80.000</td>
-<td class="py-2.5 px-3 text-center text-on-surface-variant text-body-sm font-body-sm row-ttd-cell">4. .......</td>
-<td class="py-2.5 px-2 text-center"><button class="amprah-local-btn btn-del-rec p-1 rounded text-error hover:bg-error-container/50" title="Hapus baris" type="button"><span class="material-symbols-outlined text-base">delete</span></button></td>
-</tr>
-</tbody>
+<tbody class="divide-y divide-outline-variant/30 text-body-md font-body-md" id="amprah-detail-rows"></tbody>
 <!-- Pinned Totals Row -->
-<tfoot>
+<tfoot class="sticky bottom-0 z-10">
 <tr class="bg-canvas-cream border-t-2 border-outline-variant font-label-lg text-label-lg text-primary">
 <td class="py-3.5 px-3 text-right" colspan="3">Total Keseluruhan</td>
-<td class="py-3.5 px-3 text-center tabular-nums" id="total-volume">12</td>
+<td class="py-3.5 px-3 text-center tabular-nums" id="total-volume">0</td>
 <td class="py-3.5 px-3"></td>
-<td class="py-3.5 px-3 text-right tabular-nums" id="total-nominal">Rp 450.000</td>
-<td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant" id="total-pph">Rp 13.500</td>
-<td class="py-3.5 px-3 text-right tabular-nums text-secondary" id="total-diterima">Rp 436.500</td>
+<td class="py-3.5 px-3 text-right tabular-nums" id="total-nominal">Rp 0</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant" id="total-pph">Rp 0</td>
+<td class="py-3.5 px-3 text-right tabular-nums text-secondary" id="total-diterima">Rp 0</td>
 <td class="py-3.5 px-3" colspan="2"></td>
 </tr>
 </tfoot>
 </table>
 </div>
-<!-- Form Actions -->
+<!-- Form Actions (Tanpa Sistem Persetujuan — Langsung Simpan & Cetak) -->
 <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
 <button id="btnCetakFormAmprah" class="amprah-local-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-secondary text-on-secondary text-label-lg font-label-lg hover:opacity-95 transition-all duration-200 active:scale-[0.98]" type="button">
 <span class="material-symbols-outlined text-lg">print</span>
@@ -638,9 +585,10 @@
 <button id="btnSimpanDraftAmprah" class="amprah-local-btn w-full sm:w-auto px-4 py-2.5 rounded-lg border border-outline text-label-lg font-label-lg text-on-surface hover:bg-canvas-cream transition-all duration-200 active:scale-[0.98]" type="button">
             Simpan sebagai Draft
           </button>
-<button id="btnAjukanAmprah" class="amprah-local-btn w-full sm:w-auto px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
-            Ajukan Persetujuan
-          </button>
+<button id="btnSimpanFinalAmprah" class="amprah-local-btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-lg">save</span>
+<span>Simpan Amprah</span>
+</button>
 </div>
 </section>
 </main>
@@ -764,10 +712,75 @@
           schoolInfo.tahun = String(st.budget.tahunAnggaran);
           if (typeof populateMonthSelectors === 'function') populateMonthSelectors(schoolInfo.tahun);
         }
+        if (Array.isArray(st.employees) && st.employees.length && typeof syncPegawaiFromShell === 'function') {
+          syncPegawaiFromShell(st.employees);
+        }
         if (printModal && !printModal.classList.contains('hidden')) {
           renderCurrentPrintSheet();
         }
       });
+
+      // ===== DAFTAR REFERENSI PENERIMA (PEGAWAI / MASTER SDM) =====
+      let pegawaiCatalog = [
+        { nama: 'Drs. H. Ahmad Fauzi, M.Pd.', gol: 'Pembina Tk. I / IVb' },
+        { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa' },
+        { nama: 'Siti Aminah, S.Pd', gol: 'Penata Tk. I / IIId' },
+        { nama: 'Budi Santoso, S.Pd.SD', gol: 'Penata / IIIc' },
+        { nama: 'Nurhayati, S.Pd.I', gol: 'Penata Muda Tk. I / IIIb' },
+        { nama: 'Rudi Hartono, S.Pd', gol: 'Penata Muda / IIIa' },
+        { nama: 'Dewi Sartika, A.Ma.Pd', gol: 'PPPK / Ahli Pertama' },
+        { nama: 'Rina Marlina, S.Pd.SD', gol: 'Pengatur / IIc' },
+        { nama: 'Ahmad Fauzi', gol: 'Honorer' },
+        { nama: 'Hendra Wijaya', gol: 'Penjaga Sekolah' }
+      ];
+
+      function buildPegawaiOptionsHtml(selectedNama) {
+        const matched = pegawaiCatalog.some((p) => p.nama === selectedNama);
+        let html = '<option value="">-- Pilih Pegawai --</option>';
+        pegawaiCatalog.forEach((p) => {
+          const sel = p.nama === selectedNama ? ' selected' : '';
+          html += `<option value="${escapeHtml(p.nama)}" data-gol="${escapeHtml(p.gol)}"${sel}>${escapeHtml(p.nama)} (${escapeHtml(p.gol)})</option>`;
+        });
+        html += `<option value="__manual__"${selectedNama && !matched ? ' selected' : ''}>-- Ketik Nama Manual --</option>`;
+        return html;
+      }
+
+      const quickAddPegawaiSel = document.getElementById('quickAddPegawaiSelect');
+      function refreshPegawaiDropdowns() {
+        if (quickAddPegawaiSel) {
+          quickAddPegawaiSel.innerHTML = '<option value="">-- Gulir &amp; Tambah dari Pegawai --</option>' +
+            pegawaiCatalog.map((p) => `<option value="${escapeHtml(p.nama)}" data-gol="${escapeHtml(p.gol)}">${escapeHtml(p.nama)} — ${escapeHtml(p.gol)}</option>`).join('');
+        }
+        if (detailTbody) {
+          detailTbody.querySelectorAll('.detail-row').forEach((row) => {
+            const sel = row.querySelector('.rec-select');
+            const inp = row.querySelector('.rec-nama');
+            if (!sel) return;
+            const curName = (inp && inp.value.trim()) || (sel.value !== '__manual__' ? sel.value : '');
+            sel.innerHTML = buildPegawaiOptionsHtml(curName);
+          });
+        }
+      }
+
+      function syncPegawaiFromShell(emps) {
+        const merged = [];
+        const seen = new Set();
+        emps.forEach((e) => {
+          const nm = (e && e.nama && String(e.nama).trim()) || '';
+          if (!nm || seen.has(nm.toLowerCase())) return;
+          seen.add(nm.toLowerCase());
+          const gol = (e.golongan && e.golongan !== '-' ? e.golongan : '') || e.status || e.jabatan || 'PTK Sekolah';
+          merged.push({ nama: nm, gol });
+        });
+        pegawaiCatalog.forEach((p) => {
+          if (!seen.has(p.nama.toLowerCase())) {
+            seen.add(p.nama.toLowerCase());
+            merged.push(p);
+          }
+        });
+        pegawaiCatalog = merged;
+        refreshPegawaiDropdowns();
+      }
 
       // Live Volume, Tarif, PPh 21 & Diterima calculation
       const detailTbody = document.getElementById('amprah-detail-rows');
@@ -842,12 +855,19 @@
         if (!detailTbody) return;
         const r = Object.assign({ nama: '', gol: 'Honorer', vol: 1, tarif: 50000, pph: 0 }, rec || {});
         const idx = detailTbody.querySelectorAll('.detail-row').length + 1;
+        const isInCatalog = pegawaiCatalog.some((p) => p.nama === r.nama);
+        const showManual = Boolean(r.nama && !isInCatalog);
         const tr = document.createElement('tr');
         tr.className = 'detail-row hover:bg-canvas-cream/40';
         tr.innerHTML = `
           <td class="py-2.5 px-3 text-center tabular-nums text-on-surface-variant row-no-cell">${idx}</td>
-          <td class="py-2.5 px-3"><input class="rec-nama w-full min-w-[140px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 font-label-lg text-label-lg text-on-surface" placeholder="Nama penerima..." type="text" value="${escapeHtml(r.nama)}"/></td>
-          <td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[120px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" placeholder="Pangkat / Gol" type="text" value="${escapeHtml(r.gol)}"/></td>
+          <td class="py-2.5 px-3">
+            <select aria-label="Pilih Nama Penerima" class="rec-select w-full min-w-[205px] rounded-md bg-surface-warm border border-outline-variant text-body-sm font-label-md text-on-surface px-2 py-1.5 focus:ring-2 focus:ring-secondary focus:border-secondary">
+              ${buildPegawaiOptionsHtml(r.nama)}
+            </select>
+            <input class="rec-nama ${showManual ? '' : 'hidden'} mt-1.5 w-full min-w-[205px] rounded-md bg-white border border-outline-variant focus:border-secondary px-2 py-1 font-label-md text-body-sm text-on-surface" placeholder="Ketik nama penerima manual..." type="text" value="${escapeHtml(r.nama)}"/>
+          </td>
+          <td class="py-2.5 px-3"><input class="rec-gol w-full min-w-[125px] rounded-md bg-transparent border border-transparent hover:border-outline-variant focus:bg-white focus:border-secondary px-2 py-1 text-body-md text-on-surface-variant" placeholder="Pangkat / Gol" type="text" value="${escapeHtml(r.gol)}"/></td>
           <td class="py-2.5 px-3 text-center"><input class="rec-vol w-16 text-center rounded-md bg-surface-warm border border-outline-variant tabular-nums px-1.5 py-1 text-body-md" min="1" type="number" value="${r.vol}"/></td>
           <td class="py-2.5 px-3 text-right"><input class="rec-tarif w-28 text-right rounded-md bg-surface-warm border border-outline-variant tabular-nums px-2 py-1 text-body-md" min="0" type="number" value="${r.tarif}"/></td>
           <td class="py-2.5 px-3 text-right tabular-nums font-label-lg text-label-lg total-cell">${formatRupiah(r.vol * r.tarif)}</td>
@@ -858,11 +878,31 @@
         `;
         detailTbody.appendChild(tr);
         recalculateTotals();
-        const nmInp = tr.querySelector('.rec-nama');
-        if (nmInp && !r.nama) nmInp.focus();
       }
 
       if (detailTbody) {
+        detailTbody.addEventListener('change', (e) => {
+          if (!e.target.matches('.rec-select')) return;
+          const row = e.target.closest('.detail-row');
+          const inp = row.querySelector('.rec-nama');
+          const golInp = row.querySelector('.rec-gol');
+          const val = e.target.value;
+          if (val === '__manual__') {
+            if (inp) {
+              inp.classList.remove('hidden');
+              inp.value = '';
+              inp.focus();
+            }
+          } else {
+            if (inp) {
+              inp.classList.add('hidden');
+              inp.value = val;
+            }
+            const opt = e.target.selectedOptions && e.target.selectedOptions[0];
+            const gol = opt && opt.getAttribute('data-gol');
+            if (gol && golInp) golInp.value = gol;
+          }
+        });
         detailTbody.addEventListener('input', (e) => {
           if (e.target.matches('.rec-vol, .rec-tarif, .pph-input')) recalculateTotals();
         });
@@ -877,6 +917,26 @@
           recalculateTotals();
         });
       }
+
+      if (quickAddPegawaiSel) {
+        quickAddPegawaiSel.addEventListener('change', () => {
+          const nama = quickAddPegawaiSel.value;
+          if (!nama) return;
+          const opt = quickAddPegawaiSel.selectedOptions && quickAddPegawaiSel.selectedOptions[0];
+          const gol = (opt && opt.getAttribute('data-gol')) || 'PTK Sekolah';
+          addRecipientRow({ nama, gol, vol: 2, tarif: 50000, pph: 0 });
+          quickAddPegawaiSel.value = '';
+        });
+      }
+
+      // Isi 4 baris awal penerima dengan dropdown gulir aktif
+      [
+        { nama: 'Siti Rahmawati, S.Pd.', gol: 'Penata Muda / IIIa', vol: 4, tarif: 37500, pph: 7500 },
+        { nama: 'Budi Santoso, S.Pd.SD', gol: 'Penata / IIIc', vol: 4, tarif: 30000, pph: 6000 },
+        { nama: 'Rina Marlina, S.Pd.SD', gol: 'Pengatur / IIc', vol: 2, tarif: 50000, pph: 0 },
+        { nama: 'Ahmad Fauzi', gol: 'Honorer', vol: 2, tarif: 40000, pph: 0 }
+      ].forEach(addRecipientRow);
+      refreshPegawaiDropdowns();
 
       const btnAddRec = document.getElementById('btnAddAmprahRecipient');
       if (btnAddRec) btnAddRec.addEventListener('click', () => addRecipientRow());
@@ -948,9 +1008,8 @@
       const amprahDetailsByNo = Object.assign({}, DEFAULT_AMPRAH_DETAILS);
 
       function statusBadgeHtml(status) {
-        if (status === 'Kwitansi terbit') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-on-tertiary-container/20 text-tertiary-container">Kwitansi terbit</span>';
-        if (status === 'Disetujui') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary/15 text-secondary">Disetujui</span>';
-        return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-status-draft/15 text-status-draft">Draft</span>';
+        if (status === 'Draft') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-status-draft/15 text-status-draft">Draft</span>';
+        return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-on-tertiary-container/20 text-tertiary-container">Kwitansi terbit</span>';
       }
 
       function renderAmprahRow(item) {
@@ -1145,9 +1204,9 @@
       }
 
       const btnDraft = document.getElementById('btnSimpanDraftAmprah');
-      const btnAjukan = document.getElementById('btnAjukanAmprah');
+      const btnFinal = document.getElementById('btnSimpanFinalAmprah');
       if (btnDraft) btnDraft.addEventListener('click', () => saveNewAmprah('Draft'));
-      if (btnAjukan) btnAjukan.addEventListener('click', () => saveNewAmprah('Disetujui'));
+      if (btnFinal) btnFinal.addEventListener('click', () => saveNewAmprah('Kwitansi terbit'));
 
       // ===== PRATINJAU & CETAK AMPRAH RESMI =====
       const printModal = document.getElementById('amprah-print-modal');
@@ -1408,5 +1467,5 @@
       applyFilters();
     })();
   </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-8"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-9"></script>
 </body></html>

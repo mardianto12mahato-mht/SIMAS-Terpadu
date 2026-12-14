@@ -233,12 +233,12 @@
 <!-- Card 2 -->
 <div class="bg-surface-warm rounded-[14px] p-5 ambient-card-shadow kpi-wave-watermark relative overflow-hidden flex flex-col justify-between">
 <div class="flex items-start justify-between gap-2">
-<span class="font-label-md text-label-md text-on-surface-variant">Menunggu persetujuan</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Amprah draft</span>
 <span class="px-2.5 py-0.5 rounded-full bg-status-purple/15 text-status-purple font-label-sm text-label-sm tabular-nums" id="kpiDeltaPending">-25%</span>
 </div>
 <div class="mt-4">
 <p class="font-headline-lg text-headline-lg text-primary tabular-nums" id="kpiTotalPending">3</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Perlu tanda tangan Kepsek</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Siap dilengkapi &amp; dicetak</p>
 </div>
 </div>
 <!-- Card 3 -->
@@ -266,15 +266,15 @@
 </section>
 <!-- Below Grid: Left (Menunggu Persetujuan) & Right (Line Chart) -->
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-<!-- Left: Menunggu Persetujuan (5 cols) -->
+<!-- Left: Amprah Terbaru & Siap Cetak (5 cols) -->
 <div class="lg:col-span-5 bg-surface-warm rounded-[14px] p-5 ambient-card-shadow flex flex-col justify-between">
 <div>
 <div class="flex items-center justify-between mb-4">
 <div>
-<h3 class="font-headline-sm text-headline-sm text-primary">Menunggu Persetujuan</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="pendingSubTitle">Tinjauan cepat Kepala Sekolah — Maret 2026</p>
+<h3 class="font-headline-sm text-headline-sm text-primary">Daftar Amprah Periode Ini</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="pendingSubTitle">Langsung cetak &amp; arsipkan — Maret 2026</p>
 </div>
-<span class="px-2.5 py-1 rounded-full bg-status-purple/15 text-status-purple font-label-sm text-label-sm" id="pendingCountBadge">3 Pending</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm" id="pendingCountBadge">3 Dokumen</span>
 </div>
 <div class="divide-y divide-outline-variant/40" id="pendingApprovalList"></div>
 </div>
@@ -603,8 +603,8 @@
     document.getElementById('kpiDeltaKwitansi').textContent = deltaK;
     document.getElementById('kpiDeltaNominal').textContent = deltaN;
     document.getElementById('kpiNominalSub').textContent = isAll ? `Akumulasi realisasi TA ${activeYear}` : `Realisasi anggaran ${activeMonthName} ${activeYear}`;
-    document.getElementById('pendingSubTitle').textContent = `Tinjauan cepat Kepala Sekolah — ${labelText}`;
-    document.getElementById('pendingCountBadge').textContent = `${pendingItems.length} Pending`;
+    document.getElementById('pendingSubTitle').textContent = `Langsung cetak & arsipkan — ${labelText}`;
+    document.getElementById('pendingCountBadge').textContent = `${pendingItems.length} Dokumen`;
     document.getElementById('chartSubTitle').textContent = `Perbandingan total amprah ${labelText} vs ${prevLabel}`;
     document.getElementById('chartLegendCurr').textContent = labelText;
     document.getElementById('chartLegendPrev').textContent = prevLabel;
@@ -615,7 +615,7 @@
     const listWrap = document.getElementById('pendingApprovalList');
     if (listWrap) {
       if (!visiblePending.length) {
-        listWrap.innerHTML = `<div class="py-8 text-center text-body-sm font-body-sm text-on-surface-variant">Semua amprah pada periode <strong>${esc(labelText)}</strong> sudah disetujui.</div>`;
+        listWrap.innerHTML = `<div class="py-8 text-center text-body-sm font-body-sm text-on-surface-variant">Belum ada amprah draft pada periode <strong>${esc(labelText)}</strong>.</div>`;
       } else {
         listWrap.innerHTML = visiblePending.slice(0, 6).map((p) => `
           <div class="py-3.5 flex items-center justify-between gap-3">
@@ -623,8 +623,8 @@
               <p class="font-label-lg text-label-lg text-on-surface truncate">${esc(p.title)}</p>
               <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 tabular-nums">${esc(p.dateFull)} · ${fmtRp(p.amount)}</p>
             </div>
-            <button class="amprah-local-btn btn-approve-item shrink-0 px-3.5 py-2 rounded-[10px] bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all duration-200 active:scale-[0.98]" data-approve-id="${esc(p.id)}" data-approve-title="${esc(p.title)}" type="button">
-              Setuju Bayar
+            <button class="amprah-local-btn btn-open-amprah-item shrink-0 px-3.5 py-2 rounded-[10px] bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all duration-200 active:scale-[0.98]" type="button">
+              Buka &amp; Cetak
             </button>
           </div>`).join('');
       }
@@ -672,14 +672,11 @@
   const pendingWrap = document.getElementById('pendingApprovalList');
   if (pendingWrap) {
     pendingWrap.addEventListener('click', (e) => {
-      const btn = e.target.closest('.btn-approve-item');
+      const btn = e.target.closest('.btn-open-amprah-item');
       if (!btn) return;
-      const id = btn.getAttribute('data-approve-id');
-      const title = btn.getAttribute('data-approve-title') || 'Amprah';
-      approvedIds.add(id);
-      try { localStorage.setItem(APPROVED_KEY, JSON.stringify(Array.from(approvedIds))); } catch {}
-      renderBerandaForMonth();
-      showToast(`"${title}" disetujui & siap diterbitkan kwitansinya!`);
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: 'SIMAS_MODULE_BRIDGE', type: 'NAVIGATE_SCREEN', moduleId: 'amprah-kwitansi', screenId: 'amprah_daftar_form' }, '*');
+      }
     });
   }
 
@@ -687,7 +684,7 @@
   if (btnNotif) {
     btnNotif.addEventListener('click', () => {
       const cnt = document.getElementById('kpiTotalPending') ? document.getElementById('kpiTotalPending').textContent : '0';
-      showToast(`Ada ${cnt} dokumen amprah menunggu persetujuan pada periode ${activeMonthName} ${activeYear}.`);
+      showToast(`Terdapat ${cnt} dokumen amprah draft siap cetak pada periode ${activeMonthName} ${activeYear}.`);
     });
   }
 
@@ -708,5 +705,5 @@
   renderBerandaForMonth();
 })();
 </script>
-  <script src="../../../assets/module-bridge.js?v=20261214-7"></script>
+  <script src="../../../assets/module-bridge.js?v=20261214-9"></script>
 </body></html>

@@ -1310,7 +1310,7 @@
     renderSubbar();
 
     el.iframeLoader.classList.add('visible');
-    const cacheBust = '20261214-8';
+    const cacheBust = '20261214-9';
     el.moduleFrame.src = scr.path + (scr.path.includes('?') ? '&' : '?') + 'v=' + cacheBust;
     if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
   }
