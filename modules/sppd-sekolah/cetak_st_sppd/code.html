@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../sppd.css?v=20261214-4" />
+  <link rel="stylesheet" href="../sppd.css?v=20261219-1" />
   <style id="dynamicPageStyle">@page { size: 215mm 330mm portrait; margin: 12mm; }</style>
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-13"></script>
+  <script src="../sppd-core.js?v=20261219-1"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -40,7 +40,9 @@
         const rec = C.getActiveRecord();
         applyPageRule();
 
-        const kota = st.kotaSurat || '........................';
+        const kota = C.getTempatDikeluarkan(rec);
+        const tempatVal = (rec && rec.tempatDikeluarkan) || st.kotaSurat || '';
+        const hasCustomLogo = C.hasCustomLogoKanan();
         const paperCls = paperSize === 'f4' ? 'paper-f4' : '';
         const pengikut = (rec && rec.pengikut) || [];
         const allPeople = rec ? [rec.pegawai].concat(pengikut) : [];
@@ -251,6 +253,21 @@
                 <button class="tab-pill ${viewMode === 'dok' ? 'active' : ''}" data-view="dok" type="button">Lampiran Foto (${(rec && rec.dokumentasi && rec.dokumentasi.length) || 0})</button>
               </div>
 
+              <div class="quick-print-bar no-print">
+                <div class="quick-print-group">
+                  <label for="inQuickTempat">Tempat Dikeluarkan SPPD:</label>
+                  <input id="inQuickTempat" type="text" value="${C.escapeHtml(tempatVal)}" placeholder="Contoh: Mahato / Tambusai Utara" ${rec ? '' : 'disabled'} />
+                  <button class="btn btn-outline btn-sm" id="btnQuickSaveTempat" type="button" ${rec ? '' : 'disabled'}>Terapkan</button>
+                </div>
+                <div class="quick-print-group">
+                  <span style="font-size:12px;font-weight:700;color:#1e293b;">Logo Tut Wuri (Kanan):</span>
+                  <img class="quick-logo-mini" data-sppd-logo="kanan" src="${C.getLogoKanan()}" alt="Logo Tut Wuri Handayani" width="34" height="34" />
+                  <input id="inQuickLogoKanan" type="file" accept="image/*" style="display:none;" />
+                  <button class="btn btn-primary btn-sm" id="btnQuickPickLogo" type="button">Ganti Logo</button>
+                  ${hasCustomLogo ? '<button class="btn btn-outline btn-sm" id="btnQuickResetLogo" type="button">Default</button>' : ''}
+                </div>
+              </div>
+
               <div class="print-stage">
                 ${!rec ? '<div class="card">Belum ada data SPPD. Silakan buat SPPD terlebih dahulu.</div>' : ''}
                 ${(viewMode === 'paket' || viewMode === 'all' || viewMode === 'st') ? stSheet : ''}
@@ -271,6 +288,59 @@
         root.querySelectorAll('[data-view]').forEach((b) => {
           b.addEventListener('click', () => { viewMode = b.getAttribute('data-view'); render(); });
         });
+
+        const inQuickTempat = document.getElementById('inQuickTempat');
+        const btnQuickSaveTempat = document.getElementById('btnQuickSaveTempat');
+        function saveQuickTempat() {
+          if (!rec || !inQuickTempat) return;
+          const nextTempat = inQuickTempat.value.trim();
+          const curSet = C.loadSettings();
+          if (nextTempat && !curSet.kotaSurat) {
+            curSet.kotaSurat = nextTempat;
+            C.saveSettings(curSet, false);
+          }
+          const updated = all.map((x) => (x.id === rec.id ? Object.assign({}, x, { tempatDikeluarkan: nextTempat }) : x));
+          C.saveRecords(updated);
+          C.showToast(nextTempat ? `Tempat dikeluarkan SPPD diset ke "${nextTempat}".` : 'Tempat dikeluarkan SPPD dikosongkan (mengikuti default).');
+          render();
+        }
+        if (btnQuickSaveTempat) btnQuickSaveTempat.addEventListener('click', saveQuickTempat);
+        if (inQuickTempat) {
+          inQuickTempat.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              saveQuickTempat();
+            }
+          });
+        }
+
+        const inQuickLogo = document.getElementById('inQuickLogoKanan');
+        const btnQuickPickLogo = document.getElementById('btnQuickPickLogo');
+        if (btnQuickPickLogo && inQuickLogo) {
+          btnQuickPickLogo.addEventListener('click', () => inQuickLogo.click());
+          inQuickLogo.addEventListener('change', async (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            try {
+              const compressed = await C.compressLogoFile(f, 18000);
+              C.setLogoKanan(compressed, true);
+              C.showToast('Logo Tut Wuri Handayani (kanan) berhasil diganti!');
+              render();
+            } catch (err) {
+              C.showToast('Gagal memproses logo: ' + ((err && err.message) || 'Format tidak didukung.'));
+            } finally {
+              inQuickLogo.value = '';
+            }
+          });
+        }
+        const btnQuickResetLogo = document.getElementById('btnQuickResetLogo');
+        if (btnQuickResetLogo) {
+          btnQuickResetLogo.addEventListener('click', () => {
+            C.setLogoKanan('', true);
+            C.showToast('Logo kanan dikembalikan ke default.');
+            render();
+          });
+        }
       }
 
       C.onGlobalSync(render);

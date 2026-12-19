@@ -6,8 +6,13 @@
 (function () {
   const RECORDS_KEY = 'simas_sppd_records_v1';
   const SETTINGS_KEY = 'simas_sppd_settings_v1';
+  const LOGO_KANAN_KEY = 'simas_school_logo_kanan_v1';
   const ACTIVE_ID_KEY = 'simas_sppd_active_id_v1';
   const EDIT_ID_KEY = 'simas_sppd_edit_id_v1';
+
+  const DEFAULT_LOGO_KANAN_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><polygon points="40,5 73,23 73,57 40,75 7,57 7,23" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/><text x="40" y="38" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">TUT WURI</text><text x="40" y="51" font-family="Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#bfdbfe" text-anchor="middle">HANDAYANI</text></svg>'
+  );
 
   const DEFAULT_SETTINGS = {
     kotaSurat: '',
@@ -38,7 +43,8 @@
       alamat: '',
       email: '',
       telepon: '',
-      logoDataUrl: ''
+      logoDataUrl: '',
+      logoKananDataUrl: ''
     },
     officials: {
       kepalaSekolah: '',
@@ -54,6 +60,10 @@
   };
 
   let globalState = JSON.parse(JSON.stringify(DEFAULT_GLOBAL));
+  let cachedSettings = null;
+  let cachedRecords = null;
+  let logoKananOverride = null;
+  let logoKananClearedLocally = false;
   const stateListeners = [];
 
   function escapeHtml(s) {
@@ -138,12 +148,14 @@
   }
 
   function loadSettings() {
+    if (cachedSettings) return Object.assign({}, DEFAULT_SETTINGS, cachedSettings);
     try {
       const raw = localStorage.getItem(SETTINGS_KEY);
-      return raw ? Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw)) : Object.assign({}, DEFAULT_SETTINGS);
+      cachedSettings = raw ? Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw)) : Object.assign({}, DEFAULT_SETTINGS);
     } catch {
-      return Object.assign({}, DEFAULT_SETTINGS);
+      cachedSettings = Object.assign({}, DEFAULT_SETTINGS);
     }
+    return Object.assign({}, DEFAULT_SETTINGS, cachedSettings);
   }
 
   function stripDemoRecords(list) {
@@ -152,6 +164,7 @@
   }
 
   function loadRecords() {
+    if (Array.isArray(cachedRecords)) return cachedRecords.slice();
     try {
       const raw = localStorage.getItem(RECORDS_KEY);
       if (raw) {
@@ -161,11 +174,13 @@
           if (cleaned.length !== parsed.length) {
             try { localStorage.setItem(RECORDS_KEY, JSON.stringify(cleaned)); } catch {}
           }
-          return cleaned;
+          cachedRecords = cleaned;
+          return cleaned.slice();
         }
       }
     } catch {}
-    return JSON.parse(JSON.stringify(DEFAULT_RECORDS));
+    cachedRecords = JSON.parse(JSON.stringify(DEFAULT_RECORDS));
+    return cachedRecords.slice();
   }
 
   function syncToCloud() {
@@ -183,12 +198,14 @@
   }
 
   function saveRecords(records, pushCloud = true) {
-    try { localStorage.setItem(RECORDS_KEY, JSON.stringify(records)); } catch {}
+    cachedRecords = Array.isArray(records) ? records.slice() : [];
+    try { localStorage.setItem(RECORDS_KEY, JSON.stringify(cachedRecords)); } catch {}
     if (pushCloud) syncToCloud();
   }
 
   function saveSettings(settings, pushCloud = true) {
-    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {}
+    cachedSettings = Object.assign({}, DEFAULT_SETTINGS, settings);
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(cachedSettings)); } catch {}
     if (pushCloud) syncToCloud();
   }
 
@@ -271,26 +288,82 @@
     );
   }
 
-  function getLogoKanan() {
+  function getLogoKananRaw() {
+    if (logoKananClearedLocally) return '';
+    if (logoKananOverride !== null) return logoKananOverride;
+    const s = globalState.school || {};
+    if (s.logoKananDataUrl) return s.logoKananDataUrl;
     const st = loadSettings();
     if (st.logoKananDataUrl) return st.logoKananDataUrl;
-    return "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><polygon points="40,6 72,24 72,56 40,74 8,56 8,24" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/><text x="40" y="46" font-family="Arial" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">TUT WURI</text></svg>'
-    );
+    try {
+      const fb = localStorage.getItem(LOGO_KANAN_KEY);
+      if (fb) return fb;
+    } catch {}
+    return '';
+  }
+
+  function hasCustomLogoKanan() {
+    return !!getLogoKananRaw();
+  }
+
+  function getLogoKanan() {
+    return getLogoKananRaw() || DEFAULT_LOGO_KANAN_SVG;
+  }
+
+  function setLogoKanan(dataUrl, pushCloud = true) {
+    const val = String(dataUrl || '');
+    logoKananClearedLocally = !val;
+    logoKananOverride = val;
+    if (!globalState.school) globalState.school = Object.assign({}, DEFAULT_GLOBAL.school);
+    globalState.school.logoKananDataUrl = val;
+    try {
+      if (val) localStorage.setItem(LOGO_KANAN_KEY, val);
+      else localStorage.removeItem(LOGO_KANAN_KEY);
+    } catch {}
+    const st = loadSettings();
+    st.logoKananDataUrl = val;
+    saveSettings(st, false);
+
+    // Perbarui langsung semua pratinjau logo kanan di layar aktif tanpa harus muat ulang
+    const activeSrc = getLogoKanan();
+    document.querySelectorAll('img[data-sppd-logo="kanan"]').forEach((img) => {
+      img.src = activeSrc;
+    });
+
+    if (pushCloud) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'SIMAS_MODULE_BRIDGE',
+          type: 'SAVE_GLOBAL_SECTION',
+          section: 'school',
+          patch: { logoKananDataUrl: val }
+        }, '*');
+      }
+    }
+    return val;
+  }
+
+  function getTempatDikeluarkan(rec) {
+    const recVal = rec && typeof rec.tempatDikeluarkan === 'string' ? rec.tempatDikeluarkan.trim() : '';
+    if (recVal) return recVal;
+    const st = loadSettings();
+    const defVal = st && typeof st.kotaSurat === 'string' ? st.kotaSurat.trim() : '';
+    if (defVal) return defVal;
+    return '........................';
   }
 
   function renderKopSuratHtml() {
     const s = globalState.school || DEFAULT_GLOBAL.school;
     return `
       <div class="kop-box">
-        <div><img class="kop-logo" src="${getLogoKiri()}" alt="Logo Daerah" /></div>
+        <div><img class="kop-logo" data-sppd-logo="kiri" src="${getLogoKiri()}" alt="Logo Daerah" width="66" height="66" /></div>
         <div class="kop-center">
           <div class="kop-l1">${escapeHtml(s.kopBaris1 || 'PEMERINTAH KABUPATEN / KOTA')}</div>
           <div class="kop-l2">${escapeHtml(s.kopBaris2 || 'DINAS PENDIDIKAN')}</div>
           <div class="kop-school">${escapeHtml((s.namaSekolah || 'NAMA SEKOLAH').toUpperCase())}</div>
           <div class="kop-meta">NPSN: ${escapeHtml(s.npsn || '-')} • ${escapeHtml(s.alamat || '-')}${s.email ? ' • Email: ' + escapeHtml(s.email) : ''}</div>
         </div>
-        <div><img class="kop-logo" src="${getLogoKanan()}" alt="Logo Pendidikan" /></div>
+        <div><img class="kop-logo" data-sppd-logo="kanan" src="${getLogoKanan()}" alt="Logo Tut Wuri Handayani" width="66" height="66" /></div>
       </div>`;
   }
 
@@ -377,7 +450,22 @@
     const d = ev && ev.data;
     if (!d || d.source !== 'SIMAS_SHELL' || d.type !== 'SYNC_STATE' || !d.state) return;
     const st = d.state;
-    if (st.school) globalState.school = Object.assign({}, globalState.school, st.school);
+    if (st.school) {
+      const prevKanan = globalState.school.logoKananDataUrl || '';
+      globalState.school = Object.assign({}, globalState.school, st.school);
+      if (logoKananOverride !== null) {
+        if ((st.school.logoKananDataUrl || '') === logoKananOverride) {
+          logoKananOverride = null;
+        } else {
+          globalState.school.logoKananDataUrl = logoKananOverride;
+        }
+      } else if (st.school.logoKananDataUrl) {
+        logoKananClearedLocally = false;
+        try { localStorage.setItem(LOGO_KANAN_KEY, st.school.logoKananDataUrl); } catch {}
+      } else if (prevKanan && st.school.logoKananDataUrl === '') {
+        try { localStorage.removeItem(LOGO_KANAN_KEY); } catch {}
+      }
+    }
     if (st.officials) globalState.officials = Object.assign({}, globalState.officials, st.officials);
     if (st.budget) globalState.budget = Object.assign({}, globalState.budget, st.budget);
     if (Array.isArray(st.employees)) globalState.employees = st.employees;
@@ -387,21 +475,94 @@
         try {
           if (!localStorage.getItem(RECORDS_KEY) && cleanedCloud.length) {
             localStorage.setItem(RECORDS_KEY, JSON.stringify(cleanedCloud));
+            cachedRecords = cleanedCloud;
           }
         } catch {}
       }
       if (st.sppd.settings && typeof st.sppd.settings === 'object') {
-        try {
-          if (!localStorage.getItem(SETTINGS_KEY)) {
-            localStorage.setItem(SETTINGS_KEY, JSON.stringify(st.sppd.settings));
-          }
-        } catch {}
+        const cur = loadSettings();
+        const merged = Object.assign({}, DEFAULT_SETTINGS, st.sppd.settings, cur);
+        if (!cur.kotaSurat && st.sppd.settings.kotaSurat) merged.kotaSurat = st.sppd.settings.kotaSurat;
+        if (!logoKananClearedLocally && !cur.logoKananDataUrl && st.sppd.settings.logoKananDataUrl) {
+          merged.logoKananDataUrl = st.sppd.settings.logoKananDataUrl;
+        }
+        cachedSettings = merged;
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged)); } catch {}
       }
     }
     stateListeners.forEach((fn) => {
       try { fn(globalState); } catch {}
     });
   });
+
+  function compressLogoDataUrl(dataUrl, maxChars) {
+    const cap = maxChars || 18000;
+    return new Promise((resolve) => {
+      if (!dataUrl || typeof dataUrl !== 'string') return resolve('');
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const origW = img.naturalWidth || img.width || 180;
+          const origH = img.naturalHeight || img.height || 180;
+          if (dataUrl.length <= cap && origW <= 240 && origH <= 240 && /^data:image\/(png|webp|jpeg|svg\+xml)/i.test(dataUrl)) {
+            return resolve(dataUrl);
+          }
+          const dims = [180, 150, 128, 108, 92];
+          let best = '';
+          for (let i = 0; i < dims.length; i++) {
+            const maxDim = dims[i];
+            const scale = Math.min(1, maxDim / Math.max(origW, origH));
+            const w = Math.max(1, Math.round(origW * scale));
+            const h = Math.max(1, Math.round(origH * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const webpQualities = [0.88, 0.78, 0.68];
+            for (let q = 0; q < webpQualities.length; q++) {
+              const out = canvas.toDataURL('image/webp', webpQualities[q]);
+              if (out && out.indexOf('data:image/webp') === 0) {
+                best = out;
+                if (out.length <= cap) return resolve(out);
+              }
+            }
+            const pngOut = canvas.toDataURL('image/png');
+            if (!best || (pngOut && pngOut.length < best.length)) best = pngOut;
+            if (pngOut && pngOut.length <= cap) return resolve(pngOut);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.globalCompositeOperation = 'destination-over';
+            ctx.fillRect(0, 0, w, h);
+            const jpgOut = canvas.toDataURL('image/jpeg', 0.8);
+            if (!best || (jpgOut && jpgOut.length < best.length)) best = jpgOut;
+            if (jpgOut && jpgOut.length <= cap) return resolve(jpgOut);
+          }
+          resolve(best || dataUrl);
+        } catch {
+          resolve(dataUrl);
+        }
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }
+
+  function compressLogoFile(file, maxChars) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error('File logo tidak ditemukan.'));
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file logo.'));
+      reader.onload = () => {
+        const raw = String(reader.result || '');
+        if (!raw) return reject(new Error('Isi file logo kosong.'));
+        compressLogoDataUrl(raw, maxChars).then(resolve, () => resolve(raw));
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 
   function compressImageFile(file, maxWidth, quality) {
     return new Promise((resolve, reject) => {
@@ -436,8 +597,7 @@
   function renderKwitansiSheetHtml(rec, paperCls) {
     if (!rec) return '';
     const g = globalState;
-    const st = loadSettings();
-    const kota = st.kotaSurat || '........................';
+    const kota = getTempatDikeluarkan(rec);
     const calc = calcTotalBiaya(rec);
     const rowsBiaya = [];
     if (calc.harian > 0) {
@@ -530,8 +690,7 @@
   function renderDprSheetHtml(rec, paperCls) {
     if (!rec) return '';
     const g = globalState;
-    const st = loadSettings();
-    const kota = st.kotaSurat || '........................';
+    const kota = getTempatDikeluarkan(rec);
     const dprItems = rec.dprItems || [];
     const totalDpr = calcTotalDpr(rec);
     return `
@@ -581,8 +740,7 @@
   function renderLaporanSheetHtml(rec, paperCls) {
     if (!rec) return '';
     const g = globalState;
-    const st = loadSettings();
-    const kota = st.kotaSurat || '........................';
+    const kota = getTempatDikeluarkan(rec);
     const lap = rec.laporan || {};
     return `
       <article class="doc-sheet ${paperCls || ''}">
@@ -630,8 +788,7 @@
   function renderDokumentasiSheetHtml(rec, paperCls) {
     if (!rec) return '';
     const g = globalState;
-    const st = loadSettings();
-    const kota = st.kotaSurat || '........................';
+    const kota = getTempatDikeluarkan(rec);
     const docs = Array.isArray(rec.dokumentasi) ? rec.dokumentasi : [];
     const chunks = [];
     if (docs.length === 0) {
@@ -701,6 +858,13 @@
     calcTotalBiaya,
     calcTotalDpr,
     compressImageFile,
+    compressLogoDataUrl,
+    compressLogoFile,
+    getLogoKiri,
+    getLogoKanan,
+    hasCustomLogoKanan,
+    setLogoKanan,
+    getTempatDikeluarkan,
     loadSettings,
     saveSettings,
     loadRecords,

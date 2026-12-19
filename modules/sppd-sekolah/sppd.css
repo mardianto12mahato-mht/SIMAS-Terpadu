@@ -607,3 +607,92 @@ table.official-tbl th {
     grid-template-columns: 1fr 1fr !important;
   }
 }
+
+/* Picker Logo Kanan (Tut Wuri Handayani) & Quick Toolbar Cetak SPPD */
+.logo-picker-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border: 1px solid var(--sppd-border);
+  border-radius: 11px;
+  background: #f8fafc;
+}
+.logo-picker-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.logo-picker-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.logo-picker-meta {
+  flex: 1;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.logo-picker-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.quick-print-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--sppd-border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.quick-print-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.quick-print-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+  white-space: nowrap;
+}
+.quick-print-group input[type="text"] {
+  padding: 6.5px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-family: inherit;
+  min-width: 200px;
+}
+.quick-print-group input[type="text"]:focus-visible,
+.btn:focus-visible,
+.tab-pill:focus-visible {
+  outline: 2px solid var(--sppd-primary);
+  outline-offset: 2px;
+}
+.quick-logo-mini {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  padding: 2px;
+  object-fit: contain;
+}

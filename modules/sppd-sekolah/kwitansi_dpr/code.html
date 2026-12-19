@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../sppd.css?v=20261214-4" />
+  <link rel="stylesheet" href="../sppd.css?v=20261219-1" />
   <style id="dynamicPageStyle">@page { size: 215mm 330mm portrait; margin: 12mm; }</style>
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-13"></script>
+  <script src="../sppd-core.js?v=20261219-1"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -36,7 +36,7 @@
         const rec = C.getActiveRecord();
         applyPageRule();
 
-        const kota = st.kotaSurat || '........................';
+        const kota = C.getTempatDikeluarkan(rec);
         const paperCls = paperSize === 'f4' ? 'paper-f4' : '';
         const calc = rec ? C.calcTotalBiaya(rec) : { harian: 0, transport: 0, penginapan: 0, representasi: 0, total: 0 };
         const dprItems = (rec && rec.dprItems) || [];

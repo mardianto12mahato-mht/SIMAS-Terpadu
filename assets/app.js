@@ -592,23 +592,31 @@
             ${fieldInput('telepon', 'Telepon Sekolah', s.telepon, readOnly)}
             ${fieldInput('email', 'Email Resmi Sekolah', s.email, readOnly)}
             <div class="field-group">
-              <label for="inputLogoFile">Logo Sekolah (PNG/JPG)</label>
+              <label for="inputLogoFile">Logo Daerah / Sekolah — Kiri Kop (PNG/JPG)</label>
               <div style="display:flex;gap:8px;align-items:center">
                 <input id="inputLogoFile" type="file" accept="image/*" ${readOnly ? 'disabled' : ''} style="flex:1" />
                 ${s.logoDataUrl && !readOnly ? '<button type="button" class="btn-danger" id="btnRemoveLogo">Hapus</button>' : ''}
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="inputLogoKananFile">Logo Kanan Kop / Tut Wuri Handayani (PNG/JPG)</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input id="inputLogoKananFile" type="file" accept="image/*" ${readOnly ? 'disabled' : ''} style="flex:1" />
+                ${s.logoKananDataUrl && !readOnly ? '<button type="button" class="btn-danger" id="btnRemoveLogoKanan">Hapus</button>' : ''}
               </div>
             </div>
           </form>
           <div class="kop-preview-box">
             <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:10px">Pratinjau Kop Resmi Terpadu</div>
             <div class="kop-header">
-              <div class="kop-logo">${s.logoDataUrl ? `<img src="${s.logoDataUrl}" alt="Logo" />` : 'LOGO'}</div>
+              <div class="kop-logo">${s.logoDataUrl ? `<img src="${s.logoDataUrl}" alt="Logo Daerah" />` : 'LOGO'}</div>
               <div class="kop-text">
                 <div class="l1">${escapeHtml(s.kopBaris1)}</div>
                 <div class="l2">${escapeHtml(s.kopBaris2)}</div>
                 <div class="l3">${escapeHtml((s.namaSekolah || '').toUpperCase())}</div>
                 <div class="l4">${escapeHtml(s.alamat)} • NPSN: ${escapeHtml(s.npsn)} • Email: ${escapeHtml(s.email)}</div>
               </div>
+              <div class="kop-logo">${s.logoKananDataUrl ? `<img src="${s.logoKananDataUrl}" alt="Logo Tut Wuri Handayani" />` : '<span style="font-size:9px;text-align:center;line-height:1.15">TUT WURI</span>'}</div>
             </div>
           </div>
         </div>
@@ -1122,19 +1130,31 @@
       runSave(() => STORE.updateSection('school', patch), 'Profil & Kop Sekolah tersimpan & disinkronkan!');
     });
 
-    on('inputLogoFile', 'change', (e) => {
+    on('inputLogoFile', 'change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      if (file.size > 350000) {
-        showToast('Ukuran logo maksimal 350 KB agar Google Sheets tetap cepat.');
-        return;
+      try {
+        const compressed = await STORE.compressLogoFile(file, 18000);
+        await runSave(() => STORE.updateSection('school', { logoDataUrl: compressed }), 'Logo sekolah (kiri) berhasil diperbarui.');
+      } catch (err) {
+        showToast('Gagal memproses logo: ' + ((err && err.message) || 'Format gambar tidak didukung'));
       }
-      const reader = new FileReader();
-      reader.onload = () => runSave(() => STORE.updateSection('school', { logoDataUrl: String(reader.result || '') }), 'Logo sekolah berhasil diperbarui.');
-      reader.readAsDataURL(file);
     });
 
     on('btnRemoveLogo', 'click', () => runSave(() => STORE.updateSection('school', { logoDataUrl: '' }), 'Logo sekolah dihapus.'));
+
+    on('inputLogoKananFile', 'change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await STORE.compressLogoFile(file, 18000);
+        await runSave(() => STORE.updateSection('school', { logoKananDataUrl: compressed }), 'Logo kanan kop (Tut Wuri Handayani) berhasil diperbarui.');
+      } catch (err) {
+        showToast('Gagal memproses logo kanan: ' + ((err && err.message) || 'Format gambar tidak didukung'));
+      }
+    });
+
+    on('btnRemoveLogoKanan', 'click', () => runSave(() => STORE.updateSection('school', { logoKananDataUrl: '' }), 'Logo kanan kop dikembalikan ke default.'));
 
     on('btnSaveOfficials', 'click', () => {
       const fd = new FormData(document.getElementById('formOfficials'));
@@ -1310,7 +1330,7 @@
     renderSubbar();
 
     el.iframeLoader.classList.add('visible');
-    const cacheBust = '20261215-3';
+    const cacheBust = '20261219-1';
     el.moduleFrame.src = scr.path + (scr.path.includes('?') ? '&' : '?') + 'v=' + cacheBust;
     if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
   }

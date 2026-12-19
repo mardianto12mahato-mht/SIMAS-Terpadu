@@ -19,7 +19,8 @@
       alamat: '',
       telepon: '',
       email: '',
-      logoDataUrl: ''
+      logoDataUrl: '',
+      logoKananDataUrl: ''
     },
     officials: {
       kepalaSekolah: '',
@@ -283,6 +284,73 @@
     } catch { /* ignore */ }
   }
 
+  function compressLogoDataUrl(dataUrl, maxChars) {
+    const cap = maxChars || 18000;
+    return new Promise((resolve) => {
+      if (!dataUrl || typeof dataUrl !== 'string') return resolve('');
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const origW = img.naturalWidth || img.width || 180;
+          const origH = img.naturalHeight || img.height || 180;
+          if (dataUrl.length <= cap && origW <= 240 && origH <= 240 && /^data:image\/(png|webp|jpeg|svg\+xml)/i.test(dataUrl)) {
+            return resolve(dataUrl);
+          }
+          const dims = [180, 150, 128, 108, 92];
+          let best = '';
+          for (let i = 0; i < dims.length; i++) {
+            const maxDim = dims[i];
+            const scale = Math.min(1, maxDim / Math.max(origW, origH));
+            const w = Math.max(1, Math.round(origW * scale));
+            const h = Math.max(1, Math.round(origH * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const webpQualities = [0.88, 0.78, 0.68];
+            for (let q = 0; q < webpQualities.length; q++) {
+              const out = canvas.toDataURL('image/webp', webpQualities[q]);
+              if (out && out.indexOf('data:image/webp') === 0) {
+                best = out;
+                if (out.length <= cap) return resolve(out);
+              }
+            }
+            const pngOut = canvas.toDataURL('image/png');
+            if (!best || (pngOut && pngOut.length < best.length)) best = pngOut;
+            if (pngOut && pngOut.length <= cap) return resolve(pngOut);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.globalCompositeOperation = 'destination-over';
+            ctx.fillRect(0, 0, w, h);
+            const jpgOut = canvas.toDataURL('image/jpeg', 0.8);
+            if (!best || (jpgOut && jpgOut.length < best.length)) best = jpgOut;
+            if (jpgOut && jpgOut.length <= cap) return resolve(jpgOut);
+          }
+          resolve(best || dataUrl);
+        } catch {
+          resolve(dataUrl);
+        }
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }
+
+  function compressLogoFile(file, maxChars) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error('File gambar tidak ditemukan.'));
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+      reader.onload = () => {
+        compressLogoDataUrl(String(reader.result || ''), maxChars).then(resolve, () => resolve(String(reader.result || '')));
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function formatRupiah(num) {
     return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
   }
@@ -385,12 +453,70 @@
 
     async updateSection(section, patch) {
       const nextVal = Array.isArray(patch) ? deepClone(patch) : Object.assign({}, currentState[section], patch);
+      if (section === 'school') {
+        if (typeof nextVal.logoDataUrl === 'string' && nextVal.logoDataUrl.length > 22000) {
+          nextVal.logoDataUrl = await compressLogoDataUrl(nextVal.logoDataUrl, 18000);
+        }
+        if (typeof nextVal.logoKananDataUrl === 'string' && nextVal.logoKananDataUrl.length > 22000) {
+          nextVal.logoKananDataUrl = await compressLogoDataUrl(nextVal.logoKananDataUrl, 18000);
+        }
+        if (JSON.stringify(nextVal).length > 46000) {
+          if (nextVal.logoDataUrl) nextVal.logoDataUrl = await compressLogoDataUrl(nextVal.logoDataUrl, 14000);
+          if (nextVal.logoKananDataUrl) nextVal.logoKananDataUrl = await compressLogoDataUrl(nextVal.logoKananDataUrl, 14000);
+        }
+        try {
+          if (Object.prototype.hasOwnProperty.call(patch, 'logoDataUrl')) {
+            if (nextVal.logoDataUrl) localStorage.setItem('simas_school_logo_fallback_v1', nextVal.logoDataUrl);
+            else localStorage.removeItem('simas_school_logo_fallback_v1');
+          }
+          if (Object.prototype.hasOwnProperty.call(patch, 'logoKananDataUrl')) {
+            if (nextVal.logoKananDataUrl) localStorage.setItem('simas_school_logo_kanan_v1', nextVal.logoKananDataUrl);
+            else localStorage.removeItem('simas_school_logo_kanan_v1');
+            const rawSppdSet = localStorage.getItem('simas_sppd_settings_v1');
+            if (rawSppdSet) {
+              const parsedSet = JSON.parse(rawSppdSet);
+              parsedSet.logoKananDataUrl = nextVal.logoKananDataUrl || '';
+              localStorage.setItem('simas_sppd_settings_v1', JSON.stringify(parsedSet));
+            }
+          }
+        } catch { /* ignore */ }
+      }
       if (window.SIMAS_API && window.SIMAS_API.isCloudMode()) {
         const keyToSave = section === 'pipeline' ? 'pipeline_enabled' : section;
-        const valToSave = section === 'pipeline' ? !!nextVal.enabled : nextVal;
+        let valToSave = section === 'pipeline' ? !!nextVal.enabled : nextVal;
+        if (section === 'sppd' && JSON.stringify(valToSave).length > 46000) {
+          const safeCopy = deepClone(valToSave);
+          if (Array.isArray(safeCopy.records)) {
+            safeCopy.records = safeCopy.records.map((r) => {
+              if (!r || !Array.isArray(r.dokumentasi) || !r.dokumentasi.length) return r;
+              const nr = Object.assign({}, r);
+              nr.dokumentasi = r.dokumentasi.map((ph) => ({
+                id: ph.id,
+                kategori: ph.kategori,
+                caption: ph.caption,
+                tanggal: ph.tanggal,
+                dataUrl: ''
+              }));
+              return nr;
+            });
+          }
+          if (safeCopy.settings && typeof safeCopy.settings.logoKananDataUrl === 'string' && safeCopy.settings.logoKananDataUrl.length > 18000) {
+            safeCopy.settings.logoKananDataUrl = await compressLogoDataUrl(safeCopy.settings.logoKananDataUrl, 15000);
+          }
+          valToSave = safeCopy;
+        }
         await window.SIMAS_API.call('settings.saveSection', { section: keyToSave, value: valToSave });
       }
       currentState[section] = nextVal;
+      if (window.SIMAS_API && window.SIMAS_API.isCloudMode()) {
+        try {
+          const cached = window.SIMAS_API.getCachedBoot();
+          if (cached && cached.state) {
+            cached.state[section] = deepClone(nextVal);
+            window.SIMAS_API.saveSession(null, null, cached);
+          }
+        } catch { /* ignore */ }
+      }
       persistLocalIfDemo();
       notify();
     },
@@ -421,7 +547,8 @@
         'simas_sppd_active_id_v1',
         'simas_sppd_edit_id_v1',
         'simas_pbd_pra_arkas_v1',
-        'simas_school_logo_fallback_v1'
+        'simas_school_logo_fallback_v1',
+        'simas_school_logo_kanan_v1'
       ];
       if (includeCsvRefs) {
         keysToRemove.push('simas_erkas_custom_ssh_v1', 'simas_erkas_custom_kegiatan_v1', 'simas_erkas_custom_rekening_v1', 'simas_erkas_custom_pajak_v1');
@@ -528,6 +655,8 @@
       );
     },
 
+    compressLogoDataUrl,
+    compressLogoFile,
     formatRupiah,
     getTotalPagu,
     previewNumber

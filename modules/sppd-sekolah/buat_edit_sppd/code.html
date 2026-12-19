@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../sppd.css?v=20261214-4" />
+  <link rel="stylesheet" href="../sppd.css?v=20261219-1" />
 </head>
 <body>
   <div class="sppd-shell" id="appRoot"></div>
-  <script src="../sppd-core.js?v=20261214-13"></script>
+  <script src="../sppd-core.js?v=20261219-1"></script>
   <script>
     (function () {
       const C = window.SPPD_CORE;
@@ -38,7 +38,11 @@
         const all = C.loadRecords();
         if (editId) {
           const found = all.find((r) => r.id === editId);
-          if (found) return JSON.parse(JSON.stringify(found));
+          if (found) {
+            const copy = JSON.parse(JSON.stringify(found));
+            if (!copy.tempatDikeluarkan && st.kotaSurat) copy.tempatDikeluarkan = st.kotaSurat;
+            return copy;
+          }
         }
         const today = new Date().toISOString().slice(0, 10);
         const seq = all.length + 1;
@@ -48,6 +52,7 @@
           nomorST: C.formatPattern(st.polaST, seq, today),
           nomorSPPD: C.formatPattern(st.polaSPPD, seq, today),
           tglSurat: today,
+          tempatDikeluarkan: st.kotaSurat || '',
           dasarSurat: 'Surat Undangan / Program Kerja Sekolah TA ' + ((g.budget && g.budget.tahunAnggaran) || '2026'),
           maksud: MAKSUD_PRESETS[0],
           kategoriTujuan: 'dalam_kec',
@@ -185,11 +190,13 @@
       }
 
       function collectAndSave(nextScreen) {
+        const tempatDikeluarkan = document.getElementById('fTempatDikeluarkan').value.trim();
         const rec = {
           id: model.id,
           nomorST: document.getElementById('fNoST').value.trim(),
           nomorSPPD: document.getElementById('fNoSPPD').value.trim(),
           tglSurat: document.getElementById('fTglSurat').value,
+          tempatDikeluarkan: tempatDikeluarkan,
           dasarSurat: document.getElementById('fDasar').value.trim(),
           maksud: document.getElementById('fMaksud').value.trim() || 'Perjalanan Dinas Sekolah',
           kategoriTujuan: document.getElementById('fKatTujuan').value,
@@ -223,6 +230,13 @@
           laporan: model.laporan || { hasil: '', tindakLanjut: '', pejabatTujuan: '' }
         };
 
+        if (tempatDikeluarkan) {
+          const curSet = C.loadSettings();
+          if (!curSet.kotaSurat) {
+            curSet.kotaSurat = tempatDikeluarkan;
+            C.saveSettings(curSet, false);
+          }
+        }
         const all = C.loadRecords().filter((x) => x.id !== rec.id);
         all.unshift(rec);
         C.saveRecords(all);
@@ -263,10 +277,11 @@
                 <h3 class="card-title">1. Data Surat Tugas &amp; Perjalanan Dinas</h3>
                 <p class="card-sub">Nomor surat otomatis mengikuti pola di Pengaturan Tarif &amp; Pola SPPD.</p>
                 <div class="form-grid-3">
-                  <div class="field"><label>Nomor Surat Tugas (ST)</label><input id="fNoST" value="${C.escapeHtml(model.nomorST)}" /></div>
-                  <div class="field"><label>Nomor SPPD</label><input id="fNoSPPD" value="${C.escapeHtml(model.nomorSPPD)}" /></div>
-                  <div class="field"><label>Tanggal Surat</label><input id="fTglSurat" type="date" value="${C.escapeHtml(model.tglSurat)}" /></div>
-                  <div class="field col-span-3"><label>Dasar Surat / Undangan</label><input id="fDasar" value="${C.escapeHtml(model.dasarSurat)}" /></div>
+                  <div class="field"><label for="fNoST">Nomor Surat Tugas (ST)</label><input id="fNoST" value="${C.escapeHtml(model.nomorST)}" /></div>
+                  <div class="field"><label for="fNoSPPD">Nomor SPPD</label><input id="fNoSPPD" value="${C.escapeHtml(model.nomorSPPD)}" /></div>
+                  <div class="field"><label for="fTglSurat">Tanggal Surat</label><input id="fTglSurat" type="date" value="${C.escapeHtml(model.tglSurat)}" /></div>
+                  <div class="field"><label for="fTempatDikeluarkan">Tempat Dikeluarkan SPPD</label><input id="fTempatDikeluarkan" value="${C.escapeHtml(model.tempatDikeluarkan || '')}" placeholder="Contoh: Mahato / Tambusai Utara" /></div>
+                  <div class="field col-span-2"><label for="fDasar">Dasar Surat / Undangan</label><input id="fDasar" value="${C.escapeHtml(model.dasarSurat)}" /></div>
                   <div class="field col-span-3">
                     <label>Referensi Maksud Perjalanan Dinas (Pilih Cepat)</label>
                     <select id="fMaksudPreset">
@@ -503,7 +518,15 @@
       }
 
       C.onGlobalSync(() => {
-        if (!initialized) render();
+        if (!initialized) {
+          render();
+        } else {
+          const inpT = document.getElementById('fTempatDikeluarkan');
+          const stNow = C.loadSettings();
+          if (inpT && !inpT.value.trim() && stNow.kotaSurat) {
+            inpT.value = stNow.kotaSurat;
+          }
+        }
       });
     })();
   </script>
