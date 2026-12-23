@@ -15,7 +15,8 @@
     'app.boot': 1,
     'users.list': 1,
     'secrets.status': 1,
-    'audit.list': 1
+    'audit.list': 1,
+    'presensi.boot': 1
   };
 
   function ApiError(code, message, fields) {

@@ -191,6 +191,30 @@ window.SIMAS_REGISTRY = {
         { id: 'laporan_rekap_sppd', label: 'Laporan & Rekap', icon: 'summarize', path: 'modules/sppd-sekolah/laporan_rekap_sppd/code.html' },
         { id: 'pengaturan_tarif_sppd', label: 'Tarif SBU & Pola', icon: 'tune', path: 'modules/sppd-sekolah/pengaturan_tarif_sppd/code.html', isSettings: true }
       ]
+    },
+    {
+      id: 'presensi-kegiatan',
+      shortTitle: 'Presensi Kegiatan',
+      title: 'Presensi Kegiatan Online (Android & Windows)',
+      category: 'Kegiatan & Pembinaan',
+      icon: 'face_retouching_natural',
+      accent: '#0d9488',
+      accentBg: '#f0fdfa',
+      designName: 'Presensi Kegiatan Online Terpadu',
+      description: 'Master Pelatih (+Paraf Klik), Master Peserta (+Scan Wajah AI), Jadwal Kegiatan, Daftar Hadir Pelatih & Peserta, Dokumentasi, dan Laporan Siap Cetak terhubung Android & Windows.',
+      defaultScreen: 'dashboard',
+      hasOwnSettings: false,
+      settingsNote: 'Kop Surat, Logo Kiri/Kanan, Identitas Sekolah, dan Kepala Sekolah untuk Laporan Cetak ditarik otomatis dari Pengaturan Terpusat SIMAS.',
+      screens: [
+        { id: 'dashboard', label: 'Dashboard', icon: 'dashboard', path: 'presensi-kegiatan-app/index.html?embed=simas&tab=dashboard' },
+        { id: 'master-pelatih', label: '1. Master Pelatih', icon: 'badge', path: 'presensi-kegiatan-app/index.html?embed=simas&tab=master-pelatih' },
+        { id: 'master-peserta', label: '2. Master Peserta', icon: 'groups', path: 'presensi-kegiatan-app/index.html?embed=simas&tab=master-peserta' },
+        { id: 'jadwal', label: '3. Jadwal Kegiatan', icon: 'calendar_month', path: 'presensi-kegiatan-app/index.html?embed=simas&tab=jadwal' },
+        { id: 'hadir-pelatih', label: '4. Hadir Pelatih', icon: 'draw', path: 'presensi-kegiatan-app/index.html?embed=simas&tab=hadir-pelatih' },
+        { id: 'hadir-peserta', label: '5. Scan Wajah Peserta', icon: 'face', path: 'presensi-kegiatan-app/index.html?embed=simas&tab=hadir-peserta' },
+        { id: 'dokumentasi', label: '6. Dokumentasi', icon: 'photo_camera', path: 'presensi-kegiatan-app/index.html?embed=simas&tab=dokumentasi' },
+        { id: 'laporan', label: '7. Laporan & Cetak', icon: 'print', path: 'presensi-kegiatan-app/index.html?embed=simas&tab=laporan' }
+      ]
     }
   ],
 

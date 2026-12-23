@@ -109,7 +109,10 @@
     const enriched = Object.assign({}, base, {
       cloudUsers: ui.cloudUsers || [],
       activeUser: STORE.getServerUser ? STORE.getServerUser() : null,
-      activeRole: STORE.getActiveRole ? STORE.getActiveRole() : null
+      activeRole: STORE.getActiveRole ? STORE.getActiveRole() : null,
+      authToken: API.getToken ? API.getToken() : '',
+      gasApiUrl: API.getUrl ? API.getUrl() : '',
+      isCloudMode: API.isCloudMode ? API.isCloudMode() : false
     });
     el.moduleFrame.contentWindow.postMessage(
       { source: 'SIMAS_SHELL', type: 'SYNC_STATE', state: enriched },
@@ -319,11 +322,19 @@
         ? `<div class="isolation-alert">
             <div>
               <strong>Mode Isolasi Gugus Aktif (${escapeHtml(role.name)}):</strong>
-              Demi keamanan data internal ${escapeHtml(st.school.namaSekolah)}, 6 modul keuangan/aset/surat terkunci di level server &amp; antarmuka. Anda memiliki akses ke portal <strong>KKG &amp; KKKS</strong>.
+              Demi keamanan data internal ${escapeHtml(st.school.namaSekolah)}, modul keuangan/aset/surat terkunci di level server &amp; antarmuka. Anda memiliki akses ke portal <strong>KKG &amp; KKKS</strong>.
             </div>
             <button class="btn-primary" data-jump-mod="kkg-kkks">Buka KKG &amp; KKKS</button>
           </div>`
-        : '';
+        : role.id === 'pelatih'
+          ? `<div class="isolation-alert" style="background:#f0fdfa;border-color:#5eead4;color:#115e59">
+              <div>
+                <strong>Mode Pelatih Kegiatan Aktif (${escapeHtml(role.name)}):</strong>
+                Akun Anda difokuskan ke <strong>Presensi Kegiatan Online</strong> (Jadwal, Paraf Pelatih, Scan Wajah Peserta, Dokumentasi &amp; Laporan Cetak). Modul keuangan/internal sekolah terisolasi otomatis.
+              </div>
+              <button class="btn-primary" style="background:#0d9488;border-color:#0d9488" data-jump-mod="presensi-kegiatan">Buka Presensi Kegiatan</button>
+            </div>`
+          : '';
 
     const cloudBanner = isCloud
       ? `<div class="sync-banner">
@@ -1318,6 +1329,12 @@
     }
 
     const scr = getScreen(mod, screenId || mod.defaultScreen);
+    const samePresensi =
+      mod.id === 'presensi-kegiatan' &&
+      el.moduleFrame.dataset.loadedMod === 'presensi-kegiatan' &&
+      el.moduleFrame.contentWindow &&
+      !el.iframeStage.classList.contains('hidden');
+
     ui.view = 'module';
     ui.moduleId = mod.id;
     ui.screenId = scr.id;
@@ -1329,8 +1346,18 @@
     renderTopbar();
     renderSubbar();
 
+    if (samePresensi) {
+      el.moduleFrame.contentWindow.postMessage(
+        { source: 'SIMAS_SHELL', type: 'SWITCH_PRESENSI_TAB', tab: scr.id },
+        '*'
+      );
+      if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
+      return;
+    }
+
     el.iframeLoader.classList.add('visible');
-    const cacheBust = '20261219-1';
+    const cacheBust = '20261223-1';
+    el.moduleFrame.dataset.loadedMod = mod.id;
     el.moduleFrame.src = scr.path + (scr.path.includes('?') ? '&' : '?') + 'v=' + cacheBust;
     if (updateHash) history.replaceState(null, '', `#${mod.id}/${scr.id}`);
   }
@@ -1711,6 +1738,10 @@
     } else if (data.type === 'SCREEN_READY') {
       el.iframeLoader.classList.remove('visible');
       pushStateToIframe();
+    } else if (data.type === 'PRESENSI_TAB_CHANGED' && data.tab && ui.moduleId === 'presensi-kegiatan') {
+      ui.screenId = data.tab;
+      renderSubbar();
+      history.replaceState(null, '', `#presensi-kegiatan/${data.tab}`);
     }
   });
 

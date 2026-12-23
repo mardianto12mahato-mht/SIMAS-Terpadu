@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="Aplikasi Presensi Kegiatan Online (Android &amp; Windows) terintegrasi SIMAS Terpadu: Master Pelatih (+Paraf Klik), Master Peserta (+Scan Wajah AI), Jadwal, Dokumentasi, dan Laporan Siap Cetak." />
+  <title>Presensi Kegiatan Online — SIMAS Terpadu</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css?v=20261223-1" />
+</head>
+<body>
+  <!-- LAYAR LOGIN ONLINE (Standalone Android APK / Windows App / Web PWA) -->
+  <div class="login-gate hidden" id="loginGate">
+    <div class="login-card">
+      <div class="login-head">
+        <img class="login-logo" src="icons/icon.svg" alt="Logo Presensi Kegiatan" width="52" height="52" />
+        <div>
+          <div class="login-eyebrow">Online • Terintegrasi SIMAS Terpadu</div>
+          <h1>Presensi Kegiatan</h1>
+        </div>
+      </div>
+      <p class="login-desc">
+        Masuk menggunakan akun <strong>Pelatih / Pembina</strong>, <strong>Admin</strong>, atau <strong>Kepala Sekolah</strong> yang terdaftar di SIMAS Terpadu. Data langsung tersinkronisasi online ke Google Sheets &amp; Drive sekolah.
+      </p>
+      <div class="alert-box alert-error hidden" id="loginError" role="alert"></div>
+      <form id="loginForm" style="display:grid;gap:12px">
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" type="text" required autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Contoh: pelatih_pramuka / admin" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Kata Sandi</label>
+          <input id="loginPassword" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" />
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+          <input id="loginRemember" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--primary)" />
+          <span>Tetap masuk di perangkat ini (HP Android / Windows)</span>
+        </label>
+        <button type="submit" class="btn btn-primary" id="btnLoginSubmit">
+          <span>Masuk ke Aplikasi Online</span>
+        </button>
+      </form>
+      <div class="login-footer">
+        <span id="loginServerInfo">Server GAS SIMAS Terpadu</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" id="btnOpenServerCfgFromLogin">Atur Server</button>
+          <button type="button" class="btn btn-sm" id="btnEnterLocalDemo">Mode Lokal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER BACKDROP MOBILE -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+
+  <!-- APP SHELL -->
+  <div class="app-shell" id="appShell">
+    <!-- SIDEBAR NAVIGASI (WINDOWS / DRAWER ANDROID) -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu Utama Presensi Kegiatan">
+      <div class="sidebar-brand">
+        <img src="icons/icon.svg" alt="Presensi" width="38" height="38" />
+        <div style="min-width:0">
+          <div class="sidebar-brand-title">Presensi Kegiatan</div>
+          <div class="sidebar-brand-sub" id="sidebarSchoolName">SIMAS Terpadu Online</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar">PL</div>
+          <div class="user-meta">
+            <div class="user-name" id="userNameText">Pelatih / Admin</div>
+            <div class="user-role" id="userRoleText">Mode Lokal</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn btn-sm" id="btnSidebarServer" style="flex:1;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#f8fafc">Server</button>
+          <button type="button" class="btn btn-sm btn-logout-desktop" id="btnSidebarLogout" style="flex:1;background:rgba(244,63,94,0.18);border-color:transparent;color:#fda4af">Keluar</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KOLOM UTAMA -->
+    <div class="main-col">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn btn-menu-drawer" id="btnOpenDrawer" aria-label="Buka menu navigasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div style="min-width:0">
+            <h1 class="topbar-title" id="topbarTitle">Dashboard Presensi Kegiatan</h1>
+            <p class="topbar-sub" id="topbarSub">Terintegrasi SIMAS Terpadu • Android &amp; Windows</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-sm btn-soft hidden" id="btnInstallPwa">Pasang App</button>
+          <button type="button" class="status-pill" id="btnSyncNow" title="Sinkronisasi data dengan Google Sheets SIMAS Terpadu">
+            <span class="status-dot" id="syncDot"></span>
+            <span id="syncLabel">Online</span>
+          </button>
+          <button type="button" class="icon-btn" id="btnThemeToggle" aria-label="Ganti tema terang atau gelap" title="Ganti Tema">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-stage" id="viewRoot"></main>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION ANDROID / MOBILE -->
+  <nav class="mobile-bottom-nav no-print" id="mobileBottomNav" aria-label="Navigasi Cepat HP"></nav>
+
+  <!-- =====================================================================
+       NATIVE <dialog> MODALS (Modern Web Guidance: closedby="any", showModal)
+       ===================================================================== -->
+
+  <!-- DIALOG 1: MASTER PELATIH + EDITOR PARAF DIGITAL -->
+  <dialog class="app-dialog" id="dlgPelatih" closedby="any" aria-labelledby="dlgPelatihTitle">
+    <div class="dlg-head">
+      <h1 id="dlgPelatihTitle">Tambah Pelatih Kegiatan</h1>
+      <button type="button" class="icon-btn" data-close-dialog="dlgPelatih" aria-label="Tutup dialog">✕</button>
+    </div>
+    <form id="formPelatih" class="dlg-body">
+      <input type="hidden" name="id" id="pltId" />
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="pltNama">Nama Lengkap Pelatih <span aria-hidden="true">*</span></label>
+          <input id="pltNama" name="nama" type="text" required placeholder="Contoh: Budi Santoso, S.Pd." autofocus />
+        </div>
+        <div class="field">
+          <label for="pltNip">NIP / NIK / No. Anggota</label>
+          <input id="pltNip" name="nip_nik" type="text" placeholder="19860410 201407 1 002" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="pltBidang">Bidang / Kegiatan Diampu</label>
+          <input id="pltBidang" name="bidang" type="text" placeholder="Pramuka / Futsal / Tari / KKG" />
+        </div>
+        <div class="field">
+          <label for="pltTelp">No. HP / WhatsApp</label>
+          <input id="pltTelp" name="telepon" type="tel" inputmode="tel" placeholder="0812xxxxxxxx" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="pltUser">Username Akun Login SIMAS (Opsional)</label>
+          <input id="pltUser" name="username_akun" type="text" autocorrect="off" autocapitalize="none" placeholder="Cocokkan dgn username akun pelatih" />
+        </div>
+        <div class="field">
+          <label for="pltStatus">Status Aktif</label>
+          <select id="pltStatus" name="status_aktif">
+            <option value="TRUE">Aktif</option>
+            <option value="FALSE">Nonaktif</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Paraf Digital Pelatih (Otomatis Ditempel dengan 1 Klik saat Presensi)</label>
+        <span class="hint">Gambar paraf langsung dengan jari/mouse di kotak putih, ATAU unggah foto/PNG paraf.</span>
+        <div class="paraf-pad-wrap">
+          <canvas id="parafCanvas" class="paraf-canvas" aria-label="Kanvas gambar paraf pelatih"></canvas>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center">
+          <button type="button" class="btn btn-sm" id="btnParafUndo">Undo</button>
+          <button type="button" class="btn btn-sm" id="btnParafClear">Bersihkan</button>
+          <label class="btn btn-sm btn-soft" style="cursor:pointer">
+            <span>Unggah Gambar Paraf</span>
+            <input type="file" id="inputParafUpload" accept="image/*" class="visually-hidden" />
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;margin-left:auto">
+            <span>Tinta:</span>
+            <select id="selParafColor" style="min-height:32px;padding:3px 7px;border-radius:7px;border:1px solid var(--border-strong)">
+              <option value="#0f172a">Hitam Pekat</option>
+              <option value="#1e3a8a">Biru Tinta</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pltCatatan">Catatan / Keterangan</label>
+        <input id="pltCatatan" name="catatan" type="text" placeholder="Pembina Utama / Pelatih Eksternal / dll." />
+      </div>
+    </form>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog="dlgPelatih">Batal</button>
+      <button type="submit" form="formPelatih" class="btn btn-primary" id="btnSavePelatih">Simpan Pelatih &amp; Paraf</button>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 2: MASTER PESERTA + REGISTRASI WAJAH AI -->
+  <dialog class="app-dialog" id="dlgPeserta" closedby="any" aria-labelledby="dlgPesertaTitle">
+    <div class="dlg-head">
+      <h1 id="dlgPesertaTitle">Tambah Peserta Kegiatan</h1>
+      <button type="button" class="icon-btn" data-close-dialog="dlgPeserta" aria-label="Tutup dialog">✕</button>
+    </div>
+    <form id="formPeserta" class="dlg-body">
+      <input type="hidden" name="id" id="psrId" />
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="psrNama">Nama Lengkap Peserta <span aria-hidden="true">*</span></label>
+          <input id="psrNama" name="nama" type="text" required placeholder="Contoh: Ahmad Pratama" autofocus />
+        </div>
+        <div class="field">
+          <label for="psrKode">NIS / NISN / Kode Peserta</label>
+          <input id="psrKode" name="kode_peserta" type="text" placeholder="Otomatis jika dikosongkan" />
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="psrKelas">Kelas / Unit / Sekolah</label>
+          <input id="psrKelas" name="kelas_unit" type="text" placeholder="Kelas V-A / SDN 039" />
+        </div>
+        <div class="field">
+          <label for="psrJk">Jenis Kelamin</label>
+          <select id="psrJk" name="jenis_kelamin">
+            <option value="L">Laki-laki (L)</option>
+            <option value="P">Perempuan (P)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="psrStatus">Status</label>
+          <select id="psrStatus" name="status_aktif">
+            <option value="TRUE">Aktif</option>
+            <option value="FALSE">Nonaktif</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="psrKegiatan">Kegiatan Diikuti</label>
+          <input id="psrKegiatan" name="kegiatan_utama" type="text" placeholder="Pramuka / Futsal / Tari / Pelatihan" />
+        </div>
+        <div class="field">
+          <label for="psrTelp">No. HP / Wali (Opsional)</label>
+          <input id="psrTelp" name="telepon_wali" type="tel" inputmode="tel" placeholder="0812xxxxxxxx" />
+        </div>
+      </div>
+
+      <!-- Registrasi Foto Wajah AI -->
+      <div class="field">
+        <label>Registrasi Wajah AI (Untuk Scan Wajah Otomatis ✔)</label>
+        <span class="hint">Ambil foto wajah langsung dari kamera atau unggah pasfoto jelas menghadap depan.</span>
+        <div class="enroll-cam-box" id="enrollCamBox">
+          <video id="enrollVideo" class="hidden" playsinline muted></video>
+          <img id="enrollPreviewImg" class="hidden" alt="Pratinjau foto wajah peserta" />
+          <div id="enrollEmptyState" style="color:#94a3b8;text-align:center;padding:18px;font-size:13px">
+            Belum ada foto wajah terdaftar.<br/>Klik <strong>Buka Kamera</strong> atau <strong>Unggah Foto</strong>.
+          </div>
+        </div>
+        <div id="enrollAiStatus" class="alert-box alert-info hidden" role="status"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button type="button" class="btn btn-sm btn-primary" id="btnEnrollStartCam">Buka Kamera</button>
+          <button type="button" class="btn btn-sm btn-ok hidden" id="btnEnrollSnap">Ambil &amp; Rekam Wajah AI</button>
+          <button type="button" class="btn btn-sm hidden" id="btnEnrollFlip">Balik Kamera</button>
+          <label class="btn btn-sm btn-soft" style="cursor:pointer">
+            <span>Unggah Foto Wajah</span>
+            <input type="file" id="inputEnrollPhoto" accept="image/*" class="visually-hidden" />
+          </label>
+          <button type="button" class="btn btn-sm btn-danger hidden" id="btnEnrollClear">Hapus Wajah</button>
+        </div>
+      </div>
+    </form>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog="dlgPeserta">Batal</button>
+      <button type="submit" form="formPeserta" class="btn btn-primary" id="btnSavePeserta">Simpan Peserta</button>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 3: IMPOR MASSAL PESERTA -->
+  <dialog class="app-dialog" id="dlgBulkPeserta" closedby="any" aria-labelledby="dlgBulkTitle">
+    <div class="dlg-head">
+      <h1 id="dlgBulkTitle">Impor Massal Peserta Kegiatan</h1>
+      <button type="button" class="icon-btn" data-close-dialog="dlgBulkPeserta" aria-label="Tutup dialog">✕</button>
+    </div>
+    <form id="formBulkPeserta" class="dlg-body">
+      <div class="field">
+        <label for="bulkKegiatanDefault">Nama Kegiatan Default (bila kolom kegiatan kosong)</label>
+        <input id="bulkKegiatanDefault" type="text" placeholder="Contoh: Ekstrakurikuler Pramuka" />
+      </div>
+      <div class="field">
+        <label for="bulkText">Tempel Daftar Peserta (1 baris = 1 peserta)</label>
+        <span class="hint">Format dipisah koma (,) atau Tab dari Excel: <code>Nama, Kelas/Unit, L/P, Kode/NIS, Kegiatan</code></span>
+        <textarea id="bulkText" rows="8" required placeholder="Ahmad Fauzi, Kelas V-A, L, 2026001, Pramuka&#10;Siti Aisyah, Kelas V-A, P, 2026002, Pramuka"></textarea>
+      </div>
+    </form>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog="dlgBulkPeserta">Batal</button>
+      <button type="submit" form="formBulkPeserta" class="btn btn-primary" id="btnSubmitBulk">Impor Sekarang</button>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 4: JADWAL KEGIATAN -->
+  <dialog class="app-dialog" id="dlgJadwal" closedby="any" aria-labelledby="dlgJadwalTitle">
+    <div class="dlg-head">
+      <h1 id="dlgJadwalTitle">Tambah Jadwal Kegiatan</h1>
+      <button type="button" class="icon-btn" data-close-dialog="dlgJadwal" aria-label="Tutup dialog">✕</button>
+    </div>
+    <form id="formJadwal" class="dlg-body">
+      <input type="hidden" name="id" id="jdwId" />
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="jdwNama">Nama Kegiatan <span aria-hidden="true">*</span></label>
+          <input id="jdwNama" name="nama_kegiatan" type="text" required placeholder="Contoh: Latihan Rutin Pramuka" autofocus />
+        </div>
+        <div class="field">
+          <label for="jdwJenis">Kategori / Jenis Kegiatan</label>
+          <select id="jdwJenis" name="jenis_kegiatan">
+            <option value="Ekstrakurikuler">Ekstrakurikuler</option>
+            <option value="Pelatihan / Workshop">Pelatihan / Workshop</option>
+            <option value="Pembinaan Prestasi">Pembinaan Prestasi</option>
+            <option value="KKG / KKKS">KKG / KKKS</option>
+            <option value="Kegiatan Sekolah">Kegiatan Sekolah</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="jdwTanggal">Tanggal <span aria-hidden="true">*</span></label>
+          <input id="jdwTanggal" name="tanggal" type="date" required />
+        </div>
+        <div class="field">
+          <label for="jdwMulai">Jam Mulai</label>
+          <input id="jdwMulai" name="jam_mulai" type="time" value="14:00" />
+        </div>
+        <div class="field">
+          <label for="jdwSelesai">Jam Selesai</label>
+          <input id="jdwSelesai" name="jam_selesai" type="time" value="16:00" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="jdwPelatih">Pelatih / Pembina Utama</label>
+          <select id="jdwPelatih" name="pelatih_id"></select>
+        </div>
+        <div class="field">
+          <label for="jdwLokasi">Lokasi / Ruangan</label>
+          <input id="jdwLokasi" name="lokasi" type="text" placeholder="Lapangan Sekolah / Aula" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="jdwTarget">Filter Target Peserta</label>
+          <input id="jdwTarget" name="target_peserta" type="text" placeholder="Semua Peserta atau nama ekskul/kelas" value="Semua Peserta" />
+        </div>
+        <div class="field">
+          <label for="jdwStatus">Status Sesi</label>
+          <select id="jdwStatus" name="status">
+            <option value="Terjadwal">Terjadwal</option>
+            <option value="Berlangsung">Berlangsung</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="jdwMateri">Materi / Agenda Pertemuan</label>
+        <textarea id="jdwMateri" name="materi" placeholder="Contoh: PBB Dasar, Simpul Tali-Temali, dan Persiapan Lomba"></textarea>
+      </div>
+    </form>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog="dlgJadwal">Batal</button>
+      <button type="submit" form="formJadwal" class="btn btn-primary" id="btnSaveJadwal">Simpan Jadwal</button>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 5: PENGATURAN SERVER & AI -->
+  <dialog class="app-dialog" id="dlgServer" closedby="any" aria-labelledby="dlgServerTitle">
+    <div class="dlg-head">
+      <h1 id="dlgServerTitle">Koneksi Online SIMAS Terpadu &amp; AI</h1>
+      <button type="button" class="icon-btn" data-close-dialog="dlgServer" aria-label="Tutup dialog">✕</button>
+    </div>
+    <form id="formServerCfg" class="dlg-body">
+      <div class="field">
+        <label for="inGasUrlCfg">URL Web App Google Apps Script SIMAS Terpadu (/exec)</label>
+        <input id="inGasUrlCfg" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        <span class="hint">Sama persis dengan URL server SIMAS Terpadu agar data Android, Windows, dan SIMAS selalu sinkron online.</span>
+      </div>
+      <div class="field">
+        <label for="inFaceThreshold">Tingkat Ketelitian Scan Wajah AI (<span id="lblThresholdVal">0.50</span>)</label>
+        <input id="inFaceThreshold" type="range" min="0.38" max="0.62" step="0.02" value="0.50" />
+        <span class="hint">Lebih kecil = makin ketat (0.45–0.52 ideal untuk ruang kelas &amp; lapangan).</span>
+      </div>
+      <div id="serverPingStatus" class="alert-box alert-info hidden" role="status"></div>
+    </form>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="btnPingServer">Uji Koneksi</button>
+      <button type="button" class="btn" data-close-dialog="dlgServer">Tutup</button>
+      <button type="submit" form="formServerCfg" class="btn btn-primary">Simpan &amp; Terapkan</button>
+    </div>
+  </dialog>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=20261223-1"></script>
+  <script src="js/api.js?v=20261223-1"></script>
+  <script src="js/paraf-pad.js?v=20261223-1"></script>
+  <script src="js/face-engine.js?v=20261223-1"></script>
+  <script src="js/report-print.js?v=20261223-1"></script>
+  <script src="js/app.js?v=20261223-1"></script>
+</body>
+</html>

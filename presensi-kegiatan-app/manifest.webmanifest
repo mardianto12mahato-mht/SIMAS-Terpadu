@@ -1,0 +1,20 @@
+{
+  "name": "Presensi Kegiatan Online — SIMAS Terpadu",
+  "short_name": "Presensi Kegiatan",
+  "description": "Aplikasi Presensi Kegiatan Online (Master Pelatih & Paraf Klik, Master Peserta & Scan Wajah AI, Jadwal, Dokumentasi, dan Laporan Siap Cetak) terintegrasi SIMAS Terpadu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

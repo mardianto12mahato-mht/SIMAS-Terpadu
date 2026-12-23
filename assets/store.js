@@ -80,7 +80,7 @@
       scope: 'Internal Sekolah + Gugus',
       canEditGlobalSettings: true,
       canManageUsers: true,
-      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'surat-sekolah', 'kkg-kkks', 'sppd-sekolah']
+      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'surat-sekolah', 'kkg-kkks', 'sppd-sekolah', 'presensi-kegiatan']
     },
     {
       id: 'kepsek',
@@ -90,7 +90,7 @@
       scope: 'Internal Sekolah + Gugus',
       canEditGlobalSettings: true,
       canManageUsers: true,
-      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'surat-sekolah', 'kkg-kkks', 'sppd-sekolah']
+      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'surat-sekolah', 'kkg-kkks', 'sppd-sekolah', 'presensi-kegiatan']
     },
     {
       id: 'bendahara',
@@ -100,7 +100,7 @@
       scope: 'Internal Keuangan & Aset',
       canEditGlobalSettings: true,
       canManageUsers: false,
-      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'sppd-sekolah']
+      allowedModules: ['generator-pbd', 'e-rkas', 'daftar-belanja', 'amprah-kwitansi', 'sibas-aset', 'sppd-sekolah', 'presensi-kegiatan']
     },
     {
       id: 'pengurus-barang',
@@ -120,7 +120,7 @@
       scope: 'Tata Usaha & Gugus',
       canEditGlobalSettings: false,
       canManageUsers: false,
-      allowedModules: ['surat-sekolah', 'sibas-aset', 'kkg-kkks', 'sppd-sekolah']
+      allowedModules: ['surat-sekolah', 'sibas-aset', 'kkg-kkks', 'sppd-sekolah', 'presensi-kegiatan']
     },
     {
       id: 'verifikator',
@@ -131,6 +131,16 @@
       canEditGlobalSettings: false,
       canManageUsers: false,
       allowedModules: ['e-rkas', 'generator-pbd']
+    },
+    {
+      id: 'pelatih',
+      name: 'Pelatih / Pembina Kegiatan',
+      badge: 'Pelatih',
+      userName: 'Pelatih Kegiatan',
+      scope: 'Hanya Presensi Kegiatan (Terisolasi dari Keuangan)',
+      canEditGlobalSettings: false,
+      canManageUsers: false,
+      allowedModules: ['presensi-kegiatan']
     },
     {
       id: 'anggota-gugus',
@@ -424,8 +434,11 @@
       if (window.SIMAS_API && window.SIMAS_API.isCloudMode() && serverUser) {
         const base = ROLES.find((r) => r.id === serverUser.role) || ROLES[ROLES.length - 1];
         const srvAllowed = Array.isArray(serverUser.allowedModules) ? serverUser.allowedModules.slice() : base.allowedModules.slice();
-        if (serverUser.role !== 'anggota-gugus' && serverUser.role !== 'verifikator' && serverUser.role !== 'pengurus-barang' && !srvAllowed.includes('sppd-sekolah')) {
+        if (serverUser.role !== 'anggota-gugus' && serverUser.role !== 'pelatih' && serverUser.role !== 'verifikator' && serverUser.role !== 'pengurus-barang' && !srvAllowed.includes('sppd-sekolah')) {
           srvAllowed.push('sppd-sekolah');
+        }
+        if (serverUser.role !== 'anggota-gugus' && serverUser.role !== 'verifikator' && serverUser.role !== 'pengurus-barang' && !srvAllowed.includes('presensi-kegiatan')) {
+          srvAllowed.push('presensi-kegiatan');
         }
         return Object.assign({}, base, {
           id: serverUser.role,
