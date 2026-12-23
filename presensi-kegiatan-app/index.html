@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css?v=20261223-1" />
+  <link rel="stylesheet" href="css/app.css?v=20261223-2" />
 </head>
 <body>
   <!-- LAYAR LOGIN ONLINE (Standalone Android APK / Windows App / Web PWA) -->
@@ -143,8 +143,9 @@
       </div>
       <div class="form-grid-2">
         <div class="field">
-          <label for="pltBidang">Bidang / Kegiatan Diampu</label>
-          <input id="pltBidang" name="bidang" type="text" placeholder="Pramuka / Futsal / Tari / KKG" />
+          <label for="pltBidang">Multi-Kegiatan / Bidang Diampu (pisah koma)</label>
+          <input id="pltBidang" name="bidang" type="text" placeholder="Contoh: Pramuka, PBB, Drumband" />
+          <div class="chip-picker" id="pltMultiChips" data-chip-target="pltBidang"></div>
         </div>
         <div class="field">
           <label for="pltTelp">No. HP / WhatsApp</label>
@@ -239,8 +240,9 @@
       </div>
       <div class="form-grid-2">
         <div class="field">
-          <label for="psrKegiatan">Kegiatan Diikuti</label>
-          <input id="psrKegiatan" name="kegiatan_utama" type="text" placeholder="Pramuka / Futsal / Tari / Pelatihan" />
+          <label for="psrKegiatan">Multi-Kegiatan Diikuti (pisah koma)</label>
+          <input id="psrKegiatan" name="kegiatan_utama" type="text" placeholder="Contoh: Pramuka, Futsal, Drumband" />
+          <div class="chip-picker" id="psrMultiChips" data-chip-target="psrKegiatan"></div>
         </div>
         <div class="field">
           <label for="psrTelp">No. HP / Wali (Opsional)</label>
@@ -400,13 +402,57 @@
     </div>
   </dialog>
 
+  <!-- DIALOG 6: BUAT AKUN LOGIN PELATIH (ADMIN / KEPALA SEKOLAH) -->
+  <dialog class="app-dialog" id="dlgAkunPelatih" closedby="any" aria-labelledby="dlgAkunPelatihTitle">
+    <div class="dlg-head">
+      <h1 id="dlgAkunPelatihTitle">Buat Akun Login Pelatih</h1>
+      <button type="button" class="icon-btn" data-close-dialog="dlgAkunPelatih" aria-label="Tutup dialog">✕</button>
+    </div>
+    <form id="formAkunPelatih" class="dlg-body">
+      <input type="hidden" id="akunPltLinkId" />
+      <div class="alert-box alert-info">
+        Akun otomatis diberi role <strong>Pelatih / Pembina Kegiatan</strong>: bisa login di <strong>APK Android</strong>, <strong>Windows</strong>, maupun <strong>SIMAS Terpadu</strong>, dan terisolasi aman dari data keuangan BOSP.
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="akunPltUsername">Username Login <span aria-hidden="true">*</span></label>
+          <input id="akunPltUsername" type="text" required minlength="3" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="contoh: pelatih_futsal" autofocus />
+        </div>
+        <div class="field">
+          <label for="akunPltNama">Nama Lengkap Pelatih <span aria-hidden="true">*</span></label>
+          <input id="akunPltNama" type="text" required placeholder="Contoh: Budi Santoso, S.Pd." />
+        </div>
+      </div>
+      <div class="field">
+        <label for="akunPltBidang">Multi-Kegiatan yang Diampu</label>
+        <input id="akunPltBidang" type="text" placeholder="Contoh: Pramuka, Futsal, Drumband" />
+        <div class="chip-picker" id="akunMultiChips" data-chip-target="akunPltBidang"></div>
+      </div>
+      <div class="field">
+        <label for="akunPltPass">Kata Sandi Awal (min. 8 karakter) <span aria-hidden="true">*</span></label>
+        <div style="display:flex;gap:8px">
+          <input id="akunPltPass" type="text" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" style="flex:1;font-family:var(--f-mono)" />
+          <button type="button" class="btn btn-soft btn-sm" id="btnGenPassPelatih">Acak Sandi</button>
+        </div>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer">
+        <input type="checkbox" id="chkAutoMasterPelatih" checked style="width:18px;height:18px;accent-color:var(--primary)" />
+        <span>Otomatis daftarkan / tautkan ke Master Pelatih Kegiatan</span>
+      </label>
+    </form>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog="dlgAkunPelatih">Batal</button>
+      <button type="submit" form="formAkunPelatih" class="btn btn-primary" id="btnSubmitAkunPelatih">Buat Akun Pelatih</button>
+    </div>
+  </dialog>
+
   <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=20261223-1"></script>
-  <script src="js/api.js?v=20261223-1"></script>
-  <script src="js/paraf-pad.js?v=20261223-1"></script>
-  <script src="js/face-engine.js?v=20261223-1"></script>
-  <script src="js/report-print.js?v=20261223-1"></script>
-  <script src="js/app.js?v=20261223-1"></script>
+  <script src="js/config.js?v=20261223-2"></script>
+  <script src="js/api.js?v=20261223-2"></script>
+  <script src="js/paraf-pad.js?v=20261223-2"></script>
+  <script src="js/face-engine.js?v=20261223-2"></script>
+  <script src="js/report-print.js?v=20261223-2"></script>
+  <script src="js/app.js?v=20261223-2"></script>
 </body>
 </html>

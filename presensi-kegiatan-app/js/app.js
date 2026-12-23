@@ -134,8 +134,88 @@
     enrollPhotoUrl: '',
     enrollDescriptorJson: '',
     // Dokumentasi upload runtime
-    dokStampOn: true
+    dokStampOn: true,
+    // Daftar Akun Login Pelatih (khusus Admin / Kepala Sekolah di mode online)
+    pelatihAccounts: [],
+    accountsLoaded: false,
+    accountsLoading: false
   };
+
+  const KEGIATAN_PRESETS = [
+    'Pramuka', 'Olahraga', 'Futsal', 'Seni Tari', 'Musik',
+    'Keagamaan / Tahfidz', 'Akademik / OSN', 'Drumband',
+    'TIK / Komputer', 'Bela Diri', 'PMR / UKS', 'Pelatihan / KKG'
+  ];
+
+  function splitTags(str) {
+    return String(str || '')
+      .split(/[,;]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+
+  function renderTagBadges(str, fallback) {
+    const tags = splitTags(str);
+    if (!tags.length) return `<span class="badge badge-neutral">${esc(fallback || 'Umum')}</span>`;
+    return `<div class="tag-row">${tags.map((t) => `<span class="badge badge-teal">${esc(t)}</span>`).join('')}</div>`;
+  }
+
+  function renderChipPicker(containerId, inputId) {
+    const box = document.getElementById(containerId);
+    const inp = document.getElementById(inputId);
+    if (!box || !inp) return;
+    const current = new Set(splitTags(inp.value).map((s) => s.toLowerCase()));
+    box.innerHTML = KEGIATAN_PRESETS.map((k) => {
+      const sel = current.has(k.toLowerCase());
+      return `<button type="button" class="chip-opt ${sel ? 'selected' : ''}" data-chip-val="${esc(k)}" data-chip-for="${esc(inputId)}" data-chip-box="${esc(containerId)}">${sel ? '✔ ' : '+ '}${esc(k)}</button>`;
+    }).join('');
+  }
+
+  function canManagePelatihAccounts() {
+    return state.mode === 'online' && !!(state.me && (state.me.canManageUsers || state.me.role === 'admin' || state.me.role === 'kepsek'));
+  }
+
+  async function loadPelatihAccounts(force) {
+    if (!canManagePelatihAccounts()) return;
+    if (ui.accountsLoading) return;
+    if (ui.accountsLoaded && !force) return;
+    ui.accountsLoading = true;
+    try {
+      const allUsers = await API.call('users.list', force ? { _fresh: true } : {});
+      ui.pelatihAccounts = (Array.isArray(allUsers) ? allUsers : []).filter((u) => u && u.role === 'pelatih');
+      ui.accountsLoaded = true;
+    } catch { /* ignore */ } finally {
+      ui.accountsLoading = false;
+      if (ui.tab === 'master-pelatih') renderMasterPelatih();
+    }
+  }
+
+  function genRandomPass() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+    let s = 'Plt#';
+    for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  function copyLoginInfoWa(username, nama, password) {
+    const appUrl = 'https://mardianto12mahato-mht.github.io/SIMAS-Terpadu/presensi-kegiatan-app/';
+    const text = [
+      `*Akun Login Pelatih — Presensi Kegiatan Online (${state.school.namaSekolah || 'SIMAS Terpadu'})*`,
+      `Nama     : ${nama}`,
+      `Username : ${username}`,
+      password ? `Sandi    : ${password}` : `Sandi    : (gunakan sandi Anda / minta reset ke Admin)`,
+      `Link Web : ${appUrl}`,
+      `*(Bisa juga dipakai langsung di Aplikasi Android APK & Windows)*`
+    ].join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(`Info login @${username} disalin — siap tempel ke WhatsApp!`),
+        () => prompt('Salin info login pelatih berikut (Ctrl+C):', text)
+      );
+    } else {
+      prompt('Salin info login pelatih berikut (Ctrl+C):', text);
+    }
+  }
 
   // =========================================================================
   // DOM REFERENCES & HELPERS
@@ -182,7 +262,9 @@
     dlgJadwal: document.getElementById('dlgJadwal'),
     formJadwal: document.getElementById('formJadwal'),
     dlgServer: document.getElementById('dlgServer'),
-    formServerCfg: document.getElementById('formServerCfg')
+    formServerCfg: document.getElementById('formServerCfg'),
+    dlgAkunPelatih: document.getElementById('dlgAkunPelatih'),
+    formAkunPelatih: document.getElementById('formAkunPelatih')
   };
 
   let toastTimer = null;
@@ -569,14 +651,19 @@
       if (h.jadwal_id === jadwal.id) hadMap[h.peserta_id] = true;
     });
     const target = String(jadwal.target_peserta || '').trim().toLowerCase();
+    const targetTags = splitTags(target).map((s) => s.toLowerCase());
     return state.peserta.filter((p) => {
       if (hadMap[p.id]) return true;
       if (String(p.status_aktif) === 'FALSE') return false;
       if (!target || target === 'semua peserta' || target === 'semua') return true;
-      const keg = String(p.kegiatan_utama || '').toLowerCase();
+      const pTags = splitTags(p.kegiatan_utama).map((s) => s.toLowerCase());
+      const kegFull = String(p.kegiatan_utama || '').toLowerCase();
       const kls = String(p.kelas_unit || '').toLowerCase();
       const jNama = String(jadwal.nama_kegiatan || '').toLowerCase();
-      return keg.includes(target) || target.includes(keg) || kls.includes(target) || (keg && jNama.includes(keg));
+      if (kls.includes(target)) return true;
+      if (targetTags.some((t) => kegFull.includes(t))) return true;
+      if (pTags.some((pt) => target.includes(pt) || jNama.includes(pt))) return true;
+      return false;
     });
   }
 
@@ -743,21 +830,81 @@
   // VIEW 1: MASTER PELATIH KEGIATAN (+ PARAF DIGITAL)
   // =========================================================================
   function renderMasterPelatih() {
+    if (canManagePelatihAccounts() && !ui.accountsLoaded && !ui.accountsLoading) {
+      loadPelatihAccounts(false);
+    }
     const q = ui.searchPelatih.trim().toLowerCase();
     const list = state.pelatih.filter((p) => {
       if (!q) return true;
       return `${p.nama} ${p.nip_nik} ${p.bidang} ${p.username_akun}`.toLowerCase().includes(q);
     });
+    const isAdminOnline = canManagePelatihAccounts();
+    const acctMap = {};
+    ui.pelatihAccounts.forEach((u) => { acctMap[String(u.username || '').toLowerCase()] = u; });
+
+    const accountsCardHtml = isAdminOnline
+      ? `<section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Daftar Akun Login Pelatih (Android, Windows &amp; SIMAS)</h2>
+              <p class="card-sub">Akun ber-role <strong>Pelatih / Pembina Kegiatan</strong> bisa login langsung di APK Android, Windows App, &amp; SIMAS Web (terisolasi dari keuangan BOSP).</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm" id="btnReloadAkunPelatih">Segarkan Akun</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnOpenBuatAkunPelatih">${ICONS.plus}<span>Buat Akun Pelatih</span></button>
+            </div>
+          </div>
+
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="capAkunPelatih">
+            <table class="data-table">
+              <caption id="capAkunPelatih">${ui.accountsLoading ? 'Memuat daftar akun pelatih dari server...' : `${ui.pelatihAccounts.length} akun login pelatih terdaftar online`}</caption>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Username Login</th>
+                  <th>Nama Pelatih</th>
+                  <th>Status Akun</th>
+                  <th>Terakhir Masuk</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${
+                  ui.accountsLoading
+                    ? '<tr><td colspan="6" class="tc" style="padding:20px;color:var(--muted)">Memuat daftar akun pelatih...</td></tr>'
+                    : ui.pelatihAccounts.length === 0
+                      ? '<tr><td colspan="6" class="tc" style="padding:20px;color:var(--muted)">Belum ada akun pelatih. Klik <strong>Buat Akun Pelatih</strong> di atas.</td></tr>'
+                      : ui.pelatihAccounts.map((u, i) => `<tr>
+                          <td class="tc">${i + 1}</td>
+                          <td><code class="mono" style="font-weight:700;color:var(--primary)">${esc(u.username)}</code></td>
+                          <td><strong>${esc(u.nama)}</strong></td>
+                          <td>${u.aktif ? '<span class="badge badge-ok">Aktif</span>' : '<span class="badge badge-danger">Nonaktif</span>'}</td>
+                          <td class="mono" style="font-size:12px;color:var(--muted)">${esc(u.terakhir_masuk || 'Belum login')}</td>
+                          <td>
+                            <div style="display:flex;gap:6px;flex-wrap:wrap">
+                              <button type="button" class="btn btn-sm btn-soft" data-copy-akun="${esc(u.username)}" data-copy-nama="${esc(u.nama)}">Salin Info WA</button>
+                              <button type="button" class="btn btn-sm" data-reset-akun-plt="${esc(u.id)}" data-reset-nama="${esc(u.nama)}">Reset Sandi</button>
+                              <button type="button" class="btn btn-sm ${u.aktif ? 'btn-danger' : 'btn-ok'}" data-toggle-akun-plt="${esc(u.id)}">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                            </div>
+                          </td>
+                        </tr>`).join('')
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>`
+      : '';
 
     el.viewRoot.innerHTML = `
       <section class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">1. Master Pelatih / Pembina Kegiatan</h2>
-            <p class="card-sub">Daftarkan pelatih beserta <strong>Paraf Digital</strong> agar di Daftar Hadir Pelatih cukup 1 klik untuk menempelkan paraf.</p>
+            <h2 class="card-title">1. Master Pelatih / Pembina Multi-Kegiatan</h2>
+            <p class="card-sub">Daftarkan pelatih (mendukung <strong>Multi-Kegiatan</strong>) beserta <strong>Paraf Digital</strong> agar di Daftar Hadir cukup 1 klik tempel paraf.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            ${state.sdm.length ? `<button type="button" class="btn btn-soft btn-sm" id="btnImportSdmPelatih">Tarik dari Master SDM SIMAS (${state.sdm.length})</button>` : ''}
+            ${isAdminOnline ? `<button type="button" class="btn btn-soft btn-sm" id="btnQuickAkunPelatih">+ Buat Akun Login</button>` : ''}
+            ${state.sdm.length ? `<button type="button" class="btn btn-soft btn-sm" id="btnImportSdmPelatih">Tarik Master SDM (${state.sdm.length})</button>` : ''}
             <button type="button" class="btn btn-primary btn-sm" id="btnAddPelatih">${ICONS.plus}<span>Tambah Pelatih</span></button>
           </div>
         </div>
@@ -765,7 +912,7 @@
         <search class="toolbar-search" style="margin-bottom:14px">
           <div class="field" style="flex:1;min-width:220px">
             <label for="inSearchPelatih">Cari Pelatih</label>
-            <input id="inSearchPelatih" type="search" value="${esc(ui.searchPelatih)}" placeholder="Cari nama, NIP, bidang kegiatan, atau username..." />
+            <input id="inSearchPelatih" type="search" value="${esc(ui.searchPelatih)}" placeholder="Cari nama, NIP, bidang multi-kegiatan, atau username..." />
           </div>
         </search>
 
@@ -776,8 +923,8 @@
               <tr>
                 <th>No</th>
                 <th>Nama Pelatih &amp; NIP/ID</th>
-                <th>Bidang Kegiatan</th>
-                <th>Kontak &amp; Akun SIMAS</th>
+                <th>Multi-Kegiatan Diampu</th>
+                <th>Kontak &amp; Akun Login</th>
                 <th>Paraf Digital (Tempel Klik)</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -787,16 +934,25 @@
               ${
                 list.length === 0
                   ? '<tr><td colspan="7" class="tc" style="padding:26px;color:var(--muted)">Belum ada data pelatih. Klik <strong>Tambah Pelatih</strong> untuk mulai.</td></tr>'
-                  : list.map((p, idx) => `<tr>
+                  : list.map((p, idx) => {
+                      const uname = String(p.username_akun || '').toLowerCase();
+                      const linkedAcc = uname ? acctMap[uname] : null;
+                      const isMe = uname && state.me && String(state.me.username || '').toLowerCase() === uname;
+                      return `<tr>
                       <td class="tc">${idx + 1}</td>
                       <td>
                         <strong>${esc(p.nama)}</strong>
+                        ${isMe ? '<span class="badge badge-ok" style="margin-left:4px">Anda</span>' : ''}
                         <div class="mono" style="font-size:12px;color:var(--muted)">${esc(p.nip_nik || '-')}</div>
                       </td>
-                      <td><span class="badge badge-teal">${esc(p.bidang || '-')}</span></td>
+                      <td>${renderTagBadges(p.bidang, 'Multi Kegiatan')}</td>
                       <td>
                         <div>${esc(p.telepon || '-')}</div>
-                        ${p.username_akun ? `<div class="mono" style="font-size:11.5px;color:var(--primary)">@${esc(p.username_akun)}</div>` : ''}
+                        ${
+                          uname
+                            ? `<div class="mono" style="font-size:11.5px;color:var(--primary)">@${esc(uname)} ${linkedAcc ? (linkedAcc.aktif ? '✔' : '(Nonaktif)') : ''}</div>`
+                            : (isAdminOnline ? `<button type="button" class="btn btn-sm btn-soft" style="margin-top:4px" data-buat-akun-dari-plt="${esc(p.id)}">+ Buat Akun Login</button>` : '<span style="font-size:11.5px;color:var(--muted)">Belum ditautkan</span>')
+                        }
                       </td>
                       <td>
                         ${
@@ -812,12 +968,14 @@
                           <button type="button" class="btn btn-sm btn-danger" data-del-pelatih="${esc(p.id)}">Hapus</button>
                         </div>
                       </td>
-                    </tr>`).join('')
+                    </tr>`;
+                    }).join('')
               }
             </tbody>
           </table>
         </div>
       </section>
+      ${accountsCardHtml}
     `;
   }
 
@@ -827,11 +985,13 @@
   function renderMasterPeserta() {
     const q = ui.searchPeserta.trim().toLowerCase();
     const fk = ui.filterKegiatanPeserta;
-    const kegiatanSet = Array.from(new Set(state.peserta.map((p) => String(p.kegiatan_utama || '').trim()).filter(Boolean))).sort();
+    const tagPool = [];
+    state.peserta.forEach((p) => splitTags(p.kegiatan_utama).forEach((t) => tagPool.push(t)));
+    const kegiatanSet = Array.from(new Set(tagPool)).sort();
 
     const list = state.peserta.filter((p) => {
       const okQ = !q || `${p.nama} ${p.kode_peserta} ${p.kelas_unit} ${p.kegiatan_utama}`.toLowerCase().includes(q);
-      const okK = !fk || String(p.kegiatan_utama || '') === fk;
+      const okK = !fk || splitTags(p.kegiatan_utama).some((t) => t.toLowerCase() === fk.toLowerCase());
       return okQ && okK;
     });
 
@@ -898,7 +1058,7 @@
                         </td>
                         <td>${esc(p.kelas_unit || '-')}</td>
                         <td class="tc">${esc(p.jenis_kelamin || 'L')}</td>
-                        <td><span class="badge badge-teal">${esc(p.kegiatan_utama || 'Umum')}</span></td>
+                        <td>${renderTagBadges(p.kegiatan_utama, 'Umum')}</td>
                         <td>
                           ${
                             hasAi
@@ -1029,8 +1189,13 @@
       });
     }
 
-    // Urutkan pelatih utama jadwal di posisi pertama
+    // Urutkan akun pelatih yang sedang login & pelatih utama jadwal di posisi teratas
+    const myUser = String((state.me && state.me.username) || '').toLowerCase();
     const sortedPelatih = activePelatih.slice().sort((a, b) => {
+      const aMe = myUser && String(a.username_akun || '').toLowerCase() === myUser;
+      const bMe = myUser && String(b.username_akun || '').toLowerCase() === myUser;
+      if (aMe && !bMe) return -1;
+      if (bMe && !aMe) return 1;
       if (jadwal && a.id === jadwal.pelatih_id) return -1;
       if (jadwal && b.id === jadwal.pelatih_id) return 1;
       return String(a.nama || '').localeCompare(String(b.nama || ''));
@@ -1071,6 +1236,7 @@
                   : sortedPelatih.map((p) => {
                       const rec = recMap[p.id];
                       const isMain = jadwal.pelatih_id === p.id;
+                      const isMeCard = myUser && String(p.username_akun || '').toLowerCase() === myUser;
                       const stamped = !!(rec && rec.status_hadir === 'Hadir' && rec.paraf_data_url);
                       const hasMasterParaf = !!p.paraf_data_url;
                       return `
@@ -1079,6 +1245,7 @@
                             <div>
                               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                                 <strong style="font-size:15px">${esc(p.nama)}</strong>
+                                ${isMeCard ? '<span class="badge badge-ok">✔ Akun Anda</span>' : ''}
                                 ${isMain ? '<span class="badge badge-teal">Pelatih Utama</span>' : ''}
                               </div>
                               <div style="font-size:12px;color:var(--muted)">${esc(p.bidang || '-')} ${p.nip_nik && p.nip_nik !== '-' ? '• ' + esc(p.nip_nik) : ''}</div>
@@ -1843,6 +2010,7 @@
     document.getElementById('pltUser').value = item ? (item.username_akun || '') : '';
     document.getElementById('pltStatus').value = item && String(item.status_aktif) === 'FALSE' ? 'FALSE' : 'TRUE';
     document.getElementById('pltCatatan').value = item ? (item.catatan || '') : '';
+    renderChipPicker('pltMultiChips', 'pltBidang');
 
     el.dlgPelatih.showModal();
     if (!parafPadInst) {
@@ -1957,6 +2125,7 @@
     document.getElementById('psrStatus').value = item && String(item.status_aktif) === 'FALSE' ? 'FALSE' : 'TRUE';
     document.getElementById('psrKegiatan').value = item ? (item.kegiatan_utama || '') : '';
     document.getElementById('psrTelp').value = item ? (item.telepon_wali || '') : '';
+    renderChipPicker('psrMultiChips', 'psrKegiatan');
     ui.enrollPhotoUrl = item ? (item.foto_wajah_url || '') : '';
     ui.enrollDescriptorJson = item ? (item.face_descriptor_json || '') : '';
     updateEnrollPreviewUi();
@@ -2249,6 +2418,63 @@
   });
 
   // =========================================================================
+  // DIALOG 6: BUAT AKUN LOGIN PELATIH (ADMIN / KEPALA SEKOLAH)
+  // =========================================================================
+  function openAkunPelatihDialog(pelatihObj) {
+    const p = pelatihObj || null;
+    document.getElementById('akunPltLinkId').value = p ? p.id : '';
+    const slug = p ? ('pelatih_' + String(p.nama || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 16)) : '';
+    document.getElementById('akunPltUsername').value = p ? (p.username_akun || slug) : '';
+    document.getElementById('akunPltNama').value = p ? (p.nama || '') : '';
+    document.getElementById('akunPltBidang').value = p ? (p.bidang || '') : '';
+    document.getElementById('akunPltPass').value = genRandomPass();
+    document.getElementById('chkAutoMasterPelatih').checked = true;
+    renderChipPicker('akunMultiChips', 'akunPltBidang');
+    el.dlgAkunPelatih.showModal();
+  }
+
+  document.getElementById('btnGenPassPelatih').addEventListener('click', () => {
+    document.getElementById('akunPltPass').value = genRandomPass();
+  });
+
+  el.formAkunPelatih.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btnSubmitAkunPelatih');
+    btn.disabled = true;
+    try {
+      const username = document.getElementById('akunPltUsername').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '');
+      const nama = document.getElementById('akunPltNama').value.trim();
+      const bidang = document.getElementById('akunPltBidang').value.trim() || 'Multi Kegiatan';
+      const password = document.getElementById('akunPltPass').value.trim();
+      const linkId = document.getElementById('akunPltLinkId').value.trim();
+      const autoMaster = document.getElementById('chkAutoMasterPelatih').checked;
+
+      await API.call('users.create', { username, nama, role: 'pelatih', password });
+
+      if (autoMaster) {
+        const existing = linkId ? state.pelatih.find((x) => x.id === linkId) : null;
+        const payload = existing
+          ? Object.assign({}, existing, { username_akun: username, bidang: bidang || existing.bidang })
+          : { nama, nip_nik: '-', bidang, username_akun: username, status_aktif: 'TRUE', catatan: 'Akun Multi-Kegiatan' };
+        const saved = await API.call('presensi.pelatih.save', payload);
+        const idx = state.pelatih.findIndex((x) => x.id === saved.id);
+        if (idx >= 0) state.pelatih[idx] = saved;
+        else state.pelatih.push(saved);
+      }
+
+      el.dlgAkunPelatih.close();
+      await loadPelatihAccounts(true);
+      renderChrome();
+      renderMasterPelatih();
+      copyLoginInfoWa(username, nama, password);
+    } catch (err) {
+      showToast('Gagal membuat akun pelatih: ' + ((err && err.message) || 'Coba username lain'));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // =========================================================================
   // DELEGATED GLOBAL CLICK / INPUT / CHANGE EVENTS
   // =========================================================================
   document.addEventListener('click', async (e) => {
@@ -2269,9 +2495,67 @@
     }
 
     if (e.target.closest('#btnAddPelatih')) return openPelatihDialog(null);
+    if (e.target.closest('#btnOpenBuatAkunPelatih') || e.target.closest('#btnQuickAkunPelatih')) return openAkunPelatihDialog(null);
+    if (e.target.closest('#btnReloadAkunPelatih')) return loadPelatihAccounts(true);
     if (e.target.closest('#btnAddPeserta')) return openPesertaDialog(null);
     if (e.target.closest('#btnOpenBulkPeserta')) return el.dlgBulkPeserta.showModal();
     if (e.target.closest('#btnAddJadwal') || e.target.closest('#btnDashAddJadwal')) return openJadwalDialog(null);
+
+    const chipBtn = e.target.closest('[data-chip-val]');
+    if (chipBtn) {
+      const val = chipBtn.getAttribute('data-chip-val');
+      const inpId = chipBtn.getAttribute('data-chip-for');
+      const boxId = chipBtn.getAttribute('data-chip-box');
+      const inp = document.getElementById(inpId);
+      if (inp) {
+        const tags = splitTags(inp.value);
+        const existsIdx = tags.findIndex((t) => t.toLowerCase() === val.toLowerCase());
+        if (existsIdx >= 0) tags.splice(existsIdx, 1);
+        else tags.push(val);
+        inp.value = tags.join(', ');
+        renderChipPicker(boxId, inpId);
+      }
+      return;
+    }
+
+    const buatAkunPlt = e.target.closest('[data-buat-akun-dari-plt]');
+    if (buatAkunPlt) {
+      const p = state.pelatih.find((x) => x.id === buatAkunPlt.getAttribute('data-buat-akun-dari-plt'));
+      return openAkunPelatihDialog(p);
+    }
+
+    const copyAkun = e.target.closest('[data-copy-akun]');
+    if (copyAkun) {
+      copyLoginInfoWa(copyAkun.getAttribute('data-copy-akun'), copyAkun.getAttribute('data-copy-nama'), '');
+      return;
+    }
+
+    const toggleAkun = e.target.closest('[data-toggle-akun-plt]');
+    if (toggleAkun) {
+      try {
+        await API.call('users.toggle', { id: toggleAkun.getAttribute('data-toggle-akun-plt') });
+        showToast('Status akun pelatih diperbarui.');
+        await loadPelatihAccounts(true);
+      } catch (err) {
+        showToast('Gagal mengubah status akun: ' + ((err && err.message) || ''));
+      }
+      return;
+    }
+
+    const resetAkun = e.target.closest('[data-reset-akun-plt]');
+    if (resetAkun) {
+      const nama = resetAkun.getAttribute('data-reset-nama') || 'Pelatih';
+      if (!confirm(`Reset kata sandi akun "${nama}" dan cabut sesi lamanya?`)) return;
+      try {
+        const res = await API.call('users.resetPassword', { id: resetAkun.getAttribute('data-reset-akun-plt') });
+        copyLoginInfoWa(res.username, nama, res.sandiSementara);
+        alert(`Kata sandi baru untuk @${res.username}:\n\n${res.sandiSementara}\n\n(Sudah disalin ke clipboard — siap kirim ke WhatsApp pelatih)`);
+        await loadPelatihAccounts(true);
+      } catch (err) {
+        showToast('Gagal mereset sandi: ' + ((err && err.message) || ''));
+      }
+      return;
+    }
 
     if (e.target.closest('#btnImportSdmPelatih')) {
       let added = 0;

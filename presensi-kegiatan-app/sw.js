@@ -2,7 +2,7 @@
  * Presensi Kegiatan Online — Service Worker (Asset Shell & AI Model Cache)
  * Aturan gas-scale-turbo2 §4.7: API Google Apps Script TIDAK PERNAH di-cache SW.
  */
-const CACHE_NAME = 'simas-presensi-v20261223-1';
+const CACHE_NAME = 'simas-presensi-v20261223-2';
 const SHELL_ASSETS = [
   './',
   './index.html',

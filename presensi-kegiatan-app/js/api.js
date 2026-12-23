@@ -13,7 +13,8 @@
 
   const READ_ACTIONS = {
     'presensi.boot': 1,
-    'app.boot': 1
+    'app.boot': 1,
+    'users.list': 1
   };
 
   function ApiError(code, message, fields) {
